@@ -1,2 +1,19 @@
 .signup-container {
+  background: url("../../Assets/IMG/backgrounds/doodle-bg-3.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 100vh;
+  width: 100vw;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  .content {
+    max-width: 600px;
+    width: 100%;
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+  }
 }
