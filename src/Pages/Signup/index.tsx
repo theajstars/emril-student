@@ -10,13 +10,23 @@ import {
   PasswordInputProps,
 } from "@mantine/core";
 
-import { Colors, ValidPasswordLength } from "../../Lib/data";
+import { Colors, LogoSmall, ValidPasswordLength } from "../../Lib/data";
 
 import "./styles.scss";
 import { useForm } from "@mantine/form";
-import { validateEmail } from "../../Lib/methods";
-
+import {
+  DefaultErrorNotification,
+  DefaultSuccessNotification,
+  validateEmail,
+} from "../../Lib/methods";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { PerformRequest } from "../../Lib/usePerformRequest";
+import { Endpoints } from "../../Lib/endpoints";
+import { NonPaginatedResponse } from "../../Lib/responses";
+import { LoginResponse } from "../../Lib/types";
 const Signup: React.FC = () => {
+  const navigate = useNavigate();
   const signupForm = useForm({
     initialValues: {
       name: "",
@@ -28,9 +38,9 @@ const Signup: React.FC = () => {
     validate: {
       name: (value) =>
         value.length < 3 ? "Name must be at least 3 characters" : null,
-      email: (value) => (validateEmail(value) ? "Invalid email" : null),
+      email: (value) => (validateEmail(value) ? null : "Invalid email"),
       phone: (value) =>
-        value.length !== 10 ? "Phone must be 10 digits" : null,
+        value.length !== 11 ? "Phone must be 11 digits" : null,
       password: (value) =>
         value.length < ValidPasswordLength
           ? `Password must be at least ${ValidPasswordLength} characters`
@@ -44,6 +54,37 @@ const Signup: React.FC = () => {
     },
   });
 
+  const [isLoading, setLoading] = useState(false);
+  const SignupStudent = async () => {
+    const { hasErrors } = signupForm.validate();
+    if (!hasErrors) {
+      setLoading(true);
+      const r = await PerformRequest<NonPaginatedResponse<LoginResponse>>({
+        method: Endpoints.GetStudentSignup().method,
+        route: Endpoints.GetStudentSignup().route,
+        data: signupForm.values,
+        callback: () => {
+          setLoading(false);
+        },
+      });
+      setLoading(false);
+      if (r) {
+        if (r.status === 201) {
+          localStorage.setItem("t", r?.data?.data?.token);
+          DefaultSuccessNotification("Signup successful");
+          navigate("/d/overview");
+        } else if (r.status === 404) {
+          DefaultErrorNotification("User not found");
+        } else if (r.status === 409) {
+          DefaultErrorNotification("User already exists");
+        } else if (r.status === 401) {
+          DefaultErrorNotification("Invalid email or password");
+        }
+      } else {
+        DefaultErrorNotification("Signup failed");
+      }
+    }
+  };
   const inputProps: TextInputProps & PasswordInputProps = {
     mb: 15,
     spellCheck: false,
@@ -63,6 +104,7 @@ const Signup: React.FC = () => {
   return (
     <div className="signup-container flex-row align-center justify-center">
       <div className="content">
+        <img src={LogoSmall} alt="" className="logo" />
         <div className="top">
           <Text c={Colors.PurplePrimary} fw={600} fz={35}>
             Get Started
@@ -106,7 +148,12 @@ const Signup: React.FC = () => {
               {...signupForm.getInputProps("confirmPassword")}
             />
           </div>
-          <Button fullWidth color={Colors.PurplePrimary}>
+          <Button
+            fullWidth
+            color={Colors.PurplePrimary}
+            onClick={SignupStudent}
+            loading={isLoading}
+          >
             Signup
           </Button>
         </div>

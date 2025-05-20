@@ -7,6 +7,12 @@ export const Endpoints = {
       method: "POST",
     };
   },
+  GetStudentSignup: (): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/auth/signup`,
+      method: "POST",
+    };
+  },
   GetTeacherProfile: (): EndpointReponseProps => {
     return {
       route: `${baseURL}/student/auth/profile`,
