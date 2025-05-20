@@ -19,12 +19,16 @@ import Dashboard from "./Pages/Dashboard";
 import Overview from "./Pages/Overview";
 import SingleCourse from "./Pages/SingleCourse";
 import "./styles/index.scss";
-
+import Signup from "./Pages/Signup";
 const mantineTheme = createMantineTheme({});
 const router = createBrowserRouter([
   {
     path: "/login",
     element: <Login />,
+  },
+  {
+    path: "/sign-up",
+    element: <Signup />,
   },
   {
     path: "/d",
