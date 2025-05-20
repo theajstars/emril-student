@@ -1,0 +1,101 @@
+import { Icon } from "@tabler/icons-react";
+
+export interface NavbarRoute {
+  link: string;
+  label: string;
+  icon: Icon;
+}
+
+export type LoginResponse = {
+  token: string;
+};
+
+export type PaginationProps = {
+  page: number;
+  limit: number;
+};
+
+export type HttpMethodProps = "GET" | "POST" | "PUT" | "DELETE" | "PATCH";
+export interface EndpointReponseProps {
+  route: string;
+  method: HttpMethodProps;
+}
+export type AdminRoleProps = "superadmin" | "admin";
+export interface AdminProfileProps {
+  _id: string;
+  id: string;
+  email: string;
+  name: string;
+  phone: string;
+  password: string;
+  role: AdminRoleProps;
+  createdAt: number;
+  createdBy: string;
+  __v: number;
+}
+export interface TeacherProfileProps {
+  _id: string;
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  isEmailVerified: boolean;
+  isPhoneVerified: boolean;
+  isActive: boolean;
+  isAccountDeleted: boolean;
+  isAccountSuspended: boolean;
+  createdAt: number;
+  courses: string[];
+  __v: number;
+  lastLogin: number;
+}
+
+export interface PlanProps {
+  _id: string;
+  id: string;
+  name: string;
+  description: string;
+  price: number;
+  thumbnail: string;
+  isActive: boolean;
+  createdAt: number;
+  updatedAt: number;
+  createdBy: string;
+  __v: number;
+}
+
+export interface CourseProps {
+  id: string;
+  name: string;
+  description: string;
+  thumbnail: string;
+  images: string[];
+  planID: string;
+  teacherHistory: string[];
+  isActive: boolean;
+  createdAt: number;
+  createdBy: string;
+  teacherID: string;
+}
+export type FileObjectProps = {
+  id: string;
+  path: string;
+  timestamp: number;
+  cloudinaryID: string;
+  name: string;
+};
+export interface TeacherProps {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  isEmailVerified: boolean;
+  isPhoneVerified: boolean;
+  isActive: boolean;
+  isAccountDeleted: boolean;
+  isAccountSuspended: boolean;
+  createdAt: number;
+  courses: string[];
+  _id: string;
+  __v: number;
+}

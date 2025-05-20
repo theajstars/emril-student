@@ -1,0 +1,60 @@
+html {
+  scroll-behavior: smooth;
+}
+.flex-row {
+  display: flex;
+  flex-direction: row;
+}
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+.align-center {
+  align-items: center;
+}
+.justify-center {
+  justify-content: center;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.align-end {
+  align-items: flex-end;
+}
+.width-100 {
+  width: 100%;
+}
+* {
+  text-decoration: none;
+}
+.pointer {
+  cursor: pointer;
+}
+body {
+  overflow-y: scroll;
+}
+.tabs-root {
+  border: 1px solid var(--green-primary);
+  background-color: var(--white-primary);
+  border-radius: 30px;
+}
+.tabs-control {
+  width: 140px;
+}
+.tabs-indicator {
+  background-color: var(--green-primary);
+  border-radius: 30px;
+}
+.tabs-label {
+  color: var(--green-primary);
+  &[data-active] {
+    color: var(--white-primary);
+  }
+}
+.display-none {
+  display: none !important;
+}
+.flex-1 {
+  flex: 1;
+  height: 100% !important;
+}
