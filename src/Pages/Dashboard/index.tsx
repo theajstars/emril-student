@@ -12,6 +12,7 @@ import { AdminProfileProps, TeacherProfileProps } from "../../Lib/types";
 import Courses from "../Courses";
 import Overview from "../Overview";
 import SingleCourse from "../SingleCourse";
+import SingleLesson from "../SingleLesson";
 import "./styles.scss";
 
 export const AppContext = createContext<AppContextProps | undefined>(undefined);
@@ -55,6 +56,7 @@ const Dashboard: React.FC = () => {
           <Route path="/" element={<Overview />} />
           <Route path="/courses" element={<Courses />} />
           <Route path="/course/:courseID" element={<SingleCourse />} />
+          <Route path="/lesson/:lessonID" element={<SingleLesson />} />
         </Routes>
       </div>
     </AppContext.Provider>
