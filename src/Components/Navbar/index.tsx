@@ -49,14 +49,14 @@ const Navbar = () => {
   const navItems = [
     { label: "Home", path: "/" },
     { label: "Courses", path: "/courses" },
-    { label: "Categories", path: "/categories" },
-    { label: "Teach", path: "/teach" },
+    { label: "Plans", path: "/plans" },
+    { label: "Contact Us", path: "/contact-us" },
   ];
 
   return (
     <AppShell.Header
       style={{
-        backgroundColor: scrolled ? theme.white : "transparent",
+        backgroundColor: scrolled ? Colors.PurplePrimary : theme.white,
         borderBottom: scrolled ? `1px solid ${theme.colors.gray[2]}` : "none",
         transition: "all 0.3s ease",
         height: "64px",
@@ -68,7 +68,7 @@ const Navbar = () => {
           <Text
             size="xl"
             fw={700}
-            c={Colors.PurplePrimary}
+            c={scrolled ? theme.white : Colors.PurplePrimary}
             onClick={() => navigate("/")}
             style={{ cursor: "pointer" }}
           >
@@ -81,7 +81,7 @@ const Navbar = () => {
             <UnstyledButton
               key={item.label}
               onClick={() => navigate(item.path)}
-              style={{ color: theme.colors.gray[7] }}
+              style={{ color: scrolled ? theme.white : Colors.PurplePrimary }}
             >
               {item.label}
             </UnstyledButton>
@@ -98,77 +98,6 @@ const Navbar = () => {
           >
             <IconShoppingCart size={20} />
           </ActionIcon>
-
-          {/* Auth Menu */}
-          <Menu
-            shadow="md"
-            width={200}
-            position="bottom-end"
-            transitionProps={{ transition: "pop-top-right" }}
-          >
-            <Menu.Target>
-              <Button
-                variant="subtle"
-                leftSection={<IconUser size={20} />}
-                rightSection={<IconChevronDown size={16} />}
-              >
-                Account
-              </Button>
-            </Menu.Target>
-            <Menu.Dropdown>
-              <Menu.Item
-                leftSection={<IconLogin size={14} />}
-                onClick={() => navigate("/login")}
-              >
-                Login
-              </Menu.Item>
-              <Menu.Item
-                leftSection={<IconUserPlus size={14} />}
-                onClick={() => navigate("/signup")}
-              >
-                Sign Up
-              </Menu.Item>
-              <Menu.Divider />
-              <Menu.Item
-                leftSection={<IconDashboard size={14} />}
-                onClick={() => navigate("/dashboard")}
-              >
-                Go to Dashboard
-              </Menu.Item>
-            </Menu.Dropdown>
-          </Menu>
-
-          {/* User Menu (shown when logged in) */}
-          <Menu
-            shadow="md"
-            width={200}
-            position="bottom-end"
-            transitionProps={{ transition: "pop-top-right" }}
-          >
-            <Menu.Target>
-              <Avatar
-                radius="xl"
-                size="sm"
-                src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/avatars/avatar-8.png"
-                style={{ cursor: "pointer" }}
-              />
-            </Menu.Target>
-            <Menu.Dropdown>
-              <Menu.Item leftSection={<IconUser size={14} />}>
-                Profile
-              </Menu.Item>
-              <Menu.Item leftSection={<IconBookmark size={14} />}>
-                My Courses
-              </Menu.Item>
-              <Menu.Item leftSection={<IconSettings size={14} />}>
-                Settings
-              </Menu.Item>
-              <Menu.Divider />
-              <Menu.Item leftSection={<IconLogout size={14} />} color="red">
-                Logout
-              </Menu.Item>
-            </Menu.Dropdown>
-          </Menu>
         </Group>
       </Group>
 

@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+
+import { Grid2Props as GridProps, Grid2 as MuiGrid } from "@mui/material";
 import { motion } from "framer-motion";
 import {
   Container,
@@ -34,6 +36,11 @@ import { useNavigate } from "react-router-dom";
 import { Colors } from "../../Lib/data";
 import Navbar from "../../Components/Navbar";
 import Footer from "../../Components/Footer";
+import { usePerformRequest } from "../../Lib/usePerformRequest";
+import { PaginatedResponse } from "../../Lib/responses";
+import { PlanProps } from "../../Lib/types";
+import { Endpoints } from "../../Lib/endpoints";
+import PlanCard from "../../Components/PlanCard";
 
 const fadeIn = {
   initial: { opacity: 0, y: 20 },
@@ -114,6 +121,24 @@ const Home = () => {
     },
   ];
 
+  const [duration, setDuration] = useState<"monthly" | "yearly">("monthly");
+  const [selectedPlan, setSelectedPlan] = useState<string | null>("");
+  const { data: plans, isLoading: isLoadingPlans } = usePerformRequest<
+    PaginatedResponse<PlanProps[]>
+  >({
+    method: Endpoints.GetPlans(1, 30).method,
+    route: Endpoints.GetPlans(1, 30).route,
+  });
+
+  const gridProps: GridProps = {
+    size: {
+      xs: 12,
+      sm: 6,
+      md: 4,
+      lg: 4,
+      xl: 3,
+    },
+  };
   return (
     <>
       <AppShell>
@@ -162,12 +187,26 @@ const Home = () => {
                 </motion.div>
               </Grid.Col>
             </Grid>
+            <Title order={2} mb={5} c={Colors.PurplePrimary}>
+              Plans
+            </Title>
+
+            <MuiGrid {...gridProps} container spacing={3}>
+              {plans?.data?.map((plan) => (
+                <MuiGrid key={plan.id} {...gridProps}>
+                  <PlanCard
+                    key={plan.id}
+                    plan={plan}
+                    duration={duration}
+                    isSelected={plan.id === selectedPlan}
+                    onSelect={() => setSelectedPlan(plan.id)}
+                  />
+                </MuiGrid>
+              ))}
+            </MuiGrid>
 
             {/* Featured Courses Section */}
-            <Title order={2} mb={30} c={Colors.PurplePrimary}>
-              Featured Courses
-            </Title>
-            <Grid>
+            <Grid display="none">
               {featuredCourses.map((course) => (
                 <Grid.Col span={{ base: 12, sm: 6, md: 4 }} key={course.id}>
                   <motion.div
