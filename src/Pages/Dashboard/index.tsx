@@ -2,7 +2,6 @@ import React, { createContext, useEffect } from "react";
 
 import { Route, Routes, useNavigate } from "react-router-dom";
 
-import Navbar from "../../Components/Navbar";
 import Courses from "../Courses";
 import Overview from "../Overview";
 import Plans from "../Plans";
@@ -15,8 +14,8 @@ import { NonPaginatedResponse } from "../../Lib/responses";
 import { TeacherProfileProps } from "../../Lib/types";
 import { usePerformRequest } from "../../Lib/usePerformRequest";
 
-import "./styles.scss";
 import TopNav from "../../Components/TopNav";
+import "./styles.scss";
 
 export const AppContext = createContext<AppContextProps | undefined>(undefined);
 
@@ -54,7 +53,6 @@ const Dashboard: React.FC = () => {
       }}
     >
       <div className="dashboard-container">
-        {/* <Navbar /> */}
         <TopNav />
         <Routes>
           <Route path="/" element={<Overview />} />

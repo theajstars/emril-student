@@ -1,49 +1,39 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
-import { Grid2Props as GridProps, Grid2 as MuiGrid } from "@mui/material";
-import { motion } from "framer-motion";
 import {
-  Container,
-  Title,
-  Text,
-  Button,
-  Grid,
-  Card,
+  ActionIcon,
+  AppShell,
   Badge,
+  Button,
+  Card,
+  Container,
+  Grid,
   Group,
   Image,
-  ActionIcon,
   Overlay,
-  rem,
-  TextInput,
-  Textarea,
-  Stack,
-  Accordion,
-  Paper,
-  SimpleGrid,
-  AppShell,
+  Text,
+  Title,
 } from "@mantine/core";
+import { Grid2Props as GridProps, Grid2 as MuiGrid } from "@mui/material";
 import {
-  IconPlayerPlay,
   IconBookmark,
+  IconPlayerPlay,
   IconStar,
   IconUsers,
-  IconMail,
-  IconPhone,
-  IconMapPin,
 } from "@tabler/icons-react";
+import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import { Colors } from "../../Lib/data";
-import Navbar from "../../Components/Navbar";
 import Footer from "../../Components/Footer";
-import { usePerformRequest } from "../../Lib/usePerformRequest";
+import PlanCard from "../../Components/PlanCard";
+import { Colors } from "../../Lib/data";
+import { Endpoints } from "../../Lib/endpoints";
 import { PaginatedResponse } from "../../Lib/responses";
 import { PlanProps } from "../../Lib/types";
-import { Endpoints } from "../../Lib/endpoints";
-import PlanCard from "../../Components/PlanCard";
+import { usePerformRequest } from "../../Lib/usePerformRequest";
 import HomeContact from "./_home_contact";
 import HomeFAQ from "./_home_faq";
 import HomeHero from "./_home_hero";
+import TopNav from "../../Components/TopNav";
 const Home = () => {
   const navigate = useNavigate();
   const [hoveredCourse, setHoveredCourse] = useState<number | null>(null);
@@ -105,7 +95,7 @@ const Home = () => {
   return (
     <>
       <AppShell>
-        <Navbar />
+        <TopNav />
       </AppShell>
       <div style={{ marginTop: "80px" }}>
         <motion.div

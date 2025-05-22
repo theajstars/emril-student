@@ -2,11 +2,12 @@ import React, { useState } from "react";
 import { Container } from "@mui/material";
 
 import { Burger, Button, Group } from "@mantine/core";
-import { useDisclosure } from "@mantine/hooks";
+import { useDisclosure, useWindowScroll } from "@mantine/hooks";
 
 import "./styles.scss";
 import { Colors, LogoSmall } from "../../Lib/data";
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 const links = [
   { link: "/about", label: "Features" },
   { link: "/pricing", label: "Pricing" },
@@ -17,6 +18,7 @@ const links = [
 const TopNav: React.FC = () => {
   const [opened, { toggle }] = useDisclosure(false);
   const [active, setActive] = useState(links[0].link);
+  const [scroll] = useWindowScroll();
 
   const items = links.map((link) => (
     <Link to={link.link}>
@@ -25,7 +27,16 @@ const TopNav: React.FC = () => {
         className={"link"}
         size="xs"
         fz={14}
-        color={Colors.PurplePrimary}
+        c={
+          scroll.y > 40
+            ? active === link.link
+              ? Colors.PurplePrimary
+              : Colors.White
+            : active !== link.link
+            ? Colors.PurplePrimary
+            : Colors.White
+        }
+        color={scroll.y > 40 ? Colors.White : Colors.PurplePrimary}
         variant={active === link.link ? "filled" : "subtle"}
         onClick={(event) => {
           event.preventDefault();
@@ -38,7 +49,15 @@ const TopNav: React.FC = () => {
   ));
 
   return (
-    <div className="top-nav-container">
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{
+        opacity: 1,
+        backgroundColor: scroll.y > 40 ? Colors.PurplePrimary : Colors.White,
+      }}
+      transition={{ duration: 0.28 }}
+      className="top-nav-container"
+    >
       <Container maxWidth="lg" className="content">
         <header className={"header flex-row align-center justify-between"}>
           <img src={LogoSmall} alt="logo" className="logo" />
@@ -56,7 +75,7 @@ const TopNav: React.FC = () => {
           </div>
         </header>
       </Container>
-    </div>
+    </motion.div>
   );
 };
 

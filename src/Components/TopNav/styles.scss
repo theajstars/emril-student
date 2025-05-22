@@ -2,14 +2,10 @@
   width: 100%;
   position: fixed;
   top: 0px;
-  left: 60px;
-  height: calc(48px + var(--mantine-spacing-md));
-  background-color: var(--mantine-color-body);
+  left: 0px;
+  height: 65px;
   overflow: clip;
-  // background-color: red;
-  border-bottom: 1px solid
-    light-dark(var(--mantine-color-gray-3), var(--mantine-color-dark-4));
-  // z-index: 999;
+
   .content {
     height: 100%;
     .header {
