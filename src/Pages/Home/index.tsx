@@ -41,49 +41,12 @@ import { PaginatedResponse } from "../../Lib/responses";
 import { PlanProps } from "../../Lib/types";
 import { Endpoints } from "../../Lib/endpoints";
 import PlanCard from "../../Components/PlanCard";
-
-const fadeIn = {
-  initial: { opacity: 0, y: 20 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.6 },
-};
-
-interface FaqObject {
-  label: string;
-  value: string;
-}
-
+import HomeContact from "./_home_contact";
+import HomeFAQ from "./_home_faq";
+import HomeHero from "./_home_hero";
 const Home = () => {
   const navigate = useNavigate();
   const [hoveredCourse, setHoveredCourse] = useState<number | null>(null);
-
-  const faqs: FaqObject[] = [
-    {
-      label: "How do I get started with a course?",
-      value:
-        "Getting started is easy! Simply browse our course catalog, select a course that interests you, and click 'Enroll Now'. You'll have immediate access to all course materials and can start learning right away.",
-    },
-    {
-      label: "What payment methods do you accept?",
-      value:
-        "We accept all major credit cards (Visa, MasterCard, American Express), PayPal, and various other payment methods depending on your region. All payments are secure and encrypted.",
-    },
-    {
-      label: "Can I get a refund if I'm not satisfied?",
-      value:
-        "Yes! We offer a 30-day money-back guarantee for all courses. If you're not satisfied with your purchase, you can request a full refund within 30 days of enrollment.",
-    },
-    {
-      label: "Do you offer certificates upon completion?",
-      value:
-        "Yes, all our courses come with a certificate of completion. You can download your certificate as soon as you finish the course requirements.",
-    },
-    {
-      label: "How long do I have access to a course?",
-      value:
-        "Once you enroll in a course, you have lifetime access to all course materials, including any future updates. You can learn at your own pace and revisit the content whenever you want.",
-    },
-  ];
 
   const featuredCourses = [
     {
@@ -152,41 +115,8 @@ const Home = () => {
         >
           <Container size="lg">
             {/* Hero Section */}
-            <Grid mb={50}>
-              <Grid.Col span={{ base: 12, md: 6 }}>
-                <motion.div {...fadeIn}>
-                  <Title order={1} size={rem(48)} mb={20}>
-                    Unlock Your Potential with Expert-Led Courses
-                  </Title>
-                  <Text size="lg" c="dimmed" mb={30}>
-                    Join millions of learners worldwide and transform your
-                    career with our premium online courses. Learn at your own
-                    pace, anytime, anywhere.
-                  </Text>
-                  <Button
-                    size="lg"
-                    color={Colors.PurplePrimary}
-                    leftSection={<IconPlayerPlay size={20} />}
-                    onClick={() => navigate("/courses")}
-                  >
-                    Start Learning Now
-                  </Button>
-                </motion.div>
-              </Grid.Col>
-              <Grid.Col span={{ base: 12, md: 6 }}>
-                <motion.div
-                  initial={{ x: 100, opacity: 0 }}
-                  animate={{ x: 0, opacity: 1 }}
-                  transition={{ duration: 0.8 }}
-                >
-                  <Image
-                    radius="md"
-                    src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800"
-                    alt="Learning"
-                  />
-                </motion.div>
-              </Grid.Col>
-            </Grid>
+            <HomeHero />
+
             <Title order={2} mb={5} c={Colors.PurplePrimary}>
               Plans
             </Title>
@@ -296,105 +226,9 @@ const Home = () => {
             </Grid>
 
             {/* FAQ Section */}
-            <motion.div
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-            >
-              <Title order={2} mb={30} mt={50}>
-                Frequently Asked Questions
-              </Title>
-              <Accordion variant="separated" radius="md">
-                {faqs.map((faq) => (
-                  <Accordion.Item key={faq.label} value={faq.label}>
-                    <Accordion.Control>{faq.label}</Accordion.Control>
-                    <Accordion.Panel>{faq.value}</Accordion.Panel>
-                  </Accordion.Item>
-                ))}
-              </Accordion>
-            </motion.div>
+            <HomeFAQ />
 
-            {/* Contact Section */}
-            <motion.div
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-            >
-              <Title order={2} mb={30} mt={50}>
-                Contact Us
-              </Title>
-              <Grid>
-                <Grid.Col span={{ base: 12, md: 6 }}>
-                  <Paper shadow="sm" p="xl" radius="md">
-                    <Stack>
-                      <TextInput
-                        label="Name"
-                        placeholder="Your name"
-                        required
-                      />
-                      <TextInput
-                        label="Email"
-                        placeholder="your@email.com"
-                        required
-                      />
-                      <TextInput
-                        label="Subject"
-                        placeholder="How can we help?"
-                        required
-                      />
-                      <Textarea
-                        label="Message"
-                        placeholder="Your message"
-                        minRows={4}
-                        required
-                      />
-                      <Button color={Colors.PurplePrimary} fullWidth>
-                        Send Message
-                      </Button>
-                    </Stack>
-                  </Paper>
-                </Grid.Col>
-                <Grid.Col span={{ base: 12, md: 6 }}>
-                  <SimpleGrid cols={1} spacing="xl">
-                    <Paper shadow="sm" p="xl" radius="md">
-                      <Group>
-                        <IconMail size={24} color={Colors.PurplePrimary} />
-                        <div>
-                          <Text fw={500}>Email</Text>
-                          <Text size="sm" c="dimmed">
-                            support@emrillearn.com
-                          </Text>
-                        </div>
-                      </Group>
-                    </Paper>
-                    <Paper shadow="sm" p="xl" radius="md">
-                      <Group>
-                        <IconPhone size={24} color={Colors.PurplePrimary} />
-                        <div>
-                          <Text fw={500}>Phone</Text>
-                          <Text size="sm" c="dimmed">
-                            +1 (555) 123-4567
-                          </Text>
-                        </div>
-                      </Group>
-                    </Paper>
-                    <Paper shadow="sm" p="xl" radius="md">
-                      <Group>
-                        <IconMapPin size={24} color={Colors.PurplePrimary} />
-                        <div>
-                          <Text fw={500}>Address</Text>
-                          <Text size="sm" c="dimmed">
-                            123 Learning Street, Education City, ED 12345
-                          </Text>
-                        </div>
-                      </Group>
-                    </Paper>
-                  </SimpleGrid>
-                </Grid.Col>
-              </Grid>
-            </motion.div>
+            <HomeContact />
           </Container>
         </motion.div>
       </div>
