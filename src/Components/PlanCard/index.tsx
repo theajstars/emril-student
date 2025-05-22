@@ -24,6 +24,7 @@ import {
 import { Colors } from "../../Lib/data";
 
 import "./styles.scss";
+import { Link } from "react-router-dom";
 interface PlanCardProps {
   plan: PlanProps;
   duration: "monthly" | "yearly";
@@ -71,9 +72,17 @@ export default function PlanCard({
             color={Colors.PurplePrimary}
             onClick={onSelect}
             className={isSelected ? "selected" : ""}
+            mb={20}
           >
             {isSelected ? "Selected Plan" : "Select"}
           </Button>
+          <div className="flex-row align-center justify-center">
+            <Link to="/plans">
+              <Text fw={400} c={Colors.PurplePrimary} fz="xs">
+                View Courses
+              </Text>
+            </Link>
+          </div>
         </div>
       </Paper>
     </div>
