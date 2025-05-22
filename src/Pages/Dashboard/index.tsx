@@ -14,7 +14,7 @@ import Overview from "../Overview";
 import SingleCourse from "../SingleCourse";
 import SingleLesson from "../SingleLesson";
 import "./styles.scss";
-
+import Plans from "../Plans";
 export const AppContext = createContext<AppContextProps | undefined>(undefined);
 
 const Dashboard: React.FC = () => {
@@ -57,6 +57,7 @@ const Dashboard: React.FC = () => {
           <Route path="/courses" element={<Courses />} />
           <Route path="/course/:courseID" element={<SingleCourse />} />
           <Route path="/lesson/:lessonID" element={<SingleLesson />} />
+          <Route path="/plans" element={<Plans />} />
         </Routes>
       </div>
     </AppContext.Provider>

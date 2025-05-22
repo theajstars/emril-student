@@ -1,0 +1,47 @@
+.plans-container {
+  .plans {
+    margin-top: 30px;
+    .plan {
+      width: 270px;
+      height: 180px;
+      box-sizing: border-box;
+      padding: 30px;
+
+      @media screen and (max-width: 600px) {
+        width: 100%;
+      }
+    }
+    .table-value {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+    }
+  }
+}
+.plan-image-thumbnail {
+  height: 30px;
+}
+.plan-modal {
+  .logo {
+    height: 35px;
+    margin-left: 10px;
+  }
+  .temp-image {
+    height: 180px;
+    object-fit: contain;
+  }
+  .carousel-container {
+    .carousel-image-container {
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      height: 200px;
+      width: 100%;
+      position: relative;
+      padding: 20px;
+      box-sizing: border-box;
+      border-radius: 10px;
+    }
+  }
+}
