@@ -9,6 +9,7 @@ import {
   Button,
   Card,
   Center,
+  Divider,
   Group,
   Image,
   Paper,
@@ -56,6 +57,7 @@ export default function PlanCard({
           <Text fw={400} mt={-5} c={Colors.GraySecondary} fz="sm">
             {plan.description}
           </Text>
+          <Divider mt={10} mb={20} />
           <Button
             variant={isSelected ? "filled" : "outline"}
             color={Colors.PurplePrimary}

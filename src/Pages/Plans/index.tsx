@@ -39,8 +39,8 @@ const Plans: React.FC = () => {
   };
 
   return (
-    <div className="plans-container">
-      <Container maxWidth="lg">
+    <Container maxWidth="lg">
+      <div className="plans-container">
         <div className="component-header flex-row align-end justify-between">
           <Text className="label">Plans</Text>
         </div>
@@ -48,14 +48,24 @@ const Plans: React.FC = () => {
           <MegaLoader />
         ) : (
           <div className="plans">
-            <SegmentedControl
-              value={duration}
-              onChange={(value) => setDuration(value as "monthly" | "yearly")}
-              data={[
-                { label: "Monthly", value: "monthly" },
-                { label: "Yearly", value: "yearly" },
-              ]}
-            />
+            <div className="flex-row align-center justify-center width-100">
+              <SegmentedControl
+                value={duration}
+                mb={30}
+                classNames={{
+                  root: "tabs-root",
+                  control: "tabs-control",
+                  indicator: "tabs-indicator",
+                  label: "tabs-label",
+                  innerLabel: "tabs-inner-label",
+                }}
+                onChange={(value) => setDuration(value as "monthly" | "yearly")}
+                data={[
+                  { label: "Monthly", value: "monthly" },
+                  { label: "Yearly", value: "yearly" },
+                ]}
+              />
+            </div>
             <Grid {...gridProps} spacing={3} container>
               {plans?.data?.map((plan) => (
                 <Grid key={plan.id} {...gridProps}>
@@ -71,8 +81,8 @@ const Plans: React.FC = () => {
             </Grid>
           </div>
         )}
-      </Container>
-    </div>
+      </div>
+    </Container>
   );
 };
 
