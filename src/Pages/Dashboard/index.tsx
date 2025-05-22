@@ -16,6 +16,7 @@ import { TeacherProfileProps } from "../../Lib/types";
 import { usePerformRequest } from "../../Lib/usePerformRequest";
 
 import "./styles.scss";
+import TopNav from "../../Components/TopNav";
 
 export const AppContext = createContext<AppContextProps | undefined>(undefined);
 
@@ -54,6 +55,7 @@ const Dashboard: React.FC = () => {
     >
       <div className="dashboard-container">
         <Navbar />
+        <TopNav />
         <Routes>
           <Route path="/" element={<Overview />} />
           <Route path="/courses" element={<Courses />} />
