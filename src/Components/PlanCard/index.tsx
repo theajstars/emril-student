@@ -4,7 +4,16 @@ import {
   IconManualGearbox,
   IconUsers,
 } from "@tabler/icons-react";
-import { Badge, Button, Card, Center, Group, Image, Text } from "@mantine/core";
+import {
+  Badge,
+  Button,
+  Card,
+  Center,
+  Group,
+  Image,
+  Paper,
+  Text,
+} from "@mantine/core";
 
 import { PlanProps } from "../../Lib/types";
 import {
@@ -16,59 +25,47 @@ import { Colors } from "../../Lib/data";
 import "./styles.scss";
 interface PlanCardProps {
   plan: PlanProps;
+  duration: "monthly" | "yearly";
+  isSelected: boolean;
+  onSelect: () => void;
 }
-export default function PlanCard({ plan }: PlanCardProps) {
+export default function PlanCard({
+  plan,
+  duration,
+  isSelected,
+  onSelect,
+}: PlanCardProps) {
   return (
     <div className="plan-card-container">
-      <Card withBorder radius="md" className={"card"}>
-        <Card.Section className={"imageSection"}>
-          <Image src={plan.thumbnail} alt="Tesla Model S" />
-        </Card.Section>
-
-        <Group gap={0} mt="md" h={120}>
-          <Text fw={500} h={30}>
-            {plan.name}
-          </Text>
-          <Text h={90} fz="sm" c="dimmed">
-            {getEllipsisFromString(plan.description, 100)}
-          </Text>
-
-          {/* <Badge variant="outline">25% off</Badge> */}
-        </Group>
-
-        <Card.Section className={"section"}>
-          <div className="flex-row align-center justify-between">
+      <Paper shadow="sm">
+        <div className="card flex-col">
+          <div className="flex-row align-center">
             <div className="flex-col">
-              <Text
-                fz="xl"
-                c={Colors.GreenPrimary}
-                fw={700}
-                style={{ lineHeight: 1 }}
-              >
+              <Text fw={500} c={Colors.GraySecondary} fz="sm">
+                {plan.name}
+              </Text>
+              <Text fw={500} c={Colors.GreenPrimary} fz={30}>
                 ₦{getFinancialValueFromNumeric(plan.price)}
               </Text>
-              <Text
-                fz="sm"
-                c="dimmed"
-                fw={500}
-                style={{ lineHeight: 1 }}
-                mt={3}
-              >
-                /month
-              </Text>
             </div>
-
-            <Button
-              radius="sm"
-              color={Colors.GreenPrimary}
-              variant="outline"
-              w={80}
-            >
-              Buy
-            </Button>
+            {/* <img src={plan.thumbnail} className="thumbnail" alt={plan.name} /> */}
           </div>
-        </Card.Section>
-      </Card>
+          <Text fw={400} mt={-5} c={Colors.GrayPrimary} fz="xs">
+            {duration === "monthly" ? " /month" : "billed annually"}
+          </Text>
+          <Text fw={400} mt={-5} c={Colors.GraySecondary} fz="sm">
+            {plan.description}
+          </Text>
+          <Button
+            variant={isSelected ? "filled" : "outline"}
+            color={Colors.PurplePrimary}
+            onClick={onSelect}
+            className={isSelected ? "selected" : ""}
+          >
+            {isSelected ? "Selected Plan" : "Select"}
+          </Button>
+        </div>
+      </Paper>
     </div>
   );
 }

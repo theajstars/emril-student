@@ -4,7 +4,7 @@ import {
   Grid2 as Grid,
   Grid2Props as GridProps,
 } from "@mui/material";
-import { Divider, Text } from "@mantine/core";
+import { Divider, SegmentedControl, Text } from "@mantine/core";
 import { usePerformRequest } from "../../Lib/usePerformRequest";
 import { PaginatedResponse } from "../../Lib/responses";
 import { PaginationProps, PlanProps } from "../../Lib/types";
@@ -25,6 +25,9 @@ const Plans: React.FC = () => {
     method: "POST",
     route: Endpoints.GetPlans(pagination.page, pagination.limit).route,
   });
+
+  const [duration, setDuration] = useState<"monthly" | "yearly">("monthly");
+  const [selectedPlan, setSelectedPlan] = useState<string | null>("");
   const gridProps: GridProps = {
     size: {
       xs: 12,
@@ -34,21 +37,35 @@ const Plans: React.FC = () => {
       xl: 2,
     },
   };
+
   return (
     <div className="plans-container">
       <Container maxWidth="lg">
         <div className="component-header flex-row align-end justify-between">
           <Text className="label">Plans</Text>
         </div>
-        <Divider w="100%" my={10} />
         {isLoadingPlans ? (
           <MegaLoader />
         ) : (
           <div className="plans">
+            <SegmentedControl
+              value={duration}
+              onChange={(value) => setDuration(value as "monthly" | "yearly")}
+              data={[
+                { label: "Monthly", value: "monthly" },
+                { label: "Yearly", value: "yearly" },
+              ]}
+            />
             <Grid {...gridProps} spacing={3} container>
               {plans?.data?.map((plan) => (
                 <Grid key={plan.id} {...gridProps}>
-                  <PlanCard key={plan.id} plan={plan} />
+                  <PlanCard
+                    key={plan.id}
+                    plan={plan}
+                    duration={duration}
+                    isSelected={plan.id === selectedPlan}
+                    onSelect={() => setSelectedPlan(plan.id)}
+                  />
                 </Grid>
               ))}
             </Grid>
