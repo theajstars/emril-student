@@ -38,7 +38,15 @@ export default function PlanCard({
 }: PlanCardProps) {
   return (
     <div className="plan-card-container">
-      <Paper shadow="sm">
+      <Paper
+        shadow="sm"
+        withBorder
+        bd={
+          isSelected
+            ? `1px solid ${Colors.PurplePrimary}`
+            : "1px solid var(--mantine-color-gray-2)"
+        }
+      >
         <div className="card flex-col">
           <div className="flex-row align-center">
             <div className="flex-col">
