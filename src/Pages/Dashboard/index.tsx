@@ -8,7 +8,7 @@ import { NonPaginatedResponse } from "../../Lib/responses";
 import { usePerformRequest } from "../../Lib/usePerformRequest";
 
 import Navbar from "../../Components/Navbar";
-import { AdminProfileProps, TeacherProfileProps } from "../../Lib/types";
+import { TeacherProfileProps } from "../../Lib/types";
 import Courses from "../Courses";
 import Overview from "../Overview";
 import SingleCourse from "../SingleCourse";
@@ -20,22 +20,22 @@ export const AppContext = createContext<AppContextProps | undefined>(undefined);
 const Dashboard: React.FC = () => {
   const navigate = useNavigate();
   const {
-    data: adminProfile,
-    response: adminProfileResponse,
-    reloadData: reloadAdminProfile,
+    data: studentProfile,
+    response: studentProfileResponse,
+    reloadData: reloadStudentProfile,
     isLoading: isLoadingProfile,
   } = usePerformRequest<NonPaginatedResponse<TeacherProfileProps>>({
-    method: Endpoints.GetTeacherProfile().method,
-    route: Endpoints.GetTeacherProfile().route,
+    method: Endpoints.GetStudentProfile().method,
+    route: Endpoints.GetStudentProfile().route,
   });
 
   useEffect(() => {
-    if (adminProfileResponse && adminProfileResponse.status) {
-      if (adminProfileResponse.status !== 200) {
+    if (studentProfileResponse && studentProfileResponse.status) {
+      if (studentProfileResponse.status !== 200) {
         navigate("/login");
       }
     }
-  }, [isLoadingProfile, adminProfileResponse]);
+  }, [isLoadingProfile, studentProfileResponse]);
 
   const LogoutAdmin = async () => {
     localStorage.removeItem("t");
@@ -45,9 +45,9 @@ const Dashboard: React.FC = () => {
     <AppContext.Provider
       value={{
         logout: LogoutAdmin,
-        profile: adminProfile?.data,
+        profile: studentProfile?.data,
         isLoadingProfile,
-        reloadProfile: reloadAdminProfile,
+        reloadProfile: reloadStudentProfile,
       }}
     >
       <div className="dashboard-container">

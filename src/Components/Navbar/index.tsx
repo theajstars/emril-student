@@ -1,14 +1,18 @@
-import { Burger, Group } from "@mantine/core";
+import { Burger, Group, Text } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import { IconLogout, IconSwitchHorizontal } from "@tabler/icons-react";
-import { useState } from "react";
+import { useState, useContext } from "react";
 
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { LogoSmall } from "../../Lib/data";
+import { Colors, LogoSmall } from "../../Lib/data";
 import { routelist } from "../../Lib/routes";
+import { AppContext } from "../../Pages/Dashboard";
+
 import "./styles.scss";
+
 const Navbar: React.FC = () => {
+  const context = useContext(AppContext);
   const [active, setActive] = useState("Billing");
 
   const [isNavOpen, { toggle: toggleNav, close: closeNav }] =
@@ -51,7 +55,12 @@ const Navbar: React.FC = () => {
       >
         <div className={"navbarMain"}>
           <Group className={"header"} justify="space-between">
-            <img src={LogoSmall} className="logo" />
+            <div className="flex-row align-center">
+              <img src={LogoSmall} className="logo" />
+              <Text fw={500} fz="sm" ml={10} c={Colors.GraySecondary}>
+                {context?.profile?.name}
+              </Text>
+            </div>
             <Burger size={21} opened={isNavOpen} onClick={toggleNav} />
           </Group>
           <div className="flex-col links">{links}</div>

@@ -13,22 +13,15 @@ export const Endpoints = {
       method: "POST",
     };
   },
-  GetTeacherProfile: (): EndpointReponseProps => {
+  GetStudentProfile: (): EndpointReponseProps => {
     return {
       route: `${baseURL}/student/auth/profile`,
       method: "GET",
     };
   },
-
   GetPlans: (page: number, limit: number): EndpointReponseProps => {
     return {
       route: `${baseURL}/student/plans/filter?page=${page}&limit=${limit}`,
-      method: "POST",
-    };
-  },
-  GetCreatePlan: (): EndpointReponseProps => {
-    return {
-      route: `${baseURL}/student/plan/create`,
       method: "POST",
     };
   },
