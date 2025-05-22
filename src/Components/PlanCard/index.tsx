@@ -5,26 +5,19 @@ import {
   IconUsers,
 } from "@tabler/icons-react";
 import { Badge, Button, Card, Center, Group, Image, Text } from "@mantine/core";
-import "./styles.scss";
+
 import { PlanProps } from "../../Lib/types";
-import { getEllipsisFromString } from "../../Lib/methods";
-const mockdata = [
-  { label: "4 passengers", icon: IconUsers },
-  { label: "100 km/h in 4 seconds", icon: IconGauge },
-  { label: "Automatic gearbox", icon: IconManualGearbox },
-  { label: "Electric", icon: IconGasStation },
-];
+import {
+  getEllipsisFromString,
+  getFinancialValueFromNumeric,
+} from "../../Lib/methods";
+import { Colors } from "../../Lib/data";
+
+import "./styles.scss";
 interface PlanCardProps {
   plan: PlanProps;
 }
 export default function PlanCard({ plan }: PlanCardProps) {
-  const features = mockdata.map((feature) => (
-    <Center key={feature.label}>
-      <feature.icon size={16} className={"icon"} stroke={1.5} />
-      <Text size="xs">{feature.label}</Text>
-    </Center>
-  ));
-
   return (
     <div className="plan-card-container">
       <Card withBorder radius="md" className={"card"}>
@@ -43,21 +36,16 @@ export default function PlanCard({ plan }: PlanCardProps) {
           {/* <Badge variant="outline">25% off</Badge> */}
         </Group>
 
-        <Card.Section className={"section"} mt="md">
-          <Text fz="sm" c="dimmed" className={"label"}>
-            Basic configuration
-          </Text>
-
-          <Group gap={8} mb={-8}>
-            {features}
-          </Group>
-        </Card.Section>
-
         <Card.Section className={"section"}>
-          <Group gap={30}>
-            <div>
-              <Text fz="xl" fw={700} style={{ lineHeight: 1 }}>
-                $168.00
+          <div className="flex-row align-center justify-between">
+            <div className="flex-col">
+              <Text
+                fz="xl"
+                c={Colors.GreenPrimary}
+                fw={700}
+                style={{ lineHeight: 1 }}
+              >
+                ₦{getFinancialValueFromNumeric(plan.price)}
               </Text>
               <Text
                 fz="sm"
@@ -66,14 +54,19 @@ export default function PlanCard({ plan }: PlanCardProps) {
                 style={{ lineHeight: 1 }}
                 mt={3}
               >
-                per day
+                /month
               </Text>
             </div>
 
-            <Button radius="xl" style={{ flex: 1 }}>
-              Rent now
+            <Button
+              radius="sm"
+              color={Colors.GreenPrimary}
+              variant="outline"
+              w={80}
+            >
+              Buy
             </Button>
-          </Group>
+          </div>
         </Card.Section>
       </Card>
     </div>
