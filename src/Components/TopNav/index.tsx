@@ -10,7 +10,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 const links = [
   { link: "/about", label: "Features" },
-  { link: "/pricing", label: "Pricing" },
+  { link: "/plans", label: "Plans" },
   { link: "/learn", label: "Learn" },
   { link: "/community", label: "Community" },
 ];
@@ -38,8 +38,7 @@ const TopNav: React.FC = () => {
         }
         color={scroll.y > 40 ? Colors.White : Colors.PurplePrimary}
         variant={active === link.link ? "filled" : "subtle"}
-        onClick={(event) => {
-          event.preventDefault();
+        onClick={() => {
           setActive(link.link);
         }}
       >

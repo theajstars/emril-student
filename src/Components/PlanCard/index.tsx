@@ -57,13 +57,13 @@ export default function PlanCard({
           >
             {isSelected ? "Selected Plan" : "Select"}
           </Button>
-          <div className="flex-row align-center justify-center">
+          {/* <div className="flex-row align-center justify-center">
             <Link to="/plans">
               <Text fw={400} c={Colors.PurplePrimary} fz="xs">
                 View Courses
               </Text>
             </Link>
-          </div>
+          </div> */}
         </div>
       </Paper>
     </div>

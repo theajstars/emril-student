@@ -1,0 +1,182 @@
+import {
+  Container,
+  Title,
+  Card,
+  Image,
+  Text,
+  Group,
+  Badge,
+  Button,
+  Overlay,
+} from "@mantine/core";
+import { Grid2Props as GridProps, Grid2 as MuiGrid } from "@mui/material";
+import { motion } from "framer-motion";
+import { useState, useEffect } from "react";
+import { IconStar, IconUsers, IconPlayerPlay } from "@tabler/icons-react";
+import TopNav from "../../Components/TopNav";
+import PlanCard from "../../Components/PlanCard";
+import { Colors } from "../../Lib/data";
+import { Endpoints } from "../../Lib/endpoints";
+import { PaginatedResponse } from "../../Lib/responses";
+import { PlanProps, CourseProps } from "../../Lib/types";
+import { usePerformRequest } from "../../Lib/usePerformRequest";
+import MegaLoader from "../../Components/MegaLoader";
+
+const PlansNoAuth = () => {
+  const [duration, setDuration] = useState<"monthly" | "yearly">("monthly");
+  const [selectedPlan, setSelectedPlan] = useState<string | null>("");
+  const [hoveredCourse, setHoveredCourse] = useState<string | null>(null);
+
+  const { data: plans, isLoading: isLoadingPlans } = usePerformRequest<
+    PaginatedResponse<PlanProps[]>
+  >({
+    method: Endpoints.GetPlans(1, 30).method,
+    route: Endpoints.GetPlans(1, 30).route,
+  });
+
+  const {
+    data: courses,
+    isLoading: isLoadingCourses,
+    reloadData: reloadCourses,
+  } = usePerformRequest<PaginatedResponse<CourseProps[]>>({
+    method: Endpoints.GetCourses(1, 30).method,
+    route: Endpoints.GetCourses(1, 30).route,
+    body: selectedPlan ? { planID: selectedPlan } : {},
+  });
+
+  useEffect(() => {
+    if (selectedPlan) {
+      // Reload courses when a plan is selected
+      reloadCourses();
+    }
+  }, [selectedPlan]);
+
+  const gridProps: GridProps = {
+    size: {
+      xs: 12,
+      sm: 6,
+      md: 4,
+      lg: 4,
+      xl: 3,
+    },
+  };
+
+  return (
+    <>
+      <TopNav />
+      <div style={{ marginTop: "80px" }}>
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8 }}
+        >
+          <Container size="lg">
+            <Title order={2} mb={5} c={Colors.PurplePrimary}>
+              Choose Your Plan
+            </Title>
+
+            <MuiGrid {...gridProps} container spacing={3}>
+              {plans?.data?.map((plan) => (
+                <MuiGrid key={plan.id} {...gridProps}>
+                  <PlanCard
+                    key={plan.id}
+                    plan={plan}
+                    duration={duration}
+                    isSelected={plan.id === selectedPlan}
+                    onSelect={() => setSelectedPlan(plan.id)}
+                  />
+                </MuiGrid>
+              ))}
+            </MuiGrid>
+
+            {selectedPlan && (
+              <div style={{ marginTop: "40px" }}>
+                <Title order={2} mb={20} c={Colors.PurplePrimary}>
+                  Available Courses
+                </Title>
+
+                {isLoadingCourses ? (
+                  <MegaLoader size={50} />
+                ) : (
+                  <MuiGrid {...gridProps} container spacing={3}>
+                    {courses?.data?.map((course) => (
+                      <MuiGrid key={course.id} {...gridProps}>
+                        <motion.div
+                          whileHover={{ scale: 1.02 }}
+                          transition={{ duration: 0.2 }}
+                        >
+                          <Card
+                            shadow="sm"
+                            padding="lg"
+                            radius="md"
+                            style={{ position: "relative" }}
+                            onMouseEnter={() => setHoveredCourse(course.id)}
+                            onMouseLeave={() => setHoveredCourse(null)}
+                          >
+                            <Card.Section>
+                              <Image
+                                src={
+                                  course.thumbnail ||
+                                  "https://placehold.co/600x400"
+                                }
+                                height={160}
+                                alt={course.name}
+                              />
+                              {hoveredCourse === course.id && (
+                                <Overlay
+                                  color="#000"
+                                  backgroundOpacity={0.6}
+                                  center
+                                >
+                                  <Button
+                                    variant="white"
+                                    color="dark"
+                                    leftSection={<IconPlayerPlay size={16} />}
+                                  >
+                                    Preview Course
+                                  </Button>
+                                </Overlay>
+                              )}
+                            </Card.Section>
+
+                            <Group justify="space-between" mt="md" mb="xs">
+                              <Text fw={500} lineClamp={2}>
+                                {course.name}
+                              </Text>
+                            </Group>
+
+                            <Text size="sm" c="dimmed" mb="sm" lineClamp={2}>
+                              {course.description}
+                            </Text>
+
+                            <Group gap={8} mb="md">
+                              <Badge color="green" variant="light">
+                                {course.isActive ? "Active" : "Inactive"}
+                              </Badge>
+                            </Group>
+
+                            <Button
+                              variant="light"
+                              color={Colors.PurplePrimary}
+                              fullWidth
+                              mt="md"
+                              radius="md"
+                            >
+                              View Course
+                            </Button>
+                          </Card>
+                        </motion.div>
+                      </MuiGrid>
+                    ))}
+                  </MuiGrid>
+                )}
+              </div>
+            )}
+          </Container>
+        </motion.div>
+      </div>
+    </>
+  );
+};
+
+export default PlansNoAuth;

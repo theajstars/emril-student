@@ -16,19 +16,23 @@ import Login from "./Pages/Login";
 
 import Courses from "./Pages/Courses";
 import Dashboard from "./Pages/Dashboard";
-import Overview from "./Pages/Overview";
-import SingleCourse from "./Pages/SingleCourse";
-import "./styles/index.scss";
-import Signup from "./Pages/Signup";
-import SingleLesson from "./Pages/SingleLesson";
-import Plans from "./Pages/Plans";
-import TopNav from "./Components/TopNav";
 import Home from "./Pages/Home";
+import Overview from "./Pages/Overview";
+import Plans from "./Pages/Plans";
+import Signup from "./Pages/Signup";
+import SingleCourse from "./Pages/SingleCourse";
+import SingleLesson from "./Pages/SingleLesson";
+import "./styles/index.scss";
+import PlansNoAuth from "./Pages/PlansNoAuth";
 const mantineTheme = createMantineTheme({});
 const router = createBrowserRouter([
   {
     path: "/",
     element: <Home />,
+  },
+  {
+    path: "/plans",
+    element: <PlansNoAuth />,
   },
   {
     path: "/login",
