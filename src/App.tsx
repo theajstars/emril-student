@@ -23,8 +23,13 @@ import Signup from "./Pages/Signup";
 import SingleLesson from "./Pages/SingleLesson";
 import Plans from "./Pages/Plans";
 import TopNav from "./Components/TopNav";
+import Home from "./Pages/Home";
 const mantineTheme = createMantineTheme({});
 const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <Home />,
+  },
   {
     path: "/login",
     element: <Login />,
