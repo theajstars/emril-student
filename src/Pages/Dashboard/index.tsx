@@ -1,20 +1,22 @@
 import React, { createContext, useEffect } from "react";
+
 import { Route, Routes, useNavigate } from "react-router-dom";
+
+import Navbar from "../../Components/Navbar";
+import Courses from "../Courses";
+import Overview from "../Overview";
+import Plans from "../Plans";
+import SingleCourse from "../SingleCourse";
+import SingleLesson from "../SingleLesson";
 
 import { AppContextProps } from "../../Context/AppContext";
 import { Endpoints } from "../../Lib/endpoints";
 import { NonPaginatedResponse } from "../../Lib/responses";
-
+import { TeacherProfileProps } from "../../Lib/types";
 import { usePerformRequest } from "../../Lib/usePerformRequest";
 
-import Navbar from "../../Components/Navbar";
-import { TeacherProfileProps } from "../../Lib/types";
-import Courses from "../Courses";
-import Overview from "../Overview";
-import SingleCourse from "../SingleCourse";
-import SingleLesson from "../SingleLesson";
 import "./styles.scss";
-import Plans from "../Plans";
+
 export const AppContext = createContext<AppContextProps | undefined>(undefined);
 
 const Dashboard: React.FC = () => {
