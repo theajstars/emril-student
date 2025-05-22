@@ -164,7 +164,7 @@ const Home = () => {
             </Grid>
 
             {/* Featured Courses Section */}
-            <Title order={2} mb={30}>
+            <Title order={2} mb={30} c={Colors.PurplePrimary}>
               Featured Courses
             </Title>
             <Grid>

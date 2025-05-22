@@ -54,7 +54,7 @@ const Dashboard: React.FC = () => {
       }}
     >
       <div className="dashboard-container">
-        <Navbar />
+        {/* <Navbar /> */}
         <TopNav />
         <Routes>
           <Route path="/" element={<Overview />} />
