@@ -19,6 +19,7 @@ import {
   Accordion,
   Paper,
   SimpleGrid,
+  AppShell,
 } from "@mantine/core";
 import {
   IconPlayerPlay,
@@ -115,7 +116,9 @@ const Home = () => {
 
   return (
     <>
-      <Navbar />
+      <AppShell>
+        <Navbar />
+      </AppShell>
       <div style={{ marginTop: "80px" }}>
         <motion.div
           initial={{ opacity: 0 }}
