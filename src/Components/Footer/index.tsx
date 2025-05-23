@@ -33,16 +33,16 @@ const Footer = () => {
     ],
     resources: [
       "Help Center",
-      "Community Guidelines",
+
       "Terms of Service",
       "Privacy Policy",
       "Accessibility",
       "Contact Us",
     ],
     teaching: [
-      "Become an Instructor",
+      "Join Our Team",
       "Teaching Resources",
-      "Instructor Community",
+      "Instructors",
       "Teacher Training",
       "Teacher Handbook",
     ],
@@ -57,7 +57,13 @@ const Footer = () => {
   ];
 
   return (
-    <footer style={{ backgroundColor: Colors.PurplePrimary, color: "white" }}>
+    <footer
+      style={{
+        backgroundColor: Colors.PurplePrimary,
+        color: "white",
+        marginTop: "100px",
+      }}
+    >
       <Container size="lg" py={50}>
         <Grid>
           <Grid.Col span={{ base: 12, md: 4 }}>

@@ -27,6 +27,7 @@ import { PlanProps, CourseProps } from "../../Lib/types";
 import { usePerformRequest } from "../../Lib/usePerformRequest";
 import MegaLoader from "../../Components/MegaLoader";
 import DisplayAlert from "../../Components/DisplayAlert";
+import { getEllipsisFromString } from "../../Lib/methods";
 
 const PlansNoAuth = () => {
   const [duration, setDuration] = useState<"monthly" | "yearly">("monthly");
@@ -48,6 +49,7 @@ const PlansNoAuth = () => {
     method: Endpoints.GetCourses(1, 30).method,
     route: Endpoints.GetCourses(1, 30).route,
     body: selectedPlan ? { planID: selectedPlan } : {},
+    showError: false,
   });
 
   useEffect(() => {
@@ -159,8 +161,14 @@ const PlansNoAuth = () => {
                                   c="dimmed"
                                   mb="sm"
                                   lineClamp={2}
+                                  style={{
+                                    height: "50px",
+                                  }}
                                 >
-                                  {course.description}
+                                  {getEllipsisFromString(
+                                    course.description,
+                                    64
+                                  )}
                                 </Text>
 
                                 <Group gap={8} mb="md">

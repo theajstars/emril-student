@@ -10,11 +10,13 @@ interface RequestOptions {
   method: HttpMethodProps;
   route: string;
   body?: any;
+  showError?: boolean;
 }
 export function usePerformRequest<Type>({
   method,
   route,
   body,
+  showError = true,
 }: RequestOptions) {
   const [data, setData] = useState<Type>();
   const [response, setResponse] = useState<AxiosResponse>();
@@ -39,11 +41,15 @@ export function usePerformRequest<Type>({
       if (e?.status === 403) {
         // @ts-ignore
         if (e?.response && e.response?.data && e.response.data?.data[0]) {
-          // @ts-ignore
-          DefaultErrorNotification(e.response.data?.data[0]);
+          if (showError) {
+            // @ts-ignore
+            DefaultErrorNotification(e.response.data?.data[0]);
+          }
         } else {
-          // @ts-ignore
-          DefaultErrorNotification(e.response?.data?.message);
+          if (showError) {
+            // @ts-ignore
+            DefaultErrorNotification(e.response?.data?.message);
+          }
         }
       }
       return {

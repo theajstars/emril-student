@@ -62,7 +62,9 @@ const TopNav: React.FC = () => {
     >
       <Container maxWidth="lg" className="content">
         <header className={"header flex-row align-center justify-between"}>
-          <img src={LogoSmall} alt="logo" className="logo" />
+          <Link to="/">
+            <img src={LogoSmall} alt="logo" className="logo" />
+          </Link>
           <div className="flex-row align-center justify-between">
             <Group gap={5} visibleFrom="xs">
               {items}
