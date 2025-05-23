@@ -12,7 +12,12 @@ import {
 import { Grid2Props as GridProps, Grid2 as MuiGrid } from "@mui/material";
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
-import { IconStar, IconUsers, IconPlayerPlay } from "@tabler/icons-react";
+import {
+  IconStar,
+  IconUsers,
+  IconPlayerPlay,
+  IconLock,
+} from "@tabler/icons-react";
 import TopNav from "../../Components/TopNav";
 import PlanCard from "../../Components/PlanCard";
 import { Colors } from "../../Lib/data";
@@ -117,6 +122,7 @@ const PlansNoAuth = () => {
                               <Image
                                 src={
                                   course.thumbnail ||
+                                  course.images[0] ||
                                   "https://placehold.co/600x400"
                                 }
                                 height={160}
@@ -131,9 +137,9 @@ const PlansNoAuth = () => {
                                   <Button
                                     variant="white"
                                     color="dark"
-                                    leftSection={<IconPlayerPlay size={16} />}
+                                    leftSection={<IconLock size={16} />}
                                   >
-                                    Preview Course
+                                    Unlock Course
                                   </Button>
                                 </Overlay>
                               )}
