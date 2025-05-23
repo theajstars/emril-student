@@ -26,6 +26,7 @@ import { PaginatedResponse } from "../../Lib/responses";
 import { PlanProps, CourseProps } from "../../Lib/types";
 import { usePerformRequest } from "../../Lib/usePerformRequest";
 import MegaLoader from "../../Components/MegaLoader";
+import DisplayAlert from "../../Components/DisplayAlert";
 
 const PlansNoAuth = () => {
   const [duration, setDuration] = useState<"monthly" | "yearly">("monthly");
@@ -103,78 +104,97 @@ const PlansNoAuth = () => {
                 {isLoadingCourses ? (
                   <MegaLoader size={50} />
                 ) : (
-                  <MuiGrid {...gridProps} container spacing={3}>
-                    {courses?.data?.map((course) => (
-                      <MuiGrid key={course.id} {...gridProps}>
-                        <motion.div
-                          whileHover={{ scale: 1.02 }}
-                          transition={{ duration: 0.2 }}
-                        >
-                          <Card
-                            shadow="sm"
-                            padding="lg"
-                            radius="md"
-                            style={{ position: "relative" }}
-                            onMouseEnter={() => setHoveredCourse(course.id)}
-                            onMouseLeave={() => setHoveredCourse(null)}
-                          >
-                            <Card.Section>
-                              <Image
-                                src={
-                                  course.thumbnail ||
-                                  course.images[0] ||
-                                  "https://placehold.co/600x400"
-                                }
-                                height={160}
-                                alt={course.name}
-                              />
-                              {hoveredCourse === course.id && (
-                                <Overlay
-                                  color="#000"
-                                  backgroundOpacity={0.6}
-                                  center
-                                >
-                                  <Button
-                                    variant="white"
-                                    color="dark"
-                                    leftSection={<IconLock size={16} />}
-                                  >
-                                    Unlock Course
-                                  </Button>
-                                </Overlay>
-                              )}
-                            </Card.Section>
-
-                            <Group justify="space-between" mt="md" mb="xs">
-                              <Text fw={500} lineClamp={2}>
-                                {course.name}
-                              </Text>
-                            </Group>
-
-                            <Text size="sm" c="dimmed" mb="sm" lineClamp={2}>
-                              {course.description}
-                            </Text>
-
-                            <Group gap={8} mb="md">
-                              <Badge color="green" variant="light">
-                                {course.isActive ? "Active" : "Inactive"}
-                              </Badge>
-                            </Group>
-
-                            <Button
-                              variant="light"
-                              color={Colors.PurplePrimary}
-                              fullWidth
-                              mt="md"
-                              radius="md"
+                  <>
+                    {courses?.data?.length && courses?.data?.length > 0 ? (
+                      <MuiGrid {...gridProps} container spacing={3}>
+                        {courses?.data?.map((course) => (
+                          <MuiGrid key={course.id} {...gridProps}>
+                            <motion.div
+                              whileHover={{ scale: 1.02 }}
+                              transition={{ duration: 0.2 }}
                             >
-                              View Course
-                            </Button>
-                          </Card>
-                        </motion.div>
+                              <Card
+                                shadow="sm"
+                                padding="lg"
+                                radius="md"
+                                style={{ position: "relative" }}
+                                onMouseEnter={() => setHoveredCourse(course.id)}
+                                onMouseLeave={() => setHoveredCourse(null)}
+                              >
+                                <Card.Section>
+                                  <Image
+                                    src={
+                                      course.thumbnail ||
+                                      course.images[0] ||
+                                      "https://placehold.co/600x400"
+                                    }
+                                    height={160}
+                                    alt={course.name}
+                                  />
+                                  {hoveredCourse === course.id && (
+                                    <Overlay
+                                      color="#000"
+                                      backgroundOpacity={0.6}
+                                      center
+                                    >
+                                      <Button
+                                        variant="white"
+                                        color="dark"
+                                        leftSection={<IconLock size={16} />}
+                                      >
+                                        Unlock Course
+                                      </Button>
+                                    </Overlay>
+                                  )}
+                                </Card.Section>
+
+                                <Group justify="space-between" mt="md" mb="xs">
+                                  <Text fw={500} lineClamp={2}>
+                                    {course.name}
+                                  </Text>
+                                </Group>
+
+                                <Text
+                                  size="sm"
+                                  c="dimmed"
+                                  mb="sm"
+                                  lineClamp={2}
+                                >
+                                  {course.description}
+                                </Text>
+
+                                <Group gap={8} mb="md">
+                                  <Badge color="green" variant="light">
+                                    {course.isActive ? "Active" : "Inactive"}
+                                  </Badge>
+                                </Group>
+
+                                <Button
+                                  variant="light"
+                                  color={Colors.PurplePrimary}
+                                  fullWidth
+                                  mt="md"
+                                  radius="md"
+                                >
+                                  View Course
+                                </Button>
+                              </Card>
+                            </motion.div>
+                          </MuiGrid>
+                        ))}
                       </MuiGrid>
-                    ))}
-                  </MuiGrid>
+                    ) : (
+                      <DisplayAlert
+                        title="No Courses Found"
+                        children={
+                          <Text>
+                            There are currently no courses available for this
+                            plan!
+                          </Text>
+                        }
+                      />
+                    )}
+                  </>
                 )}
               </div>
             )}

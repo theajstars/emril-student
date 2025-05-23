@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Container } from "@mui/material";
 
 import { Burger, Button, Group } from "@mantine/core";
@@ -6,7 +6,7 @@ import { useDisclosure, useWindowScroll } from "@mantine/hooks";
 
 import "./styles.scss";
 import { Colors, LogoSmall } from "../../Lib/data";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 const links = [
   { link: "/about", label: "Features" },
@@ -19,7 +19,10 @@ const TopNav: React.FC = () => {
   const [opened, { toggle }] = useDisclosure(false);
   const [active, setActive] = useState(links[0].link);
   const [scroll] = useWindowScroll();
-
+  const location = useLocation();
+  useEffect(() => {
+    setActive(location.pathname);
+  }, [location.pathname]);
   const items = links.map((link) => (
     <Link to={link.link}>
       <Button
