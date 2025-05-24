@@ -1,6 +1,6 @@
 import { Container } from "@mui/material";
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import {
   Button,
@@ -138,6 +138,12 @@ const Login: React.FC = () => {
           >
             Continue
           </Button>
+          <Text c={Colors.BlackPrimary} fz={14}>
+            Don't have an account?{" "}
+            <Link to="/signup" className="link">
+              Sign up
+            </Link>
+          </Text>
         </div>
       </div>
     </Container>
