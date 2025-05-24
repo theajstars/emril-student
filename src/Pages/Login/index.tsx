@@ -82,11 +82,8 @@ const Login: React.FC = () => {
 
   return (
     <Container maxWidth="xs">
-      <div className="login-container flex-row align-center justify-between width-100">
-        <div className="right flex-col align-center justify-between">
-          <Text fw={500} fz={18} c={Colors.BlackPrimary}>
-            Teacher Dashboard
-          </Text>
+      <div className="login-container flex-row align-center justify-center width-100">
+        <div className="content flex-col align-center justify-between">
           <img src={LogoSmall} alt="" className="logo" />
           <Text c={Colors.BlackPrimary} fz={14}>
             Login to continue

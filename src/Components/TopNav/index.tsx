@@ -11,8 +11,7 @@ import { motion } from "framer-motion";
 const links = [
   { link: "/about", label: "Features" },
   { link: "/plans", label: "Plans" },
-  { link: "/learn", label: "Learn" },
-  { link: "/community", label: "Community" },
+  { link: "/login", label: "Get Started" },
 ];
 
 const TopNav: React.FC = () => {
