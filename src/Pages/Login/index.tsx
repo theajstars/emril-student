@@ -140,7 +140,7 @@ const Login: React.FC = () => {
           </Button>
           <Text c={Colors.BlackPrimary} fz={14}>
             Don't have an account?{" "}
-            <Link to="/signup" className="link">
+            <Link to="/sign-up" className="link">
               Sign up
             </Link>
           </Text>
