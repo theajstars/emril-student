@@ -75,9 +75,16 @@ export default function PlanCard({
                 {isSelected ? "Selected" : "View Courses"}
               </Text>
             </div>
-            <Button mt={15} variant={"outline"} color={Colors.PurplePrimary}>
-              Purchase
-            </Button>
+            <Link to={`/d/purchase-plan/${plan.id}`}>
+              <Button
+                mt={15}
+                variant={"outline"}
+                fullWidth
+                color={Colors.PurplePrimary}
+              >
+                Purchase
+              </Button>
+            </Link>
           </div>
           {/* <div className="flex-row align-center justify-center">
             <Link to="/plans">

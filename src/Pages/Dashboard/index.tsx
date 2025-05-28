@@ -15,6 +15,7 @@ import { usePerformRequest } from "../../Lib/usePerformRequest";
 
 import TopNav from "../../Components/TopNav";
 import "./styles.scss";
+import PurchasePlan from "../PurchasePlan";
 
 export const AppContext = createContext<AppContextProps | undefined>(undefined);
 
@@ -62,6 +63,7 @@ const Dashboard: React.FC = () => {
           <Route path="/courses" element={<Courses />} />
           <Route path="/course/:courseID" element={<SingleCourse />} />
           <Route path="/lesson/:lessonID" element={<SingleLesson />} />
+          <Route path="/purchase-plan/:planID" element={<PurchasePlan />} />
         </Routes>
       </div>
     </AppContext.Provider>

@@ -27,6 +27,7 @@ import SingleCourse from "./Pages/SingleCourse";
 import SingleLesson from "./Pages/SingleLesson";
 
 import "./styles/index.scss";
+import PurchasePlan from "./Pages/PurchasePlan";
 
 const mantineTheme = createMantineTheme({});
 const router = createBrowserRouter([
@@ -66,6 +67,10 @@ const router = createBrowserRouter([
       {
         path: "/d/lesson/:lessonID",
         element: <SingleLesson />,
+      },
+      {
+        path: "/d/purchase-plan/:planID",
+        element: <PurchasePlan />,
       },
     ],
   },
