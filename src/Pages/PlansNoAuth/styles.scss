@@ -1,8 +1,14 @@
 .plans-no-auth-container {
+  .plans-carousel {
+    display: none;
+  }
   @media screen and (max-width: 1000px) {
     padding: 0 30px;
     .plans-grid {
       display: none;
+    }
+    .plans-carousel {
+      display: block;
     }
     .plans-carousel-controls {
       display: flex;

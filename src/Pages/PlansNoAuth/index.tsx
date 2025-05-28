@@ -74,7 +74,6 @@ const PlansNoAuth = () => {
   });
 
   const gridProps: GridProps = {
-    className: "plans-grid",
     size: {
       xs: 12,
       sm: 6,
@@ -100,25 +99,28 @@ const PlansNoAuth = () => {
 
             {plans && plans.data && plans.data.length > 0 && (
               <>
-                <MuiGrid {...gridProps} container spacing={3}>
-                  {plans?.data?.map((plan) => (
-                    <MuiGrid key={plan.id} {...gridProps}>
-                      <PlanCard
-                        key={plan.id}
-                        plan={plan}
-                        duration={duration}
-                        isSelected={plan.id === selectedPlan}
-                        onSelect={() => {
-                          setSelectedPlan(plan.id);
-                          setPlanInCart(plan);
-                        }}
-                      />
-                    </MuiGrid>
-                  ))}
-                </MuiGrid>
+                <div className="plans-grid width-100">
+                  <MuiGrid {...gridProps} container spacing={3}>
+                    {plans?.data?.map((plan) => (
+                      <MuiGrid key={plan.id} {...gridProps}>
+                        <PlanCard
+                          key={plan.id}
+                          plan={plan}
+                          duration={duration}
+                          isSelected={plan.id === selectedPlan}
+                          onSelect={() => {
+                            setSelectedPlan(plan.id);
+                            setPlanInCart(plan);
+                          }}
+                        />
+                      </MuiGrid>
+                    ))}
+                  </MuiGrid>
+                </div>
                 {/* Mobile View, USE MANTINE CAROUSEL */}
                 {/* CUSTOM CONTROLS AT THE BOTTOM */}
                 <Carousel
+                  className="plans-carousel"
                   classNames={{
                     controls: "plans-carousel-controls",
                     control: "plans-carousel-control",
@@ -160,7 +162,7 @@ const PlansNoAuth = () => {
             )}
 
             {selectedPlan && (
-              <div style={{ marginTop: "40px" }}>
+              <div style={{ marginTop: "80px" }}>
                 <Title order={2} mb={20} c={Colors.PurplePrimary}>
                   Available Courses
                 </Title>
