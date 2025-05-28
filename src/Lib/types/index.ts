@@ -33,6 +33,19 @@ export interface AdminProfileProps {
   createdBy: string;
   __v: number;
 }
+export interface StudentProps {
+  id: string;
+  name: string;
+  email: string;
+  password: string;
+  login_method: "email_and_password" | "google" | "apple";
+  isEmailVerified: boolean;
+  isPhoneVerified: boolean;
+  isActive: boolean;
+  isAccountDeleted: boolean;
+  isAccountSuspended: boolean;
+  enrolledPlans: string[];
+}
 export interface TeacherProfileProps {
   _id: string;
   id: string;

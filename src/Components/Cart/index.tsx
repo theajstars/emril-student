@@ -1,34 +1,14 @@
-import {
-  Dispatch,
-  SetStateAction,
-  useContext,
-  useEffect,
-  useState,
-} from "react";
+import { useState } from "react";
 
 import { useNavigate } from "react-router-dom";
 
-import { Grid2 as Grid } from "@mui/material";
-
-import {
-  ActionIcon,
-  Badge,
-  Button,
-  Divider,
-  Modal,
-  Paper,
-  Text,
-  TextInput,
-} from "@mantine/core";
+import { Button, Divider, Modal, Paper, Text } from "@mantine/core";
 import { useDisclosure, useViewportSize } from "@mantine/hooks";
 
-import { useForm } from "@mantine/form";
 import {
-  IconCheck,
   IconChevronDown,
   IconChevronRight,
   IconChevronUp,
-  IconEdit,
 } from "@tabler/icons-react";
 
 import { motion } from "framer-motion";
@@ -39,15 +19,13 @@ import { Colors, HttpSuccessCodes } from "../../Lib/data";
 import {
   DefaultErrorNotification,
   DefaultSuccessNotification,
-  getDiscountedValue,
-  getEllipsisFromString,
   getFinancialValueFromNumeric,
-  trimString,
 } from "../../Lib/methods";
 
 import {
   CheckoutProps,
   PlanProps,
+  StudentProps,
   TeacherProfileProps,
   TransactionProps,
 } from "../../Lib/types";
@@ -55,16 +33,10 @@ import {
 import { Endpoints } from "../../Lib/endpoints";
 import { PerformRequest, usePerformRequest } from "../../Lib/usePerformRequest";
 
-import {
-  CouponValidationResponse,
-  NonPaginatedResponse,
-} from "../../Lib/responses";
+import { NonPaginatedResponse } from "../../Lib/responses";
 
-import { AppContext } from "../../Pages/Dashboard";
-
-import "./styles.scss";
-import { AllFatherContext } from "../../App";
 import { ThemeValueProps } from "../../Context/AppContext";
+import "./styles.scss";
 
 interface MyCartSectionProps {
   totalSaved: number;
@@ -84,7 +56,6 @@ const MyCartSection = ({
   handlePaymentSuccess,
   isRenewalPayment,
 }: MyCartSectionProps) => {
-  const context = useContext(AllFatherContext);
   const [theme, setTheme] = useState<ThemeValueProps>("light");
   const navigate = useNavigate();
 
@@ -115,7 +86,7 @@ const MyCartSection = ({
     response: studentProfileResponse,
     reloadData: reloadStudentProfile,
     isLoading: isLoadingProfile,
-  } = usePerformRequest<NonPaginatedResponse<TeacherProfileProps>>({
+  } = usePerformRequest<NonPaginatedResponse<StudentProps>>({
     method: Endpoints.GetStudentProfile().method,
     route: Endpoints.GetStudentProfile().route,
   });

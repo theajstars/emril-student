@@ -1,41 +1,37 @@
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
-  Container,
-  Title,
-  Card,
-  Image,
-  Text,
-  Group,
   Badge,
   Button,
+  Card,
+  Container,
+  Group,
+  Image,
   Overlay,
+  Text,
+  Title,
 } from "@mantine/core";
 import { Grid2Props as GridProps, Grid2 as MuiGrid } from "@mui/material";
+import { IconLock } from "@tabler/icons-react";
 import { motion } from "framer-motion";
-import { useState, useEffect } from "react";
-import {
-  IconStar,
-  IconUsers,
-  IconPlayerPlay,
-  IconLock,
-} from "@tabler/icons-react";
-import TopNav from "../../Components/TopNav";
+import MyCartSection from "../../Components/Cart";
+import DisplayAlert from "../../Components/DisplayAlert";
+import MegaLoader from "../../Components/MegaLoader";
 import PlanCard from "../../Components/PlanCard";
+import TopNav from "../../Components/TopNav";
 import { Colors } from "../../Lib/data";
 import { Endpoints } from "../../Lib/endpoints";
-import { PaginatedResponse } from "../../Lib/responses";
-import { PlanProps, CourseProps } from "../../Lib/types";
-import { usePerformRequest } from "../../Lib/usePerformRequest";
-import MegaLoader from "../../Components/MegaLoader";
-import DisplayAlert from "../../Components/DisplayAlert";
 import { getEllipsisFromString } from "../../Lib/methods";
-import MyCartSection from "../../Components/Cart";
+import { NonPaginatedResponse, PaginatedResponse } from "../../Lib/responses";
+import { CourseProps, PlanProps, StudentProps } from "../../Lib/types";
+import { usePerformRequest } from "../../Lib/usePerformRequest";
 
 const PlansNoAuth = () => {
+  const navigate = useNavigate();
   const [duration, setDuration] = useState<"monthly" | "yearly">("monthly");
   const [selectedPlan, setSelectedPlan] = useState<string | null>("");
   const [planInCart, setPlanInCart] = useState<PlanProps | null>(null);
   const [hoveredCourse, setHoveredCourse] = useState<string | null>(null);
-
   const { data: plans, isLoading: isLoadingPlans } = usePerformRequest<
     PaginatedResponse<PlanProps[]>
   >({
@@ -60,6 +56,16 @@ const PlansNoAuth = () => {
       reloadCourses();
     }
   }, [selectedPlan]);
+
+  const {
+    data: studentProfile,
+    response: studentProfileResponse,
+    reloadData: reloadStudentProfile,
+    isLoading: isLoadingProfile,
+  } = usePerformRequest<NonPaginatedResponse<StudentProps>>({
+    method: Endpoints.GetStudentProfile().method,
+    route: Endpoints.GetStudentProfile().route,
+  });
 
   const gridProps: GridProps = {
     size: {
@@ -99,6 +105,7 @@ const PlansNoAuth = () => {
                           setSelectedPlan(plan.id);
                           setPlanInCart(plan);
                         }}
+                        profile={studentProfile?.data}
                       />
                     </MuiGrid>
                   ))}
@@ -110,7 +117,9 @@ const PlansNoAuth = () => {
                   totalAmount={planInCart?.price ?? 0}
                   hideShadow
                   isRenewalPayment={false}
-                  handlePaymentSuccess={() => {}}
+                  handlePaymentSuccess={() => {
+                    navigate("/d/courses");
+                  }}
                 />
               </>
             )}
