@@ -31,9 +31,11 @@ import { CourseProps, PlanProps, StudentProps } from "../../Lib/types";
 import { usePerformRequest } from "../../Lib/usePerformRequest";
 
 import "./styles.scss";
+import { useViewportSize } from "@mantine/hooks";
 
 const PlansNoAuth = () => {
   const navigate = useNavigate();
+  const { width } = useViewportSize();
   const [duration, setDuration] = useState<"monthly" | "yearly">("monthly");
   const [selectedPlan, setSelectedPlan] = useState<string | null>("");
   const [planInCart, setPlanInCart] = useState<PlanProps | null>(null);
@@ -172,9 +174,32 @@ const PlansNoAuth = () => {
                 ) : (
                   <>
                     {courses?.data?.length && courses?.data?.length > 0 ? (
-                      <MuiGrid {...gridProps} container spacing={3}>
+                      <Carousel
+                        classNames={{
+                          controls: "plans-carousel-controls",
+                          control: "plans-carousel-control",
+                          indicator: "plans-carousel-indicator",
+                          indicators: "plans-carousel-indicators",
+                        }}
+                        nextControlIcon={
+                          <IconChevronRight
+                            className="plans-carousel-indicator-icon"
+                            size={20}
+                          />
+                        }
+                        previousControlIcon={
+                          <IconChevronLeft
+                            className="plans-carousel-indicator-icon"
+                            size={20}
+                          />
+                        }
+                        height={300}
+                        slideSize={width > 768 ? "33%" : "100%"}
+                        slideGap="md"
+                        align="start"
+                      >
                         {courses?.data?.map((course) => (
-                          <MuiGrid key={course.id} {...gridProps}>
+                          <Carousel.Slide key={course.id}>
                             <motion.div
                               whileHover={{ scale: 1.02 }}
                               transition={{ duration: 0.2 }}
@@ -252,9 +277,9 @@ const PlansNoAuth = () => {
                                 </Button>
                               </Card>
                             </motion.div>
-                          </MuiGrid>
+                          </Carousel.Slide>
                         ))}
-                      </MuiGrid>
+                      </Carousel>
                     ) : (
                       <DisplayAlert
                         title="No Courses Found"
