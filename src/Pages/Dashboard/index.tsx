@@ -1,4 +1,4 @@
-import React, { createContext, useEffect } from "react";
+import React, { createContext, useEffect, useState } from "react";
 
 import { Route, Routes, useNavigate } from "react-router-dom";
 
@@ -8,7 +8,7 @@ import Plans from "../Plans";
 import SingleCourse from "../SingleCourse";
 import SingleLesson from "../SingleLesson";
 
-import { AppContextProps } from "../../Context/AppContext";
+import { AppContextProps, ThemeValueProps } from "../../Context/AppContext";
 import { Endpoints } from "../../Lib/endpoints";
 import { NonPaginatedResponse } from "../../Lib/responses";
 import { TeacherProfileProps } from "../../Lib/types";
@@ -43,6 +43,8 @@ const Dashboard: React.FC = () => {
     localStorage.removeItem("t");
     navigate("/login");
   };
+
+  const [theme, setTheme] = useState<ThemeValueProps>("light");
   return (
     <AppContext.Provider
       value={{
@@ -50,6 +52,8 @@ const Dashboard: React.FC = () => {
         profile: studentProfile?.data,
         isLoadingProfile,
         reloadProfile: reloadStudentProfile,
+        theme,
+        setTheme,
       }}
     >
       <div className="dashboard-container">

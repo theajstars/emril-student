@@ -13,6 +13,7 @@ import { Endpoints } from "../../Lib/endpoints";
 import "./styles.scss";
 import MegaLoader from "../../Components/MegaLoader";
 import PlanCard from "../../Components/PlanCard";
+import MyCartSection from "../../Components/Cart";
 
 const Plans: React.FC = () => {
   const [pagination, setPagination] = useState<PaginationProps>({
@@ -47,39 +48,44 @@ const Plans: React.FC = () => {
         {isLoadingPlans ? (
           <MegaLoader />
         ) : (
-          <div className="plans">
-            <div className="flex-row align-center justify-center width-100">
-              <SegmentedControl
-                value={duration}
-                mb={30}
-                classNames={{
-                  root: "tabs-root",
-                  control: "tabs-control",
-                  indicator: "tabs-indicator",
-                  label: "tabs-label",
-                  innerLabel: "tabs-inner-label",
-                }}
-                onChange={(value) => setDuration(value as "monthly" | "yearly")}
-                data={[
-                  { label: "Monthly", value: "monthly" },
-                  { label: "Yearly", value: "yearly" },
-                ]}
-              />
+          <>
+            <div className="plans">
+              <div className="flex-row align-center justify-center width-100">
+                <SegmentedControl
+                  value={duration}
+                  mb={30}
+                  classNames={{
+                    root: "tabs-root",
+                    control: "tabs-control",
+                    indicator: "tabs-indicator",
+                    label: "tabs-label",
+                    innerLabel: "tabs-inner-label",
+                  }}
+                  onChange={(value) =>
+                    setDuration(value as "monthly" | "yearly")
+                  }
+                  data={[
+                    { label: "Monthly", value: "monthly" },
+                    { label: "Yearly", value: "yearly" },
+                  ]}
+                />
+              </div>
+              <Grid {...gridProps} spacing={3} container>
+                {plans?.data?.map((plan) => (
+                  <Grid key={plan.id} {...gridProps}>
+                    <PlanCard
+                      key={plan.id}
+                      plan={plan}
+                      duration={duration}
+                      isSelected={plan.id === selectedPlan}
+                      onSelect={() => setSelectedPlan(plan.id)}
+                    />
+                  </Grid>
+                ))}
+              </Grid>
             </div>
-            <Grid {...gridProps} spacing={3} container>
-              {plans?.data?.map((plan) => (
-                <Grid key={plan.id} {...gridProps}>
-                  <PlanCard
-                    key={plan.id}
-                    plan={plan}
-                    duration={duration}
-                    isSelected={plan.id === selectedPlan}
-                    onSelect={() => setSelectedPlan(plan.id)}
-                  />
-                </Grid>
-              ))}
-            </Grid>
-          </div>
+            <h1>Balls</h1>
+          </>
         )}
       </div>
     </Container>

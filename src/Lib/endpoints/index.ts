@@ -54,4 +54,19 @@ export const Endpoints = {
       method: "POST",
     };
   },
+  GetCheckoutStudent: (): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/p/checkout`,
+      method: "POST",
+    };
+  },
+  GetStudentCreateTransctionRecord: (
+    reference: string,
+    checkoutID: string
+  ): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/p/record/${reference}/${checkoutID}`,
+      method: "POST",
+    };
+  },
 };

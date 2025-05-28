@@ -1,5 +1,7 @@
+import { Dispatch, SetStateAction } from "react";
 import { AdminProfileProps, TeacherProfileProps } from "../Lib/types";
 
+export type ThemeValueProps = "light" | "dark";
 export type AppContextProps =
   | {
       logout: () => any;
@@ -7,5 +9,7 @@ export type AppContextProps =
       reloadProfile: () => any;
 
       isLoadingProfile: boolean;
+      theme: ThemeValueProps;
+      setTheme: Dispatch<SetStateAction<ThemeValueProps>>;
     }
   | undefined;

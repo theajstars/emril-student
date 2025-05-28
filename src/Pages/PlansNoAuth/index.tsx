@@ -28,10 +28,12 @@ import { usePerformRequest } from "../../Lib/usePerformRequest";
 import MegaLoader from "../../Components/MegaLoader";
 import DisplayAlert from "../../Components/DisplayAlert";
 import { getEllipsisFromString } from "../../Lib/methods";
+import MyCartSection from "../../Components/Cart";
 
 const PlansNoAuth = () => {
   const [duration, setDuration] = useState<"monthly" | "yearly">("monthly");
   const [selectedPlan, setSelectedPlan] = useState<string | null>("");
+  const [planInCart, setPlanInCart] = useState<PlanProps | null>(null);
   const [hoveredCourse, setHoveredCourse] = useState<string | null>(null);
 
   const { data: plans, isLoading: isLoadingPlans } = usePerformRequest<
@@ -83,19 +85,35 @@ const PlansNoAuth = () => {
               Choose Your Plan
             </Title>
 
-            <MuiGrid {...gridProps} container spacing={3}>
-              {plans?.data?.map((plan) => (
-                <MuiGrid key={plan.id} {...gridProps}>
-                  <PlanCard
-                    key={plan.id}
-                    plan={plan}
-                    duration={duration}
-                    isSelected={plan.id === selectedPlan}
-                    onSelect={() => setSelectedPlan(plan.id)}
-                  />
+            {plans && plans.data && plans.data.length > 0 && (
+              <>
+                <MuiGrid {...gridProps} container spacing={3}>
+                  {plans?.data?.map((plan) => (
+                    <MuiGrid key={plan.id} {...gridProps}>
+                      <PlanCard
+                        key={plan.id}
+                        plan={plan}
+                        duration={duration}
+                        isSelected={plan.id === selectedPlan}
+                        onSelect={() => {
+                          setSelectedPlan(plan.id);
+                          setPlanInCart(plan);
+                        }}
+                      />
+                    </MuiGrid>
+                  ))}
                 </MuiGrid>
-              ))}
-            </MuiGrid>
+                <MyCartSection
+                  showCart={planInCart && planInCart.id === selectedPlan}
+                  totalSaved={0}
+                  plan={planInCart as PlanProps}
+                  totalAmount={planInCart?.price ?? 0}
+                  hideShadow
+                  isRenewalPayment={false}
+                  handlePaymentSuccess={() => {}}
+                />
+              </>
+            )}
 
             {selectedPlan && (
               <div style={{ marginTop: "40px" }}>

@@ -99,3 +99,24 @@ export interface TeacherProps {
   _id: string;
   __v: number;
 }
+
+export interface TransactionProps {
+  id: string;
+  studentID: string;
+  planID: string; // ID OF THE PLAN BEING PURCHASED
+  createdAt: number;
+  reference: string; // PAYSTACK REFERENCE
+
+  type: "renewal" | "new"; // IS IT A SUBSCRIPTION RENEWAL OR FIRST TIME PURCHASE
+  amount: number;
+  provider: "paystack" | "monnify" | "offline";
+}
+
+export interface CheckoutProps {
+  id: string;
+  studentID: string;
+  amount: number;
+  paystackReference: string;
+  createdAt: number;
+  planID: string;
+}
