@@ -11,7 +11,7 @@ import {
 } from "@mantine/core";
 import { useForm } from "@mantine/form";
 
-import { AppDomain, Colors, LogoSmall } from "../../Lib/data";
+import { Colors, LogoSmall } from "../../Lib/data";
 import { Endpoints } from "../../Lib/endpoints";
 import {
   DefaultErrorNotification,
@@ -20,9 +20,9 @@ import {
 } from "../../Lib/methods";
 import { NonPaginatedResponse } from "../../Lib/responses";
 
+import { LoginResponse } from "../../Lib/types";
 import { PerformRequest } from "../../Lib/usePerformRequest";
 import "./styles.scss";
-import { LoginResponse } from "../../Lib/types";
 const Login: React.FC = () => {
   const navigate = useNavigate();
   interface LoginFormProps {
@@ -85,14 +85,14 @@ const Login: React.FC = () => {
       <div className="login-container flex-row align-center justify-center width-100">
         <div className="content flex-col align-center justify-between">
           <img src={LogoSmall} alt="" className="logo" />
-          <Text c={Colors.BlackPrimary} fz={14}>
-            Login to continue
+          <Text c={Colors.PurplePrimary} fz={18}>
+            Please login to continue 👇
           </Text>
           <TextInput
             type="email"
             name="email"
             label="Email Address"
-            placeholder={`you@${AppDomain}`}
+            placeholder={`you@email.com`}
             onKeyDown={(e) => {
               if (e.key === "Enter") {
                 LoginTeacher();

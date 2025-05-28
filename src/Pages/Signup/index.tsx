@@ -20,7 +20,7 @@ import {
   validateEmail,
 } from "../../Lib/methods";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { PerformRequest } from "../../Lib/usePerformRequest";
 import { Endpoints } from "../../Lib/endpoints";
 import { NonPaginatedResponse } from "../../Lib/responses";
@@ -96,8 +96,8 @@ const Signup: React.FC = () => {
         marginLeft: 4,
       },
       input: {
-        height: 47,
-        borderRadius: 8,
+        height: 40,
+        borderRadius: 5,
       },
     },
   };
@@ -156,6 +156,15 @@ const Signup: React.FC = () => {
           >
             Signup
           </Button>
+          <br />
+          <div className="flex-row align-center justify-center width-100">
+            <Text c={Colors.BlackPrimary} fz={14}>
+              Already have an account?{" "}
+              <Link to="/login" className="link">
+                Login
+              </Link>
+            </Text>
+          </div>
         </div>
       </div>
     </div>

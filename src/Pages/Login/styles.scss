@@ -12,6 +12,9 @@
   top: 0;
   left: 0;
   z-index: -1;
+  .link {
+    color: var(--blue-primary);
+  }
 
   .content {
     width: 90%;
