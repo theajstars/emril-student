@@ -45,10 +45,15 @@ import {
   trimString,
 } from "../../Lib/methods";
 
-import { CheckoutProps, PlanProps, TransactionProps } from "../../Lib/types";
+import {
+  CheckoutProps,
+  PlanProps,
+  TeacherProfileProps,
+  TransactionProps,
+} from "../../Lib/types";
 
 import { Endpoints } from "../../Lib/endpoints";
-import { PerformRequest } from "../../Lib/usePerformRequest";
+import { PerformRequest, usePerformRequest } from "../../Lib/usePerformRequest";
 
 import {
   CouponValidationResponse,
@@ -58,6 +63,8 @@ import {
 import { AppContext } from "../../Pages/Dashboard";
 
 import "./styles.scss";
+import { AllFatherContext } from "../../App";
+import { ThemeValueProps } from "../../Context/AppContext";
 
 interface MyCartSectionProps {
   totalSaved: number;
@@ -77,8 +84,8 @@ const MyCartSection = ({
   handlePaymentSuccess,
   isRenewalPayment,
 }: MyCartSectionProps) => {
-  const context = useContext(AppContext);
-  const theme = context?.theme ?? "light";
+  const context = useContext(AllFatherContext);
+  const [theme, setTheme] = useState<ThemeValueProps>("light");
   const navigate = useNavigate();
 
   const { width: browserCurrentWidth } = useViewportSize();
@@ -103,6 +110,15 @@ const MyCartSection = ({
   ] = useDisclosure(false);
 
   const initializePayment = usePaystackPayment({} as PaystackHookConfig);
+  const {
+    data: studentProfile,
+    response: studentProfileResponse,
+    reloadData: reloadStudentProfile,
+    isLoading: isLoadingProfile,
+  } = usePerformRequest<NonPaginatedResponse<TeacherProfileProps>>({
+    method: Endpoints.GetStudentProfile().method,
+    route: Endpoints.GetStudentProfile().route,
+  });
   const InitiatePayment = async () => {
     StartPaymentLoading();
 
@@ -139,10 +155,10 @@ const MyCartSection = ({
         initializePayment({
           config: {
             // @ts-ignore
-            // publicKey: process.env.REACT_APP_PAYSTACK_PUBLIC_TEST as string,
-            publicKey: process.env.REACT_APP_PAYSTACK_PUBLIC_LIVE as string,
+            publicKey: process.env.REACT_APP_PAYSTACK_PUBLIC_TEST as string,
+            // publicKey: process.env.REACT_APP_PAYSTACK_PUBLIC_LIVE as string,
             reference: paystackReference,
-            email: context?.profile?.email as string,
+            email: studentProfile?.data?.email as string,
             amount,
           },
           onSuccess: async () => {
@@ -200,8 +216,8 @@ const MyCartSection = ({
   };
 
   const isCheckoutAllowed = () => {
-    if (context && context.profile) {
-      return context.profile.isActive && context.profile.isEmailVerified;
+    if (studentProfile && studentProfile.data) {
+      return studentProfile.data.isActive;
     } else {
       return true;
     }
@@ -231,7 +247,9 @@ const MyCartSection = ({
                     <Text
                       className="header"
                       c={
-                        theme === "dark" ? Colors.White : Colors.GreenSecondary
+                        theme === "light"
+                          ? Colors.GreenSecondary
+                          : Colors.GreenSecondary
                       }
                     >
                       Selected Plan
@@ -265,7 +283,11 @@ const MyCartSection = ({
                 <Text
                   className="header"
                   mb={-5}
-                  c={theme === "dark" ? Colors.White : Colors.BlackPrimary}
+                  c={
+                    theme === "light"
+                      ? Colors.PurplePrimary
+                      : Colors.BlackPrimary
+                  }
                 >
                   Total Cost
                 </Text>
@@ -328,7 +350,8 @@ const MyCartSection = ({
         <div className={`checkout-container checkout-${theme}`}>
           <Text
             fz={17}
-            c={theme === "dark" ? Colors.White : Colors.BlackPrimary}
+            // c={theme === "light" ? Colors.White : Colors.BlackPrimary}
+            c={Colors.PurplePrimary}
             mb={10}
             fw={500}
           >
@@ -339,7 +362,8 @@ const MyCartSection = ({
           <div className="flex-col">
             <Text
               className="header"
-              c={theme === "dark" ? Colors.White : Colors.GreenSecondary}
+              // c={theme === "light" ? Colors.White : Colors.GreenSecondary}
+              c={Colors.BluePrimary}
             >
               Selected Plan
             </Text>
@@ -359,13 +383,13 @@ const MyCartSection = ({
             ₦{getFinancialValueFromNumeric(totalAmount)}
           </Text>
           <Divider w="100%" my={10} />
-          {!context?.profile ? (
+          {!studentProfile?.data ? (
             <Text mb={4} fz={14.5} c={Colors.OrangePrimary} fw={600}>
               You must log in to continue!
             </Text>
           ) : (
             <>
-              {!context.profile.isActive && (
+              {!studentProfile.data.isActive && (
                 <Text mb={4} fz={14.5} c={Colors.OrangePrimary} fw={600}>
                   You must verify your email first! Check your inbox
                 </Text>
@@ -374,7 +398,7 @@ const MyCartSection = ({
           )}
           <Button
             color={
-              context && context.profile
+              studentProfile && studentProfile.data
                 ? Colors.GreenPrimary
                 : Colors.OrangePrimary
             }
@@ -383,7 +407,7 @@ const MyCartSection = ({
             // DISABLE BUTTON IF USER IN ENTERING COUPON THAT HAS NOT BEEN VALIDATED
             disabled={!isCheckoutAllowed()}
             onClick={() => {
-              if (context && context.profile) {
+              if (studentProfile && studentProfile.data) {
                 InitiatePayment();
               } else {
                 navigate("/login?cart=yes");
@@ -391,7 +415,7 @@ const MyCartSection = ({
             }}
             loading={isPaymentLoading}
           >
-            {context && context.profile ? "Checkout" : "Login"}
+            {studentProfile && studentProfile.data ? "Checkout" : "Login"}
           </Button>
         </div>
       </Modal>

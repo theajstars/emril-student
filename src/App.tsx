@@ -24,6 +24,9 @@ import SingleCourse from "./Pages/SingleCourse";
 import SingleLesson from "./Pages/SingleLesson";
 import "./styles/index.scss";
 import PlansNoAuth from "./Pages/PlansNoAuth";
+import { TeacherProfileProps } from "./Lib/types";
+import { createContext, useState } from "react";
+import { AllFatherContextProps } from "./Context/AllFatherContext";
 const mantineTheme = createMantineTheme({});
 const router = createBrowserRouter([
   {
@@ -71,18 +74,28 @@ const router = createBrowserRouter([
   },
 ]);
 
+const AllFatherContext = createContext<AllFatherContextProps | null>(null);
+
+export { AllFatherContext };
 export default function App() {
+  const [profile, setProfile] = useState<TeacherProfileProps | null>(null);
+  const logout = () => {
+    setProfile(null);
+  };
+
   return (
     <MantineProvider theme={mantineTheme}>
-      <Notifications
-        styles={{
-          root: {
-            zIndex: 9999999999999,
-          },
-        }}
-        position="bottom-right"
-      />
-      <RouterProvider router={router} />
+      <AllFatherContext.Provider value={{ profile, setProfile, logout }}>
+        <Notifications
+          styles={{
+            root: {
+              zIndex: 9999999999999,
+            },
+          }}
+          position="bottom-right"
+        />
+        <RouterProvider router={router} />
+      </AllFatherContext.Provider>
     </MantineProvider>
   );
 }
