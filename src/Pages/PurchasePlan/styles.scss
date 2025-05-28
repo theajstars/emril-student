@@ -1,0 +1,14 @@
+.purchase-plan-container {
+  height: 100vh;
+  width: 100vw;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-image: url("../../Assets/IMG/backgrounds/doodle-bg-2.jpg");
+  z-index: 1;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding-top: 65px;
+  overflow-x: clip;
+}
