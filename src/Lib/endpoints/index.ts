@@ -40,6 +40,12 @@ export const Endpoints = {
       method: "POST",
     };
   },
+  GetPurchasedCourses: (): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/courses/purchased`,
+      method: "GET",
+    };
+  },
 
   GetSingleCourseDetails: (courseID: string): EndpointReponseProps => {
     return {

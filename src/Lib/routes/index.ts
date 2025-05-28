@@ -1,18 +1,18 @@
 import { IconBook, IconHome, IconCreditCard } from "@tabler/icons-react";
-export const routelist = [
+export const RouteList = [
   {
-    path: "/d/overview",
-    label: "Overview",
+    link: "/d/overview",
+    label: "Dashboard",
     icon: IconHome,
   },
 
   {
-    path: "/d/courses",
-    label: "Courses",
+    link: "/d/courses",
+    label: "My Learning",
     icon: IconBook,
   },
   {
-    path: "/d/plans",
+    link: "/plans",
     label: "Plans",
     icon: IconCreditCard,
   },

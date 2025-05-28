@@ -4,7 +4,6 @@ import { Route, Routes, useNavigate } from "react-router-dom";
 
 import Courses from "../Courses";
 import Overview from "../Overview";
-import Plans from "../Plans";
 import SingleCourse from "../SingleCourse";
 import SingleLesson from "../SingleLesson";
 
@@ -63,7 +62,6 @@ const Dashboard: React.FC = () => {
           <Route path="/courses" element={<Courses />} />
           <Route path="/course/:courseID" element={<SingleCourse />} />
           <Route path="/lesson/:lessonID" element={<SingleLesson />} />
-          <Route path="/plans" element={<Plans />} />
         </Routes>
       </div>
     </AppContext.Provider>

@@ -9,24 +9,25 @@ import {
 import "@mantine/core/styles.css";
 import "@mantine/dropzone/styles.css";
 import "@mantine/notifications/styles.css";
-
+import "@mantine/carousel/styles.css";
 import { Notifications } from "@mantine/notifications";
 
-import Login from "./Pages/Login";
+import { createContext, useState } from "react";
+import { AllFatherContextProps } from "./Context/AllFatherContext";
+import { TeacherProfileProps } from "./Lib/types";
 
+import Login from "./Pages/Login";
 import Courses from "./Pages/Courses";
 import Dashboard from "./Pages/Dashboard";
 import Home from "./Pages/Home";
 import Overview from "./Pages/Overview";
-import Plans from "./Pages/Plans";
+import PlansNoAuth from "./Pages/PlansNoAuth";
 import Signup from "./Pages/Signup";
 import SingleCourse from "./Pages/SingleCourse";
 import SingleLesson from "./Pages/SingleLesson";
+
 import "./styles/index.scss";
-import PlansNoAuth from "./Pages/PlansNoAuth";
-import { TeacherProfileProps } from "./Lib/types";
-import { createContext, useState } from "react";
-import { AllFatherContextProps } from "./Context/AllFatherContext";
+
 const mantineTheme = createMantineTheme({});
 const router = createBrowserRouter([
   {
@@ -65,10 +66,6 @@ const router = createBrowserRouter([
       {
         path: "/d/lesson/:lessonID",
         element: <SingleLesson />,
-      },
-      {
-        path: "/d/plans",
-        element: <Plans />,
       },
     ],
   },

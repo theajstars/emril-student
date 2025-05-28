@@ -1,5 +1,4 @@
-import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Carousel } from "@mantine/carousel";
 import {
   Badge,
   Button,
@@ -12,9 +11,14 @@ import {
   Title,
 } from "@mantine/core";
 import { Grid2Props as GridProps, Grid2 as MuiGrid } from "@mui/material";
-import { IconLock } from "@tabler/icons-react";
+import {
+  IconChevronLeft,
+  IconChevronRight,
+  IconLock,
+} from "@tabler/icons-react";
 import { motion } from "framer-motion";
-import MyCartSection from "../../Components/Cart";
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import DisplayAlert from "../../Components/DisplayAlert";
 import MegaLoader from "../../Components/MegaLoader";
 import PlanCard from "../../Components/PlanCard";
@@ -25,6 +29,8 @@ import { getEllipsisFromString } from "../../Lib/methods";
 import { NonPaginatedResponse, PaginatedResponse } from "../../Lib/responses";
 import { CourseProps, PlanProps, StudentProps } from "../../Lib/types";
 import { usePerformRequest } from "../../Lib/usePerformRequest";
+
+import "./styles.scss";
 
 const PlansNoAuth = () => {
   const navigate = useNavigate();
@@ -68,6 +74,7 @@ const PlansNoAuth = () => {
   });
 
   const gridProps: GridProps = {
+    className: "plans-grid",
     size: {
       xs: 12,
       sm: 6,
@@ -80,7 +87,7 @@ const PlansNoAuth = () => {
   return (
     <>
       <TopNav />
-      <div style={{ marginTop: "80px" }}>
+      <div style={{ marginTop: "80px" }} className="plans-no-auth-container">
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -105,22 +112,50 @@ const PlansNoAuth = () => {
                           setSelectedPlan(plan.id);
                           setPlanInCart(plan);
                         }}
-                        profile={studentProfile?.data}
                       />
                     </MuiGrid>
                   ))}
                 </MuiGrid>
-                <MyCartSection
-                  showCart={planInCart && planInCart.id === selectedPlan}
-                  totalSaved={0}
-                  plan={planInCart as PlanProps}
-                  totalAmount={planInCart?.price ?? 0}
-                  hideShadow
-                  isRenewalPayment={false}
-                  handlePaymentSuccess={() => {
-                    navigate("/d/courses");
+                {/* Mobile View, USE MANTINE CAROUSEL */}
+                {/* CUSTOM CONTROLS AT THE BOTTOM */}
+                <Carousel
+                  classNames={{
+                    controls: "plans-carousel-controls",
+                    control: "plans-carousel-control",
+                    indicator: "plans-carousel-indicator",
+                    indicators: "plans-carousel-indicators",
                   }}
-                />
+                  nextControlIcon={
+                    <IconChevronRight
+                      className="plans-carousel-indicator-icon"
+                      size={20}
+                    />
+                  }
+                  previousControlIcon={
+                    <IconChevronLeft
+                      className="plans-carousel-indicator-icon"
+                      size={20}
+                    />
+                  }
+                  height={300}
+                  slideSize="100%"
+                  slideGap="md"
+                  align="start"
+                >
+                  {plans?.data?.map((plan) => (
+                    <Carousel.Slide key={plan.id}>
+                      <PlanCard
+                        plan={plan}
+                        duration={duration}
+                        isSelected={plan.id === selectedPlan}
+                        onSelect={() => {
+                          setSelectedPlan(plan.id);
+                          setPlanInCart(plan);
+                        }}
+                      />
+                    </Carousel.Slide>
+                  ))}
+                </Carousel>
               </>
             )}
 

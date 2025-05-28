@@ -5,42 +5,23 @@ import { Container, Grid2Props as GridProps } from "@mui/material";
 import {
   ActionIcon,
   Button,
-  Checkbox,
   CopyButton,
   Divider,
-  Group,
-  Image,
   Modal,
-  Popover,
-  Radio,
   Select,
   SelectProps,
   Table,
   Text,
-  Textarea,
-  TextInput,
   TextProps,
   Tooltip,
 } from "@mantine/core";
-import { Dropzone, IMAGE_MIME_TYPE } from "@mantine/dropzone";
-
-import { Carousel } from "@mantine/carousel";
 
 import { useForm } from "@mantine/form";
 import { useDisclosure } from "@mantine/hooks";
-import {
-  IconEdit,
-  IconEye,
-  IconPhoto,
-  IconPlus,
-  IconReload,
-  IconTrash,
-  IconUpload,
-  IconX,
-} from "@tabler/icons-react";
+import { IconEye, IconReload, IconX } from "@tabler/icons-react";
 
-import dayjs from "dayjs";
 import { GridRenderCellParams } from "@mui/x-data-grid";
+import dayjs from "dayjs";
 
 import { Colors, YesOrNoList } from "../../Lib/data";
 import { CourseProps, PaginationProps, PlanProps } from "../../Lib/types";
@@ -49,23 +30,13 @@ import DatagridDisplay from "../../Components/DatagridDisplay";
 import DisplayAlert from "../../Components/DisplayAlert";
 import MegaLoader from "../../Components/MegaLoader";
 import { Endpoints } from "../../Lib/endpoints";
-import {
-  DefaultErrorNotification,
-  DefaultSuccessNotification,
-  generateRandomString,
-  getEllipsisFromString,
-  showValidationErrors,
-} from "../../Lib/methods";
+import { generateRandomString, getEllipsisFromString } from "../../Lib/methods";
 import { PaginatedResponse } from "../../Lib/responses";
-import {
-  PerformRequest,
-  UploadFiles,
-  usePerformRequest,
-} from "../../Lib/usePerformRequest";
+import { usePerformRequest } from "../../Lib/usePerformRequest";
 import { AppContext } from "../Dashboard";
 
-import "./styles.scss";
 import { Link } from "react-router-dom";
+import "./styles.scss";
 
 const selectProps: SelectProps = {
   allowDeselect: false,
@@ -95,27 +66,14 @@ const Courses: React.FC = () => {
         value && value.length > 0 ? null : "Please select a role",
     },
   });
-  const {
-    data: plans,
-    reloadData: reloadPlans,
-    isLoading: isLoadingPlans,
-  } = usePerformRequest<PaginatedResponse<PlanProps[]>>({
-    route: Endpoints.GetPlans(1, 2000).route,
-    method: Endpoints.GetPlans(1, 2000).method,
-  });
+
   const {
     data: courses,
     reloadData: reloadCourses,
     isLoading: isLoadingCourses,
   } = usePerformRequest<PaginatedResponse<PlanProps[]>>({
-    route: Endpoints.GetCourses(pagination.page, pagination.limit).route,
-    method: Endpoints.GetCourses(pagination.page, pagination.limit).method,
-    body:
-      filterForm.values.isActive !== "unspecified"
-        ? {
-            isActive: filterForm.values.isActive,
-          }
-        : {},
+    route: Endpoints.GetPurchasedCourses().route,
+    method: Endpoints.GetPurchasedCourses().method,
   });
   useEffect(() => {
     reloadCourses();
@@ -205,7 +163,14 @@ const Courses: React.FC = () => {
               {!courses?.data || courses?.data.length === 0 ? (
                 <DisplayAlert
                   title="No Courses Found"
-                  children={<Text>No courses found!</Text>}
+                  children={
+                    <>
+                      <Text>No courses found!</Text>
+                      <Text fz="sm" c="dimmed">
+                        You have not purchased any courses yet.
+                      </Text>
+                    </>
+                  }
                 />
               ) : (
                 <DatagridDisplay
