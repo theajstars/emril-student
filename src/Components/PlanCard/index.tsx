@@ -6,7 +6,12 @@ import { PlanProps, StudentProps } from "../../Lib/types";
 
 import { Link } from "react-router-dom";
 import "./styles.scss";
-import { IconStar, IconStarFilled } from "@tabler/icons-react";
+import {
+  IconCheck,
+  IconRosetteDiscountCheckFilled,
+  IconStar,
+  IconStarFilled,
+} from "@tabler/icons-react";
 import { isNumberObject } from "util/types";
 interface PlanCardProps {
   plan: PlanProps;
@@ -25,7 +30,7 @@ export default function PlanCard({
       <Paper
         shadow="sm"
         withBorder
-        h={300}
+        h={350}
         bd={
           isSelected
             ? `1px solid ${Colors.PurplePrimary}`
@@ -52,14 +57,26 @@ export default function PlanCard({
           </Text>
           <div className="flex-col width-100">
             <Divider mt={10} mb={20} w="100%" />
-            <Button
-              variant={isSelected ? "filled" : "outline"}
-              color={Colors.PurplePrimary}
-              onClick={onSelect}
-              className={isSelected ? "selected" : ""}
-              mb={20}
-            >
-              {isSelected ? "Selected Plan" : "Select"}
+            <div className="flex-row align-center justify-center">
+              {isSelected && (
+                <IconRosetteDiscountCheckFilled
+                  color={Colors.PurplePrimary}
+                  size={19}
+                />
+              )}
+              <Text
+                fw={400}
+                c={Colors.PurplePrimary}
+                fz="md"
+                className="pointer"
+                ta="center"
+                onClick={onSelect}
+              >
+                {isSelected ? "Selected" : "View Courses"}
+              </Text>
+            </div>
+            <Button mt={15} variant={"outline"} color={Colors.PurplePrimary}>
+              Purchase
             </Button>
           </div>
           {/* <div className="flex-row align-center justify-center">
