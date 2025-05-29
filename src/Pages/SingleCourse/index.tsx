@@ -1,12 +1,12 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext, useEffect } from "react";
 
 import { useNavigate, useParams } from "react-router-dom";
 
 import { Container } from "@mui/material";
 
-import { ActionIcon, Tabs, Text } from "@mantine/core";
+import { Tabs, Text } from "@mantine/core";
 
-import { IconEdit, IconNotebook, IconUserCircle } from "@tabler/icons-react";
+import { IconNotebook, IconUserCircle } from "@tabler/icons-react";
 import MegaLoader from "../../Components/MegaLoader";
 import { Colors, HttpErrorCodes } from "../../Lib/data";
 import { Endpoints } from "../../Lib/endpoints";
@@ -14,8 +14,11 @@ import { DefaultErrorNotification } from "../../Lib/methods";
 import { NonPaginatedResponse } from "../../Lib/responses";
 import { CourseProps, TeacherProps } from "../../Lib/types";
 import { usePerformRequest } from "../../Lib/usePerformRequest";
-import "./styles.scss";
+
 import { AppContext } from "../Dashboard";
+
+import "./styles.scss";
+
 const SingleCourse: React.FC = () => {
   const context = useContext(AppContext);
   const { courseID } = useParams();
