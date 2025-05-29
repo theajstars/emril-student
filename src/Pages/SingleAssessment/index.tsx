@@ -111,17 +111,36 @@ const SingleAssessment: React.FC = () => {
 
   const handleSubmit = async () => {
     setSubmitting(true);
-    try {
-      // Simulated API call - replace with actual submission
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-      const mockScore = Math.floor(Math.random() * 100); // Replace with actual score
-      setScore(mockScore);
-      setShowResults(true);
-      close(); // Close the submit modal
-    } catch (error) {
-      console.error("Error submitting assessment:", error);
-    } finally {
-      setSubmitting(false);
+    const entries = Object.entries(answers);
+    const a = entries.map(([key, value]) => ({
+      questionID: key,
+      answers: value,
+    }));
+
+    const r = await PerformRequest<NonPaginatedResponse<{ score: number }>>({
+      method: Endpoints.GetSubmitAssessment(assessmentID as string).method,
+      route: Endpoints.GetSubmitAssessment(assessmentID as string).route,
+      data: {
+        answers: a,
+      },
+      callback: () => {
+        setSubmitting(false);
+      },
+    });
+
+    setSubmitting(false);
+    if (r && r.status) {
+      if (r.status === HttpSuccessCodesObj.Created) {
+        DefaultSuccessNotification("Assessment Submitted Successfully");
+        // Show results modal with the score from the response
+        setScore(r.data?.data?.score || 0);
+        setShowResults(true);
+        close(); // Close the submit modal
+      } else {
+        DefaultErrorNotification("Error Submitting Assessment");
+      }
+    } else {
+      DefaultErrorNotification("Error Submitting Assessment");
     }
   };
 
@@ -132,6 +151,8 @@ const SingleAssessment: React.FC = () => {
     setBookmarkedQuestions(new Set());
     setShowResults(false);
     setScore(null);
+    // Reload assessment data
+    reloadAssessment();
   };
 
   const toggleBookmark = (questionIndex: number) => {
