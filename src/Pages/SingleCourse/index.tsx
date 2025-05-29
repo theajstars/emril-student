@@ -11,8 +11,8 @@ import MegaLoader from "../../Components/MegaLoader";
 import { Colors, HttpErrorCodes } from "../../Lib/data";
 import { Endpoints } from "../../Lib/endpoints";
 import { DefaultErrorNotification } from "../../Lib/methods";
-import { NonPaginatedResponse } from "../../Lib/responses";
-import { CourseProps, TeacherProps } from "../../Lib/types";
+import { NonPaginatedResponse, PaginatedResponse } from "../../Lib/responses";
+import { CourseProps, LessonProps, TeacherProps } from "../../Lib/types";
 import { usePerformRequest } from "../../Lib/usePerformRequest";
 
 import { AppContext } from "../Dashboard";
@@ -43,6 +43,16 @@ const SingleCourse: React.FC = () => {
       .route,
     method: Endpoints.GetSingleTeacherProfile(course?.data?.teacherID as string)
       .method,
+  });
+
+  const {
+    data: lessons,
+    isLoading: isLoadingLessons,
+    reloadData: reloadLessons,
+    response: lessonsAxiosResponse,
+  } = usePerformRequest<PaginatedResponse<LessonProps[]>>({
+    route: Endpoints.GetLessonsUnderCourse(courseID as string, 1, 30).route,
+    method: Endpoints.GetLessonsUnderCourse(courseID as string, 1, 30).method,
   });
 
   useEffect(() => {

@@ -75,6 +75,22 @@ export const Endpoints = {
       method: "GET",
     };
   },
+  GetLessonsUnderCourse: (
+    courseID: string,
+    page: number,
+    limit: number
+  ): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/lessons/${courseID}?page=${page}&limit=${limit}`,
+      method: "GET",
+    };
+  },
+  GetSingleLessonDetails: (lessonID: string): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/lesson/${lessonID}`,
+      method: "GET",
+    };
+  },
   GetUploadFile: (): EndpointReponseProps => {
     return {
       route: `${baseURL}/file/upload`,

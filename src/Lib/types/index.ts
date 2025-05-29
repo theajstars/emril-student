@@ -133,3 +133,16 @@ export interface CheckoutProps {
   createdAt: number;
   planID: string;
 }
+export interface LessonProps {
+  _id: string;
+  id: string;
+  title: string;
+  description: string;
+  courseID: string;
+  createdAt: number;
+  runTimes: number[]; // ARRAY OF RUN TIMES (TIMESTAMPS)
+  createdBy: string;
+  updatedAt: number;
+  updatedBy: string;
+  __v: number;
+}
