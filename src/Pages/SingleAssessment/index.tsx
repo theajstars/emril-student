@@ -20,6 +20,7 @@ import {
   rem,
   Tooltip,
   SegmentedControl,
+  RingProgress,
 } from "@mantine/core";
 import { Grid2 as Grid } from "@mui/material";
 import {
@@ -31,10 +32,12 @@ import {
   IconBookmark,
   IconBookmarkFilled,
   IconArrowBack,
+  IconRefresh,
+  IconTrophy,
 } from "@tabler/icons-react";
 import { useDisclosure } from "@mantine/hooks";
 
-import { Colors } from "../../Lib/data";
+import { Colors, HttpSuccessCodesObj } from "../../Lib/data";
 import { Endpoints } from "../../Lib/endpoints";
 import {
   AssessmentProps,
@@ -42,11 +45,15 @@ import {
   QuestionProps,
   QuestionOptionProps,
 } from "../../Lib/types/assessment";
-import { usePerformRequest } from "../../Lib/usePerformRequest";
+import { PerformRequest, usePerformRequest } from "../../Lib/usePerformRequest";
 import { NonPaginatedResponse } from "../../Lib/responses";
 import MegaLoader from "../../Components/MegaLoader";
 
 import "./styles.scss";
+import {
+  DefaultErrorNotification,
+  DefaultSuccessNotification,
+} from "../../Lib/methods";
 
 const SingleAssessment: React.FC = () => {
   const { assessmentID } = useParams();
@@ -56,11 +63,13 @@ const SingleAssessment: React.FC = () => {
   const [bookmarkedQuestions, setBookmarkedQuestions] = useState<Set<number>>(
     new Set()
   );
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitting, setSubmitting] = useState(false);
   const [opened, { open, close }] = useDisclosure(false);
   const [navigationView, setNavigationView] = useState<"all" | "bookmarked">(
     "all"
   );
+  const [showResults, setShowResults] = useState(false);
+  const [score, setScore] = useState<number | null>(null);
 
   const {
     data: assessment,
@@ -101,16 +110,28 @@ const SingleAssessment: React.FC = () => {
   };
 
   const handleSubmit = async () => {
-    setIsSubmitting(true);
+    setSubmitting(true);
     try {
-      // Submit answers logic here
-      await new Promise((resolve) => setTimeout(resolve, 1000)); // Simulated API call
-      navigate(`/d/assessment/${assessmentID}/results`);
+      // Simulated API call - replace with actual submission
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      const mockScore = Math.floor(Math.random() * 100); // Replace with actual score
+      setScore(mockScore);
+      setShowResults(true);
+      close(); // Close the submit modal
     } catch (error) {
       console.error("Error submitting assessment:", error);
     } finally {
-      setIsSubmitting(false);
+      setSubmitting(false);
     }
+  };
+
+  const handleRetake = () => {
+    // Reset all state
+    setCurrentQuestionIndex(0);
+    setAnswers({});
+    setBookmarkedQuestions(new Set());
+    setShowResults(false);
+    setScore(null);
   };
 
   const toggleBookmark = (questionIndex: number) => {
@@ -514,6 +535,96 @@ const SingleAssessment: React.FC = () => {
                 size="sm"
               >
                 Submit
+              </Button>
+            </div>
+          </Stack>
+        </Box>
+      </Modal>
+
+      <Modal
+        opened={showResults}
+        onClose={() => {}}
+        centered
+        size="md"
+        withCloseButton={false}
+        padding={0}
+        radius="md"
+        closeOnClickOutside={false}
+        closeOnEscape={false}
+      >
+        <Box>
+          <Paper
+            p="xl"
+            radius="md"
+            style={{
+              background:
+                "linear-gradient(135deg, var(--mantine-color-green-6) 0%, var(--mantine-color-teal-6) 100%)",
+            }}
+          >
+            <Stack align="center" gap="xs">
+              <IconTrophy
+                size={48}
+                color="white"
+                style={{ filter: "drop-shadow(0 0 8px rgba(255,255,255,0.5))" }}
+              />
+              <Text fw={700} fz={24} c="white" ta="center">
+                Assessment Complete!
+              </Text>
+              <Text c="white" ta="center" size="sm" opacity={0.9}>
+                Great job completing the assessment
+              </Text>
+            </Stack>
+          </Paper>
+
+          <Stack p="xl" gap="xl">
+            <Group justify="center">
+              <RingProgress
+                size={180}
+                thickness={16}
+                roundCaps
+                sections={[{ value: score || 0, color: "green" }]}
+                label={
+                  <Text ta="center" size="xl" fw={700} c="green">
+                    {score}%
+                  </Text>
+                }
+              />
+            </Group>
+
+            <Stack gap="xs" align="center">
+              <Text fw={500} size="lg">
+                Your Score
+              </Text>
+              <Text c="dimmed" size="sm" ta="center">
+                You've completed {assessment?.data?.attempts.length || 0}{" "}
+                attempts so far.
+                {assessment?.data?.attempts.length &&
+                assessment.data.attempts.length > 1
+                  ? " Keep practicing to improve your score!"
+                  : " Ready to try again?"}
+              </Text>
+            </Stack>
+
+            <div className="flex-row align-center justify-between width-100">
+              <Button
+                w="48%"
+                variant="light"
+                color="gray"
+                onClick={() => navigate(-1)}
+                size="sm"
+                rightSection={<IconArrowBack size={16} />}
+              >
+                Back to Course
+              </Button>
+
+              <Button
+                w="48%"
+                color="green"
+                onClick={handleRetake}
+                size="sm"
+                rightSection={<IconRefresh size={16} />}
+              >
+                Take Again
               </Button>
             </div>
           </Stack>
