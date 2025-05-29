@@ -91,6 +91,16 @@ export const Endpoints = {
       method: "GET",
     };
   },
+  GetAssessmentsUnderLesson: (
+    lessonID: string,
+    page: number,
+    limit: number
+  ): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/assessments/${lessonID}?page=${page}&limit=${limit}`,
+      method: "GET",
+    };
+  },
   GetUploadFile: (): EndpointReponseProps => {
     return {
       route: `${baseURL}/file/upload`,

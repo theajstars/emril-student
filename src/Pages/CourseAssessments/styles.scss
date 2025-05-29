@@ -1,0 +1,29 @@
+.course-assessments-container {
+  padding: 20px 0;
+
+  .assessment-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+    }
+
+    .mantine-Card-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .created-date {
+      margin-top: auto;
+      margin-bottom: 12px;
+    }
+
+    .mantine-Button-root {
+      margin-top: auto;
+    }
+  }
+}

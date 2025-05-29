@@ -1,5 +1,6 @@
 import { Icon } from "@tabler/icons-react";
 
+export type DateTimestampProps = number;
 export interface NavbarRoute {
   link: string;
   label: string;
@@ -29,7 +30,7 @@ export interface AdminProfileProps {
   phone: string;
   password: string;
   role: AdminRoleProps;
-  createdAt: number;
+  createdAt: DateTimestampProps;
   createdBy: string;
   __v: number;
 }
@@ -57,7 +58,7 @@ export interface TeacherProfileProps {
   isActive: boolean;
   isAccountDeleted: boolean;
   isAccountSuspended: boolean;
-  createdAt: number;
+  createdAt: DateTimestampProps;
   courses: string[];
   __v: number;
   lastLogin: number;
@@ -71,7 +72,7 @@ export interface PlanProps {
   price: number;
   thumbnail: string;
   isActive: boolean;
-  createdAt: number;
+  createdAt: DateTimestampProps;
   updatedAt: number;
   createdBy: string;
   __v: number;
@@ -86,7 +87,7 @@ export interface CourseProps {
   planID: string;
   teacherHistory: string[];
   isActive: boolean;
-  createdAt: number;
+  createdAt: DateTimestampProps;
   createdBy: string;
   teacherID: string;
 }
@@ -107,7 +108,7 @@ export interface TeacherProps {
   isActive: boolean;
   isAccountDeleted: boolean;
   isAccountSuspended: boolean;
-  createdAt: number;
+  createdAt: DateTimestampProps;
   courses: string[];
   _id: string;
   __v: number;
@@ -117,7 +118,7 @@ export interface TransactionProps {
   id: string;
   studentID: string;
   planID: string; // ID OF THE PLAN BEING PURCHASED
-  createdAt: number;
+  createdAt: DateTimestampProps;
   reference: string; // PAYSTACK REFERENCE
 
   type: "renewal" | "new"; // IS IT A SUBSCRIPTION RENEWAL OR FIRST TIME PURCHASE
@@ -130,7 +131,7 @@ export interface CheckoutProps {
   studentID: string;
   amount: number;
   paystackReference: string;
-  createdAt: number;
+  createdAt: DateTimestampProps;
   planID: string;
 }
 export interface LessonProps {
@@ -139,7 +140,7 @@ export interface LessonProps {
   title: string;
   description: string;
   courseID: string;
-  createdAt: number;
+  createdAt: DateTimestampProps;
   runTimes: number[]; // ARRAY OF RUN TIMES (TIMESTAMPS)
   createdBy: string;
   updatedAt: number;
