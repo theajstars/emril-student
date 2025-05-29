@@ -1,6 +1,6 @@
 import React from "react";
 import { Endpoints } from "../../Lib/endpoints";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import {
   Text,
   Image,
@@ -11,12 +11,17 @@ import {
   Container,
   Loader,
 } from "@mantine/core";
-import { Colors, HttpSuccessCodes } from "../../Lib/data";
-import { DefaultErrorNotification } from "../../Lib/methods";
+
 import { useDisclosure } from "@mantine/hooks";
-import { PerformRequest, usePerformRequest } from "../../Lib/usePerformRequest";
+
+import { IconChevronRight } from "@tabler/icons-react";
+
 import { usePaystackPayment } from "react-paystack";
 import { HookConfig as PaystackHookConfig } from "react-paystack/dist/types";
+
+import { Colors, HttpSuccessCodes } from "../../Lib/data";
+import { DefaultErrorNotification } from "../../Lib/methods";
+import { PerformRequest, usePerformRequest } from "../../Lib/usePerformRequest";
 import {
   CheckoutProps,
   PlanProps,
@@ -27,11 +32,10 @@ import { NonPaginatedResponse } from "../../Lib/responses";
 import { DefaultSuccessNotification } from "../../Lib/methods";
 
 import "./styles.scss";
-import { IconChevronRight } from "@tabler/icons-react";
 
 const PurchasePlan: React.FC = () => {
   const { planID } = useParams();
-
+  const navigate = useNavigate();
   const isRenewalPayment = false;
 
   const { data: plan, isLoading: isLoadingPlan } = usePerformRequest<
@@ -142,7 +146,8 @@ const PurchasePlan: React.FC = () => {
                 }
               }
               if (rCreateTransaction.status === 201) {
-                // navigate("/d/transactions");
+                DefaultSuccessNotification("Your payment was SUCCESSFUL!");
+                navigate("/d/courses");
               }
             }
           },

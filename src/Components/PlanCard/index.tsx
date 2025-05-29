@@ -80,6 +80,9 @@ export default function PlanCard({
                 mt={15}
                 variant={"outline"}
                 fullWidth
+                style={{
+                  cursor: "pointer",
+                }}
                 color={Colors.PurplePrimary}
               >
                 Purchase
