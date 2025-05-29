@@ -4,9 +4,15 @@ import { useNavigate, useParams } from "react-router-dom";
 
 import { Container } from "@mui/material";
 
-import { Tabs, Text } from "@mantine/core";
+import { Box, Paper, Spoiler, Tabs, Text, Accordion } from "@mantine/core";
 
-import { IconNotebook, IconUserCircle } from "@tabler/icons-react";
+import {
+  IconChevronRight,
+  IconClock,
+  IconNotebook,
+  IconUserCircle,
+  IconPlayerPlay,
+} from "@tabler/icons-react";
 import MegaLoader from "../../Components/MegaLoader";
 import { Colors, HttpErrorCodes } from "../../Lib/data";
 import { Endpoints } from "../../Lib/endpoints";
@@ -74,10 +80,12 @@ const SingleCourse: React.FC = () => {
             <Text fw={700} fz={21} c={Colors.PurplePrimary}>
               {course?.data.name}
             </Text>
-            <Text mb={10} maw={600} fz={16}>
-              {course?.data.description}
-            </Text>
-
+            <Spoiler maxHeight={70} showLabel="Show more" hideLabel="Hide">
+              <Text mb={10} maw={1200} fz={14}>
+                {course?.data.description}
+              </Text>
+            </Spoiler>
+            <br />
             <div className="flex-row align-center">
               <IconUserCircle
                 color={
@@ -119,7 +127,89 @@ const SingleCourse: React.FC = () => {
                 </Tabs.Tab>
               </Tabs.List>
 
-              <Tabs.Panel value="lessons">Gallery tab content</Tabs.Panel>
+              <Tabs.Panel value="lessons">
+                <Box mt={20}>
+                  <Accordion>
+                    {lessons?.data?.map(
+                      (lesson: LessonProps, index: number) => (
+                        <Accordion.Item key={lesson.id} value={lesson.id}>
+                          <Accordion.Control>
+                            <div className="flex-row space-between align-center">
+                              <div
+                                className="flex-row align-center"
+                                style={{ flex: 1 }}
+                              >
+                                <div
+                                  style={{
+                                    width: 20,
+                                    height: 20,
+                                    borderRadius: "50%",
+                                    background: Colors.BluePrimary,
+                                    display: "flex",
+                                    alignItems: "center",
+                                    justifyContent: "center",
+                                    marginRight: 12,
+                                  }}
+                                >
+                                  <Text c="white" fw={500} size="xs">
+                                    {index + 1}
+                                  </Text>
+                                </div>
+                                <div className="flex-row align-center">
+                                  <IconPlayerPlay
+                                    size={16}
+                                    style={{ marginRight: 8, opacity: 0.7 }}
+                                  />
+                                  <Text fw={500} size="md">
+                                    {lesson.title}
+                                  </Text>
+                                </div>
+                              </div>
+                              <div
+                                className="flex-row align-center"
+                                style={{ marginLeft: 20 }}
+                              >
+                                <IconClock size={16} style={{ opacity: 0.5 }} />
+                                <Text size="sm" ml={6} c="dimmed">
+                                  {lesson.runTimes?.[0]
+                                    ? `${Math.round(
+                                        lesson.runTimes[0] / 60
+                                      )} mins`
+                                    : "Duration N/A"}
+                                </Text>
+                              </div>
+                            </div>
+                          </Accordion.Control>
+                          <Accordion.Panel>
+                            <Text c="dimmed" size="sm">
+                              {lesson.description}
+                            </Text>
+                          </Accordion.Panel>
+                        </Accordion.Item>
+                      )
+                    )}
+                  </Accordion>
+
+                  {(!lessons?.data || lessons.data.length === 0) && (
+                    <Paper
+                      p={30}
+                      mt={10}
+                      style={{
+                        textAlign: "center",
+                        background: "#f8f9fa",
+                      }}
+                    >
+                      <IconNotebook size={40} style={{ opacity: 0.3 }} />
+                      <Text mt={10} fw={500}>
+                        No lessons available yet
+                      </Text>
+                      <Text size="sm" c="dimmed">
+                        Check back later for new content
+                      </Text>
+                    </Paper>
+                  )}
+                </Box>
+              </Tabs.Panel>
             </Tabs>
           </>
         )}
