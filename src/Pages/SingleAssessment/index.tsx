@@ -30,6 +30,7 @@ import {
   IconX,
   IconBookmark,
   IconBookmarkFilled,
+  IconArrowBack,
 } from "@tabler/icons-react";
 import { useDisclosure } from "@mantine/hooks";
 
@@ -415,57 +416,108 @@ const SingleAssessment: React.FC = () => {
       <Modal
         opened={opened}
         onClose={close}
-        title="Submit Assessment"
         centered
         size="md"
+        withCloseButton={false}
+        padding={0}
+        radius="md"
       >
-        <Stack>
-          <Alert
-            icon={<IconAlertCircle size={16} />}
-            title="Are you sure?"
-            color="blue"
-            variant="light"
+        <Box>
+          <Paper
+            p="xl"
+            radius="md"
+            style={{
+              background:
+                "linear-gradient(135deg, var(--mantine-color-blue-6) 0%, var(--mantine-color-indigo-6) 100%)",
+            }}
           >
-            You are about to submit your assessment. This action cannot be
-            undone. Please make sure you have answered all questions.
-          </Alert>
-
-          <Group justify="space-between" mt="md">
-            <Text size="sm" c="dimmed">
-              Questions Answered:{" "}
-              <Text span fw={500} c="dark">
-                {Object.keys(answers).length} of {totalQuestions}
+            <Stack align="center" gap="xs">
+              <IconCheck
+                size={48}
+                color="white"
+                style={{ filter: "drop-shadow(0 0 8px rgba(255,255,255,0.5))" }}
+              />
+              <Text fw={700} fz={24} c="white" ta="center">
+                Ready to Submit?
               </Text>
-            </Text>
-          </Group>
+              <Text c="white" ta="center" size="sm" opacity={0.9}>
+                Please review your answers before submitting
+              </Text>
+            </Stack>
+          </Paper>
 
-          {!allQuestionsAnswered && (
-            <Alert
-              icon={<IconX size={16} />}
-              title="Incomplete Assessment"
-              color="red"
-              variant="light"
-            >
-              You have not answered all questions. Please go back and complete
-              all questions before submitting.
-            </Alert>
-          )}
+          <Stack p="xl" gap="xl">
+            <Group grow>
+              <Paper p="md" radius="md" withBorder>
+                <Stack gap="xs" align="center">
+                  <Text size="sm" c="dimmed">
+                    Questions Answered
+                  </Text>
+                  <Group gap={4}>
+                    <Text fw={700} fz={24} c={Colors.PurplePrimary}>
+                      {Object.keys(answers).length}
+                    </Text>
+                    <Text size="sm" c="dimmed">
+                      / {totalQuestions}
+                    </Text>
+                  </Group>
+                </Stack>
+              </Paper>
 
-          <Group justify="flex-end" mt="xl">
-            <Button variant="light" color="gray" onClick={close}>
-              Cancel
-            </Button>
-            <Button
-              color="green"
-              onClick={handleSubmit}
-              loading={isSubmitting}
-              rightSection={<IconCheck size={16} />}
-              disabled={!allQuestionsAnswered}
-            >
-              Submit
-            </Button>
-          </Group>
-        </Stack>
+              <Paper p="md" radius="md" withBorder>
+                <Stack gap="xs" align="center">
+                  <Text size="sm" c="dimmed">
+                    Bookmarked
+                  </Text>
+                  <Text fw={700} fz={24} c={Colors.PurplePrimary}>
+                    {bookmarkedQuestions.size}
+                  </Text>
+                </Stack>
+              </Paper>
+            </Group>
+
+            {!allQuestionsAnswered && (
+              <Alert
+                icon={<IconX size={16} />}
+                title="Incomplete Assessment"
+                color="red"
+                variant="light"
+                radius="md"
+              >
+                <Text size="sm">
+                  You have {totalQuestions - Object.keys(answers).length}{" "}
+                  unanswered questions. Please complete all questions before
+                  submitting.
+                </Text>
+              </Alert>
+            )}
+
+            <div className="flex-row align-center justify-between width-100">
+              <Button
+                w="48%"
+                variant="light"
+                color="gray"
+                onClick={close}
+                size="sm"
+                rightSection={<IconArrowBack size={16} />}
+              >
+                Review Answers
+              </Button>
+
+              <Button
+                w="48%"
+                color="blue"
+                onClick={handleSubmit}
+                loading={isSubmitting}
+                rightSection={<IconCheck size={16} />}
+                disabled={!allQuestionsAnswered}
+                size="sm"
+              >
+                Submit
+              </Button>
+            </div>
+          </Stack>
+        </Box>
       </Modal>
     </Container>
   );
