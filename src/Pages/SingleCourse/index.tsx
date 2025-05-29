@@ -12,7 +12,7 @@ import { Colors, HttpErrorCodes } from "../../Lib/data";
 import { Endpoints } from "../../Lib/endpoints";
 import { DefaultErrorNotification } from "../../Lib/methods";
 import { NonPaginatedResponse } from "../../Lib/responses";
-import { CourseProps } from "../../Lib/types";
+import { CourseProps, TeacherProps } from "../../Lib/types";
 import { usePerformRequest } from "../../Lib/usePerformRequest";
 import "./styles.scss";
 import { AppContext } from "../Dashboard";
@@ -30,8 +30,17 @@ const SingleCourse: React.FC = () => {
     method: Endpoints.GetSingleCourseDetails(courseID as string).method,
   });
 
-  const [isEditTeacherOpen, setEditTeacherOpen] = useState<boolean>(false);
-  const [selectedTeacher, setSelectedTeacher] = useState<string | null>(null);
+  const {
+    data: teacher,
+    isLoading: isLoadingTeacher,
+    reloadData: reloadTeacher,
+    response: teacherAxiosResponse,
+  } = usePerformRequest<NonPaginatedResponse<TeacherProps>>({
+    route: Endpoints.GetSingleTeacherProfile(course?.data?.teacherID as string)
+      .route,
+    method: Endpoints.GetSingleTeacherProfile(course?.data?.teacherID as string)
+      .method,
+  });
 
   useEffect(() => {
     if (courseAxiosResponse) {
@@ -39,9 +48,6 @@ const SingleCourse: React.FC = () => {
         DefaultErrorNotification("Could not get course details!");
         navigate("/d/courses");
       }
-    }
-    if (course && course.data) {
-      setSelectedTeacher(course.data.teacherID);
     }
   }, [isLoadingCourse, courseAxiosResponse]);
 
@@ -67,12 +73,11 @@ const SingleCourse: React.FC = () => {
                     : Colors.GraySecondary
                 }
               />
+              &nbsp;
               {course?.data?.teacherID &&
               course?.data?.teacherID?.length > 0 ? (
                 <Text fz={16} c={Colors.BluePrimary}>
-                  {context?.profile?.id === course?.data?.teacherID && (
-                    <>{context?.profile?.name}</>
-                  )}
+                  {teacher?.data?.name}
                 </Text>
               ) : (
                 <Text
@@ -89,13 +94,6 @@ const SingleCourse: React.FC = () => {
                   No teacher assigned
                 </Text>
               )}
-              <ActionIcon
-                ml={5}
-                variant="outline"
-                onClick={() => setEditTeacherOpen(true)}
-              >
-                <IconEdit size={17} />
-              </ActionIcon>
             </div>
 
             <Tabs mt={25} defaultValue="lessons" variant="pills">

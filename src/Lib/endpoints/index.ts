@@ -54,12 +54,6 @@ export const Endpoints = {
     };
   },
 
-  GetUploadFile: (): EndpointReponseProps => {
-    return {
-      route: `${baseURL}/file/upload`,
-      method: "POST",
-    };
-  },
   GetCheckoutStudent: (): EndpointReponseProps => {
     return {
       route: `${baseURL}/student/p/checkout`,
@@ -72,6 +66,18 @@ export const Endpoints = {
   ): EndpointReponseProps => {
     return {
       route: `${baseURL}/student/p/record/${reference}/${checkoutID}`,
+      method: "POST",
+    };
+  },
+  GetSingleTeacherProfile: (teacherID: string): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/teacher/${teacherID}`,
+      method: "GET",
+    };
+  },
+  GetUploadFile: (): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/file/upload`,
       method: "POST",
     };
   },
