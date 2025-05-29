@@ -4,7 +4,15 @@ import { useNavigate, useParams } from "react-router-dom";
 
 import { Container } from "@mui/material";
 
-import { Box, Paper, Spoiler, Tabs, Text, Accordion } from "@mantine/core";
+import {
+  Box,
+  Paper,
+  Spoiler,
+  Tabs,
+  Text,
+  Accordion,
+  Anchor,
+} from "@mantine/core";
 
 import {
   IconChevronRight,
@@ -12,6 +20,8 @@ import {
   IconNotebook,
   IconUserCircle,
   IconPlayerPlay,
+  IconFileText,
+  IconDownload,
 } from "@tabler/icons-react";
 import MegaLoader from "../../Components/MegaLoader";
 import { Colors, HttpErrorCodes } from "../../Lib/data";
@@ -181,9 +191,69 @@ const SingleCourse: React.FC = () => {
                             </div>
                           </Accordion.Control>
                           <Accordion.Panel>
-                            <Text c="dimmed" size="sm">
+                            <Text c="dimmed" size="sm" mb={12}>
                               {lesson.description}
                             </Text>
+                            <div className="flex-row" style={{ gap: "12px" }}>
+                              <Anchor
+                                component="button"
+                                onClick={() =>
+                                  navigate(
+                                    `/d/lessons/${lesson.id}/assessments`
+                                  )
+                                }
+                                className="flex-row align-center"
+                                style={{
+                                  color: Colors.BluePrimary,
+                                  padding: "4px 10px",
+                                  borderRadius: "4px",
+                                  border: `1px solid ${Colors.BluePrimary}40`,
+                                  transition: "all 0.2s ease",
+                                  background: "transparent",
+                                  "&:hover": {
+                                    background: `${Colors.BluePrimary}10`,
+                                    borderColor: Colors.BluePrimary,
+                                    transform: "translateY(-1px)",
+                                  },
+                                }}
+                              >
+                                <IconFileText
+                                  size={14}
+                                  style={{ marginRight: 6 }}
+                                />
+                                <Text fw={500} size="sm">
+                                  View Assessments
+                                </Text>
+                              </Anchor>
+                              <Anchor
+                                component="button"
+                                onClick={() =>
+                                  navigate(`/d/lessons/${lesson.id}/materials`)
+                                }
+                                className="flex-row align-center"
+                                style={{
+                                  color: Colors.BluePrimary,
+                                  padding: "4px 10px",
+                                  borderRadius: "4px",
+                                  border: `1px solid ${Colors.BluePrimary}40`,
+                                  transition: "all 0.2s ease",
+                                  background: "transparent",
+                                  "&:hover": {
+                                    background: `${Colors.BluePrimary}10`,
+                                    borderColor: Colors.BluePrimary,
+                                    transform: "translateY(-1px)",
+                                  },
+                                }}
+                              >
+                                <IconDownload
+                                  size={14}
+                                  style={{ marginRight: 6 }}
+                                />
+                                <Text fw={500} size="sm">
+                                  Download Materials
+                                </Text>
+                              </Anchor>
+                            </div>
                           </Accordion.Panel>
                         </Accordion.Item>
                       )
