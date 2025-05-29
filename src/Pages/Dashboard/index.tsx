@@ -18,7 +18,7 @@ import "./styles.scss";
 import PurchasePlan from "../PurchasePlan";
 import { HttpSuccessCodesObj } from "../../Lib/data";
 import CourseAssessments from "../CourseAssessments";
-
+import SingleAssessment from "../SingleAssessment";
 export const AppContext = createContext<AppContextProps | undefined>(undefined);
 
 const Dashboard: React.FC = () => {
@@ -68,6 +68,10 @@ const Dashboard: React.FC = () => {
           <Route
             path="/assessments/:lessonID"
             element={<CourseAssessments />}
+          />
+          <Route
+            path="/assessment/:assessmentID"
+            element={<SingleAssessment />}
           />
           <Route path="/purchase-plan/:planID" element={<PurchasePlan />} />
         </Routes>

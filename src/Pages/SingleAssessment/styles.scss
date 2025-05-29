@@ -1,0 +1,69 @@
+.single-assessment-container {
+  padding: 20px 0;
+
+  .assessment-header {
+    background: linear-gradient(to right, #f8f9fa, #ffffff);
+    border-color: #e9ecef;
+    transition: all 0.3s ease;
+
+    &:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+  }
+
+  .question-card {
+    background: #ffffff;
+    transition: all 0.3s ease;
+
+    &:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .option-paper {
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border-color: #e9ecef;
+      background: #ffffff;
+
+      &:hover {
+        transform: translateY(-1px);
+        border-color: #dee2e6;
+        background: #f8f9fa;
+      }
+
+      &.selected {
+        border-color: #228be6;
+        background: #e7f5ff;
+
+        &:hover {
+          background: #d0ebff;
+        }
+      }
+
+      .mantine-Radio-root,
+      .mantine-Checkbox-root {
+        pointer-events: none;
+      }
+    }
+  }
+}
+
+// Custom scrollbar for better UX
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+
+  &:hover {
+    background: #a8a8a8;
+  }
+}

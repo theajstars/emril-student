@@ -134,7 +134,7 @@ const CourseAssessments: React.FC = () => {
                   color="blue"
                   fullWidth
                   leftSection={<IconEye size={16} />}
-                  onClick={() => navigate(`/d/assessments/${assessment.id}`)}
+                  onClick={() => navigate(`/d/assessment/${assessment.id}`)}
                 >
                   View Assessment
                 </Button>

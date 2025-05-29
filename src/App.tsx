@@ -29,7 +29,7 @@ import SingleLesson from "./Pages/SingleLesson";
 import "./styles/index.scss";
 import PurchasePlan from "./Pages/PurchasePlan";
 import CourseAssessments from "./Pages/CourseAssessments";
-
+import SingleAssessment from "./Pages/SingleAssessment";
 const mantineTheme = createMantineTheme({});
 const router = createBrowserRouter([
   {
@@ -72,6 +72,10 @@ const router = createBrowserRouter([
       {
         path: "/d/assessments/:lessonID",
         element: <CourseAssessments />,
+      },
+      {
+        path: "/d/assessment/:assessmentID",
+        element: <SingleAssessment />,
       },
       {
         path: "/d/purchase-plan/:planID",

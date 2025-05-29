@@ -101,6 +101,12 @@ export const Endpoints = {
       method: "GET",
     };
   },
+  GetSingleAssessmentDetails: (assessmentID: string): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/assessment/${assessmentID}`,
+      method: "GET",
+    };
+  },
   GetUploadFile: (): EndpointReponseProps => {
     return {
       route: `${baseURL}/file/upload`,
