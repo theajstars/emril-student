@@ -153,7 +153,7 @@ const PurchasePlan: React.FC = () => {
               }
               if (rCreateTransaction.status === HttpSuccessCodesObj.Created) {
                 DefaultSuccessNotification("Your payment was SUCCESSFUL!");
-                // navigate("/d/courses");
+                navigate("/d/courses");
               }
             }
           },

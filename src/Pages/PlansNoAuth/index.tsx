@@ -141,7 +141,7 @@ const PlansNoAuth = () => {
                       size={20}
                     />
                   }
-                  height={300}
+                  height={350}
                   slideSize="100%"
                   slideGap="md"
                   align="start"
