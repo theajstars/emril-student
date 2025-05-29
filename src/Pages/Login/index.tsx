@@ -11,7 +11,12 @@ import {
 } from "@mantine/core";
 import { useForm } from "@mantine/form";
 
-import { Colors, LogoSmall } from "../../Lib/data";
+import {
+  Colors,
+  HttpErrorCodesObj,
+  HttpSuccessCodesObj,
+  LogoSmall,
+} from "../../Lib/data";
 import { Endpoints } from "../../Lib/endpoints";
 import {
   DefaultErrorNotification,
@@ -63,12 +68,12 @@ const Login: React.FC = () => {
       });
       setLoggingIn(false);
       if (r) {
-        if (r.status === 200) {
+        if (r.status === HttpSuccessCodesObj.Success) {
           localStorage.setItem("t", r.data.data.token);
           navigate("/d");
-        } else if (r.status === 404) {
+        } else if (r.status === HttpErrorCodesObj.NotFound) {
           DefaultErrorNotification("Account does not exist!");
-        } else if (r.status === 401) {
+        } else if (r.status === HttpErrorCodesObj.Unauthorized) {
           DefaultErrorNotification("Invalid email or password");
         }
       }

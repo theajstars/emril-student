@@ -10,7 +10,13 @@ import {
   PasswordInputProps,
 } from "@mantine/core";
 
-import { Colors, LogoSmall, ValidPasswordLength } from "../../Lib/data";
+import {
+  Colors,
+  HttpErrorCodesObj,
+  HttpSuccessCodesObj,
+  LogoSmall,
+  ValidPasswordLength,
+} from "../../Lib/data";
 
 import "./styles.scss";
 import { useForm } from "@mantine/form";
@@ -69,15 +75,15 @@ const Signup: React.FC = () => {
       });
       setLoading(false);
       if (r) {
-        if (r.status === 201) {
+        if (r.status === HttpSuccessCodesObj.Created) {
           localStorage.setItem("t", r?.data?.data?.token);
           DefaultSuccessNotification("Signup successful");
           navigate("/d/overview");
-        } else if (r.status === 404) {
+        } else if (r.status === HttpErrorCodesObj.NotFound) {
           DefaultErrorNotification("User not found");
-        } else if (r.status === 409) {
+        } else if (r.status === HttpErrorCodesObj.Conflict) {
           DefaultErrorNotification("User already exists");
-        } else if (r.status === 401) {
+        } else if (r.status === HttpErrorCodesObj.Unauthorized) {
           DefaultErrorNotification("Invalid email or password");
         }
       } else {

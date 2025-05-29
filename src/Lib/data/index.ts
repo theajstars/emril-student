@@ -32,6 +32,22 @@ export { LogoSmall };
 export const HttpSuccessCodes: number[] = [200, 201];
 export const HttpErrorCodes: number[] = [400, 401, 402, 403, 404, 409, 500];
 
+export const HttpSuccessCodesObj = {
+  Success: 200,
+  Created: 201,
+  Accepted: 202,
+  NoContent: 204,
+};
+export const HttpErrorCodesObj = {
+  BadRequest: 400,
+  Unauthorized: 401,
+  Forbidden: 403,
+  NotFound: 404,
+  Conflict: 409,
+  InternalServerError: 500,
+  UnprocessableEntity: 422,
+};
+
 export const ValidOtpLength = 6;
 export const OtpWaitTime = 5;
 export const ValidPasswordLength = 8;

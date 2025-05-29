@@ -19,7 +19,13 @@ import { IconChevronRight } from "@tabler/icons-react";
 import { usePaystackPayment } from "react-paystack";
 import { HookConfig as PaystackHookConfig } from "react-paystack/dist/types";
 
-import { Colors, HttpSuccessCodes } from "../../Lib/data";
+import {
+  Colors,
+  HttpErrorCodes,
+  HttpErrorCodesObj,
+  HttpSuccessCodes,
+  HttpSuccessCodesObj,
+} from "../../Lib/data";
 import { DefaultErrorNotification } from "../../Lib/methods";
 import { PerformRequest, usePerformRequest } from "../../Lib/usePerformRequest";
 import {
@@ -92,7 +98,7 @@ const PurchasePlan: React.FC = () => {
     );
     StopPaymentLoading();
     if (rCheckout) {
-      if (rCheckout.status === 201) {
+      if (rCheckout.status === HttpSuccessCodesObj.Created) {
         localStorage.setItem("checkout", rCheckout.data.data.id);
         DefaultSuccessNotification("Checkout completed");
         const { paystackReference, amount } = rCheckout.data.data;
@@ -145,9 +151,9 @@ const PurchasePlan: React.FC = () => {
                   handlePaymentSuccess();
                 }
               }
-              if (rCreateTransaction.status === 201) {
+              if (rCreateTransaction.status === HttpSuccessCodesObj.Created) {
                 DefaultSuccessNotification("Your payment was SUCCESSFUL!");
-                navigate("/d/courses");
+                // navigate("/d/courses");
               }
             }
           },
@@ -155,6 +161,8 @@ const PurchasePlan: React.FC = () => {
             DefaultErrorNotification("Transaction Cancelled!");
           },
         });
+      } else if (rCheckout.status === HttpErrorCodesObj.Conflict) {
+        DefaultErrorNotification("You are already subscribed to this plan!");
       } else {
         DefaultErrorNotification("Could not create checkout!");
       }

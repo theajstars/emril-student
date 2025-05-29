@@ -16,6 +16,7 @@ import { usePerformRequest } from "../../Lib/usePerformRequest";
 import TopNav from "../../Components/TopNav";
 import "./styles.scss";
 import PurchasePlan from "../PurchasePlan";
+import { HttpSuccessCodesObj } from "../../Lib/data";
 
 export const AppContext = createContext<AppContextProps | undefined>(undefined);
 
@@ -33,7 +34,7 @@ const Dashboard: React.FC = () => {
 
   useEffect(() => {
     if (studentProfileResponse && studentProfileResponse.status) {
-      if (studentProfileResponse.status !== 200) {
+      if (studentProfileResponse.status !== HttpSuccessCodesObj.Success) {
         navigate("/login");
       }
     }

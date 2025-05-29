@@ -15,7 +15,7 @@ import { motion } from "framer-motion";
 import { usePaystackPayment } from "react-paystack";
 import { HookConfig as PaystackHookConfig } from "react-paystack/dist/types";
 
-import { Colors, HttpSuccessCodes } from "../../Lib/data";
+import { Colors, HttpSuccessCodes, HttpSuccessCodesObj } from "../../Lib/data";
 import {
   DefaultErrorNotification,
   DefaultSuccessNotification,
@@ -118,7 +118,7 @@ const MyCartSection = ({
     );
     StopPaymentLoading();
     if (rCheckout) {
-      if (rCheckout.status === 201) {
+      if (rCheckout.status === HttpSuccessCodesObj.Created) {
         localStorage.setItem("checkout", rCheckout.data.data.id);
         DefaultSuccessNotification("Checkout completed");
         const { paystackReference, amount } = rCheckout.data.data;
@@ -171,7 +171,7 @@ const MyCartSection = ({
                   handlePaymentSuccess();
                 }
               }
-              if (rCreateTransaction.status === 201) {
+              if (rCreateTransaction.status === HttpSuccessCodesObj.Created) {
                 // navigate("/d/transactions");
               }
             }

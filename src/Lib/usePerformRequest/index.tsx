@@ -5,6 +5,7 @@ import { HttpMethodProps } from "../types";
 import { DefaultErrorNotification, showValidationErrors } from "../methods";
 import { UploadFilesResponse } from "../responses";
 import { Endpoints } from "../endpoints";
+import { HttpErrorCodesObj } from "../data";
 
 interface RequestOptions {
   method: HttpMethodProps;
@@ -38,7 +39,7 @@ export function usePerformRequest<Type>({
       setError(e);
       setStatus(e.response?.status as number);
 
-      if (e?.status === 403) {
+      if (e?.status === HttpErrorCodesObj.Forbidden) {
         // @ts-ignore
         if (e?.response && e.response?.data && e.response.data?.data[0]) {
           if (showError) {
@@ -105,7 +106,7 @@ export async function PerformRequest<Type>({
       data: (e?.response?.data as any)?.data,
     };
   });
-  if (r.status === 403) {
+  if (r.status === HttpErrorCodesObj.Forbidden) {
     DefaultErrorNotification(r?.data ? r.data[0] : r.message);
   }
   return {
