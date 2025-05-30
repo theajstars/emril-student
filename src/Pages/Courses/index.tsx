@@ -248,29 +248,11 @@ const Courses: React.FC = () => {
                               <Text fw={500} lineClamp={2} c="white">
                                 {course.name}
                               </Text>
-                              <Badge
-                                color={course.isActive ? "green" : "red"}
-                                variant="light"
-                              >
-                                {course.isActive ? "Active" : "Inactive"}
-                              </Badge>
                             </Group>
 
-                            <Text size="sm" c="white" lineClamp={3} mb="md">
+                            <Text size="sm" c="white" lineClamp={6} mb="md">
                               {course.description}
                             </Text>
-
-                            <Group gap="xs" mb="md" className="created-date">
-                              <IconClock size={14} style={{ opacity: 0.7 }} />
-                              <Text
-                                size="sm"
-                                c="white"
-                                style={{ opacity: 0.7 }}
-                              >
-                                Created{" "}
-                                {dayjs(course.createdAt).format("MMM DD, YYYY")}
-                              </Text>
-                            </Group>
 
                             <Button
                               variant="filled"
