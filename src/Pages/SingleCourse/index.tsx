@@ -32,6 +32,7 @@ import { CourseProps, LessonProps, TeacherProps } from "../../Lib/types";
 import { usePerformRequest } from "../../Lib/usePerformRequest";
 import { AppContext } from "../Dashboard";
 import "./styles.scss";
+import dayjs from "dayjs";
 
 const SingleCourse: React.FC = () => {
   const context = useContext(AppContext);
@@ -104,69 +105,125 @@ const SingleCourse: React.FC = () => {
                 </div>
               </div>
 
-              <div className="course-title-section">
-                <Text
-                  fw={700}
-                  fz={32}
-                  style={{
-                    background: "linear-gradient(45deg, #228be6, #4dabf7)",
-                    WebkitBackgroundClip: "text",
-                    WebkitTextFillColor: "transparent",
-                  }}
-                >
-                  {course?.data.name}
-                </Text>
-                <Badge
-                  color={course?.data.isActive ? "green" : "red"}
-                  variant="light"
-                  size="lg"
-                  radius="xl"
-                  mt={8}
-                >
-                  {course?.data.isActive ? "Active" : "Inactive"}
-                </Badge>
-              </div>
-
-              <div className="course-description">
-                <Spoiler maxHeight={70} showLabel="Show more" hideLabel="Hide">
-                  <Text fz={15} lh={1.7} c="dimmed">
-                    {course?.data.description}
-                  </Text>
-                </Spoiler>
-              </div>
-
-              <div className="teacher-info">
-                <Group gap="xs" align="center">
-                  <IconUserCircle
-                    size={24}
-                    color={
-                      course?.data?.teacherID &&
-                      course?.data?.teacherID?.length > 0
-                        ? Colors.BluePrimary
-                        : Colors.GraySecondary
-                    }
-                  />
-                  {course?.data?.teacherID &&
-                  course?.data?.teacherID?.length > 0 ? (
-                    <Text fz={16} fw={500} c={Colors.BluePrimary}>
-                      {teacher?.data?.name}
-                    </Text>
-                  ) : (
+              <div className="course-content-grid">
+                <div className="course-main-info">
+                  <div className="course-title-section">
                     <Text
-                      fz={15}
-                      c={Colors.OrangePrimary}
+                      fw={700}
+                      fz={32}
                       style={{
-                        textDecoration: "underline",
-                        textDecorationColor: Colors.OrangePrimary,
-                        textDecorationThickness: 1,
-                        textUnderlineOffset: 4,
-                        textDecorationStyle: "dashed",
+                        background: "linear-gradient(45deg, #228be6, #4dabf7)",
+                        WebkitBackgroundClip: "text",
+                        WebkitTextFillColor: "transparent",
                       }}
                     >
-                      No teacher assigned
+                      {course?.data.name}
                     </Text>
-                  )}
-                </Group>
+                    <Badge
+                      color={course?.data.isActive ? "green" : "red"}
+                      variant="light"
+                      size="lg"
+                      radius="xl"
+                      mt={8}
+                    >
+                      {course?.data.isActive ? "Active" : "Inactive"}
+                    </Badge>
+                  </div>
+
+                  <div className="course-description">
+                    <Spoiler
+                      maxHeight={70}
+                      showLabel="Show more"
+                      hideLabel="Hide"
+                    >
+                      <Text fz={15} lh={1.7} c="dimmed">
+                        {course?.data.description}
+                      </Text>
+                    </Spoiler>
+                  </div>
+                </div>
+
+                <div className="course-side-info">
+                  <Paper
+                    withBorder
+                    radius="md"
+                    p="md"
+                    className="course-meta-card"
+                  >
+                    <div className="meta-section">
+                      <Text fw={600} fz="sm" c="dimmed" mb={8}>
+                        Created On
+                      </Text>
+                      <Text fw={500} fz="lg">
+                        {dayjs(course?.data.createdAt).format("MMMM DD, YYYY")}
+                      </Text>
+                    </div>
+                    <Divider my="md" />
+                    <div className="meta-section">
+                      <Text fw={600} fz="sm" c="dimmed" mb={8}>
+                        Course Status
+                      </Text>
+                      <Badge
+                        color={course?.data.isActive ? "green" : "red"}
+                        variant="light"
+                        size="lg"
+                        radius="xl"
+                        w="fit-content"
+                      >
+                        {course?.data.isActive ? "Active" : "Inactive"}
+                      </Badge>
+                    </div>
+                  </Paper>
+
+                  <Paper withBorder radius="md" p="md" className="teacher-card">
+                    <Group gap="md" align="center">
+                      <div className="teacher-avatar">
+                        <IconUserCircle
+                          size={48}
+                          color={
+                            course?.data?.teacherID &&
+                            course?.data?.teacherID?.length > 0
+                              ? Colors.BluePrimary
+                              : Colors.GraySecondary
+                          }
+                        />
+                      </div>
+                      <div className="teacher-details">
+                        {course?.data?.teacherID &&
+                        course?.data?.teacherID?.length > 0 ? (
+                          <>
+                            <Text fz={18} fw={600} c={Colors.BluePrimary}>
+                              {teacher?.data?.name}
+                            </Text>
+                            <Text fz="sm" c="dimmed" mt={2}>
+                              Course Instructor
+                            </Text>
+                          </>
+                        ) : (
+                          <>
+                            <Text
+                              fz={16}
+                              fw={500}
+                              c={Colors.OrangePrimary}
+                              style={{
+                                textDecoration: "underline",
+                                textDecorationColor: Colors.OrangePrimary,
+                                textDecorationThickness: 1,
+                                textUnderlineOffset: 4,
+                                textDecorationStyle: "dashed",
+                              }}
+                            >
+                              No teacher assigned
+                            </Text>
+                            <Text fz="sm" c="dimmed" mt={2}>
+                              This course is currently unassigned
+                            </Text>
+                          </>
+                        )}
+                      </div>
+                    </Group>
+                  </Paper>
+                </div>
               </div>
             </div>
 

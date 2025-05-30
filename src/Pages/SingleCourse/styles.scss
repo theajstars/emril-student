@@ -6,7 +6,7 @@
 
     .course-thumbnail-section {
       margin-bottom: 32px;
-      border-radius: 16px;
+      border-radius: 20px;
       overflow: hidden;
       box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
       transition: all 0.3s ease;
@@ -17,7 +17,7 @@
       }
 
       .course-thumbnail {
-        height: 300px;
+        height: 400px;
         width: 100%;
         background-color: #f8f9fa;
         position: relative;
@@ -44,40 +44,92 @@
       }
     }
 
-    .course-title-section {
-      margin-bottom: 24px;
+    .course-content-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 32px;
+      margin-bottom: 32px;
 
-      .mantine-Text-root {
-        letter-spacing: -0.5px;
+      @media (max-width: 1024px) {
+        grid-template-columns: 1fr;
       }
-    }
 
-    .course-description {
-      margin-bottom: 24px;
-      max-width: 800px;
+      .course-main-info {
+        .course-title-section {
+          margin-bottom: 24px;
 
-      .mantine-Spoiler-control {
-        color: var(--blue-primary);
-        font-weight: 500;
-        transition: all 0.2s ease;
+          .mantine-Text-root {
+            letter-spacing: -0.5px;
+          }
+        }
 
-        &:hover {
-          opacity: 0.8;
+        .course-description {
+          margin-bottom: 24px;
+          max-width: 800px;
+
+          .mantine-Spoiler-control {
+            color: var(--blue-primary);
+            font-weight: 500;
+            transition: all 0.2s ease;
+
+            &:hover {
+              opacity: 0.8;
+            }
+          }
         }
       }
-    }
 
-    .teacher-info {
-      .mantine-Group-root {
-        background: rgba(34, 139, 230, 0.05);
-        padding: 8px 16px;
-        border-radius: 12px;
-        display: inline-flex;
-        transition: all 0.2s ease;
+      .course-side-info {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
 
-        &:hover {
-          background: rgba(34, 139, 230, 0.1);
-          transform: translateY(-1px);
+        .course-meta-card {
+          background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+          border: 1px solid rgba(0, 0, 0, 0.05);
+          transition: all 0.3s ease;
+
+          &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+          }
+
+          .meta-section {
+            .mantine-Text-root {
+              transition: all 0.2s ease;
+            }
+          }
+        }
+
+        .teacher-card {
+          background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+          border: 1px solid rgba(0, 0, 0, 0.05);
+          transition: all 0.3s ease;
+
+          &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+          }
+
+          .teacher-avatar {
+            background: rgba(34, 139, 230, 0.05);
+            padding: 12px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+
+            .mantine-Group-root:hover & {
+              background: rgba(34, 139, 230, 0.1);
+              transform: scale(1.05);
+            }
+          }
+
+          .teacher-details {
+            flex: 1;
+
+            .mantine-Text-root {
+              transition: all 0.2s ease;
+            }
+          }
         }
       }
     }
