@@ -228,123 +228,98 @@ const SingleCourse: React.FC = () => {
             </div>
 
             <Divider my={32} color="gray.2" style={{ opacity: 0.5 }} />
-
-            <Tabs defaultValue="lessons" variant="pills">
-              <Tabs.List grow>
-                <Tabs.Tab
-                  value="lessons"
-                  leftSection={<IconNotebook size={19} />}
-                >
-                  Course Lessons
-                </Tabs.Tab>
-              </Tabs.List>
-
-              <Tabs.Panel value="lessons">
-                <Box mt={24}>
-                  <Accordion variant="separated" radius="md">
-                    {lessons?.data?.map(
-                      (lesson: LessonProps, index: number) => (
-                        <Accordion.Item key={lesson.id} value={lesson.id}>
-                          <Accordion.Control>
-                            <div className="lesson-header">
-                              <div className="lesson-number">
-                                <div className="number-circle">
-                                  <Text c="white" fw={500} size="xs">
-                                    {index + 1}
-                                  </Text>
-                                </div>
-                              </div>
-                              <div className="lesson-info">
-                                <div className="lesson-title">
-                                  <IconPlayerPlay
-                                    size={16}
-                                    style={{ marginRight: 8, opacity: 0.7 }}
-                                  />
-                                  <Text fw={500} size="md">
-                                    {lesson.title}
-                                  </Text>
-                                </div>
-                                <div className="lesson-duration">
-                                  <IconClock
-                                    size={16}
-                                    style={{ opacity: 0.5 }}
-                                  />
-                                  <Text size="sm" ml={6} c="dimmed">
-                                    {lesson.runTimes?.[0]
-                                      ? `${Math.round(
-                                          lesson.runTimes[0] / 60
-                                        )} mins`
-                                      : "Duration N/A"}
-                                  </Text>
-                                </div>
-                              </div>
-                            </div>
-                          </Accordion.Control>
-                          <Accordion.Panel>
-                            <div className="lesson-content">
-                              <Text c="dimmed" size="sm" mb={16}>
-                                {lesson.description}
-                              </Text>
-                              <div className="lesson-actions">
-                                <Anchor
-                                  component="button"
-                                  onClick={() =>
-                                    navigate(`/d/assessments/${lesson.id}`)
-                                  }
-                                  className="action-button"
-                                >
-                                  <IconFileText size={14} />
-                                  <Text fw={500} size="sm">
-                                    View Assessments
-                                  </Text>
-                                </Anchor>
-                                <Anchor
-                                  component="button"
-                                  onClick={() =>
-                                    navigate(
-                                      `/d/lessons/${lesson.id}/materials`
-                                    )
-                                  }
-                                  className="action-button"
-                                >
-                                  <IconDownload size={14} />
-                                  <Text fw={500} size="sm">
-                                    Download Materials
-                                  </Text>
-                                </Anchor>
-                              </div>
-                            </div>
-                          </Accordion.Panel>
-                        </Accordion.Item>
-                      )
-                    )}
-                  </Accordion>
-
-                  {(!lessons?.data || lessons.data.length === 0) && (
-                    <Paper
-                      p={40}
-                      radius="md"
-                      withBorder
-                      className="empty-state"
-                    >
-                      <div className="empty-state-content">
-                        <IconBook
-                          size={48}
-                          color={Colors.BluePrimary}
-                          style={{ opacity: 0.5 }}
-                        />
-                        <Text fw={600} fz={20} mt={16} c={Colors.BluePrimary}>
-                          No Lessons Available
-                        </Text>
-                        <Text fz="sm" c="dimmed" ta="center" mt={8}>
-                          Check back later for new content
-                        </Text>
+            <Text fw={600} fz={21} c={Colors.PurplePrimary} mb={3}>
+              Lessons
+            </Text>
+            <Box mt={10}>
+              <Accordion variant="separated" radius="md">
+                {lessons?.data?.map((lesson: LessonProps, index: number) => (
+                  <Accordion.Item key={lesson.id} value={lesson.id}>
+                    <Accordion.Control>
+                      <div className="lesson-header">
+                        <div className="lesson-number">
+                          <div className="number-circle">
+                            <Text c="white" fw={500} size="xs">
+                              {index + 1}
+                            </Text>
+                          </div>
+                        </div>
+                        <div className="lesson-info">
+                          <div className="lesson-title">
+                            <IconPlayerPlay
+                              size={16}
+                              style={{ marginRight: 8, opacity: 0.7 }}
+                            />
+                            <Text fw={500} size="md">
+                              {lesson.title}
+                            </Text>
+                          </div>
+                          <div className="lesson-duration">
+                            <IconClock size={16} style={{ opacity: 0.5 }} />
+                            <Text size="sm" ml={6} c="dimmed">
+                              {lesson.runTimes?.[0]
+                                ? `${Math.round(lesson.runTimes[0] / 60)} mins`
+                                : "Duration N/A"}
+                            </Text>
+                          </div>
+                        </div>
                       </div>
-                    </Paper>
-                  )}
-                </Box>
-              </Tabs.Panel>
-            </Tabs>
+                    </Accordion.Control>
+                    <Accordion.Panel>
+                      <div className="lesson-content">
+                        <Text c="dimmed" size="sm" mb={16}>
+                          {lesson.description}
+                        </Text>
+                        <div className="lesson-actions">
+                          <Anchor
+                            component="button"
+                            onClick={() =>
+                              navigate(`/d/assessments/${lesson.id}`)
+                            }
+                            className="action-button"
+                          >
+                            <IconFileText size={14} />
+                            <Text fw={500} size="sm">
+                              View Assessments
+                            </Text>
+                          </Anchor>
+                          <Anchor
+                            component="button"
+                            onClick={() =>
+                              navigate(`/d/lessons/${lesson.id}/materials`)
+                            }
+                            className="action-button"
+                          >
+                            <IconDownload size={14} />
+                            <Text fw={500} size="sm">
+                              Download Materials
+                            </Text>
+                          </Anchor>
+                        </div>
+                      </div>
+                    </Accordion.Panel>
+                  </Accordion.Item>
+                ))}
+              </Accordion>
+
+              {(!lessons?.data || lessons.data.length === 0) && (
+                <Paper p={40} radius="md" withBorder className="empty-state">
+                  <div className="empty-state-content">
+                    <IconBook
+                      size={48}
+                      color={Colors.BluePrimary}
+                      style={{ opacity: 0.5 }}
+                    />
+                    <Text fw={600} fz={20} mt={16} c={Colors.BluePrimary}>
+                      No Lessons Available
+                    </Text>
+                    <Text fz="sm" c="dimmed" ta="center" mt={8}>
+                      Check back later for new content
+                    </Text>
+                  </div>
+                </Paper>
+              )}
+            </Box>
           </>
         )}
       </div>
