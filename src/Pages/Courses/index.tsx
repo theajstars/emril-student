@@ -1,6 +1,10 @@
 import { useContext, useEffect, useState } from "react";
 
-import { Container, Grid2Props as GridProps } from "@mui/material";
+import {
+  Container,
+  Grid2 as Grid,
+  Grid2Props as GridProps,
+} from "@mui/material";
 
 import {
   ActionIcon,
@@ -16,11 +20,19 @@ import {
   Tooltip,
   Badge,
   Paper,
+  Card,
+  Group,
 } from "@mantine/core";
 
 import { useForm } from "@mantine/form";
 import { useDisclosure } from "@mantine/hooks";
-import { IconEye, IconReload, IconX } from "@tabler/icons-react";
+import {
+  IconEye,
+  IconReload,
+  IconX,
+  IconClock,
+  IconBook,
+} from "@tabler/icons-react";
 
 import { GridRenderCellParams } from "@mui/x-data-grid";
 import dayjs from "dayjs";
@@ -47,7 +59,7 @@ const gridItemProps: GridProps = {
   size: {
     xl: 3,
     lg: 4,
-    md: 4,
+    md: 6,
     sm: 6,
     xs: 12,
   },
@@ -73,7 +85,7 @@ const Courses: React.FC = () => {
     data: courses,
     reloadData: reloadCourses,
     isLoading: isLoadingCourses,
-  } = usePerformRequest<PaginatedResponse<PlanProps[]>>({
+  } = usePerformRequest<PaginatedResponse<CourseProps[]>>({
     route: Endpoints.GetPurchasedCourses().route,
     method: Endpoints.GetPurchasedCourses().method,
   });
@@ -118,25 +130,45 @@ const Courses: React.FC = () => {
     <Container maxWidth="lg">
       <div className="courses-container">
         <div className="component-header flex-row align-end justify-between">
-          <Text className="label">Courses</Text>
+          <div className="header-content">
+            <Text
+              className="label"
+              fw={700}
+              fz={28}
+              style={{
+                background: "linear-gradient(45deg, #228be6, #4dabf7)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+              }}
+            >
+              My Courses
+            </Text>
+            <Text c="dimmed" fz="sm" mt={4}>
+              Explore and manage your purchased courses
+            </Text>
+          </div>
           <div className="flex-row align-center">
             <Button
               color={Colors.PurplePrimary}
-              variant="outline"
+              variant="light"
               onClick={reloadCourses}
               loading={isLoadingCourses}
               rightSection={<IconReload size={16} />}
+              radius="xl"
+              size="md"
             >
-              Reload
+              Refresh Courses
             </Button>
           </div>
         </div>
-        <Divider w="100%" my={10} />
+        <Divider w="100%" my={20} color="gray.2" style={{ opacity: 0.5 }} />
         <Select
-          w={200}
+          w={220}
           {...filterForm.getInputProps("isActive")}
           {...selectProps}
           label="Filter by status"
+          radius="md"
+          size="md"
           data={[
             ...YesOrNoList.map((item) => {
               return {
@@ -146,7 +178,7 @@ const Courses: React.FC = () => {
             }),
             {
               value: "unspecified",
-              label: "All",
+              label: "All Courses",
             },
           ]}
         />
@@ -163,100 +195,102 @@ const Courses: React.FC = () => {
           ) : (
             <>
               {!courses?.data || courses?.data.length === 0 ? (
-                <DisplayAlert
-                  title="No Courses Found"
-                  children={
-                    <>
-                      <Text>No courses found!</Text>
-                      <Text fz="sm" c="dimmed">
-                        You have not purchased any courses yet.
-                      </Text>
-                    </>
-                  }
-                />
+                <Paper p={40} radius="md" withBorder className="empty-state">
+                  <div className="empty-state-content">
+                    <IconBook
+                      size={48}
+                      color={Colors.BluePrimary}
+                      style={{ opacity: 0.5 }}
+                    />
+                    <Text fw={600} fz={20} mt={16} c={Colors.BluePrimary}>
+                      No Courses Found
+                    </Text>
+                    <Text fz="sm" c="dimmed" ta="center" mt={8}>
+                      You haven't purchased any courses yet. Start your learning
+                      journey today!
+                    </Text>
+                    <Button
+                      variant="light"
+                      color="blue"
+                      radius="xl"
+                      mt={24}
+                      size="md"
+                    >
+                      Browse Courses
+                    </Button>
+                  </div>
+                </Paper>
               ) : (
-                <DatagridDisplay
-                  rows={courses?.data.filter(
-                    (t) => t.id !== context?.profile?.id
-                  )}
-                  isLoading={isLoadingCourses}
-                  columns={[
-                    {
-                      field: "createdAt",
-                      flex: 1,
-                      headerName: "Creation Date",
-                      renderCell: (
-                        params: GridRenderCellParams<CourseProps>
-                      ) => (
-                        <div className="flex-row flex-1 align-center">
-                          <Text {...textProps}>
-                            {dayjs(params.row.createdAt).format(
-                              "ddd, MMMM DD YYYY"
-                            )}
-                          </Text>
-                        </div>
-                      ),
-                    },
-                    {
-                      field: "name",
-                      flex: 1,
-                      headerName: "Name",
-                      renderCell: (
-                        params: GridRenderCellParams<CourseProps>
-                      ) => (
-                        <div className="flex-row flex-1 align-center">
-                          <Text {...textProps}>{params.row.name}</Text>
-                        </div>
-                      ),
-                    },
+                <Grid container spacing={3}>
+                  {courses?.data
+                    .filter((t) => t.id !== context?.profile?.id)
+                    .map((course) => (
+                      <Grid {...gridItemProps} key={course.id}>
+                        <Card
+                          shadow="sm"
+                          padding="lg"
+                          radius="md"
+                          withBorder
+                          className="course-card"
+                          style={{
+                            backgroundImage:
+                              course.thumbnail && course.thumbnail !== ""
+                                ? `url(${course.thumbnail})`
+                                : course.images && course.images.length > 0
+                                ? `url(${course.images[0]})`
+                                : "none",
+                            backgroundSize: "cover",
+                            backgroundPosition: "center",
+                          }}
+                        >
+                          <div className="course-card-content">
+                            <Group justify="space-between" mb="xs">
+                              <Text fw={500} lineClamp={2} c="white">
+                                {course.name}
+                              </Text>
+                              <Badge
+                                color={course.isActive ? "green" : "red"}
+                                variant="light"
+                              >
+                                {course.isActive ? "Active" : "Inactive"}
+                              </Badge>
+                            </Group>
 
-                    {
-                      field: "isActive",
-                      width: 140,
-                      headerName: "Status",
-                      renderCell: (
-                        params: GridRenderCellParams<CourseProps>
-                      ) => (
-                        <div className="flex-row flex-1 align-center">
-                          <Text
-                            {...textProps}
-                            c={
-                              params.row.isActive
-                                ? Colors.GreenSecondary
-                                : Colors.RedPrimary
-                            }
-                          >
-                            {params.row.isActive ? "Active" : "Inactive"}
-                          </Text>
-                        </div>
-                      ),
-                    },
-                    {
-                      headerName: "Actions",
-                      field: "id",
-                      width: 140,
+                            <Text size="sm" c="white" lineClamp={3} mb="md">
+                              {course.description}
+                            </Text>
 
-                      renderCell: (
-                        params: GridRenderCellParams<CourseProps>
-                      ) => (
-                        <div className="flex-row flex-1 align-center">
-                          <div className="flex-row align-center">
-                            <ActionIcon
-                              variant="subtle"
+                            <Group gap="xs" mb="md" className="created-date">
+                              <IconClock size={14} style={{ opacity: 0.7 }} />
+                              <Text
+                                size="sm"
+                                c="white"
+                                style={{ opacity: 0.7 }}
+                              >
+                                Created{" "}
+                                {dayjs(course.createdAt).format("MMM DD, YYYY")}
+                              </Text>
+                            </Group>
+
+                            <Button
+                              variant="filled"
+                              color={Colors.PurplePrimary}
+                              fullWidth
+                              leftSection={<IconEye size={16} />}
                               onClick={() => {
                                 OpenCourseModal();
-
-                                setViewingCourse(params.row);
+                                setViewingCourse(course);
                               }}
+                              radius="md"
+                              size="sm"
                             >
-                              <IconEye size={18} />
-                            </ActionIcon>
+                              View Details
+                            </Button>
                           </div>
-                        </div>
-                      ),
-                    },
-                  ]}
-                />
+                        </Card>
+                      </Grid>
+                    ))}
+                </Grid>
               )}
             </>
           )}
