@@ -70,7 +70,7 @@ const Login: React.FC = () => {
       if (r) {
         if (r.status === HttpSuccessCodesObj.Success) {
           localStorage.setItem("t", r.data.data.token);
-          navigate("/d");
+          navigate("/d/courses");
         } else if (r.status === HttpErrorCodesObj.NotFound) {
           DefaultErrorNotification("Account does not exist!");
         } else if (r.status === HttpErrorCodesObj.Unauthorized) {

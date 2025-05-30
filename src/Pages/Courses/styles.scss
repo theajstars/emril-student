@@ -47,4 +47,35 @@
       border-radius: 10px;
     }
   }
+  .copy-button {
+    transition: all 0.2s ease;
+    &:hover {
+      transform: translateY(-1px);
+    }
+  }
+  .course-details-container {
+    .course-header {
+      .course-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+    }
+
+    .description-card {
+      background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      transition: all 0.2s ease;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      }
+    }
+
+    .course-actions {
+      display: flex;
+      justify-content: center;
+    }
+  }
 }

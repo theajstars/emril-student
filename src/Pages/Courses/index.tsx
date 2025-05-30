@@ -14,6 +14,8 @@ import {
   Text,
   TextProps,
   Tooltip,
+  Badge,
+  Paper,
 } from "@mantine/core";
 
 import { useForm } from "@mantine/form";
@@ -266,77 +268,139 @@ const Courses: React.FC = () => {
         centered
         size="lg"
         withCloseButton={false}
+        styles={{
+          content: {
+            background: "linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%)",
+            borderRadius: "16px",
+            boxShadow: "0 8px 32px rgba(0, 0, 0, 0.1)",
+          },
+          header: {
+            margin: 0,
+            padding: "24px 24px 0",
+          },
+          body: {
+            padding: "24px",
+          },
+        }}
+        transitionProps={{
+          transition: "fade",
+          duration: 200,
+        }}
       >
         <div className="course-modal flex-col">
           <div className="flex-row align-center width-100 justify-between">
             <div className="flex-row align-center">
-              <Text tt="capitalize" c={Colors.BluePrimary} fw={500} fz={17}>
-                View Course
+              <Text
+                tt="capitalize"
+                c={Colors.BluePrimary}
+                fw={600}
+                fz={20}
+                style={{
+                  background: "linear-gradient(45deg, #228be6, #4dabf7)",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                }}
+              >
+                Course Details
               </Text>
             </div>
             <ActionIcon
-              variant="outline"
+              variant="light"
               color={Colors.BluePrimary}
               onClick={CloseCourseModal}
+              size="lg"
+              radius="xl"
+              styles={(theme) => ({
+                root: {
+                  transition: "all 0.2s ease",
+                  "&:hover": {
+                    transform: "rotate(90deg)",
+                    backgroundColor: theme.colors.blue[0],
+                  },
+                },
+              })}
             >
-              <IconX color={Colors.BluePrimary} size={18} />
+              <IconX size={18} />
             </ActionIcon>
           </div>
 
           {viewingCourse && (
             <>
-              <Table mt={20} variant="vertical" layout="fixed" withTableBorder>
-                <Table.Thead>
-                  <Table.Tr key={generateRandomString(12)}>
-                    <Table.Th w={200}>Description</Table.Th>
-                    <Table.Td>
-                      <CopyButton value={viewingCourse.description}>
-                        {({ copied, copy }) => (
-                          <Tooltip
-                            label={copied ? "Copied!" : "Copy to clipboard"}
-                          >
-                            <div
-                              className="pointer flex-row align-center"
-                              onClick={copy}
-                              style={{
-                                color: copied
-                                  ? Colors.PurplePrimary
-                                  : Colors.BluePrimary,
-                                height: "100%",
-                              }}
-                            >
-                              {getEllipsisFromString(
-                                viewingCourse.description,
-                                20
-                              )}
-                            </div>
-                          </Tooltip>
-                        )}
-                      </CopyButton>
-                    </Table.Td>
-                  </Table.Tr>
+              <div className="course-details-container">
+                <div className="course-header">
+                  <div className="course-title">
+                    <Text fw={700} fz={24} c={Colors.BluePrimary}>
+                      {viewingCourse.name}
+                    </Text>
+                    <Badge
+                      color={viewingCourse.isActive ? "green" : "red"}
+                      variant="light"
+                      size="lg"
+                      radius="xl"
+                    >
+                      {viewingCourse.isActive ? "Active" : "Inactive"}
+                    </Badge>
+                  </div>
+                  <Text c="dimmed" fz="sm" mt={4}>
+                    Created on{" "}
+                    {dayjs(viewingCourse.createdAt).format("MMMM DD, YYYY")}
+                  </Text>
+                </div>
 
-                  <Table.Tr key={generateRandomString(12)}>
-                    <Table.Th>Name</Table.Th>
-                    <Table.Td>{viewingCourse.name}</Table.Td>
-                  </Table.Tr>
+                <Paper
+                  withBorder
+                  p="xl"
+                  radius="md"
+                  mt={24}
+                  className="description-card"
+                >
+                  <Text fw={600} mb={12} c={Colors.BluePrimary}>
+                    Description
+                  </Text>
+                  <CopyButton value={viewingCourse.description}>
+                    {({ copied, copy }) => (
+                      <Tooltip
+                        label={copied ? "Copied!" : "Copy to clipboard"}
+                        position="top"
+                        withArrow
+                        transitionProps={{ transition: "fade", duration: 200 }}
+                      >
+                        <div
+                          className="pointer flex-row align-center copy-button"
+                          onClick={copy}
+                          style={{
+                            color: copied
+                              ? Colors.PurplePrimary
+                              : Colors.BluePrimary,
+                          }}
+                        >
+                          <Text>{viewingCourse.description}</Text>
+                        </div>
+                      </Tooltip>
+                    )}
+                  </CopyButton>
+                </Paper>
 
-                  <Table.Tr key={generateRandomString(12)}>
-                    <Table.Th>Creation Date</Table.Th>
-                    <Table.Td>
-                      {dayjs(viewingCourse.createdAt).format(
-                        "ddd, MMMM DD YYYY"
-                      )}
-                    </Table.Td>
-                  </Table.Tr>
-                </Table.Thead>
-              </Table>
-              <div className="flex-row width-100 align-center">
-                <Link to={`/d/course/${viewingCourse.id}`}>
-                  <Button mt={20} w={160} color={Colors.PurplePrimary}>
-                    Course Details
-                  </Button>
-                </Link>
+                <div className="course-actions" style={{ marginTop: 32 }}>
+                  <Link to={`/d/course/${viewingCourse.id}`}>
+                    <Button
+                      color={Colors.PurplePrimary}
+                      size="md"
+                      radius="xl"
+                      styles={(theme) => ({
+                        root: {
+                          transition: "all 0.2s ease",
+                          "&:hover": {
+                            transform: "translateY(-2px)",
+                            boxShadow: theme.shadows.md,
+                          },
+                        },
+                      })}
+                    >
+                      View Full Course
+                    </Button>
+                  </Link>
+                </div>
               </div>
             </>
           )}
