@@ -361,6 +361,21 @@ const Courses: React.FC = () => {
           {viewingCourse && (
             <>
               <div className="course-details-container">
+                <div
+                  className="course-thumbnail"
+                  style={{
+                    backgroundImage:
+                      viewingCourse.thumbnail && viewingCourse.thumbnail !== ""
+                        ? `url(${viewingCourse.thumbnail})`
+                        : viewingCourse.images &&
+                          viewingCourse.images.length > 0
+                        ? `url(${viewingCourse.images[0]})`
+                        : "none",
+                    backgroundSize: "cover",
+                    backgroundPosition: "center",
+                  }}
+                />
+
                 <div className="course-header">
                   <div className="course-title">
                     <Text fw={700} fz={24} c={Colors.BluePrimary}>
