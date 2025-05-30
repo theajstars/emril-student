@@ -117,9 +117,9 @@ const CourseAssessments: React.FC = () => {
                   <Badge variant="light" color="blue">
                     {assessment.questions?.length || 0} Questions
                   </Badge>
-                  <Badge variant="light" color="grape">
+                  {/* <Badge variant="light" color="grape">
                     {assessment.attempts?.length || 0} Attempts
-                  </Badge>
+                  </Badge> */}
                 </Group>
 
                 <Group gap="xs" mb="md" className="created-date">
