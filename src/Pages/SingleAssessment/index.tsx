@@ -70,6 +70,7 @@ const SingleAssessment: React.FC = () => {
   );
   const [showResults, setShowResults] = useState(false);
   const [score, setScore] = useState<number | null>(null);
+  const [showExitConfirm, setShowExitConfirm] = useState(false);
 
   const {
     data: assessment,
@@ -198,9 +199,20 @@ const SingleAssessment: React.FC = () => {
           >
             <Group justify="space-between" mb="md">
               <div>
-                <Text fw={700} fz={24} c={Colors.PurplePrimary}>
-                  {assessment?.data?.assessment.title}
-                </Text>
+                <Group gap="xs">
+                  <Text fw={700} fz={24} c={Colors.PurplePrimary}>
+                    {assessment?.data?.assessment.title}
+                  </Text>
+                  <Button
+                    variant="subtle"
+                    color={Colors.RedPrimary}
+                    size="xs"
+                    leftSection={<IconArrowBack size={14} />}
+                    onClick={() => setShowExitConfirm(true)}
+                  >
+                    Exit Assessment
+                  </Button>
+                </Group>
                 <Group gap="xs" mt={4}>
                   <Text size="sm" c="dimmed">
                     {totalQuestions} Questions
@@ -646,6 +658,114 @@ const SingleAssessment: React.FC = () => {
                 rightSection={<IconRefresh size={16} />}
               >
                 Take Again
+              </Button>
+            </div>
+          </Stack>
+        </Box>
+      </Modal>
+
+      <Modal
+        opened={showExitConfirm}
+        onClose={() => setShowExitConfirm(false)}
+        centered
+        size="md"
+        withCloseButton={false}
+        padding={0}
+        radius="md"
+      >
+        <Box>
+          <Paper
+            p="xl"
+            radius="md"
+            style={{
+              background:
+                "linear-gradient(135deg, var(--mantine-color-red-6) 0%, var(--mantine-color-orange-6) 100%)",
+            }}
+          >
+            <Stack align="center" gap="xs">
+              <IconX
+                size={48}
+                color="white"
+                style={{ filter: "drop-shadow(0 0 8px rgba(255,255,255,0.5))" }}
+              />
+              <Text fw={700} fz={24} c="white" ta="center">
+                Exit Assessment?
+              </Text>
+              <Text c="white" ta="center" size="sm" opacity={0.9}>
+                Your progress will not be saved
+              </Text>
+            </Stack>
+          </Paper>
+
+          <Stack p="xl" gap="xl">
+            <Group grow>
+              <Paper p="md" radius="md" withBorder>
+                <Stack gap="xs" align="center">
+                  <Text size="sm" c="dimmed">
+                    Questions Answered
+                  </Text>
+                  <Group gap={4}>
+                    <Text fw={700} fz={24} c={Colors.PurplePrimary}>
+                      {Object.keys(answers).length}
+                    </Text>
+                    <Text size="sm" c="dimmed">
+                      / {totalQuestions}
+                    </Text>
+                  </Group>
+                </Stack>
+              </Paper>
+
+              <Paper p="md" radius="md" withBorder>
+                <Stack gap="xs" align="center">
+                  <Text size="sm" c="dimmed">
+                    Progress
+                  </Text>
+                  <Text fw={700} fz={24} c={Colors.PurplePrimary}>
+                    {Math.round(
+                      (Object.keys(answers).length / totalQuestions) * 100
+                    )}
+                    %
+                  </Text>
+                </Stack>
+              </Paper>
+            </Group>
+
+            <Alert
+              icon={<IconAlertCircle size={16} />}
+              title="Warning"
+              color="red"
+              variant="light"
+              radius="md"
+            >
+              <Text size="sm">
+                You have answered {Object.keys(answers).length} out of{" "}
+                {totalQuestions} questions.
+                {Object.keys(answers).length > 0
+                  ? " This progress will be lost if you exit."
+                  : ""}
+              </Text>
+            </Alert>
+
+            <div className="flex-row align-center justify-between width-100">
+              <Button
+                w="59%"
+                variant="light"
+                color="gray"
+                onClick={() => setShowExitConfirm(false)}
+                size="sm"
+                rightSection={<IconArrowBack size={16} />}
+              >
+                Continue Assessment
+              </Button>
+
+              <Button
+                w="39%"
+                color="red"
+                onClick={() => navigate(-1)}
+                size="sm"
+                rightSection={<IconX size={16} />}
+              >
+                Exit Anyway
               </Button>
             </div>
           </Stack>
