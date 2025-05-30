@@ -300,7 +300,7 @@ const Courses: React.FC = () => {
         opened={isCourseModalOpened}
         onClose={CloseCourseModal}
         centered
-        size="lg"
+        size="xl"
         withCloseButton={false}
         styles={{
           content: {
@@ -361,94 +361,80 @@ const Courses: React.FC = () => {
           {viewingCourse && (
             <>
               <div className="course-details-container">
-                <div
-                  className="course-thumbnail"
-                  style={{
-                    backgroundImage:
-                      viewingCourse.thumbnail && viewingCourse.thumbnail !== ""
-                        ? `url(${viewingCourse.thumbnail})`
-                        : viewingCourse.images &&
-                          viewingCourse.images.length > 0
-                        ? `url(${viewingCourse.images[0]})`
-                        : "none",
-                    backgroundSize: "cover",
-                    backgroundPosition: "center",
-                  }}
-                />
+                <div className="course-content-grid">
+                  <div
+                    className="course-thumbnail"
+                    style={{
+                      backgroundImage:
+                        viewingCourse.thumbnail &&
+                        viewingCourse.thumbnail !== ""
+                          ? `url(${viewingCourse.thumbnail})`
+                          : viewingCourse.images &&
+                            viewingCourse.images.length > 0
+                          ? `url(${viewingCourse.images[0]})`
+                          : "none",
+                      backgroundSize: "cover",
+                      backgroundPosition: "center",
+                    }}
+                  />
 
-                <div className="course-header">
-                  <div className="course-title">
-                    <Text fw={700} fz={24} c={Colors.BluePrimary}>
-                      {viewingCourse.name}
-                    </Text>
-                    <Badge
-                      color={viewingCourse.isActive ? "green" : "red"}
-                      variant="light"
-                      size="lg"
-                      radius="xl"
-                    >
-                      {viewingCourse.isActive ? "Active" : "Inactive"}
-                    </Badge>
-                  </div>
-                  <Text c="dimmed" fz="sm" mt={4}>
-                    Created on{" "}
-                    {dayjs(viewingCourse.createdAt).format("MMMM DD, YYYY")}
-                  </Text>
-                </div>
-
-                <Paper
-                  withBorder
-                  p="xl"
-                  radius="md"
-                  mt={24}
-                  className="description-card"
-                >
-                  <Text fw={600} mb={12} c={Colors.BluePrimary}>
-                    Description
-                  </Text>
-                  <CopyButton value={viewingCourse.description}>
-                    {({ copied, copy }) => (
-                      <Tooltip
-                        label={copied ? "Copied!" : "Copy to clipboard"}
-                        position="top"
-                        withArrow
-                        transitionProps={{ transition: "fade", duration: 200 }}
-                      >
-                        <div
-                          className="pointer flex-row align-center copy-button"
-                          onClick={copy}
-                          style={{
-                            color: copied
-                              ? Colors.PurplePrimary
-                              : Colors.BluePrimary,
-                          }}
+                  <div className="course-info">
+                    <div className="course-header">
+                      <div className="course-title">
+                        <Text fw={700} fz={24} c={Colors.BluePrimary}>
+                          {viewingCourse.name}
+                        </Text>
+                        <Badge
+                          color={viewingCourse.isActive ? "green" : "red"}
+                          variant="light"
+                          size="lg"
+                          h={34}
+                          w={130}
+                          radius="xl"
                         >
-                          <Text>{viewingCourse.description}</Text>
-                        </div>
-                      </Tooltip>
-                    )}
-                  </CopyButton>
-                </Paper>
+                          {viewingCourse.isActive ? "Active" : "Inactive"}
+                        </Badge>
+                      </div>
+                      <Text c="dimmed" fz="sm" mt={4}>
+                        Created on{" "}
+                        {dayjs(viewingCourse.createdAt).format("MMMM DD, YYYY")}
+                      </Text>
+                    </div>
 
-                <div className="course-actions" style={{ marginTop: 32 }}>
-                  <Link to={`/d/course/${viewingCourse.id}`}>
-                    <Button
-                      color={Colors.PurplePrimary}
-                      size="md"
-                      radius="xl"
-                      styles={(theme) => ({
-                        root: {
-                          transition: "all 0.2s ease",
-                          "&:hover": {
-                            transform: "translateY(-2px)",
-                            boxShadow: theme.shadows.md,
-                          },
-                        },
-                      })}
+                    <Paper
+                      withBorder
+                      p="xl"
+                      radius="md"
+                      mt={24}
+                      className="description-card"
                     >
-                      View Full Course
-                    </Button>
-                  </Link>
+                      <Text fw={600} mb={12} c={Colors.BluePrimary}>
+                        Description
+                      </Text>
+                      <Text>{viewingCourse.description}</Text>
+                    </Paper>
+
+                    <div className="course-actions" style={{ marginTop: 32 }}>
+                      <Link to={`/d/course/${viewingCourse.id}`}>
+                        <Button
+                          color={Colors.PurplePrimary}
+                          size="md"
+                          radius="xl"
+                          styles={(theme) => ({
+                            root: {
+                              transition: "all 0.2s ease",
+                              "&:hover": {
+                                transform: "translateY(-2px)",
+                                boxShadow: theme.shadows.md,
+                              },
+                            },
+                          })}
+                        >
+                          View Full Course
+                        </Button>
+                      </Link>
+                    </div>
+                  </div>
                 </div>
               </div>
             </>
