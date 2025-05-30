@@ -1,9 +1,6 @@
 import React, { useContext, useEffect } from "react";
-
 import { useNavigate, useParams } from "react-router-dom";
-
 import { Container } from "@mui/material";
-
 import {
   Box,
   Paper,
@@ -12,8 +9,10 @@ import {
   Text,
   Accordion,
   Anchor,
+  Badge,
+  Group,
+  Divider,
 } from "@mantine/core";
-
 import {
   IconChevronRight,
   IconClock,
@@ -22,6 +21,7 @@ import {
   IconPlayerPlay,
   IconFileText,
   IconDownload,
+  IconBook,
 } from "@tabler/icons-react";
 import MegaLoader from "../../Components/MegaLoader";
 import { Colors, HttpErrorCodes } from "../../Lib/data";
@@ -30,9 +30,7 @@ import { DefaultErrorNotification } from "../../Lib/methods";
 import { NonPaginatedResponse, PaginatedResponse } from "../../Lib/responses";
 import { CourseProps, LessonProps, TeacherProps } from "../../Lib/types";
 import { usePerformRequest } from "../../Lib/usePerformRequest";
-
 import { AppContext } from "../Dashboard";
-
 import "./styles.scss";
 
 const SingleCourse: React.FC = () => {
@@ -87,85 +85,120 @@ const SingleCourse: React.FC = () => {
           <MegaLoader />
         ) : (
           <>
-            <Text fw={700} fz={21} c={Colors.PurplePrimary}>
-              {course?.data.name}
-            </Text>
-            <Spoiler maxHeight={70} showLabel="Show more" hideLabel="Hide">
-              <Text mb={10} maw={1200} fz={14}>
-                {course?.data.description}
-              </Text>
-            </Spoiler>
-            <br />
-            <div className="flex-row align-center">
-              <IconUserCircle
-                color={
-                  course?.data?.teacherID && course?.data?.teacherID?.length > 0
-                    ? Colors.BluePrimary
-                    : Colors.GraySecondary
-                }
-              />
-              &nbsp;
-              {course?.data?.teacherID &&
-              course?.data?.teacherID?.length > 0 ? (
-                <Text fz={16} c={Colors.BluePrimary}>
-                  {teacher?.data?.name}
-                </Text>
-              ) : (
-                <Text
-                  fz={15}
-                  c={Colors.OrangePrimary}
+            <div className="course-header">
+              <div className="course-thumbnail-section">
+                <div
+                  className="course-thumbnail"
                   style={{
-                    textDecoration: "underline",
-                    textDecorationColor: Colors.OrangePrimary,
-                    textDecorationThickness: 1,
-                    textUnderlineOffset: 4,
-                    textDecorationStyle: "dashed",
+                    backgroundImage:
+                      course?.data.thumbnail && course?.data.thumbnail !== ""
+                        ? `url(${course?.data.thumbnail})`
+                        : course?.data.images && course?.data.images.length > 0
+                        ? `url(${course?.data.images[0]})`
+                        : "none",
+                    backgroundSize: "cover",
+                    backgroundPosition: "center",
                   }}
                 >
-                  No teacher assigned
+                  <div className="thumbnail-overlay" />
+                </div>
+              </div>
+
+              <div className="course-title-section">
+                <Text
+                  fw={700}
+                  fz={32}
+                  style={{
+                    background: "linear-gradient(45deg, #228be6, #4dabf7)",
+                    WebkitBackgroundClip: "text",
+                    WebkitTextFillColor: "transparent",
+                  }}
+                >
+                  {course?.data.name}
                 </Text>
-              )}
+                <Badge
+                  color={course?.data.isActive ? "green" : "red"}
+                  variant="light"
+                  size="lg"
+                  radius="xl"
+                  mt={8}
+                >
+                  {course?.data.isActive ? "Active" : "Inactive"}
+                </Badge>
+              </div>
+
+              <div className="course-description">
+                <Spoiler maxHeight={70} showLabel="Show more" hideLabel="Hide">
+                  <Text fz={15} lh={1.7} c="dimmed">
+                    {course?.data.description}
+                  </Text>
+                </Spoiler>
+              </div>
+
+              <div className="teacher-info">
+                <Group gap="xs" align="center">
+                  <IconUserCircle
+                    size={24}
+                    color={
+                      course?.data?.teacherID &&
+                      course?.data?.teacherID?.length > 0
+                        ? Colors.BluePrimary
+                        : Colors.GraySecondary
+                    }
+                  />
+                  {course?.data?.teacherID &&
+                  course?.data?.teacherID?.length > 0 ? (
+                    <Text fz={16} fw={500} c={Colors.BluePrimary}>
+                      {teacher?.data?.name}
+                    </Text>
+                  ) : (
+                    <Text
+                      fz={15}
+                      c={Colors.OrangePrimary}
+                      style={{
+                        textDecoration: "underline",
+                        textDecorationColor: Colors.OrangePrimary,
+                        textDecorationThickness: 1,
+                        textUnderlineOffset: 4,
+                        textDecorationStyle: "dashed",
+                      }}
+                    >
+                      No teacher assigned
+                    </Text>
+                  )}
+                </Group>
+              </div>
             </div>
 
-            <Tabs mt={25} defaultValue="lessons" variant="pills">
+            <Divider my={32} color="gray.2" style={{ opacity: 0.5 }} />
+
+            <Tabs defaultValue="lessons" variant="pills">
               <Tabs.List grow>
                 <Tabs.Tab
                   value="lessons"
                   leftSection={<IconNotebook size={19} />}
                 >
-                  Lessons
+                  Course Lessons
                 </Tabs.Tab>
               </Tabs.List>
 
               <Tabs.Panel value="lessons">
-                <Box mt={20}>
-                  <Accordion>
+                <Box mt={24}>
+                  <Accordion variant="separated" radius="md">
                     {lessons?.data?.map(
                       (lesson: LessonProps, index: number) => (
                         <Accordion.Item key={lesson.id} value={lesson.id}>
                           <Accordion.Control>
-                            <div className="flex-row space-between align-center">
-                              <div
-                                className="flex-row align-center"
-                                style={{ flex: 1 }}
-                              >
-                                <div
-                                  style={{
-                                    width: 20,
-                                    height: 20,
-                                    borderRadius: "50%",
-                                    background: Colors.BluePrimary,
-                                    display: "flex",
-                                    alignItems: "center",
-                                    justifyContent: "center",
-                                    marginRight: 12,
-                                  }}
-                                >
+                            <div className="lesson-header">
+                              <div className="lesson-number">
+                                <div className="number-circle">
                                   <Text c="white" fw={500} size="xs">
                                     {index + 1}
                                   </Text>
                                 </div>
-                                <div className="flex-row align-center">
+                              </div>
+                              <div className="lesson-info">
+                                <div className="lesson-title">
                                   <IconPlayerPlay
                                     size={16}
                                     style={{ marginRight: 8, opacity: 0.7 }}
@@ -174,83 +207,55 @@ const SingleCourse: React.FC = () => {
                                     {lesson.title}
                                   </Text>
                                 </div>
-                              </div>
-                              <div
-                                className="flex-row align-center"
-                                style={{ marginLeft: 20 }}
-                              >
-                                <IconClock size={16} style={{ opacity: 0.5 }} />
-                                <Text size="sm" ml={6} c="dimmed">
-                                  {lesson.runTimes?.[0]
-                                    ? `${Math.round(
-                                        lesson.runTimes[0] / 60
-                                      )} mins`
-                                    : "Duration N/A"}
-                                </Text>
+                                <div className="lesson-duration">
+                                  <IconClock
+                                    size={16}
+                                    style={{ opacity: 0.5 }}
+                                  />
+                                  <Text size="sm" ml={6} c="dimmed">
+                                    {lesson.runTimes?.[0]
+                                      ? `${Math.round(
+                                          lesson.runTimes[0] / 60
+                                        )} mins`
+                                      : "Duration N/A"}
+                                  </Text>
+                                </div>
                               </div>
                             </div>
                           </Accordion.Control>
                           <Accordion.Panel>
-                            <Text c="dimmed" size="sm" mb={12}>
-                              {lesson.description}
-                            </Text>
-                            <div className="flex-row" style={{ gap: "12px" }}>
-                              <Anchor
-                                component="button"
-                                onClick={() =>
-                                  navigate(`/d/assessments/${lesson.id}`)
-                                }
-                                className="flex-row align-center"
-                                style={{
-                                  color: Colors.BluePrimary,
-                                  padding: "4px 10px",
-                                  borderRadius: "4px",
-                                  border: `1px solid ${Colors.BluePrimary}40`,
-                                  transition: "all 0.2s ease",
-                                  background: "transparent",
-                                  "&:hover": {
-                                    background: `${Colors.BluePrimary}10`,
-                                    borderColor: Colors.BluePrimary,
-                                    transform: "translateY(-1px)",
-                                  },
-                                }}
-                              >
-                                <IconFileText
-                                  size={14}
-                                  style={{ marginRight: 6 }}
-                                />
-                                <Text fw={500} size="sm">
-                                  View Assessments
-                                </Text>
-                              </Anchor>
-                              <Anchor
-                                component="button"
-                                onClick={() =>
-                                  navigate(`/d/lessons/${lesson.id}/materials`)
-                                }
-                                className="flex-row align-center"
-                                style={{
-                                  color: Colors.BluePrimary,
-                                  padding: "4px 10px",
-                                  borderRadius: "4px",
-                                  border: `1px solid ${Colors.BluePrimary}40`,
-                                  transition: "all 0.2s ease",
-                                  background: "transparent",
-                                  "&:hover": {
-                                    background: `${Colors.BluePrimary}10`,
-                                    borderColor: Colors.BluePrimary,
-                                    transform: "translateY(-1px)",
-                                  },
-                                }}
-                              >
-                                <IconDownload
-                                  size={14}
-                                  style={{ marginRight: 6 }}
-                                />
-                                <Text fw={500} size="sm">
-                                  Download Materials
-                                </Text>
-                              </Anchor>
+                            <div className="lesson-content">
+                              <Text c="dimmed" size="sm" mb={16}>
+                                {lesson.description}
+                              </Text>
+                              <div className="lesson-actions">
+                                <Anchor
+                                  component="button"
+                                  onClick={() =>
+                                    navigate(`/d/assessments/${lesson.id}`)
+                                  }
+                                  className="action-button"
+                                >
+                                  <IconFileText size={14} />
+                                  <Text fw={500} size="sm">
+                                    View Assessments
+                                  </Text>
+                                </Anchor>
+                                <Anchor
+                                  component="button"
+                                  onClick={() =>
+                                    navigate(
+                                      `/d/lessons/${lesson.id}/materials`
+                                    )
+                                  }
+                                  className="action-button"
+                                >
+                                  <IconDownload size={14} />
+                                  <Text fw={500} size="sm">
+                                    Download Materials
+                                  </Text>
+                                </Anchor>
+                              </div>
                             </div>
                           </Accordion.Panel>
                         </Accordion.Item>
@@ -260,20 +265,24 @@ const SingleCourse: React.FC = () => {
 
                   {(!lessons?.data || lessons.data.length === 0) && (
                     <Paper
-                      p={30}
-                      mt={10}
-                      style={{
-                        textAlign: "center",
-                        background: "#f8f9fa",
-                      }}
+                      p={40}
+                      radius="md"
+                      withBorder
+                      className="empty-state"
                     >
-                      <IconNotebook size={40} style={{ opacity: 0.3 }} />
-                      <Text mt={10} fw={500}>
-                        No lessons available yet
-                      </Text>
-                      <Text size="sm" c="dimmed">
-                        Check back later for new content
-                      </Text>
+                      <div className="empty-state-content">
+                        <IconBook
+                          size={48}
+                          color={Colors.BluePrimary}
+                          style={{ opacity: 0.5 }}
+                        />
+                        <Text fw={600} fz={20} mt={16} c={Colors.BluePrimary}>
+                          No Lessons Available
+                        </Text>
+                        <Text fz="sm" c="dimmed" ta="center" mt={8}>
+                          Check back later for new content
+                        </Text>
+                      </div>
                     </Paper>
                   )}
                 </Box>
