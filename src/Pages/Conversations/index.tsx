@@ -63,8 +63,7 @@ const Conversations: React.FC = () => {
   async function initiateNewConversation() {
     const r = await CreateNewConversation(
       initialEntityID as string,
-      initialConversationType as ProfileTypeProps,
-      () => [DefaultErrorNotification("Could not create conversation", "Error")]
+      initialConversationType as ProfileTypeProps
     );
     if (r) {
       if (r.status === HttpSuccessCodesObj.Created) {
