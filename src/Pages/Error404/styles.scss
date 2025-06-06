@@ -34,10 +34,14 @@
 
 .error-container {
   min-height: 100vh;
+  background: url("../../Assets/IMG/backgrounds/doodle-404.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #f8f9fa;
+  //   background: #f8f9fa;
   padding: 20px;
 
   .error-content {
