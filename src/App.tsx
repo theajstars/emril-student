@@ -30,8 +30,13 @@ import "./styles/index.scss";
 import PurchasePlan from "./Pages/PurchasePlan";
 import CourseAssessments from "./Pages/CourseAssessments";
 import SingleAssessment from "./Pages/SingleAssessment";
+import Error404 from "./Pages/Error404";
 const mantineTheme = createMantineTheme({});
 const router = createBrowserRouter([
+  {
+    path: "*",
+    element: <Error404 />,
+  },
   {
     path: "/",
     element: <Home />,
