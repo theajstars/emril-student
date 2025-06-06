@@ -1,6 +1,9 @@
 import { notifications } from "@mantine/notifications";
 import { AppDomain, Colors } from "../data";
 import { PerformRequest } from "../usePerformRequest";
+import { ConversationProps, ProfileTypeProps } from "../types";
+import { Endpoints } from "../endpoints";
+import { NonPaginatedResponse } from "../responses";
 
 export const validateEmail = (email: string, isCustomDomain?: boolean) => {
   const re = isCustomDomain
@@ -223,4 +226,20 @@ export const showValidationErrors = (r: any) => {
   if (r && r.data && r.data[0]) {
     DefaultErrorNotification(r.data[0]);
   }
+};
+export const CreateNewConversation = async (
+  entityID: string,
+  entityType: ProfileTypeProps,
+  callback?: () => any
+) => {
+  const r = await PerformRequest<NonPaginatedResponse<ConversationProps>>({
+    method: Endpoints.GetCreateConversation().method,
+    route: Endpoints.GetCreateConversation().route,
+    data: {
+      entityID,
+      entityType,
+    },
+    callback: callback ?? undefined,
+  });
+  return r;
 };

@@ -31,6 +31,7 @@ import PurchasePlan from "./Pages/PurchasePlan";
 import CourseAssessments from "./Pages/CourseAssessments";
 import SingleAssessment from "./Pages/SingleAssessment";
 import Error404 from "./Pages/Error404";
+import Conversations from "./Pages/Conversations";
 const mantineTheme = createMantineTheme({});
 const router = createBrowserRouter([
   {
@@ -85,6 +86,10 @@ const router = createBrowserRouter([
       {
         path: "/d/purchase-plan/:planID",
         element: <PurchasePlan />,
+      },
+      {
+        path: "/d/conversations",
+        element: <Conversations />,
       },
     ],
   },

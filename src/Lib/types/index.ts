@@ -148,3 +148,17 @@ export interface LessonProps {
   isActive: boolean;
   __v: number;
 }
+
+export type ProfileTypeProps = "student" | "teacher" | "admin";
+export interface ConversationProps {
+  id: string;
+
+  entities: {
+    studentID?: string;
+    entityID?: string;
+    entityType?: ProfileTypeProps;
+  };
+  createdAt: DateTimestampProps;
+  createdBy: string;
+  lastMessageOn?: DateTimestampProps;
+}

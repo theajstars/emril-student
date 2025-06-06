@@ -113,6 +113,20 @@ export const Endpoints = {
       method: "POST",
     };
   },
+
+  GetConversations: (): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/c/all`,
+      method: "GET",
+    };
+  },
+  GetCreateConversation: (): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/c/create`,
+      method: "POST",
+    };
+  },
+
   GetUploadFile: (): EndpointReponseProps => {
     return {
       route: `${baseURL}/file/upload`,

@@ -19,6 +19,7 @@ import PurchasePlan from "../PurchasePlan";
 import { HttpSuccessCodesObj } from "../../Lib/data";
 import CourseAssessments from "../CourseAssessments";
 import SingleAssessment from "../SingleAssessment";
+import Conversations from "../Conversations";
 export const AppContext = createContext<AppContextProps | undefined>(undefined);
 
 const Dashboard: React.FC = () => {
@@ -74,6 +75,7 @@ const Dashboard: React.FC = () => {
             element={<SingleAssessment />}
           />
           <Route path="/purchase-plan/:planID" element={<PurchasePlan />} />
+          <Route path="/conversations" element={<Conversations />} />
         </Routes>
       </div>
     </AppContext.Provider>

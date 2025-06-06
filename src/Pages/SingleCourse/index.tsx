@@ -199,7 +199,9 @@ const SingleCourse: React.FC = () => {
                             <Text fz="sm" c="dimmed" mt={2}>
                               Course Instructor
                             </Text>
-                            <Link to={`/d/conversations/${teacher?.data?.id}`}>
+                            <Link
+                              to={`/d/conversations?c=${teacher?.data?.id}&t=teacher`}
+                            >
                               <div className="flex-row align-center underline-blue">
                                 <IconMessageCircle
                                   color={Colors.BluePrimary}

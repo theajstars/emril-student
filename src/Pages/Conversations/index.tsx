@@ -1,0 +1,365 @@
+import React, { useContext, useEffect, useRef, useState } from "react";
+
+import { useNavigate } from "react-router-dom";
+
+import {
+  ActionIcon,
+  Avatar,
+  Group,
+  Loader,
+  Stack,
+  Text,
+  TextInput,
+} from "@mantine/core";
+import {
+  IconArrowLeft,
+  IconMessage,
+  IconSend,
+  IconUser,
+} from "@tabler/icons-react";
+import dayjs from "dayjs";
+import { AnimatePresence, motion } from "framer-motion";
+import { Colors, HttpSuccessCodesObj, ProfileTypesList } from "../../Lib/data";
+import { Endpoints } from "../../Lib/endpoints";
+import { NonPaginatedResponse } from "../../Lib/responses";
+import { ConversationProps, ProfileTypeProps } from "../../Lib/types";
+import { usePerformRequest } from "../../Lib/usePerformRequest";
+import { AppContext } from "../Dashboard";
+import "./styles.scss";
+import {
+  CreateNewConversation,
+  DefaultErrorNotification,
+} from "../../Lib/methods";
+
+interface Message {
+  id: string;
+  content: string;
+  senderId: string;
+  timestamp: Date;
+}
+
+const Conversations: React.FC = () => {
+  const { search } = window.location;
+  const context = useContext(AppContext);
+  const navigate = useNavigate();
+  const params = new URLSearchParams(search);
+  const initialEntityID = params.get("c");
+  const initialConversationType = params.get("t");
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
+  const [selectedConversation, setSelectedConversation] = useState<
+    string | null
+  >(initialEntityID);
+  const [newMessage, setNewMessage] = useState("");
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const {
+    data: conversations,
+    isLoading: isLoadingConversations,
+    reloadData: reloadConversations,
+  } = usePerformRequest<NonPaginatedResponse<ConversationProps[]>>({
+    route: Endpoints.GetConversations().route,
+    method: Endpoints.GetConversations().method,
+  });
+
+  async function initiateNewConversation() {
+    const r = await CreateNewConversation(
+      initialEntityID as string,
+      initialConversationType as ProfileTypeProps,
+      () => [DefaultErrorNotification("Could not create conversation", "Error")]
+    );
+    if (r) {
+      if (r.status === HttpSuccessCodesObj.Created) {
+        setSelectedConversation(r.data.data.id);
+        reloadConversations();
+      }
+    }
+  }
+
+  useEffect(() => {
+    if (
+      initialEntityID &&
+      initialEntityID.length > 3 &&
+      initialConversationType &&
+      initialConversationType.length > 3
+    ) {
+      if (
+        !ProfileTypesList.includes(initialConversationType as ProfileTypeProps)
+      ) {
+        navigate(-1);
+      }
+      if (conversations && conversations.data) {
+        // CHECK IF THE CONVERSATION EXISTS
+        const conversation = conversations.data.find(
+          (conversation: ConversationProps) =>
+            conversation?.entities?.entityID === initialEntityID &&
+            conversation?.entities?.entityType === initialConversationType
+        );
+        if (conversation) {
+          setSelectedConversation(conversation.id);
+        } else {
+          // CREATE A NEW CONVERSATION
+          initiateNewConversation();
+        }
+      }
+    }
+  }, [conversations]);
+  // Mock messages for now - replace with actual API call
+  const [messages, setMessages] = useState<Message[]>([]);
+
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const [currentRecipient, setCurrentRecipient] = useState<{
+    name: string;
+    email: string;
+    type: ProfileTypeProps;
+  }>();
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages]);
+
+  const handleSendMessage = () => {
+    if (!newMessage.trim()) return;
+
+    const message: Message = {
+      id: Date.now().toString(),
+      content: newMessage,
+      senderId: "me",
+      timestamp: new Date(),
+    };
+
+    setMessages((prev) => [...prev, message]);
+    setNewMessage("");
+  };
+
+  const handleKeyPress = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      handleSendMessage();
+    }
+  };
+
+  const getEntityName = (entityType?: ProfileTypeProps) => {
+    switch (entityType) {
+      case "teacher":
+        return "Teacher";
+      case "admin":
+        return "Admin";
+      default:
+        return initialEntityID;
+    }
+  };
+
+  if (isLoadingConversations) {
+    return (
+      <div className="conversations-container">
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            width: "100%",
+          }}
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.3 }}
+          >
+            <Loader size="lg" color={Colors.BluePrimary} />
+          </motion.div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <motion.div
+      className="conversations-container"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.3 }}
+    >
+      <motion.div
+        className={`conversations-sidebar ${
+          isMobileSidebarOpen ? "active" : ""
+        }`}
+        initial={{ x: -320 }}
+        animate={{ x: 0 }}
+        transition={{ type: "spring", stiffness: 300, damping: 30 }}
+      >
+        <div className="sidebar-header">
+          <div className="header-content">
+            <Text className="title">Messages</Text>
+            <Text className="subtitle">Your conversations</Text>
+          </div>
+        </div>
+        <div className="conversations-list">
+          {conversations?.data?.map((conversation: ConversationProps) => (
+            <motion.div
+              key={conversation.id}
+              className={`conversation-item ${
+                selectedConversation === conversation.id ? "active" : ""
+              }`}
+              onClick={() => {
+                setSelectedConversation(conversation.id);
+                setIsMobileSidebarOpen(false);
+              }}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.2 }}
+            >
+              <div className="conversation-header">
+                <Group gap="sm">
+                  <Avatar color={Colors.BluePrimary} radius="xl">
+                    <IconUser size={20} />
+                  </Avatar>
+                  <Text className="name" fw={600}>
+                    {getEntityName(conversation.entities.entityType)}
+                  </Text>
+                </Group>
+                <Text className="time" size="sm" c="dimmed">
+                  {dayjs(conversation.createdAt).format("MMM D, h:mm A")}
+                </Text>
+              </div>
+              <Text className="last-message" size="sm" c="dimmed">
+                Last message preview...
+              </Text>
+            </motion.div>
+          ))}
+        </div>
+      </motion.div>
+
+      <div className="chat-container">
+        {selectedConversation ? (
+          <>
+            <motion.div
+              className="chat-header"
+              initial={{ y: -20, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.3 }}
+            >
+              <ActionIcon
+                className="mobile-back"
+                variant="subtle"
+                onClick={() => setIsMobileSidebarOpen(true)}
+              >
+                <IconArrowLeft size={20} />
+              </ActionIcon>
+              <div className="chat-info">
+                <Group gap="sm">
+                  <Avatar color={Colors.BluePrimary} radius="xl">
+                    <IconUser size={20} />
+                  </Avatar>
+                  <div>
+                    {currentRecipient ? (
+                      <Text fw={600} fz={18}>
+                        {currentRecipient?.name}
+                      </Text>
+                    ) : (
+                      <Loader size={14} />
+                    )}
+                    <Text size="sm" c="dimmed">
+                      Online
+                    </Text>
+                  </div>
+                </Group>
+              </div>
+            </motion.div>
+
+            <div className="messages-container">
+              <AnimatePresence>
+                {messages.map((message) => (
+                  <motion.div
+                    key={message.id}
+                    className={`message ${
+                      message.senderId === "me" ? "sent" : "received"
+                    }`}
+                    initial={{ opacity: 0, y: 20, scale: 0.95 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.95 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    <div className="message-content">{message.content}</div>
+                    <div className="message-time">
+                      {dayjs(message.timestamp).format("h:mm A")}
+                    </div>
+                  </motion.div>
+                ))}
+              </AnimatePresence>
+              <div ref={messagesEndRef} />
+            </div>
+
+            <motion.div
+              className="message-input"
+              initial={{ y: 20, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.3 }}
+            >
+              <div className="input-container">
+                <TextInput
+                  className="text-input"
+                  placeholder="Type a message..."
+                  value={newMessage}
+                  onChange={(e) => setNewMessage(e.target.value)}
+                  onKeyPress={handleKeyPress}
+                  radius="xl"
+                  size="md"
+                />
+                <motion.div
+                  whileHover={{ scale: 1.1 }}
+                  whileTap={{ scale: 0.9 }}
+                >
+                  <ActionIcon
+                    className="send-button"
+                    color={Colors.BluePrimary}
+                    variant="filled"
+                    onClick={handleSendMessage}
+                    disabled={!newMessage.trim()}
+                  >
+                    <IconSend size={18} />
+                  </ActionIcon>
+                </motion.div>
+              </div>
+            </motion.div>
+          </>
+        ) : (
+          <motion.div
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              height: "100%",
+            }}
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.3 }}
+          >
+            <Stack align="center" gap="md">
+              <motion.div
+                animate={{
+                  scale: [1, 1.1, 1],
+                  rotate: [0, 5, -5, 0],
+                }}
+                transition={{
+                  duration: 2,
+                  repeat: Infinity,
+                  repeatType: "reverse",
+                }}
+              >
+                <IconMessage size={48} color={Colors.BluePrimary} />
+              </motion.div>
+              <Text fw={500} fz={20} c="dimmed">
+                Select a conversation to start chatting
+              </Text>
+            </Stack>
+          </motion.div>
+        )}
+      </div>
+    </motion.div>
+  );
+};
+
+export default Conversations;

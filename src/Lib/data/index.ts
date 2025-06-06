@@ -1,4 +1,5 @@
 import LogoSmall from "../../Assets/IMG/LogoSmall.png";
+import { ProfileTypeProps } from "../types";
 
 export const AppName = "Emril Admin";
 
@@ -55,6 +56,12 @@ export const ValidPasswordLength = 8;
 export const AdminRolesList = [
   { label: "Super Admin", value: "superadmin" },
   { label: "Admin", value: "admin" },
+];
+
+export const ProfileTypesList: ProfileTypeProps[] = [
+  "student",
+  "teacher",
+  "admin",
 ];
 
 export const YesOrNoList = [
