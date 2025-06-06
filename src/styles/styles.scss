@@ -58,3 +58,16 @@ body {
   flex: 1;
   height: 100% !important;
 }
+@mixin underline($color) {
+  border-bottom: 1px dashed $color;
+
+  width: fit-content;
+}
+
+// Example usage:
+.underline-purple {
+  @include underline(var(--purple-primary));
+}
+.underline-blue {
+  @include underline(var(--blue-primary));
+}

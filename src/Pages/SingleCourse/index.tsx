@@ -1,5 +1,5 @@
 import React, { useContext, useEffect } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { Container } from "@mui/material";
 import {
   Box,
@@ -22,6 +22,7 @@ import {
   IconFileText,
   IconDownload,
   IconBook,
+  IconMessageCircle,
 } from "@tabler/icons-react";
 import MegaLoader from "../../Components/MegaLoader";
 import { Colors, HttpErrorCodes } from "../../Lib/data";
@@ -198,6 +199,17 @@ const SingleCourse: React.FC = () => {
                             <Text fz="sm" c="dimmed" mt={2}>
                               Course Instructor
                             </Text>
+                            <Link to={`/d/conversations/${teacher?.data?.id}`}>
+                              <div className="flex-row align-center underline-blue">
+                                <IconMessageCircle
+                                  color={Colors.BluePrimary}
+                                  size={16}
+                                />
+                                <Text c={Colors.BluePrimary} fz="sm">
+                                  Message
+                                </Text>
+                              </div>
+                            </Link>
                           </>
                         ) : (
                           <>
