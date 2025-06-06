@@ -1,7 +1,7 @@
 import { notifications } from "@mantine/notifications";
 import { AppDomain, Colors } from "../data";
 import { PerformRequest } from "../usePerformRequest";
-import { ConversationProps, ProfileTypeProps } from "../types";
+import { ConversationProps, EntityProps, ProfileTypeProps } from "../types";
 import { Endpoints } from "../endpoints";
 import { NonPaginatedResponse } from "../responses";
 
@@ -239,6 +239,18 @@ export const CreateNewConversation = async (
       entityID,
       entityType,
     },
+    callback: callback ?? undefined,
+  });
+  return r;
+};
+
+export const GetEntityProfile = async (
+  entityID: string,
+  callback?: () => any
+) => {
+  const r = await PerformRequest<NonPaginatedResponse<EntityProps>>({
+    method: Endpoints.GetEntityProfile(entityID).method,
+    route: Endpoints.GetEntityProfile(entityID).route,
     callback: callback ?? undefined,
   });
   return r;

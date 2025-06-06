@@ -162,3 +162,9 @@ export interface ConversationProps {
   createdBy: string;
   lastMessageOn?: DateTimestampProps;
 }
+
+export interface EntityProps {
+  id: string;
+  name: string;
+  email: string;
+}

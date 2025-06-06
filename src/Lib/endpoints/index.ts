@@ -1,4 +1,4 @@
-import { EndpointReponseProps } from "../types";
+import { EndpointReponseProps, ProfileTypeProps } from "../types";
 const baseURL = "http://localhost:8080";
 // const baseURL = process.env.REACT_APP_BASE_URL;
 export const Endpoints = {
@@ -123,6 +123,12 @@ export const Endpoints = {
   GetCreateConversation: (): EndpointReponseProps => {
     return {
       route: `${baseURL}/student/c/create`,
+      method: "POST",
+    };
+  },
+  GetEntityProfile: (entityID: string): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/c/entity/${entityID}`,
       method: "POST",
     };
   },

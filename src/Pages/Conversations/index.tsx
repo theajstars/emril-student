@@ -22,13 +22,18 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Colors, HttpSuccessCodesObj, ProfileTypesList } from "../../Lib/data";
 import { Endpoints } from "../../Lib/endpoints";
 import { NonPaginatedResponse } from "../../Lib/responses";
-import { ConversationProps, ProfileTypeProps } from "../../Lib/types";
+import {
+  ConversationProps,
+  EntityProps,
+  ProfileTypeProps,
+} from "../../Lib/types";
 import { usePerformRequest } from "../../Lib/usePerformRequest";
 import { AppContext } from "../Dashboard";
 import "./styles.scss";
 import {
   CreateNewConversation,
   DefaultErrorNotification,
+  GetEntityProfile,
 } from "../../Lib/methods";
 
 interface Message {
@@ -68,7 +73,16 @@ const Conversations: React.FC = () => {
     if (r) {
       if (r.status === HttpSuccessCodesObj.Created) {
         setSelectedConversation(r.data.data.id);
-        reloadConversations();
+        const rProfile = await GetEntityProfile(
+          r.data.data.entities?.entityID as string
+        );
+        if (rProfile && rProfile.status === HttpSuccessCodesObj.Success) {
+          setCurrentRecipient(rProfile.data.data);
+        } else {
+          DefaultErrorNotification("Could not get entity profile", "Error");
+        }
+        if (r?.data?.data?.entities?.entityType === "teacher")
+          reloadConversations();
       }
     }
   }
@@ -108,11 +122,7 @@ const Conversations: React.FC = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const [currentRecipient, setCurrentRecipient] = useState<{
-    name: string;
-    email: string;
-    type: ProfileTypeProps;
-  }>();
+  const [currentRecipient, setCurrentRecipient] = useState<EntityProps>();
   useEffect(() => {
     scrollToBottom();
   }, [messages]);
