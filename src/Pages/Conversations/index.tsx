@@ -107,6 +107,9 @@ const Conversations: React.FC = () => {
   });
 
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+  const [lastMessages, setLastMessages] = useState<{ [key: string]: string }>(
+    {}
+  );
 
   async function getEntityProfile(entityID: string) {
     const r = await GetEntityProfile(
@@ -196,6 +199,15 @@ const Conversations: React.FC = () => {
           })
         ) as Message[];
         setMessages(newMessages);
+
+        // Update last message for this conversation
+        if (newMessages.length > 0) {
+          const lastMessage = newMessages[newMessages.length - 1];
+          setLastMessages((prev) => ({
+            ...prev,
+            [selectedConversation]: lastMessage.content,
+          }));
+        }
       } else {
         setMessages([]);
       }
@@ -459,7 +471,10 @@ const Conversations: React.FC = () => {
               </div>
               {!isSidebarCollapsed && (
                 <Text className="last-message" size="sm" c="dimmed">
-                  {getEllipsisFromString(conversation.lastMessage ?? "", 37)}
+                  {getEllipsisFromString(
+                    lastMessages[conversation.id] ?? "",
+                    37
+                  )}
                 </Text>
               )}
             </motion.div>
