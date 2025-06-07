@@ -149,10 +149,13 @@ const Conversations: React.FC = () => {
     scrollToBottom();
   }, [messages]);
 
+  const [isLoadingMessages, setIsLoadingMessages] = useState(false);
+
   // Subscribe to messages when conversation is selected
   useEffect(() => {
     if (!selectedConversation) return;
 
+    setIsLoadingMessages(true);
     const messagesRef = ref(
       db,
       `conversations/${selectedConversation}/messages`
@@ -172,10 +175,12 @@ const Conversations: React.FC = () => {
       } else {
         setMessages([]);
       }
+      setIsLoadingMessages(false);
     });
 
     return () => {
       off(messagesRef);
+      setIsLoadingMessages(false);
     };
   }, [selectedConversation]);
 
@@ -211,13 +216,34 @@ const Conversations: React.FC = () => {
           reloadConversations();
           const { id: conversationID } = r?.data?.data;
 
-          setNewMessage("");
+          // Now send the message to Firebase with the new conversation ID
+          try {
+            const messagesRef = ref(
+              db,
+              `conversations/${conversationID}/messages`
+            );
+            const newMessageRef = push(messagesRef);
+
+            await set(newMessageRef, {
+              content: newMessage.trim(),
+              senderId: context?.profile?.id || "anonymous",
+              timestamp: Date.now(),
+              conversationId: conversationID,
+            });
+
+            setNewMessage("");
+          } catch (error) {
+            console.error("Error sending message to Firebase:", error);
+            DefaultErrorNotification("Failed to send message", "Error");
+          }
         }
       } else {
-        DefaultErrorNotification("Failed to send message", "Error");
+        DefaultErrorNotification("Failed to create conversation", "Error");
       }
+      return;
     }
 
+    // If conversation exists, send message normally
     try {
       const messagesRef = ref(
         db,
@@ -395,25 +421,38 @@ const Conversations: React.FC = () => {
             </motion.div>
 
             <div className="messages-container">
-              <AnimatePresence>
-                {messages.map((message) => (
-                  <motion.div
-                    key={message.id}
-                    className={`message ${
-                      isMessageSent(message) ? "sent" : "received"
-                    }`}
-                    initial={{ opacity: 0, y: 20, scale: 0.95 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.95 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <div className="message-content">{message.content}</div>
-                    <div className="message-time">
-                      {dayjs(message.timestamp).format("h:mm A")}
-                    </div>
-                  </motion.div>
-                ))}
-              </AnimatePresence>
+              {isLoadingMessages ? (
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    height: "100%",
+                  }}
+                >
+                  <Loader size="md" color={Colors.BluePrimary} />
+                </div>
+              ) : (
+                <AnimatePresence>
+                  {messages.map((message) => (
+                    <motion.div
+                      key={message.id}
+                      className={`message ${
+                        isMessageSent(message) ? "sent" : "received"
+                      }`}
+                      initial={{ opacity: 0, y: 20, scale: 0.95 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.95 }}
+                      transition={{ duration: 0.2 }}
+                    >
+                      <div className="message-content">{message.content}</div>
+                      <div className="message-time">
+                        {dayjs(message.timestamp).format("h:mm A")}
+                      </div>
+                    </motion.div>
+                  ))}
+                </AnimatePresence>
+              )}
               <div ref={messagesEndRef} />
             </div>
 
