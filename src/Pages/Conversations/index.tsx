@@ -37,12 +37,41 @@ import {
   DefaultErrorNotification,
   GetEntityProfile,
 } from "../../Lib/methods";
+import { initializeApp } from "firebase/app";
+import {
+  getDatabase,
+  ref,
+  push,
+  set,
+  onValue,
+  off,
+  serverTimestamp,
+  query,
+  orderByChild,
+} from "firebase/database";
+
+// Firebase configuration
+const firebaseConfig = {
+  // Add your Firebase config here
+  apiKey: process.env.REACT_APP_FIREBASE_API_KEY,
+  authDomain: process.env.REACT_APP_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.REACT_APP_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.REACT_APP_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.REACT_APP_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.REACT_APP_FIREBASE_APP_ID,
+  databaseURL: process.env.REACT_APP_FIREBASE_DATABASE_URL,
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
 
 interface Message {
   id: string;
   content: string;
   senderId: string;
-  timestamp: Date;
+  timestamp: number;
+  conversationId: string;
 }
 
 const Conversations: React.FC = () => {
@@ -68,28 +97,6 @@ const Conversations: React.FC = () => {
   });
 
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
-
-  // async function initiateNewConversation() {
-  //   const r = await CreateNewConversation(
-  //     initialEntityID as string,
-  //     initialConversationType as ProfileTypeProps
-  //   );
-  //   if (r) {
-  //     if (r.status === HttpSuccessCodesObj.Created) {
-  //       setSelectedConversation(r.data.data.id);
-  //       const rProfile = await GetEntityProfile(
-  //         r.data.data.entities?.entityID as string
-  //       );
-  //       if (rProfile && rProfile.status === HttpSuccessCodesObj.Success) {
-  //         setCurrentRecipient(rProfile.data.data);
-  //       } else {
-  //         DefaultErrorNotification("Could not get entity profile", "Error");
-  //       }
-  //       if (r?.data?.data?.entities?.entityType === "teacher")
-  //         reloadConversations();
-  //     }
-  //   }
-  // }
 
   async function getEntityProfile(entityID: string) {
     const r = await GetEntityProfile(
@@ -141,18 +148,74 @@ const Conversations: React.FC = () => {
     scrollToBottom();
   }, [messages]);
 
-  const handleSendMessage = () => {
-    if (!newMessage.trim()) return;
+  // Subscribe to messages when conversation is selected
+  useEffect(() => {
+    if (!selectedConversation) return;
 
-    const message: Message = {
-      id: Date.now().toString(),
-      content: newMessage,
-      senderId: "me",
-      timestamp: new Date(),
+    const messagesRef = ref(
+      db,
+      `conversations/${selectedConversation}/messages`
+    );
+    const messagesQuery = query(messagesRef, orderByChild("timestamp"));
+
+    const unsubscribe = onValue(messagesQuery, (snapshot) => {
+      const messagesData = snapshot.val();
+      if (messagesData) {
+        const newMessages = Object.entries(messagesData).map(
+          ([id, data]: [string, any]) => ({
+            id,
+            ...data,
+          })
+        ) as Message[];
+        setMessages(newMessages);
+      } else {
+        setMessages([]);
+      }
+    });
+
+    return () => {
+      off(messagesRef);
     };
+  }, [selectedConversation]);
 
-    setMessages((prev) => [...prev, message]);
-    setNewMessage("");
+  const oogaBooga = () => {
+    for (let i = 0; i < 10; i++) {
+      console.log("OOga Booga");
+    }
+  };
+
+  const handleSendMessage = async () => {
+    if (!newMessage.trim() || !selectedConversation) return;
+
+    // Check if conversation exists in the list
+    const conversationExists = conversations?.data?.some(
+      (conv) => conv.id === selectedConversation
+    );
+
+    if (!conversationExists) {
+      oogaBooga();
+      return;
+    }
+
+    try {
+      const messagesRef = ref(
+        db,
+        `conversations/${selectedConversation}/messages`
+      );
+      const newMessageRef = push(messagesRef);
+
+      await set(newMessageRef, {
+        content: newMessage.trim(),
+        senderId: context?.profile?.id || "anonymous",
+        timestamp: Date.now(),
+        conversationId: selectedConversation,
+      });
+
+      setNewMessage("");
+    } catch (error) {
+      console.error("Error sending message:", error);
+      DefaultErrorNotification("Failed to send message", "Error");
+    }
   };
 
   const getEntityName = (entityType?: ProfileTypeProps) => {
@@ -164,6 +227,10 @@ const Conversations: React.FC = () => {
       default:
         return initialEntityID;
     }
+  };
+
+  const isMessageSent = (message: Message) => {
+    return message.senderId === context?.profile?.id;
   };
 
   if (isLoadingConversations) {
@@ -312,7 +379,7 @@ const Conversations: React.FC = () => {
                   <motion.div
                     key={message.id}
                     className={`message ${
-                      message.senderId === "me" ? "sent" : "received"
+                      isMessageSent(message) ? "sent" : "received"
                     }`}
                     initial={{ opacity: 0, y: 20, scale: 0.95 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
