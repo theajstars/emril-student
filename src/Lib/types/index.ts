@@ -168,4 +168,5 @@ export interface EntityProps {
   id: string;
   name: string;
   email: string;
+  entityType: ProfileTypeProps;
 }

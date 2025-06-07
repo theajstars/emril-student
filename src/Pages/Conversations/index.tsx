@@ -97,6 +97,15 @@ const Conversations: React.FC = () => {
     method: Endpoints.GetConversations().method,
   });
 
+  const {
+    data: conversationProfiles,
+    isLoading: isLoadingConversationProfiles,
+    reloadData: reloadConversationProfiles,
+  } = usePerformRequest<NonPaginatedResponse<EntityProps[]>>({
+    route: Endpoints.GetConversationProfiles().route,
+    method: Endpoints.GetConversationProfiles().method,
+  });
+
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
 
   async function getEntityProfile(entityID: string) {
@@ -321,15 +330,10 @@ const Conversations: React.FC = () => {
     }
   };
 
-  const getEntityName = (entityType?: ProfileTypeProps) => {
-    switch (entityType) {
-      case "teacher":
-        return "Teacher";
-      case "admin":
-        return "Admin";
-      default:
-        return initialEntityID;
-    }
+  const getEntityName = (entityID?: string) => {
+    if (!entityID) return "";
+    const entity = conversationProfiles?.data?.find((cp) => cp.id === entityID);
+    return entity?.name || "";
   };
 
   const isMessageSent = (message: Message) => {
@@ -418,13 +422,13 @@ const Conversations: React.FC = () => {
                     <IconUser size={20} />
                   </Avatar>
                   {!isSidebarCollapsed && (
-                    <Text className="name" fw={600}>
-                      {getEntityName(conversation.entities.entityType)}
+                    <Text className="name" fw={500} fz="sm">
+                      {getEntityName(conversation.entities.entityID)}
                     </Text>
                   )}
                 </Group>
                 {!isSidebarCollapsed && (
-                  <Text className="time" size="sm" c="dimmed">
+                  <Text className="time" size="xs" c="dimmed">
                     {dayjs(conversation.createdAt).format("MMM D, h:mm A")}
                   </Text>
                 )}
@@ -533,6 +537,9 @@ const Conversations: React.FC = () => {
                   radius="xl"
                   size="md"
                   disabled={isSendingMessage}
+                  autoComplete="off"
+                  spellCheck={false}
+                  autoCorrect="off"
                 />
                 <motion.div
                   whileHover={{ scale: 1.1 }}

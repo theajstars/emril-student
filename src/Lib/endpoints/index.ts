@@ -132,6 +132,12 @@ export const Endpoints = {
       method: "POST",
     };
   },
+  GetConversationProfiles: (): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/c/profiles`,
+      method: "GET",
+    };
+  },
   GetSendMessage: (): EndpointReponseProps => {
     return {
       route: `${baseURL}/student/c/send`,
