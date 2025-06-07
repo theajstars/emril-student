@@ -29,12 +29,13 @@ import {
   EntityProps,
   ProfileTypeProps,
 } from "../../Lib/types";
-import { usePerformRequest } from "../../Lib/usePerformRequest";
+import { PerformRequest, usePerformRequest } from "../../Lib/usePerformRequest";
 import { AppContext } from "../Dashboard";
 import "./styles.scss";
 import {
   CreateNewConversation,
   DefaultErrorNotification,
+  getEllipsisFromString,
   GetEntityProfile,
 } from "../../Lib/methods";
 import { initializeApp } from "firebase/app";
@@ -178,11 +179,7 @@ const Conversations: React.FC = () => {
     };
   }, [selectedConversation]);
 
-  const oogaBooga = () => {
-    for (let i = 0; i < 10; i++) {
-      console.log("OOga Booga");
-    }
-  };
+  const [isSendingMessage, setSendingMessage] = useState(false);
 
   const handleSendMessage = async () => {
     if (!newMessage.trim() || !selectedConversation) return;
@@ -193,8 +190,32 @@ const Conversations: React.FC = () => {
     );
 
     if (!conversationExists) {
-      oogaBooga();
-      return;
+      // CREATE A NEW CONVERSATION
+      setSendingMessage(true);
+      const r = await PerformRequest<NonPaginatedResponse<ConversationProps>>({
+        method: Endpoints.GetSendMessage().method,
+        route: Endpoints.GetSendMessage().route,
+        data: {
+          message: newMessage.trim(),
+          isNewConversation: true,
+          entityID: currentRecipient?.id,
+          entityType: initialConversationType as ProfileTypeProps,
+        },
+        callback: () => {
+          setSendingMessage(false);
+        },
+      });
+      setSendingMessage(false);
+      if (r) {
+        if (r.status === HttpSuccessCodesObj.Created) {
+          reloadConversations();
+          const { id: conversationID } = r?.data?.data;
+
+          setNewMessage("");
+        }
+      } else {
+        DefaultErrorNotification("Failed to send message", "Error");
+      }
     }
 
     try {
@@ -328,7 +349,7 @@ const Conversations: React.FC = () => {
               </div>
               {!isSidebarCollapsed && (
                 <Text className="last-message" size="sm" c="dimmed">
-                  Last message preview...
+                  {getEllipsisFromString(conversation.lastMessage ?? "", 37)}
                 </Text>
               )}
             </motion.div>

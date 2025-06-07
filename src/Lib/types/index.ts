@@ -161,6 +161,7 @@ export interface ConversationProps {
   createdAt: DateTimestampProps;
   createdBy: string;
   lastMessageOn?: DateTimestampProps;
+  lastMessage?: string;
 }
 
 export interface EntityProps {

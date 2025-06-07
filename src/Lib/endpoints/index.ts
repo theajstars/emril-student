@@ -132,6 +132,12 @@ export const Endpoints = {
       method: "POST",
     };
   },
+  GetSendMessage: (): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/c/send`,
+      method: "POST",
+    };
+  },
 
   GetUploadFile: (): EndpointReponseProps => {
     return {
