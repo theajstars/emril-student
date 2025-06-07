@@ -146,6 +146,21 @@ const Conversations: React.FC = () => {
       }
     }
   }, [conversations]);
+
+  useEffect(() => {
+    if (selectedConversation && selectedConversation.length > 4) {
+      const c = conversations?.data?.find(
+        (cc) => cc.id === selectedConversation
+      );
+      const conversationProfile = conversationProfiles?.data?.find(
+        (cp: EntityProps) => cp.id === c?.entities?.entityID
+      );
+      console.log({ conversationProfile, selectedConversation });
+      if (conversationProfile) {
+        setCurrentRecipient(conversationProfile);
+      }
+    }
+  }, [selectedConversation]);
   // Mock messages for now - replace with actual API call
   const [messages, setMessages] = useState<Message[]>([]);
 
@@ -222,7 +237,6 @@ const Conversations: React.FC = () => {
       setSendingMessage(false);
       if (r) {
         if (r.status === HttpSuccessCodesObj.Created) {
-          reloadConversations();
           const { id: conversationID } = r?.data?.data;
 
           // Now send the message to Firebase with the new conversation ID
@@ -241,6 +255,11 @@ const Conversations: React.FC = () => {
             });
 
             setNewMessage("");
+            const url = new URL(window.location.href);
+            url.searchParams.delete("c");
+            url.searchParams.delete("t");
+            window.history.replaceState({}, "", url.toString());
+            window.location.reload();
           } catch (error) {
             console.error("Error sending message to Firebase:", error);
             DefaultErrorNotification("Failed to send message", "Error");
@@ -407,6 +426,11 @@ const Conversations: React.FC = () => {
                 selectedConversation === conversation.id ? "active" : ""
               }`}
               onClick={() => {
+                // CLEAR SEARCH IN URL
+                const url = new URL(window.location.href);
+                url.searchParams.delete("c");
+                url.searchParams.delete("t");
+                window.history.replaceState({}, "", url.toString());
                 setSelectedConversation(conversation.id);
                 setIsMobileSidebarOpen(false);
               }}
