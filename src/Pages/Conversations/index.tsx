@@ -16,6 +16,8 @@ import {
   IconMessage,
   IconSend,
   IconUser,
+  IconChevronLeft,
+  IconChevronRight,
 } from "@tabler/icons-react";
 import dayjs from "dayjs";
 import { AnimatePresence, motion } from "framer-motion";
@@ -65,25 +67,37 @@ const Conversations: React.FC = () => {
     method: Endpoints.GetConversations().method,
   });
 
-  async function initiateNewConversation() {
-    const r = await CreateNewConversation(
-      initialEntityID as string,
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+
+  // async function initiateNewConversation() {
+  //   const r = await CreateNewConversation(
+  //     initialEntityID as string,
+  //     initialConversationType as ProfileTypeProps
+  //   );
+  //   if (r) {
+  //     if (r.status === HttpSuccessCodesObj.Created) {
+  //       setSelectedConversation(r.data.data.id);
+  //       const rProfile = await GetEntityProfile(
+  //         r.data.data.entities?.entityID as string
+  //       );
+  //       if (rProfile && rProfile.status === HttpSuccessCodesObj.Success) {
+  //         setCurrentRecipient(rProfile.data.data);
+  //       } else {
+  //         DefaultErrorNotification("Could not get entity profile", "Error");
+  //       }
+  //       if (r?.data?.data?.entities?.entityType === "teacher")
+  //         reloadConversations();
+  //     }
+  //   }
+  // }
+
+  async function getEntityProfile(entityID: string) {
+    const r = await GetEntityProfile(
+      entityID,
       initialConversationType as ProfileTypeProps
     );
-    if (r) {
-      if (r.status === HttpSuccessCodesObj.Created) {
-        setSelectedConversation(r.data.data.id);
-        const rProfile = await GetEntityProfile(
-          r.data.data.entities?.entityID as string
-        );
-        if (rProfile && rProfile.status === HttpSuccessCodesObj.Success) {
-          setCurrentRecipient(rProfile.data.data);
-        } else {
-          DefaultErrorNotification("Could not get entity profile", "Error");
-        }
-        if (r?.data?.data?.entities?.entityType === "teacher")
-          reloadConversations();
-      }
+    if (r && r.status === HttpSuccessCodesObj.Success) {
+      setCurrentRecipient(r.data.data);
     }
   }
 
@@ -109,8 +123,8 @@ const Conversations: React.FC = () => {
         if (conversation) {
           setSelectedConversation(conversation.id);
         } else {
-          // CREATE A NEW CONVERSATION
-          initiateNewConversation();
+          // DAP UP A BLANK CONVERSATION
+          getEntityProfile(initialEntityID as string);
         }
       }
     }
@@ -139,13 +153,6 @@ const Conversations: React.FC = () => {
 
     setMessages((prev) => [...prev, message]);
     setNewMessage("");
-  };
-
-  const handleKeyPress = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter" && !e.shiftKey) {
-      e.preventDefault();
-      handleSendMessage();
-    }
   };
 
   const getEntityName = (entityType?: ProfileTypeProps) => {
@@ -192,16 +199,31 @@ const Conversations: React.FC = () => {
       <motion.div
         className={`conversations-sidebar ${
           isMobileSidebarOpen ? "active" : ""
-        }`}
+        } ${isSidebarCollapsed ? "collapsed" : ""}`}
         initial={{ x: -320 }}
         animate={{ x: 0 }}
         transition={{ type: "spring", stiffness: 300, damping: 30 }}
       >
         <div className="sidebar-header">
           <div className="header-content">
-            <Text className="title">Messages</Text>
-            <Text className="subtitle">Your conversations</Text>
+            {!isSidebarCollapsed && (
+              <>
+                <Text className="title">Messages</Text>
+                <Text className="subtitle">Your conversations</Text>
+              </>
+            )}
           </div>
+          <ActionIcon
+            className="collapse-button"
+            variant="subtle"
+            onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
+          >
+            {isSidebarCollapsed ? (
+              <IconChevronRight size={20} />
+            ) : (
+              <IconChevronLeft size={20} />
+            )}
+          </ActionIcon>
         </div>
         <div className="conversations-list">
           {conversations?.data?.map((conversation: ConversationProps) => (
@@ -225,17 +247,23 @@ const Conversations: React.FC = () => {
                   <Avatar color={Colors.BluePrimary} radius="xl">
                     <IconUser size={20} />
                   </Avatar>
-                  <Text className="name" fw={600}>
-                    {getEntityName(conversation.entities.entityType)}
-                  </Text>
+                  {!isSidebarCollapsed && (
+                    <Text className="name" fw={600}>
+                      {getEntityName(conversation.entities.entityType)}
+                    </Text>
+                  )}
                 </Group>
-                <Text className="time" size="sm" c="dimmed">
-                  {dayjs(conversation.createdAt).format("MMM D, h:mm A")}
-                </Text>
+                {!isSidebarCollapsed && (
+                  <Text className="time" size="sm" c="dimmed">
+                    {dayjs(conversation.createdAt).format("MMM D, h:mm A")}
+                  </Text>
+                )}
               </div>
-              <Text className="last-message" size="sm" c="dimmed">
-                Last message preview...
-              </Text>
+              {!isSidebarCollapsed && (
+                <Text className="last-message" size="sm" c="dimmed">
+                  Last message preview...
+                </Text>
+              )}
             </motion.div>
           ))}
         </div>
@@ -313,7 +341,12 @@ const Conversations: React.FC = () => {
                   placeholder="Type a message..."
                   value={newMessage}
                   onChange={(e) => setNewMessage(e.target.value)}
-                  onKeyPress={handleKeyPress}
+                  onKeyUp={(e: React.KeyboardEvent) => {
+                    if (e.key === "Enter" && !e.shiftKey) {
+                      e.preventDefault();
+                      handleSendMessage();
+                    }
+                  }}
                   radius="xl"
                   size="md"
                 />

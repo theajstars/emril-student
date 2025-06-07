@@ -19,17 +19,37 @@
     flex-direction: column;
     height: 100%;
     box-shadow: 2px 0 8px rgba(0, 0, 0, 0.05);
+    transition: width 0.3s ease;
+
+    &.collapsed {
+      width: 80px;
+
+      .conversation-item {
+        padding: 12px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        .conversation-header {
+          margin-bottom: 0;
+        }
+      }
+    }
 
     @media (max-width: 768px) {
       width: 100%;
-      position: absolute;
+      position: fixed;
       height: 100%;
-      z-index: 10;
+      z-index: 1000;
       transform: translateX(-100%);
       transition: transform 0.3s ease;
 
       &.active {
         transform: translateX(0);
+      }
+
+      &.collapsed {
+        width: 100%;
       }
     }
 
@@ -38,6 +58,24 @@
       background: white;
       position: relative;
       overflow: hidden;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+
+      .collapse-button {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 2;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 50%;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+        &:hover {
+          background: white;
+        }
+      }
 
       &::before {
         content: "";
@@ -152,6 +190,18 @@
           overflow: hidden;
           text-overflow: ellipsis;
         }
+
+        @media (max-width: 768px) {
+          padding: 12px;
+        }
+
+        .conversation-header {
+          @media (max-width: 768px) {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+          }
+        }
       }
     }
   }
@@ -162,6 +212,11 @@
     flex-direction: column;
     background: white;
     height: 100%;
+
+    @media (max-width: 768px) {
+      width: 100%;
+      position: relative;
+    }
 
     .chat-header {
       padding: 16px 24px;
@@ -175,7 +230,9 @@
       .mobile-back {
         display: none;
         @media (max-width: 768px) {
-          display: block;
+          display: flex;
+          align-items: center;
+          justify-content: center;
         }
       }
 
@@ -259,6 +316,14 @@
           margin-top: 4px;
           text-align: right;
         }
+
+        @media (max-width: 768px) {
+          padding: 16px;
+        }
+
+        @media (max-width: 768px) {
+          max-width: 85%;
+        }
       }
     }
 
@@ -311,6 +376,10 @@
             box-shadow: none;
           }
         }
+      }
+
+      @media (max-width: 768px) {
+        padding: 16px;
       }
     }
   }

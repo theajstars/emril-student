@@ -246,11 +246,15 @@ export const CreateNewConversation = async (
 
 export const GetEntityProfile = async (
   entityID: string,
+  entityType: ProfileTypeProps,
   callback?: () => any
 ) => {
   const r = await PerformRequest<NonPaginatedResponse<EntityProps>>({
     method: Endpoints.GetEntityProfile(entityID).method,
     route: Endpoints.GetEntityProfile(entityID).route,
+    data: {
+      entityType,
+    },
     callback: callback ?? undefined,
   });
   return r;
