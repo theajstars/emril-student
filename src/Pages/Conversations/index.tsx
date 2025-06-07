@@ -244,7 +244,10 @@ const Conversations: React.FC = () => {
     } else {
       // CONVERSATION EXISTS, SEND MESSAGE NORMALLY
       setSendingMessage(true);
-
+      const recipient = currentRecipient?.id
+        ? currentRecipient?.id
+        : conversations?.data?.find((cc) => cc.id === selectedConversation)
+            ?.entities?.entityID;
       const entityType =
         initialConversationType && initialConversationType.length > 3
           ? initialConversationType
@@ -257,7 +260,7 @@ const Conversations: React.FC = () => {
           conversationID: selectedConversation,
           message: newMessage.trim(),
           isNewConversation: false,
-          entityID: currentRecipient?.id,
+          entityID: recipient,
           entityType,
         },
         callback: () => {
@@ -529,6 +532,7 @@ const Conversations: React.FC = () => {
                   }}
                   radius="xl"
                   size="md"
+                  disabled={isSendingMessage}
                 />
                 <motion.div
                   whileHover={{ scale: 1.1 }}
@@ -539,9 +543,10 @@ const Conversations: React.FC = () => {
                     color={Colors.BluePrimary}
                     variant="filled"
                     onClick={handleSendMessage}
-                    disabled={!newMessage.trim()}
+                    disabled={!newMessage.trim() || isSendingMessage}
+                    loading={isSendingMessage}
                   >
-                    <IconSend size={18} />
+                    {!isSendingMessage && <IconSend size={18} />}
                   </ActionIcon>
                 </motion.div>
               </div>
