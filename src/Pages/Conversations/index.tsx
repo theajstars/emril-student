@@ -241,6 +241,59 @@ const Conversations: React.FC = () => {
         DefaultErrorNotification("Failed to create conversation", "Error");
       }
       return;
+    } else {
+      // CONVERSATION EXISTS, SEND MESSAGE NORMALLY
+      setSendingMessage(true);
+
+      const entityType =
+        initialConversationType && initialConversationType.length > 3
+          ? initialConversationType
+          : conversations?.data?.find((cc) => cc.id === selectedConversation)
+              ?.entities?.entityType;
+      const r = await PerformRequest<NonPaginatedResponse<ConversationProps>>({
+        method: Endpoints.GetSendMessage().method,
+        route: Endpoints.GetSendMessage().route,
+        data: {
+          conversationID: selectedConversation,
+          message: newMessage.trim(),
+          isNewConversation: false,
+          entityID: currentRecipient?.id,
+          entityType,
+        },
+        callback: () => {
+          setSendingMessage(false);
+        },
+      });
+      setSendingMessage(false);
+      if (r) {
+        if (r.status === HttpSuccessCodesObj.Created) {
+          reloadConversations();
+          const { id: conversationID } = r?.data?.data;
+
+          // Now send the message to Firebase with the new conversation ID
+          try {
+            const messagesRef = ref(
+              db,
+              `conversations/${conversationID}/messages`
+            );
+            const newMessageRef = push(messagesRef);
+
+            await set(newMessageRef, {
+              content: newMessage.trim(),
+              senderId: context?.profile?.id || "anonymous",
+              timestamp: Date.now(),
+              conversationId: conversationID,
+            });
+
+            setNewMessage("");
+          } catch (error) {
+            console.error("Error sending message to Firebase:", error);
+            DefaultErrorNotification("Failed to send message", "Error");
+          }
+        }
+      } else {
+        DefaultErrorNotification("Failed to create conversation", "Error");
+      }
     }
 
     // If conversation exists, send message normally
