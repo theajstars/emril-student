@@ -64,6 +64,20 @@
   }
 
   .mantine-Calendar-root {
+    width: 100% !important;
+
+    .mantine-Calendar-month {
+      width: 100% !important;
+    }
+
+    .mantine-Calendar-monthsList {
+      width: 100% !important;
+    }
+
+    .mantine-Calendar-calendarHeader {
+      width: 100% !important;
+    }
+
     .mantine-Calendar-day {
       transition: all 0.2s ease-in-out;
       border-radius: 8px;

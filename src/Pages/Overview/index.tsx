@@ -1,4 +1,5 @@
-import { Container } from "@mantine/core";
+import { Container } from "@mui/material";
+// import { Container } from "@mantine/core";
 import {
   Text,
   Card,
@@ -26,12 +27,18 @@ import {
   IconBook,
   IconArrowRight,
   IconPlayerPlay,
+  IconChevronDown,
+  IconChevronUp,
 } from "@tabler/icons-react";
 import { Link } from "react-router-dom";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import "./styles.scss";
+import { Colors } from "../../Lib/data";
 
 const Overview: React.FC = () => {
+  const [showAllUpcoming, setShowAllUpcoming] = useState(false);
+  const [showAllPast, setShowAllPast] = useState(false);
+
   const { data: calendar, isLoading: isLoadingCalendar } = usePerformRequest<
     NonPaginatedResponse<LessonProps[]>
   >({
@@ -185,7 +192,7 @@ const Overview: React.FC = () => {
   );
 
   return (
-    <Container size="xl" className="overview-container">
+    <Container maxWidth="lg" className="overview-container">
       <div className="component-header">
         <Title order={2} mb="lg">
           My Learning Overview
@@ -194,105 +201,107 @@ const Overview: React.FC = () => {
 
       <Grid>
         {/* Calendar Section */}
-        <Grid.Col span={{ base: 12, md: 5 }}>
+        <Grid.Col span={{ base: 12, md: 3.4 }}>
           <Paper shadow="sm" p="lg" radius="md" withBorder>
-            <Title order={3} mb="md">
-              <Group>
-                <IconCalendar size={24} />
-                Learning Calendar
-              </Group>
-            </Title>
-            <Calendar
-              size="md"
-              renderDay={(date) => {
-                console.log("Da date", date);
-                const dateObj = new Date(date);
-                const hasLesson = lessonDates.some(
-                  (lessonDate) =>
-                    lessonDate.toDateString() === dateObj.toDateString()
-                );
+            <div className="flex-col align-center width-100">
+              <Title order={4} mb="md" c={Colors.PurplePrimary}>
+                <Group>
+                  <IconCalendar size={24} />
+                  Learning Calendar
+                </Group>
+              </Title>
+              <Calendar
+                size="md"
+                renderDay={(date) => {
+                  console.log("Da date", date);
+                  const dateObj = new Date(date);
+                  const hasLesson = lessonDates.some(
+                    (lessonDate) =>
+                      lessonDate.toDateString() === dateObj.toDateString()
+                  );
 
-                // Count lessons on this day for different styling
-                const lessonsOnDay = lessonDates.filter(
-                  (lessonDate) =>
-                    lessonDate.toDateString() === dateObj.toDateString()
-                ).length;
+                  // Count lessons on this day for different styling
+                  const lessonsOnDay = lessonDates.filter(
+                    (lessonDate) =>
+                      lessonDate.toDateString() === dateObj.toDateString()
+                  ).length;
 
-                return (
-                  <Tooltip
-                    label={
-                      hasLesson
-                        ? `${lessonsOnDay} lesson${
-                            lessonsOnDay > 1 ? "s" : ""
-                          } on this day`
-                        : ""
-                    }
-                    disabled={!hasLesson}
-                    withArrow
-                    position="top"
-                  >
-                    <div
-                      className={`calendar-day-wrapper ${
-                        hasLesson ? "has-lesson" : ""
-                      }`}
-                      style={{
-                        position: "relative",
-                        width: "100%",
-                        height: "100%",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        borderRadius: "6px",
-                        background: hasLesson
-                          ? lessonsOnDay > 1
-                            ? "linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
-                            : "linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)"
-                          : "transparent",
-                        transition: "all 0.2s ease",
-                        boxShadow: hasLesson
-                          ? "0 2px 8px rgba(99, 102, 241, 0.3)"
-                          : "none",
-                      }}
+                  return (
+                    <Tooltip
+                      label={
+                        hasLesson
+                          ? `${lessonsOnDay} lesson${
+                              lessonsOnDay > 1 ? "s" : ""
+                            } on this day`
+                          : ""
+                      }
+                      disabled={!hasLesson}
+                      withArrow
+                      position="top"
                     >
-                      <span
+                      <div
+                        className={`calendar-day-wrapper ${
+                          hasLesson ? "has-lesson" : ""
+                        }`}
                         style={{
                           position: "relative",
-                          fontWeight: hasLesson ? 600 : 400,
-                          color: hasLesson ? "#ffffff" : "inherit",
-                          fontSize: hasLesson ? "14px" : "13px",
+                          width: "100%",
+                          height: "100%",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          borderRadius: "6px",
+                          background: hasLesson
+                            ? lessonsOnDay > 1
+                              ? "linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
+                              : "linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)"
+                            : "transparent",
+                          transition: "all 0.2s ease",
+                          boxShadow: hasLesson
+                            ? "0 2px 8px rgba(99, 102, 241, 0.3)"
+                            : "none",
                         }}
                       >
-                        {dateObj.getDate()}
-                      </span>
-
-                      {/* Simple lesson count indicator for multiple lessons */}
-                      {lessonsOnDay > 1 && (
-                        <div
+                        <span
                           style={{
-                            position: "absolute",
-                            top: "-3px",
-                            right: "-3px",
-                            width: "8px",
-                            height: "8px",
-                            background: "#ff6b6b",
-                            borderRadius: "50%",
-                            fontSize: "7px",
-                            fontWeight: "bold",
-                            color: "white",
-                            border: "1px solid white",
+                            position: "relative",
+                            fontWeight: hasLesson ? 600 : 400,
+                            color: hasLesson ? "#ffffff" : "inherit",
+                            fontSize: hasLesson ? "14px" : "13px",
                           }}
-                        />
-                      )}
-                    </div>
-                  </Tooltip>
-                );
-              }}
-            />
+                        >
+                          {dateObj.getDate()}
+                        </span>
+
+                        {/* Simple lesson count indicator for multiple lessons */}
+                        {lessonsOnDay > 1 && (
+                          <div
+                            style={{
+                              position: "absolute",
+                              top: "-3px",
+                              right: "-3px",
+                              width: "8px",
+                              height: "8px",
+                              background: "#ff6b6b",
+                              borderRadius: "50%",
+                              fontSize: "7px",
+                              fontWeight: "bold",
+                              color: "white",
+                              border: "1px solid white",
+                            }}
+                          />
+                        )}
+                      </div>
+                    </Tooltip>
+                  );
+                }}
+              />
+            </div>
           </Paper>
         </Grid.Col>
 
         {/* Lessons Section */}
-        <Grid.Col span={{ base: 12, md: 7 }}>
+        <Grid.Col span={{ base: 12, md: 8 }}>
           <Stack gap="lg">
             {/* Upcoming Lessons */}
             <Paper shadow="sm" p="lg" radius="md" withBorder>
@@ -310,12 +319,31 @@ const Overview: React.FC = () => {
 
               {upcomingLessons.length > 0 ? (
                 <Stack gap="md">
-                  {upcomingLessons
-                    .slice(0, 3)
-                    .map((lesson) => renderLessonCard(lesson, true))}
+                  {showAllUpcoming
+                    ? upcomingLessons.map((lesson) =>
+                        renderLessonCard(lesson, true)
+                      )
+                    : upcomingLessons
+                        .slice(0, 3)
+                        .map((lesson) => renderLessonCard(lesson, true))}
                   {upcomingLessons.length > 3 && (
-                    <Button variant="subtle" fullWidth>
-                      View {upcomingLessons.length - 3} more upcoming lessons
+                    <Button
+                      variant="subtle"
+                      fullWidth
+                      onClick={() => setShowAllUpcoming(!showAllUpcoming)}
+                      leftSection={
+                        showAllUpcoming ? (
+                          <IconChevronUp size={16} />
+                        ) : (
+                          <IconChevronDown size={16} />
+                        )
+                      }
+                    >
+                      {showAllUpcoming
+                        ? "Show less"
+                        : `View ${
+                            upcomingLessons.length - 3
+                          } more upcoming lessons`}
                     </Button>
                   )}
                 </Stack>
@@ -364,12 +392,31 @@ const Overview: React.FC = () => {
 
               {pastLessons.length > 0 ? (
                 <Stack gap="md">
-                  {pastLessons
-                    .slice(0, 3)
-                    .map((lesson) => renderLessonCard(lesson, false))}
+                  {showAllPast
+                    ? pastLessons.map((lesson) =>
+                        renderLessonCard(lesson, false)
+                      )
+                    : pastLessons
+                        .slice(0, 3)
+                        .map((lesson) => renderLessonCard(lesson, false))}
                   {pastLessons.length > 3 && (
-                    <Button variant="subtle" fullWidth>
-                      View {pastLessons.length - 3} more completed lessons
+                    <Button
+                      variant="subtle"
+                      fullWidth
+                      onClick={() => setShowAllPast(!showAllPast)}
+                      leftSection={
+                        showAllPast ? (
+                          <IconChevronUp size={16} />
+                        ) : (
+                          <IconChevronDown size={16} />
+                        )
+                      }
+                    >
+                      {showAllPast
+                        ? "Show less"
+                        : `View ${
+                            pastLessons.length - 3
+                          } more completed lessons`}
                     </Button>
                   )}
                 </Stack>
