@@ -29,7 +29,7 @@ import { Colors, HttpErrorCodes } from "../../Lib/data";
 import { Endpoints } from "../../Lib/endpoints";
 import { DefaultErrorNotification } from "../../Lib/methods";
 import { NonPaginatedResponse, PaginatedResponse } from "../../Lib/responses";
-import { CourseProps, LessonProps, TeacherProps } from "../../Lib/types";
+import { CourseProps, LessonProps, TeacherProfileProps } from "../../Lib/types";
 import { usePerformRequest } from "../../Lib/usePerformRequest";
 import { AppContext } from "../Dashboard";
 import "./styles.scss";
@@ -54,7 +54,7 @@ const SingleCourse: React.FC = () => {
     isLoading: isLoadingTeacher,
     reloadData: reloadTeacher,
     response: teacherAxiosResponse,
-  } = usePerformRequest<NonPaginatedResponse<TeacherProps>>({
+  } = usePerformRequest<NonPaginatedResponse<TeacherProfileProps>>({
     route: Endpoints.GetSingleTeacherProfile(course?.data?.teacherID as string)
       .route,
     method: Endpoints.GetSingleTeacherProfile(course?.data?.teacherID as string)
@@ -200,7 +200,7 @@ const SingleCourse: React.FC = () => {
                               Course Instructor
                             </Text>
                             <Link
-                              to={`/d/conversations?c=${teacher?.data?.id}&t=teacher`}
+                              to={`/d/conversations?c=${teacher?.data?.conversationID}`}
                             >
                               <div className="flex-row align-center underline-blue">
                                 <IconMessageCircle

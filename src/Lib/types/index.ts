@@ -32,6 +32,7 @@ export interface AdminProfileProps {
   role: AdminRoleProps;
   createdAt: DateTimestampProps;
   createdBy: string;
+  conversationID: string;
   __v: number;
 }
 export interface StudentProps {
@@ -46,6 +47,7 @@ export interface StudentProps {
   isAccountDeleted: boolean;
   isAccountSuspended: boolean;
   enrolledPlans: string[];
+  conversationID: string;
 }
 export interface TeacherProfileProps {
   _id: string;
@@ -61,6 +63,7 @@ export interface TeacherProfileProps {
   createdAt: DateTimestampProps;
   courses: string[];
   __v: number;
+  conversationID: string;
   lastLogin: number;
 }
 
@@ -98,21 +101,6 @@ export type FileObjectProps = {
   cloudinaryID: string;
   name: string;
 };
-export interface TeacherProps {
-  id: string;
-  name: string;
-  email: string;
-  phone: string;
-  isEmailVerified: boolean;
-  isPhoneVerified: boolean;
-  isActive: boolean;
-  isAccountDeleted: boolean;
-  isAccountSuspended: boolean;
-  createdAt: DateTimestampProps;
-  courses: string[];
-  _id: string;
-  __v: number;
-}
 
 export interface TransactionProps {
   id: string;
@@ -154,15 +142,15 @@ export interface LessonProps {
 export type ProfileTypeProps = "student" | "teacher" | "admin";
 export interface ConversationProps {
   id: string;
-
-  entities: {
-    studentID?: string;
-    entityID?: string;
-    entityType?: ProfileTypeProps;
-  };
+  participants: string[];
   createdAt: DateTimestampProps;
-  createdBy: string;
+  createdBy?: string;
   lastMessageOn?: DateTimestampProps;
+  lastMessage?: {
+    message: string;
+    senderID: string;
+    createdAt: DateTimestampProps;
+  };
 }
 
 export interface EntityProps {

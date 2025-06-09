@@ -120,30 +120,20 @@ export const Endpoints = {
     };
   },
 
-  GetConversations: (): EndpointReponseProps => {
+  GetConversations: (page: number, limit: number): EndpointReponseProps => {
     return {
-      route: `${baseURL}/student/c/all`,
+      route: `${baseURL}/student/conversations?page=${page}&limit=${limit}`,
       method: "GET",
     };
   },
-  GetCreateConversation: (): EndpointReponseProps => {
-    return {
-      route: `${baseURL}/student/c/create`,
-      method: "POST",
-    };
-  },
+
   GetEntityProfile: (entityID: string): EndpointReponseProps => {
     return {
       route: `${baseURL}/student/c/entity/${entityID}`,
       method: "POST",
     };
   },
-  GetConversationProfiles: (): EndpointReponseProps => {
-    return {
-      route: `${baseURL}/student/c/profiles`,
-      method: "GET",
-    };
-  },
+
   GetSendMessage: (): EndpointReponseProps => {
     return {
       route: `${baseURL}/student/c/send`,

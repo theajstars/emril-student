@@ -74,15 +74,6 @@ const Home = () => {
     },
   ];
 
-  const [duration, setDuration] = useState<"monthly" | "yearly">("monthly");
-  const [selectedPlan, setSelectedPlan] = useState<string | null>("");
-  const { data: plans, isLoading: isLoadingPlans } = usePerformRequest<
-    PaginatedResponse<PlanProps[]>
-  >({
-    method: Endpoints.GetPlans(1, 30).method,
-    route: Endpoints.GetPlans(1, 30).route,
-  });
-
   const gridProps: GridProps = {
     size: {
       xs: 12,
@@ -106,24 +97,6 @@ const Home = () => {
           <Container size="lg">
             {/* Hero Section */}
             <HomeHero />
-
-            <Title order={2} mb={5} c={Colors.PurplePrimary}>
-              Plans
-            </Title>
-
-            <MuiGrid {...gridProps} container spacing={3}>
-              {plans?.data?.map((plan) => (
-                <MuiGrid key={plan.id} {...gridProps}>
-                  <PlanCard
-                    key={plan.id}
-                    plan={plan}
-                    duration={duration}
-                    isSelected={plan.id === selectedPlan}
-                    onSelect={() => setSelectedPlan(plan.id)}
-                  />
-                </MuiGrid>
-              ))}
-            </MuiGrid>
 
             {/* Featured Courses Section */}
             <Grid display="none">

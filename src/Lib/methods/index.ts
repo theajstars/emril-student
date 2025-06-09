@@ -227,35 +227,3 @@ export const showValidationErrors = (r: any) => {
     DefaultErrorNotification(r.data[0]);
   }
 };
-export const CreateNewConversation = async (
-  entityID: string,
-  entityType: ProfileTypeProps,
-  callback?: () => any
-) => {
-  const r = await PerformRequest<NonPaginatedResponse<ConversationProps>>({
-    method: Endpoints.GetCreateConversation().method,
-    route: Endpoints.GetCreateConversation().route,
-    data: {
-      entityID,
-      entityType,
-    },
-    callback: callback ?? undefined,
-  });
-  return r;
-};
-
-export const GetEntityProfile = async (
-  entityID: string,
-  entityType: ProfileTypeProps,
-  callback?: () => any
-) => {
-  const r = await PerformRequest<NonPaginatedResponse<EntityProps>>({
-    method: Endpoints.GetEntityProfile(entityID).method,
-    route: Endpoints.GetEntityProfile(entityID).route,
-    data: {
-      entityType,
-    },
-    callback: callback ?? undefined,
-  });
-  return r;
-};
