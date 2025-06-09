@@ -37,7 +37,7 @@ const Signup: React.FC = () => {
     initialValues: {
       name: "",
       email: "",
-      phone: "",
+      // phone: "",
       password: "",
       confirmPassword: "",
     },
@@ -45,8 +45,8 @@ const Signup: React.FC = () => {
       name: (value) =>
         value.length < 3 ? "Name must be at least 3 characters" : null,
       email: (value) => (validateEmail(value) ? null : "Invalid email"),
-      phone: (value) =>
-        value.length !== 11 ? "Phone must be 11 digits" : null,
+      // phone: (value) =>
+      //   value.length !== 11 ? "Phone must be 11 digits" : null,
       password: (value) =>
         value.length < ValidPasswordLength
           ? `Password must be at least ${ValidPasswordLength} characters`
@@ -136,6 +136,7 @@ const Signup: React.FC = () => {
             {...inputProps}
             placeholder="080********"
             label="Phone"
+            display="none"
             {...signupForm.getInputProps("phone")}
           />
           <div className="flex-row align-center justify-between width-100">
