@@ -63,6 +63,7 @@ const Dashboard: React.FC = () => {
         <TopNav />
         <Routes>
           <Route path="/" element={<Overview />} />
+          <Route path="/overview" element={<Overview />} />
           <Route path="/courses" element={<Courses />} />
           <Route path="/course/:courseID" element={<SingleCourse />} />
           <Route path="/lesson/:lessonID" element={<SingleLesson />} />

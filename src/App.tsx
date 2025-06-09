@@ -62,6 +62,10 @@ const router = createBrowserRouter([
         path: "/d/overview",
         element: <Overview />,
       },
+      {
+        path: "/d/",
+        element: <Overview />,
+      },
 
       {
         path: "/d/courses",

@@ -75,6 +75,12 @@ export const Endpoints = {
       method: "GET",
     };
   },
+  GetLessonsForCalendar: (): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/calendar`,
+      method: "GET",
+    };
+  },
   GetLessonsUnderCourse: (
     courseID: string,
     page: number,

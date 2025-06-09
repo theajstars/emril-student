@@ -145,6 +145,8 @@ export interface LessonProps {
   createdBy: string;
   updatedAt: number;
   updatedBy: string;
+  initialRunTime: number;
+
   isActive: boolean;
   __v: number;
 }
