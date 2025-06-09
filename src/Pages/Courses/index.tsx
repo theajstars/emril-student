@@ -209,15 +209,6 @@ const Courses: React.FC = () => {
                       You haven't purchased any courses yet. Start your learning
                       journey today!
                     </Text>
-                    <Button
-                      variant="light"
-                      color="blue"
-                      radius="xl"
-                      mt={24}
-                      size="md"
-                    >
-                      Browse Courses
-                    </Button>
                   </div>
                 </Paper>
               ) : (

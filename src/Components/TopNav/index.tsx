@@ -5,16 +5,25 @@ import { Burger, Button, Group } from "@mantine/core";
 import { useDisclosure, useWindowScroll } from "@mantine/hooks";
 
 import { motion } from "framer-motion";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Colors, LogoSmall } from "../../Lib/data";
 import "./styles.scss";
 import { RouteList } from "../../Lib/routes";
 
 const TopNav: React.FC = () => {
+  const navigate = useNavigate();
   const [opened, { toggle }] = useDisclosure(false);
   const [active, setActive] = useState(RouteList[0].link);
   const [scroll] = useWindowScroll();
   const location = useLocation();
+
+  const handleLogout = () => {
+    // TODO: Implement logout functionality
+    localStorage.removeItem("t");
+
+    navigate("/login");
+  };
+
   useEffect(() => {
     setActive(location.pathname);
   }, [location.pathname]);
@@ -63,6 +72,27 @@ const TopNav: React.FC = () => {
           <div className="flex-row align-center justify-between">
             <Group gap={5} visibleFrom="xs">
               {items}
+              <Button
+                className="logout-button"
+                size="xs"
+                fz={14}
+                c={scroll.y > 40 ? Colors.White : Colors.PurplePrimary}
+                color={scroll.y > 40 ? Colors.White : Colors.PurplePrimary}
+                variant="subtle"
+                onClick={handleLogout}
+                styles={{
+                  root: {
+                    "&:hover": {
+                      backgroundColor:
+                        scroll.y > 40
+                          ? "rgba(255, 255, 255, 0.1)"
+                          : "rgba(98, 0, 238, 0.1)",
+                    },
+                  },
+                }}
+              >
+                Logout
+              </Button>
             </Group>
 
             <Burger
