@@ -55,43 +55,11 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useDisclosure, useViewportSize } from "@mantine/hooks";
 
 import "./styles.scss";
-import { usePerformRequest } from "../../Lib/usePerformRequest";
+import { PerformRequest, usePerformRequest } from "../../Lib/usePerformRequest";
 import { PaginatedResponse } from "../../Lib/responses";
 import { ConversationProps, PaginationProps } from "../../Lib/types";
 import { Endpoints } from "../../Lib/endpoints";
-
-// Mock data for demonstration (remove when API is integrated)
-const mockUsers = [
-  { id: "1", name: "Dr. Sarah Johnson", role: "Teacher", avatar: null },
-  { id: "2", name: "Mike Chen", role: "Student", avatar: null },
-  { id: "3", name: "Emma Wilson", role: "Support", avatar: null },
-  { id: "4", name: "Prof. David Smith", role: "Teacher", avatar: null },
-];
-
-const mockMessages = [
-  {
-    id: "1",
-    senderID: "2",
-    message: "Hi! I have a question about today's lesson.",
-    createdAt: Date.now() - 300000,
-    isRead: true,
-  },
-  {
-    id: "2",
-    senderID: "1",
-    message: "Of course! What would you like to know?",
-    createdAt: Date.now() - 240000,
-    isRead: true,
-  },
-  {
-    id: "3",
-    senderID: "2",
-    message:
-      "I'm struggling with the advanced concepts we covered. Could you explain the difference between async and sync operations again?",
-    createdAt: Date.now() - 180000,
-    isRead: false,
-  },
-];
+import { Colors } from "../../Lib/data";
 
 const Conversations: React.FC = () => {
   const { width } = useViewportSize();
@@ -110,6 +78,10 @@ const Conversations: React.FC = () => {
   const [newMessage, setNewMessage] = useState("");
   const [showConversationsList, setShowConversationsList] = useState(!isMobile);
 
+  // Check for URL parameter "c" for conversation participant
+  const urlParams = new URLSearchParams(window.location.search);
+  const conversationParticipantID = urlParams.get("c");
+
   const {
     data: conversations,
     isLoading: isLoadingConversations,
@@ -120,58 +92,61 @@ const Conversations: React.FC = () => {
     route: Endpoints.GetConversations(pagination.page, pagination.limit).route,
   });
 
-  // Mock conversations with enhanced data
-  const mockConversations: ConversationProps[] = [
-    {
-      id: "1",
-      participants: ["1", "2"],
-      createdAt: Date.now() - 86400000,
-      lastMessageOn: Date.now() - 180000,
-      lastMessage: {
-        message:
-          "I'm struggling with the advanced concepts we covered. Could you explain...",
-        senderID: "2",
-        createdAt: Date.now() - 180000,
-      },
-    },
-    {
-      id: "2",
-      participants: ["3", "current-user"],
-      createdAt: Date.now() - 172800000,
-      lastMessageOn: Date.now() - 3600000,
-      lastMessage: {
-        message: "Thank you for your help with the technical issue!",
-        senderID: "3",
-        createdAt: Date.now() - 3600000,
-      },
-    },
-    {
-      id: "3",
-      participants: ["4", "current-user"],
-      createdAt: Date.now() - 259200000,
-      lastMessageOn: Date.now() - 7200000,
-      lastMessage: {
-        message: "Don't forget about the assignment deadline next week.",
-        senderID: "4",
-        createdAt: Date.now() - 7200000,
-      },
-    },
-  ];
+  // State for participant conversation
+  const [participantConversation, setParticipantConversation] =
+    useState<ConversationProps | null>(null);
+  const [
+    isLoadingParticipantConversation,
+    setIsLoadingParticipantConversation,
+  ] = useState(false);
+
+  // Effect to fetch conversation with specific participant if "c" parameter exists
+  useEffect(() => {
+    const fetchParticipantConversation = async () => {
+      if (!conversationParticipantID) return;
+
+      setIsLoadingParticipantConversation(true);
+      try {
+        const endpoint = Endpoints.GetConversationWithParticipant(
+          conversationParticipantID
+        );
+
+        const response = await PerformRequest<ConversationProps>({
+          method: endpoint.method,
+          route: endpoint.route,
+        });
+
+        if (response.status === 200 && response.data) {
+          setParticipantConversation(response.data);
+        }
+      } catch (error) {
+        console.error("Error fetching participant conversation:", error);
+      } finally {
+        setIsLoadingParticipantConversation(false);
+      }
+    };
+
+    fetchParticipantConversation();
+  }, [conversationParticipantID]);
+
+  // Effect to set selected conversation when participant conversation is loaded
+  useEffect(() => {
+    if (participantConversation && conversationParticipantID) {
+      setSelectedConversation(participantConversation.id);
+      // Remove the parameter from URL to clean it up
+      const newUrl = new URL(window.location.href);
+      newUrl.searchParams.delete("c");
+      window.history.replaceState(
+        {},
+        document.title,
+        newUrl.pathname + newUrl.search
+      );
+    }
+  }, [participantConversation, conversationParticipantID]);
 
   const filteredConversations = useMemo(() => {
-    const conversationsToUse = conversations?.data || mockConversations;
-    return conversationsToUse.filter((conv) => {
-      const participant = mockUsers.find((user) =>
-        conv.participants.some((p) => p === user.id)
-      );
-      return (
-        !searchQuery ||
-        participant?.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        conv.lastMessage?.message
-          .toLowerCase()
-          .includes(searchQuery.toLowerCase())
-      );
-    });
+    const conversationsToUse = conversations?.data ?? [];
+    return conversationsToUse;
   }, [conversations, searchQuery]);
 
   const formatTime = (timestamp: number) => {
@@ -183,15 +158,6 @@ const Conversations: React.FC = () => {
     if (diffHours < 24) return `${Math.floor(diffHours)}h ago`;
     if (diffHours < 48) return "Yesterday";
     return date.toLocaleDateString();
-  };
-
-  const getUserFromConversation = (conv: ConversationProps) => {
-    const otherParticipant = conv.participants.find(
-      (p) => p !== "current-user"
-    );
-    return (
-      mockUsers.find((user) => user.id === otherParticipant) || mockUsers[0]
-    );
   };
 
   const handleSendMessage = () => {
@@ -261,7 +227,6 @@ const Conversations: React.FC = () => {
               </Center>
             ) : filteredConversations.length > 0 ? (
               filteredConversations.map((conversation, index) => {
-                const user = getUserFromConversation(conversation);
                 const isSelected = selectedConversation === conversation.id;
                 const hasUnread =
                   !conversation.lastMessage || Math.random() > 0.5; // Mock unread status
@@ -272,89 +237,7 @@ const Conversations: React.FC = () => {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.3, delay: index * 0.1 }}
-                  >
-                    <UnstyledButton
-                      className={`conversation-item ${
-                        isSelected ? "selected" : ""
-                      }`}
-                      onClick={() => handleConversationSelect(conversation.id)}
-                      w="100%"
-                    >
-                      <Group gap="md" w="100%" wrap="nowrap">
-                        <Indicator
-                          disabled={!hasUnread}
-                          color="red"
-                          size={8}
-                          offset={7}
-                          position="top-end"
-                        >
-                          <Avatar
-                            size="lg"
-                            radius="md"
-                            src={user.avatar}
-                            color="blue"
-                          >
-                            {user.name
-                              .split(" ")
-                              .map((n) => n[0])
-                              .join("")}
-                          </Avatar>
-                        </Indicator>
-
-                        <Box flex={1} style={{ minWidth: 0 }}>
-                          <Group
-                            justify="space-between"
-                            align="flex-start"
-                            mb={4}
-                          >
-                            <Text fw={hasUnread ? 600 : 400} size="sm" truncate>
-                              {user.name}
-                            </Text>
-                            <Text size="xs" c="dimmed">
-                              {formatTime(
-                                conversation.lastMessageOn ||
-                                  conversation.createdAt
-                              )}
-                            </Text>
-                          </Group>
-
-                          <Group justify="space-between" align="center">
-                            <Text
-                              size="xs"
-                              c="dimmed"
-                              lineClamp={1}
-                              fw={hasUnread ? 500 : 400}
-                            >
-                              {conversation.lastMessage?.message ||
-                                "Start a conversation"}
-                            </Text>
-                            {hasUnread && (
-                              <Badge size="xs" circle color="red">
-                                {Math.floor(Math.random() * 5) + 1}
-                              </Badge>
-                            )}
-                          </Group>
-
-                          <Group gap={4} mt={4}>
-                            <Badge
-                              size="xs"
-                              variant="light"
-                              radius="sm"
-                              color={
-                                user.role === "Teacher"
-                                  ? "blue"
-                                  : user.role === "Support"
-                                  ? "green"
-                                  : "gray"
-                              }
-                            >
-                              {user.role}
-                            </Badge>
-                          </Group>
-                        </Box>
-                      </Group>
-                    </UnstyledButton>
-                  </motion.div>
+                  ></motion.div>
                 );
               })
             ) : (
@@ -425,9 +308,6 @@ const Conversations: React.FC = () => {
     const conversation = filteredConversations.find(
       (c) => c.id === selectedConversation
     );
-    const user = conversation
-      ? getUserFromConversation(conversation)
-      : mockUsers[0];
 
     return (
       <Paper className="chat-area" radius="md" h="100%">
@@ -451,32 +331,19 @@ const Conversations: React.FC = () => {
                   size={8}
                   offset={5}
                   position="bottom-end"
-                >
-                  <Avatar size="lg" radius="md" src={user.avatar} color="blue">
-                    {user.name
-                      .split(" ")
-                      .map((n) => n[0])
-                      .join("")}
-                  </Avatar>
-                </Indicator>
+                ></Indicator>
                 <div>
                   <Text fw={500} size="lg">
-                    {user.name}
+                    {"Ts"}
                   </Text>
                   <Group gap={4}>
                     <Badge
                       size="sm"
                       variant="light"
                       radius="sm"
-                      color={
-                        user.role === "Teacher"
-                          ? "blue"
-                          : user.role === "Support"
-                          ? "green"
-                          : "gray"
-                      }
+                      color={Colors.BluePrimary}
                     >
-                      {user.role}
+                      {"Teacher"}
                     </Badge>
                     <Text size="xs" c="green">
                       ● Online
@@ -523,71 +390,7 @@ const Conversations: React.FC = () => {
 
           {/* Messages Area */}
           <ScrollArea flex={1} p="lg" className="messages-area">
-            <Stack gap="md">
-              {mockMessages.map((message, index) => {
-                const isOwn = message.senderID === "current-user";
-                const sender = mockUsers.find((u) => u.id === message.senderID);
-
-                return (
-                  <motion.div
-                    key={message.id}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.3, delay: index * 0.1 }}
-                    className={`message-wrapper ${isOwn ? "own" : "other"}`}
-                  >
-                    <Group
-                      justify={isOwn ? "flex-end" : "flex-start"}
-                      align="flex-end"
-                      gap="xs"
-                      wrap="nowrap"
-                    >
-                      {!isOwn && (
-                        <Avatar
-                          size="sm"
-                          radius="md"
-                          src={sender?.avatar}
-                          color="blue"
-                        >
-                          {sender?.name
-                            .split(" ")
-                            .map((n) => n[0])
-                            .join("") || "U"}
-                        </Avatar>
-                      )}
-
-                      <Box
-                        className={`message-bubble ${isOwn ? "own" : "other"}`}
-                        maw="70%"
-                      >
-                        <Text size="sm" style={{ wordBreak: "break-word" }}>
-                          {message.message}
-                        </Text>
-                        <Group
-                          justify="space-between"
-                          align="center"
-                          mt={4}
-                          gap="xs"
-                        >
-                          <Text size="xs" c="dimmed">
-                            {formatTime(message.createdAt)}
-                          </Text>
-                          {isOwn && (
-                            <Box c={message.isRead ? "blue" : "dimmed"}>
-                              {message.isRead ? (
-                                <IconChecks size={12} />
-                              ) : (
-                                <IconCheck size={12} />
-                              )}
-                            </Box>
-                          )}
-                        </Group>
-                      </Box>
-                    </Group>
-                  </motion.div>
-                );
-              })}
-            </Stack>
+            <Stack gap="md"></Stack>
           </ScrollArea>
 
           <Divider />

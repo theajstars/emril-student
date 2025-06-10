@@ -126,6 +126,14 @@ export const Endpoints = {
       method: "GET",
     };
   },
+  GetConversationWithParticipant: (
+    participantConversationID: string
+  ): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/conversation/${participantConversationID}`,
+      method: "GET",
+    };
+  },
 
   GetEntityProfile: (entityID: string): EndpointReponseProps => {
     return {
