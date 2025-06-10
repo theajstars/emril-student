@@ -1,4 +1,4 @@
-import React, { createContext, useEffect, useState } from "react";
+import React, { createContext, useEffect, useContext } from "react";
 
 import { Route, Routes, useNavigate } from "react-router-dom";
 
@@ -7,11 +7,12 @@ import Overview from "../Overview";
 import SingleCourse from "../SingleCourse";
 import SingleLesson from "../SingleLesson";
 
-import { AppContextProps, ThemeValueProps } from "../../Context/AppContext";
+import { AppContextProps } from "../../Context/AppContext";
 import { Endpoints } from "../../Lib/endpoints";
 import { NonPaginatedResponse } from "../../Lib/responses";
 import { TeacherProfileProps } from "../../Lib/types";
 import { usePerformRequest } from "../../Lib/usePerformRequest";
+import { AllFatherContext } from "../../App";
 
 import TopNav from "../../Components/TopNav";
 import "./styles.scss";
@@ -20,10 +21,13 @@ import { HttpSuccessCodesObj } from "../../Lib/data";
 import CourseAssessments from "../CourseAssessments";
 import SingleAssessment from "../SingleAssessment";
 import Conversations from "../Conversations";
+
 export const AppContext = createContext<AppContextProps | undefined>(undefined);
 
 const Dashboard: React.FC = () => {
   const navigate = useNavigate();
+  const globalContext = useContext(AllFatherContext);
+
   const {
     data: studentProfile,
     response: studentProfileResponse,
@@ -47,7 +51,12 @@ const Dashboard: React.FC = () => {
     navigate("/login");
   };
 
-  const [theme, setTheme] = useState<ThemeValueProps>("light");
+  // Use theme from global context
+  const { theme, setTheme } = globalContext || {
+    theme: "light",
+    setTheme: () => {},
+  };
+
   return (
     <AppContext.Provider
       value={{
@@ -82,4 +91,5 @@ const Dashboard: React.FC = () => {
     </AppContext.Provider>
   );
 };
+
 export default Dashboard;

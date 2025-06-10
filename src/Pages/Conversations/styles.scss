@@ -3,6 +3,9 @@
   margin: 0 !important;
   max-width: 100% !important;
   width: 100% !important;
+  min-height: 100vh;
+  background: var(--bg-primary);
+  transition: background-color 0.3s ease;
 
   // Refined background with subtle gradients
   background: linear-gradient(
@@ -15,16 +18,11 @@
   border-radius: 0;
 
   .conversations-sidebar {
-    background: linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.98),
-      rgba(248, 250, 252, 0.95)
-    );
-    backdrop-filter: blur(15px);
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: var(--paper-bg);
+    border: 1px solid var(--border-light);
+    transition: all 0.3s ease;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08),
       0 0 0 1px rgba(255, 255, 255, 0.1);
-    transition: all 0.2s ease-out;
 
     &:hover {
       box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12),
@@ -32,7 +30,12 @@
     }
 
     .conversations-title {
-      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: var(--text-primary);
+      background: linear-gradient(
+        45deg,
+        var(--purple-primary),
+        var(--blue-primary)
+      );
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -56,24 +59,24 @@
 
     .search-input {
       .mantine-TextInput-input {
-        background: rgba(255, 255, 255, 0.8);
-        border: 1px solid rgba(99, 102, 241, 0.15);
-        transition: all 0.2s ease-out;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        background: var(--input-bg);
+        border-color: var(--input-border);
+        color: var(--text-primary);
+
+        &::placeholder {
+          color: var(--text-muted);
+        }
 
         &:focus {
-          background: rgba(255, 255, 255, 0.95);
-          border-color: #6366f1;
-          box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.08),
-            0 2px 4px rgba(0, 0, 0, 0.1);
-          transform: translateY(-1px);
+          border-color: var(--purple-primary);
+          box-shadow: 0 0 0 2px rgba(107, 34, 171, 0.2);
         }
       }
     }
 
     .conversations-scroll {
       .mantine-ScrollArea-scrollbar {
-        background: rgba(99, 102, 241, 0.08);
+        background: var(--bg-secondary);
 
         .mantine-ScrollArea-thumb {
           background: linear-gradient(135deg, #6366f1, #8b5cf6);
@@ -85,25 +88,21 @@
     .conversation-item {
       padding: 14px;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.6);
-      border: 1px solid rgba(255, 255, 255, 0.4);
+      background: var(--conversation-bg);
+      border: 1px solid var(--border-light);
       transition: all 0.2s ease-out;
       margin-bottom: 6px;
       backdrop-filter: blur(8px);
 
       &:hover {
-        background: rgba(255, 255, 255, 0.85);
-        border-color: rgba(99, 102, 241, 0.2);
+        background: var(--conversation-hover);
+        border-color: rgba(99, 102, 241, 0.3);
         transform: translateY(-1px);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        box-shadow: var(--shadow-md);
       }
 
       &.selected {
-        background: linear-gradient(
-          135deg,
-          rgba(99, 102, 241, 0.15),
-          rgba(139, 92, 246, 0.1)
-        );
+        background: rgba(99, 102, 241, 0.15);
         border-color: #6366f1;
         box-shadow: 0 4px 15px rgba(99, 102, 241, 0.2);
 
@@ -115,11 +114,11 @@
 
       .mantine-Avatar-root {
         transition: all 0.2s ease-out;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        box-shadow: var(--shadow-sm);
 
         &:hover {
           transform: scale(1.05);
-          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+          box-shadow: var(--shadow-md);
         }
       }
 
@@ -131,34 +130,35 @@
     }
 
     .empty-state {
-      background: linear-gradient(
-        135deg,
-        rgba(156, 163, 175, 0.08),
-        rgba(209, 213, 219, 0.05)
-      );
-      border: 1px solid rgba(156, 163, 175, 0.15);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-light);
       text-align: center;
+
+      .mantine-Text-root {
+        color: var(--text-secondary);
+      }
     }
   }
 
   .chat-welcome {
-    background: linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.98),
-      rgba(248, 250, 252, 0.95)
-    );
-    backdrop-filter: blur(15px);
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: var(--paper-bg);
+    border: 1px solid var(--border-light);
+    transition: all 0.3s ease;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08),
       0 0 0 1px rgba(255, 255, 255, 0.1);
 
     .welcome-avatar {
-      animation: float 4s ease-in-out infinite;
-      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.25);
+      box-shadow: var(--shadow-lg);
+      animation: float 3s ease-in-out infinite;
     }
 
     .welcome-title {
-      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: var(--text-primary);
+      background: linear-gradient(
+        45deg,
+        var(--purple-primary),
+        var(--blue-primary)
+      );
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -175,34 +175,31 @@
         box-shadow: 0 6px 16px rgba(99, 102, 241, 0.4);
       }
     }
+
+    .mantine-Text-root {
+      color: var(--text-secondary);
+    }
   }
 
   .chat-area {
-    background: linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.98),
-      rgba(248, 250, 252, 0.95)
-    );
-    backdrop-filter: blur(15px);
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: var(--paper-bg);
+    border: 1px solid var(--border-light);
+    transition: all 0.3s ease;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08),
       0 0 0 1px rgba(255, 255, 255, 0.1);
 
     .chat-header {
-      background: linear-gradient(
-        90deg,
-        rgba(99, 102, 241, 0.04),
-        rgba(139, 92, 246, 0.02)
-      );
-      border-bottom: 1px solid rgba(99, 102, 241, 0.08);
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-light);
+      transition: all 0.3s ease;
       backdrop-filter: blur(8px);
 
       .back-button {
+        color: var(--text-primary);
         transition: all 0.2s ease-out;
 
         &:hover {
-          background: rgba(99, 102, 241, 0.08);
-          transform: translateX(-1px);
+          background: var(--card-bg-hover);
         }
       }
 
@@ -227,11 +224,8 @@
     }
 
     .messages-area {
-      background: linear-gradient(
-        180deg,
-        rgba(248, 250, 252, 0.2) 0%,
-        rgba(255, 255, 255, 0.05) 100%
-      );
+      background: var(--bg-primary);
+      transition: background-color 0.3s ease;
 
       .message-wrapper {
         &.own {
@@ -280,48 +274,39 @@
     }
 
     .message-input-area {
-      background: linear-gradient(
-        90deg,
-        rgba(99, 102, 241, 0.02),
-        rgba(139, 92, 246, 0.01)
-      );
-      border-top: 1px solid rgba(99, 102, 241, 0.08);
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-light);
+      transition: all 0.3s ease;
       backdrop-filter: blur(8px);
 
       .message-textarea {
         .mantine-Textarea-input {
-          background: rgba(255, 255, 255, 0.9);
-          border: 1px solid rgba(99, 102, 241, 0.15);
-          transition: all 0.2s ease-out;
-          backdrop-filter: blur(8px);
-          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+          background: var(--input-bg);
+          border-color: var(--input-border);
+          color: var(--text-primary);
+
+          &::placeholder {
+            color: var(--text-muted);
+          }
 
           &:focus {
-            background: rgba(255, 255, 255, 0.98);
-            border-color: #6366f1;
-            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.08),
-              0 2px 4px rgba(0, 0, 0, 0.1);
-            transform: translateY(-1px);
+            border-color: var(--purple-primary);
+            box-shadow: 0 0 0 2px rgba(107, 34, 171, 0.2);
           }
         }
       }
 
       .send-button {
-        transition: all 0.2s ease-out;
-        box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+        transition: all 0.2s ease;
 
-        &:hover:not(:disabled) {
-          transform: translateY(-1px);
-          box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
-        }
-
-        &:active:not(:disabled) {
-          transform: translateY(0);
+        &:hover {
+          transform: scale(1.05);
+          box-shadow: var(--shadow-md);
         }
 
         &:disabled {
           opacity: 0.5;
-          cursor: not-allowed;
+          transform: none;
         }
       }
 
@@ -339,34 +324,32 @@
   // Mobile specific styles
   .mobile-conversations-drawer {
     .mantine-Drawer-content {
-      background: linear-gradient(
-        135deg,
-        rgba(99, 102, 241, 0.06) 0%,
-        rgba(139, 92, 246, 0.03) 50%,
-        rgba(236, 72, 153, 0.06) 100%
-      );
-      backdrop-filter: blur(15px);
+      background: var(--bg-primary);
     }
   }
 
   // Refined animations
   @keyframes pulse {
-    0%,
-    100% {
+    0% {
       opacity: 1;
     }
     50% {
-      opacity: 0.6;
+      opacity: 0.5;
+    }
+    100% {
+      opacity: 1;
     }
   }
 
   @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0);
+    0% {
+      transform: translateY(0px);
     }
     50% {
-      transform: translateY(-6px);
+      transform: translateY(-10px);
+    }
+    100% {
+      transform: translateY(0px);
     }
   }
 
@@ -470,6 +453,28 @@
     .conversation-item {
       padding: 8px;
       margin-bottom: 4px;
+    }
+  }
+}
+
+// Dark mode specific enhancements
+[data-theme="dark"] .conversations-container {
+  .conversations-sidebar {
+    box-shadow: var(--shadow-lg);
+  }
+
+  .chat-welcome,
+  .chat-area {
+    box-shadow: var(--shadow-lg);
+  }
+
+  .conversation-item {
+    &:hover {
+      box-shadow: 0 4px 20px rgba(255, 255, 255, 0.1);
+    }
+
+    &.selected {
+      box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
     }
   }
 }

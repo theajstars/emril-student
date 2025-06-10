@@ -1,6 +1,21 @@
 html {
   scroll-behavior: smooth;
 }
+
+// Theme-aware body styling
+body {
+  overflow-y: scroll;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+// Dark mode specific body styling
+[data-theme="dark"] body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
 .flex-row {
   display: flex;
   flex-direction: row;
@@ -30,13 +45,13 @@ html {
 .pointer {
   cursor: pointer;
 }
-body {
-  overflow-y: scroll;
-}
+
+// Theme-aware tabs styling
 .tabs-root {
   border: 1px solid var(--green-primary);
-  background-color: var(--white-primary);
+  background-color: var(--card-bg);
   border-radius: 30px;
+  transition: background-color 0.3s ease;
 }
 .tabs-control {
   width: 140px;
@@ -51,6 +66,7 @@ body {
     color: var(--white-primary);
   }
 }
+
 .display-none {
   display: none !important;
 }
@@ -58,9 +74,9 @@ body {
   flex: 1;
   height: 100% !important;
 }
+
 @mixin underline($color) {
   border-bottom: 1px dashed $color;
-
   width: fit-content;
 }
 
@@ -70,4 +86,107 @@ body {
 }
 .underline-blue {
   @include underline(var(--blue-primary));
+}
+
+// Dark mode toggle button styles
+.dark-mode-toggle {
+  transition: all 0.3s ease;
+  border-radius: 50px;
+  padding: 8px 12px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+
+  &:hover {
+    background: var(--card-bg-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .icon {
+    transition: transform 0.3s ease;
+  }
+
+  &:hover .icon {
+    transform: rotate(180deg);
+  }
+}
+
+// Theme-aware global component overrides
+.mantine-Paper-root {
+  background-color: var(--paper-bg) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
+  transition: background-color 0.3s ease, color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.mantine-Modal-content {
+  background-color: var(--bg-modal) !important;
+  color: var(--text-primary) !important;
+}
+
+.mantine-Modal-overlay {
+  background-color: var(--bg-overlay) !important;
+}
+
+.mantine-TextInput-input,
+.mantine-Textarea-input,
+.mantine-PasswordInput-input {
+  background-color: var(--input-bg) !important;
+  border-color: var(--input-border) !important;
+  color: var(--text-primary) !important;
+  transition: all 0.3s ease;
+
+  &:focus {
+    border-color: var(--input-focus) !important;
+  }
+}
+
+.mantine-Text-root {
+  color: inherit;
+}
+
+.mantine-Title-root {
+  color: var(--text-primary);
+}
+
+// Theme-aware scrollbar
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-dark);
+  border-radius: 4px;
+  transition: background 0.3s ease;
+
+  &:hover {
+    background: var(--text-muted);
+  }
+}
+
+// Dark mode specific scrollbar for dark theme
+[data-theme="dark"] ::-webkit-scrollbar-track {
+  background: var(--bg-tertiary);
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: #495057;
+
+  &:hover {
+    background: #6c757d;
+  }
 }

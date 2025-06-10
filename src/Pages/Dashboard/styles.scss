@@ -1,24 +1,129 @@
 .dashboard-container {
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
+  background: var(--bg-primary);
   background-size: cover;
   padding-top: 65px;
   background-position: center;
   background-repeat: no-repeat;
   min-height: 100vh;
+  transition: all 0.3s ease;
+  color: var(--text-primary);
+
   .component-header {
     .label {
       font-weight: 500;
       font-size: 20px;
       color: var(--purple-primary);
+      background: linear-gradient(
+        45deg,
+        var(--purple-primary),
+        var(--blue-primary)
+      );
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      transition: all 0.3s ease;
+    }
+  }
+
+  // Ensure all child pages inherit theme colors
+  .mantine-Container-root {
+    background: transparent;
+  }
+
+  // Enhanced component styling for consistency
+  .mantine-Paper-root {
+    background: var(--paper-bg) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-light) !important;
+    transition: all 0.3s ease !important;
+
+    &:hover {
+      box-shadow: var(--shadow-md) !important;
+    }
+  }
+
+  .mantine-Card-root {
+    background: var(--card-bg) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-light) !important;
+    transition: all 0.3s ease !important;
+  }
+
+  .mantine-Modal-content {
+    background: var(--bg-modal) !important;
+    color: var(--text-primary) !important;
+  }
+
+  .mantine-TextInput-input,
+  .mantine-Textarea-input,
+  .mantine-PasswordInput-input,
+  .mantine-Select-input {
+    background: var(--input-bg) !important;
+    border-color: var(--input-border) !important;
+    color: var(--text-primary) !important;
+
+    &::placeholder {
+      color: var(--text-muted) !important;
+    }
+
+    &:focus {
+      border-color: var(--purple-primary) !important;
+      box-shadow: 0 0 0 2px rgba(107, 34, 171, 0.2) !important;
+    }
+  }
+
+  .mantine-Button-root {
+    transition: all 0.2s ease !important;
+
+    &[data-variant="filled"] {
+      &:hover {
+        transform: translateY(-1px);
+        box-shadow: var(--shadow-md);
+      }
+    }
+
+    &[data-variant="subtle"]:hover {
+      transform: translateY(-1px);
     }
   }
 
   @media screen and (max-width: 730px) {
     padding-top: 40px;
     margin-top: -12px;
+
     .header {
       padding-left: 60px;
+    }
+  }
+}
+
+// Dark mode specific enhancements
+[data-theme="dark"] .dashboard-container {
+  background: linear-gradient(
+    135deg,
+    var(--bg-primary) 0%,
+    var(--bg-secondary) 100%
+  );
+
+  .component-header .label {
+    filter: brightness(1.1);
+  }
+
+  .mantine-Paper-root {
+    box-shadow: var(--shadow-lg) !important;
+
+    &:hover {
+      box-shadow: 0 8px 25px rgba(255, 255, 255, 0.1) !important;
+    }
+  }
+
+  .mantine-Card-root {
+    box-shadow: var(--shadow-md) !important;
+
+    &:hover {
+      box-shadow: 0 6px 20px rgba(255, 255, 255, 0.08) !important;
     }
   }
 }

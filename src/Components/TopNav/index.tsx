@@ -1,21 +1,29 @@
 import { Container } from "@mui/material";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useContext } from "react";
 
-import { Burger, Button, Group } from "@mantine/core";
+import { Burger, Button, Group, ActionIcon, Tooltip } from "@mantine/core";
 import { useDisclosure, useWindowScroll } from "@mantine/hooks";
+import { IconSun, IconMoon } from "@tabler/icons-react";
 
 import { motion } from "framer-motion";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Colors, LogoSmall } from "../../Lib/data";
+import { AllFatherContext } from "../../App";
 import "./styles.scss";
 import { RouteList } from "../../Lib/routes";
 
 const TopNav: React.FC = () => {
   const navigate = useNavigate();
+  const context = useContext(AllFatherContext);
   const [opened, { toggle }] = useDisclosure(false);
   const [active, setActive] = useState(RouteList[0].link);
   const [scroll] = useWindowScroll();
   const location = useLocation();
+
+  const { theme, toggleTheme } = context || {
+    theme: "light",
+    toggleTheme: () => {},
+  };
 
   const handleLogout = () => {
     // TODO: Implement logout functionality
@@ -27,10 +35,10 @@ const TopNav: React.FC = () => {
   useEffect(() => {
     setActive(location.pathname);
   }, [location.pathname]);
+
   const items = RouteList.map((link) => (
-    <Link to={link.link}>
+    <Link to={link.link} key={link.label}>
       <Button
-        key={link.label}
         className={"link"}
         size="xs"
         fz={14}
@@ -59,10 +67,20 @@ const TopNav: React.FC = () => {
       initial={{ opacity: 0 }}
       animate={{
         opacity: 1,
-        backgroundColor: scroll.y > 40 ? Colors.PurplePrimary : Colors.White,
+        backgroundColor:
+          scroll.y > 40
+            ? Colors.PurplePrimary
+            : theme === "dark"
+            ? "var(--bg-primary)"
+            : Colors.White,
       }}
       transition={{ duration: 0.28 }}
       className="top-nav-container"
+      style={{
+        backdropFilter: scroll.y > 40 ? "blur(10px)" : "none",
+        borderBottom:
+          theme === "dark" ? "1px solid var(--border-color)" : "none",
+      }}
     >
       <Container maxWidth="lg" className="content">
         <header className={"header flex-row align-center justify-between"}>
@@ -72,6 +90,58 @@ const TopNav: React.FC = () => {
           <div className="flex-row align-center justify-between">
             <Group gap={5} visibleFrom="xs">
               {items}
+
+              {/* Dark Mode Toggle */}
+              <Tooltip
+                label={
+                  theme === "dark"
+                    ? "Switch to light mode"
+                    : "Switch to dark mode"
+                }
+                position="bottom"
+                withArrow
+              >
+                <ActionIcon
+                  onClick={toggleTheme}
+                  className="theme-toggle"
+                  variant="subtle"
+                  size="lg"
+                  radius="md"
+                  color={scroll.y > 40 ? Colors.White : Colors.PurplePrimary}
+                  styles={{
+                    root: {
+                      transition: "all 0.3s ease",
+                      "&:hover": {
+                        backgroundColor:
+                          scroll.y > 40
+                            ? "rgba(255, 255, 255, 0.15)"
+                            : theme === "dark"
+                            ? "rgba(255, 255, 255, 0.1)"
+                            : "rgba(98, 0, 238, 0.1)",
+                        transform: "scale(1.1)",
+                      },
+                    },
+                  }}
+                >
+                  <motion.div
+                    key={theme}
+                    initial={{ scale: 0, rotate: -180 }}
+                    animate={{ scale: 1, rotate: 0 }}
+                    transition={{
+                      type: "spring",
+                      stiffness: 200,
+                      damping: 10,
+                    }}
+                  >
+                    {theme === "dark" ? (
+                      <IconSun size={18} />
+                    ) : (
+                      <IconMoon size={18} />
+                    )}
+                  </motion.div>
+                </ActionIcon>
+              </Tooltip>
+
               <Button
                 className="logout-button"
                 size="xs"
@@ -82,9 +152,12 @@ const TopNav: React.FC = () => {
                 onClick={handleLogout}
                 styles={{
                   root: {
+                    transition: "all 0.2s ease-in-out",
                     "&:hover": {
                       backgroundColor:
                         scroll.y > 40
+                          ? "rgba(255, 255, 255, 0.1)"
+                          : theme === "dark"
                           ? "rgba(255, 255, 255, 0.1)"
                           : "rgba(98, 0, 238, 0.1)",
                     },
@@ -100,6 +173,13 @@ const TopNav: React.FC = () => {
               onClick={toggle}
               hiddenFrom="xs"
               size="sm"
+              color={
+                scroll.y > 40
+                  ? Colors.White
+                  : theme === "dark"
+                  ? "var(--text-primary)"
+                  : Colors.PurplePrimary
+              }
             />
           </div>
         </header>

@@ -5,6 +5,7 @@ import "@mantine/carousel/styles.css";
 import {
   createTheme as createMantineTheme,
   MantineProvider,
+  MantineColorsTuple,
 } from "@mantine/core";
 import "@mantine/core/styles.css";
 import "@mantine/dropzone/styles.css";
@@ -13,9 +14,10 @@ import "@mantine/carousel/styles.css";
 import "@mantine/dates/styles.css";
 import { Notifications } from "@mantine/notifications";
 
-import { createContext, useState } from "react";
+import { createContext, useState, useEffect } from "react";
 import { AllFatherContextProps } from "./Context/AllFatherContext";
 import { TeacherProfileProps } from "./Lib/types";
+import { ThemeValueProps } from "./Context/AppContext";
 
 import Login from "./Pages/Login";
 import Courses from "./Pages/Courses";
@@ -33,7 +35,39 @@ import CourseAssessments from "./Pages/CourseAssessments";
 import SingleAssessment from "./Pages/SingleAssessment";
 import Error404 from "./Pages/Error404";
 import Conversations from "./Pages/Conversations";
-const mantineTheme = createMantineTheme({});
+
+// Enhanced AllFatherContext with theme support
+export type EnhancedAllFatherContextProps = AllFatherContextProps & {
+  theme: ThemeValueProps;
+  setTheme: (theme: ThemeValueProps) => void;
+  toggleTheme: () => void;
+};
+
+// Custom colors for better dark mode support
+const customColors: MantineColorsTuple = [
+  "#f0f0f0",
+  "#e0e0e0",
+  "#c1c2c5",
+  "#a6a7ab",
+  "#909296",
+  "#5c5f66",
+  "#373a40",
+  "#2c2e33",
+  "#25262b",
+  "#1a1b1e",
+];
+
+const mantineTheme = createMantineTheme({
+  colors: {
+    dark: customColors,
+  },
+  primaryColor: "violet",
+  fontFamily: "Inter, -apple-system, BlinkMacSystemFont, sans-serif",
+  headings: {
+    fontFamily: "Inter, -apple-system, BlinkMacSystemFont, sans-serif",
+  },
+});
+
 const router = createBrowserRouter([
   {
     path: "*",
@@ -100,18 +134,51 @@ const router = createBrowserRouter([
   },
 ]);
 
-const AllFatherContext = createContext<AllFatherContextProps | null>(null);
+const AllFatherContext = createContext<EnhancedAllFatherContextProps | null>(
+  null
+);
 
 export { AllFatherContext };
 export default function App() {
   const [profile, setProfile] = useState<TeacherProfileProps | null>(null);
+  const [theme, setTheme] = useState<ThemeValueProps>(() => {
+    // Get theme from localStorage or default to light
+    const savedTheme = localStorage.getItem("app-theme") as ThemeValueProps;
+    return savedTheme || "light";
+  });
+
   const logout = () => {
     setProfile(null);
   };
 
+  const toggleTheme = () => {
+    const newTheme = theme === "light" ? "dark" : "light";
+    setTheme(newTheme);
+  };
+
+  // Update localStorage and body data-theme attribute when theme changes
+  useEffect(() => {
+    localStorage.setItem("app-theme", theme);
+    document.documentElement.setAttribute("data-theme", theme);
+  }, [theme]);
+
+  // Set initial theme on mount
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+  }, []);
+
   return (
-    <MantineProvider theme={mantineTheme}>
-      <AllFatherContext.Provider value={{ profile, setProfile, logout }}>
+    <MantineProvider theme={mantineTheme} defaultColorScheme={theme}>
+      <AllFatherContext.Provider
+        value={{
+          profile,
+          setProfile,
+          logout,
+          theme,
+          setTheme,
+          toggleTheme,
+        }}
+      >
         <Notifications
           styles={{
             root: {

@@ -20,3 +20,84 @@
   --orange-secondary: var(--mantine-color-orange-7);
   --transparent: transparent;
 }
+
+// Light theme (default)
+[data-theme="light"] {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --bg-tertiary: #e9ecef;
+  --bg-modal: #ffffff;
+  --bg-overlay: rgba(0, 0, 0, 0.05);
+
+  --text-primary: #212529;
+  --text-secondary: #495057;
+  --text-muted: #6c757d;
+  --text-inverse: #ffffff;
+
+  --border-color: #dee2e6;
+  --border-light: #e9ecef;
+  --border-dark: #adb5bd;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+
+  --nav-bg: rgba(255, 255, 255, 0.95);
+  --nav-bg-scrolled: var(--purple-primary);
+  --nav-text: var(--text-primary);
+  --nav-text-scrolled: var(--white-primary);
+
+  --card-bg: #ffffff;
+  --card-bg-hover: #f8f9fa;
+  --paper-bg: #ffffff;
+
+  --input-bg: #ffffff;
+  --input-border: #ced4da;
+  --input-focus: var(--blue-primary);
+
+  --conversation-bg: rgba(255, 255, 255, 0.6);
+  --conversation-hover: rgba(255, 255, 255, 0.85);
+}
+
+// Dark theme
+[data-theme="dark"] {
+  --bg-primary: #1a1b1e;
+  --bg-secondary: #25262b;
+  --bg-tertiary: #2c2e33;
+  --bg-modal: #25262b;
+  --bg-overlay: rgba(0, 0, 0, 0.3);
+
+  --text-primary: #c1c2c5;
+  --text-secondary: #a6a7ab;
+  --text-muted: #909296;
+  --text-inverse: #212529;
+
+  --border-color: #373a40;
+  --border-light: #2c2e33;
+  --border-dark: #495057;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.4);
+
+  --nav-bg: rgba(26, 27, 30, 0.95);
+  --nav-bg-scrolled: var(--purple-primary);
+  --nav-text: var(--text-primary);
+  --nav-text-scrolled: var(--white-primary);
+
+  --card-bg: #25262b;
+  --card-bg-hover: #2c2e33;
+  --paper-bg: #25262b;
+
+  --input-bg: #2c2e33;
+  --input-border: #373a40;
+  --input-focus: var(--blue-primary);
+
+  --conversation-bg: rgba(37, 38, 43, 0.8);
+  --conversation-hover: rgba(44, 46, 51, 0.9);
+
+  // Override light theme colors for better dark mode contrast
+  --white-primary: #25262b;
+  --white-blue-transparent: #2c2e33;
+  --gray-tertiary: #495057;
+}

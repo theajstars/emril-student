@@ -10,6 +10,6 @@ export type AppContextProps =
 
       isLoadingProfile: boolean;
       theme: ThemeValueProps;
-      setTheme: Dispatch<SetStateAction<ThemeValueProps>>;
+      setTheme: (theme: ThemeValueProps) => void;
     }
   | undefined;

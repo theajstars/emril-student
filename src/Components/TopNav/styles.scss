@@ -6,6 +6,7 @@
   height: 65px;
   overflow: clip;
   z-index: 99;
+  transition: all 0.3s ease;
 
   .content {
     height: 100%;
@@ -14,10 +15,39 @@
       .logo {
         width: 50px;
         height: 50px;
+        transition: all 0.3s ease;
+
+        &:hover {
+          transform: scale(1.05);
+        }
       }
     }
 
     .link {
+      transition: all 0.2s ease-in-out;
+      position: relative;
+      overflow: hidden;
+
+      &::before {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(
+          45deg,
+          var(--purple-primary),
+          var(--blue-primary)
+        );
+        transition: all 0.3s ease;
+        transform: translateX(-50%);
+      }
+
+      &:hover::before {
+        width: 80%;
+      }
+
       @mixin hover {
         background-color: light-dark(
           var(--mantine-color-gray-0),
@@ -37,5 +67,62 @@
     transition: all 0.2s ease-in-out;
     position: relative;
     overflow: hidden;
+
+    &::before {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(45deg, #ff6b6b, #ffa726);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+
+    &:hover::before {
+      width: 80%;
+    }
+  }
+
+  .theme-toggle {
+    margin-left: 4px;
+    margin-right: 8px;
+    border-radius: 12px;
+    position: relative;
+
+    &:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    // Add subtle glow effect for dark mode
+    [data-theme="dark"] & {
+      &:hover {
+        box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
+      }
+    }
+  }
+}
+
+// Dark mode specific styling
+[data-theme="dark"] .top-nav-container {
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+
+  .content .header .logo {
+    filter: brightness(0.9);
+  }
+}
+
+// Mobile responsive enhancements
+@media (max-width: 768px) {
+  .top-nav-container {
+    .content .header {
+      padding: 0 16px;
+
+      .theme-toggle {
+        margin-right: 12px;
+      }
+    }
   }
 }
