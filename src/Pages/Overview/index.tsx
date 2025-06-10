@@ -175,18 +175,20 @@ const Overview: React.FC = () => {
             isUpcoming ? <IconPlayerPlay size={14} /> : <IconBook size={14} />
           }
           component={Link}
-          to={`/d/courses/${lesson.courseID}`}
+          to={`/d/lesson/${lesson.id}`}
         >
           {isUpcoming ? "Join Lesson" : "Review"}
         </Button>
-        <ActionIcon
-          variant="subtle"
-          color={isUpcoming ? "blue" : "gray"}
-          component={Link}
-          to={`/d/courses/${lesson.courseID}`}
-        >
-          <IconArrowRight size={16} />
-        </ActionIcon>
+        <Tooltip label="View Course">
+          <ActionIcon
+            variant="subtle"
+            color={isUpcoming ? "blue" : "gray"}
+            component={Link}
+            to={`/d/course/${lesson.courseID}`}
+          >
+            <IconArrowRight size={16} />
+          </ActionIcon>
+        </Tooltip>
       </Group>
     </Card>
   );
