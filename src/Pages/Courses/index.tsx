@@ -1,4 +1,9 @@
 import { useContext, useEffect, useState } from "react";
+import {
+  MantineTheme,
+  useMantineTheme,
+  useMantineColorScheme,
+} from "@mantine/core";
 
 import {
   Container,
@@ -66,6 +71,8 @@ const gridItemProps: GridProps = {
 };
 const Courses: React.FC = () => {
   const context = useContext(AppContext);
+  const theme = useMantineTheme();
+  const { colorScheme } = useMantineColorScheme();
   const [pagination, setPagination] = useState<PaginationProps>({
     page: 1,
     limit: 20,
@@ -162,26 +169,6 @@ const Courses: React.FC = () => {
           </div>
         </div>
         <Divider w="100%" my={20} color="gray.2" style={{ opacity: 0.5 }} />
-        <Select
-          w={220}
-          {...filterForm.getInputProps("isActive")}
-          {...selectProps}
-          label="Filter by status"
-          radius="md"
-          size="md"
-          data={[
-            ...YesOrNoList.map((item) => {
-              return {
-                value: item.value,
-                label: item.alternativeLabel,
-              };
-            }),
-            {
-              value: "unspecified",
-              label: "All Courses",
-            },
-          ]}
-        />
 
         <div className="courses">
           {isLoadingCourses ? (
@@ -223,18 +210,30 @@ const Courses: React.FC = () => {
                           radius="md"
                           withBorder
                           className="course-card"
-                          style={{
-                            backgroundImage:
-                              course.thumbnail && course.thumbnail !== ""
-                                ? `url(${course.thumbnail})`
-                                : course.images && course.images.length > 0
-                                ? `url(${course.images[0]})`
-                                : "none",
-                            backgroundSize: "cover",
-                            backgroundPosition: "center",
-                          }}
                         >
-                          <div className="course-card-content">
+                          <div
+                            className="course-card-background"
+                            style={{
+                              backgroundImage:
+                                course.thumbnail && course.thumbnail !== ""
+                                  ? `url(${course.thumbnail})`
+                                  : course.images && course.images.length > 0
+                                  ? `url(${course.images[0]})`
+                                  : "none",
+                              backgroundSize: "cover",
+                              backgroundPosition: "center",
+                              position: "absolute",
+                              top: 0,
+                              left: 0,
+                              right: 0,
+                              bottom: 0,
+                              zIndex: 0,
+                            }}
+                          />
+                          <div
+                            className="course-card-content"
+                            style={{ position: "relative", zIndex: 1 }}
+                          >
                             <Group justify="space-between" mb="xs">
                               <Text fw={500} lineClamp={2} c="white">
                                 {course.name}
@@ -277,9 +276,15 @@ const Courses: React.FC = () => {
         withCloseButton={false}
         styles={{
           content: {
-            background: "linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%)",
+            background:
+              colorScheme === "dark"
+                ? "var(--mantine-color-dark-7)"
+                : "linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%)",
             borderRadius: "16px",
-            boxShadow: "0 8px 32px rgba(0, 0, 0, 0.1)",
+            boxShadow:
+              colorScheme === "dark"
+                ? "0 8px 32px rgba(0, 0, 0, 0.3)"
+                : "0 8px 32px rgba(0, 0, 0, 0.1)",
           },
           header: {
             margin: 0,
@@ -348,6 +353,9 @@ const Courses: React.FC = () => {
                           : "none",
                       backgroundSize: "cover",
                       backgroundPosition: "center",
+                      width: "100%",
+                      height: "300px",
+                      borderRadius: "8px",
                     }}
                   />
 
