@@ -9,12 +9,14 @@ import {
   Overlay,
   Text,
   Title,
+  Stack,
 } from "@mantine/core";
 import { Grid2Props as GridProps, Grid2 as MuiGrid } from "@mui/material";
 import {
   IconChevronLeft,
   IconChevronRight,
   IconLock,
+  IconCheck,
 } from "@tabler/icons-react";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
@@ -60,7 +62,6 @@ const PlansNoAuth = () => {
 
   useEffect(() => {
     if (selectedPlan) {
-      // Reload courses when a plan is selected
       reloadCourses();
     }
   }, [selectedPlan]);
@@ -88,86 +89,128 @@ const PlansNoAuth = () => {
   return (
     <>
       <TopNav />
-      <div style={{ marginTop: "80px" }} className="plans-no-auth-container">
+      <div className="plans-no-auth-container">
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8 }}
         >
-          <Container size="lg">
-            <Title order={2} mb={5} c={Colors.PurplePrimary}>
-              Choose Your Plan
-            </Title>
+          <div className="hero-section">
+            <div className="hero-content">
+              <motion.h1
+                initial={{ y: 20, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ delay: 0.2 }}
+              >
+                Start Your Learning Journey Today
+              </motion.h1>
+              <motion.p
+                initial={{ y: 20, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ delay: 0.3 }}
+              >
+                Choose from our carefully curated plans and unlock access to
+                premium courses designed to help you achieve your goals
+              </motion.p>
+            </div>
+          </div>
 
-            {plans && plans.data && plans.data.length > 0 && (
-              <>
-                <div className="plans-grid width-100">
-                  <MuiGrid {...gridProps} container spacing={3}>
-                    {plans?.data?.map((plan) => (
-                      <MuiGrid key={plan.id} {...gridProps}>
-                        <PlanCard
-                          key={plan.id}
-                          plan={plan}
-                          duration={duration}
-                          isSelected={plan.id === selectedPlan}
-                          onSelect={() => {
-                            setSelectedPlan(plan.id);
-                            setPlanInCart(plan);
-                          }}
-                        />
-                      </MuiGrid>
-                    ))}
-                  </MuiGrid>
-                </div>
-                {/* Mobile View, USE MANTINE CAROUSEL */}
-                {/* CUSTOM CONTROLS AT THE BOTTOM */}
-                <Carousel
-                  className="plans-carousel"
-                  classNames={{
-                    controls: "plans-carousel-controls",
-                    control: "plans-carousel-control",
-                    indicator: "plans-carousel-indicator",
-                    indicators: "plans-carousel-indicators",
-                  }}
-                  nextControlIcon={
-                    <IconChevronRight
-                      className="plans-carousel-indicator-icon"
-                      size={20}
-                    />
-                  }
-                  previousControlIcon={
-                    <IconChevronLeft
-                      className="plans-carousel-indicator-icon"
-                      size={20}
-                    />
-                  }
-                  height={350}
-                  slideSize="100%"
-                  slideGap="md"
-                  align="start"
-                >
+          <div className="plans-section">
+            <Container size="lg">
+              <div className="plans-grid">
+                <MuiGrid {...gridProps} container spacing={3}>
                   {plans?.data?.map((plan) => (
-                    <Carousel.Slide key={plan.id}>
-                      <PlanCard
-                        plan={plan}
-                        duration={duration}
-                        isSelected={plan.id === selectedPlan}
-                        onSelect={() => {
-                          setSelectedPlan(plan.id);
-                          setPlanInCart(plan);
-                        }}
-                      />
-                    </Carousel.Slide>
+                    <MuiGrid key={plan.id} {...gridProps}>
+                      <Card className="plan-card">
+                        <div className="plan-header">
+                          <Title order={3}>{plan.name}</Title>
+                          <div className="price">
+                            ${plan.price}
+                            <span className="period">/mo</span>
+                          </div>
+                          <Text size="sm" c="dimmed" mt="md">
+                            {plan.description}
+                          </Text>
+                        </div>
+                        <div className="plan-features">
+                          <Stack gap="md">
+                            <Group gap="sm">
+                              <IconCheck
+                                size={20}
+                                color={Colors.PurplePrimary}
+                              />
+                              <Text>Access to all courses</Text>
+                            </Group>
+                            <Group gap="sm">
+                              <IconCheck
+                                size={20}
+                                color={Colors.PurplePrimary}
+                              />
+                              <Text>Certificate of completion</Text>
+                            </Group>
+                            <Group gap="sm">
+                              <IconCheck
+                                size={20}
+                                color={Colors.PurplePrimary}
+                              />
+                              <Text>24/7 Support</Text>
+                            </Group>
+                            <Group gap="sm">
+                              <IconCheck
+                                size={20}
+                                color={Colors.PurplePrimary}
+                              />
+                              <Text>Lifetime access</Text>
+                            </Group>
+                            <Group gap="sm">
+                              <IconCheck
+                                size={20}
+                                color={Colors.PurplePrimary}
+                              />
+                              <Text>Regular updates</Text>
+                            </Group>
+                          </Stack>
+                        </div>
+                        <div className="plan-footer">
+                          <Button
+                            fullWidth
+                            size="lg"
+                            color={Colors.PurplePrimary}
+                            variant={
+                              plan.id === selectedPlan ? "filled" : "light"
+                            }
+                            onClick={() => {
+                              setSelectedPlan(plan.id);
+                              setPlanInCart(plan);
+                            }}
+                          >
+                            {plan.id === selectedPlan
+                              ? "Selected"
+                              : "Select Plan"}
+                          </Button>
+                          {plan.id === selectedPlan && (
+                            <Text size="sm" c="dimmed" mt="md">
+                              Click to view available courses
+                            </Text>
+                          )}
+                        </div>
+                      </Card>
+                    </MuiGrid>
                   ))}
-                </Carousel>
-              </>
-            )}
+                </MuiGrid>
+              </div>
+            </Container>
+          </div>
 
-            {selectedPlan && (
-              <div style={{ marginTop: "80px" }}>
-                <Title order={2} mb={20} c={Colors.PurplePrimary}>
-                  Available Courses
-                </Title>
+          {selectedPlan && (
+            <div className="courses-section">
+              <Container size="lg">
+                <div className="section-header">
+                  <Title order={2}>Available Courses</Title>
+                  <Text>
+                    Explore the courses included in your selected plan
+                  </Text>
+                </div>
 
                 {isLoadingCourses ? (
                   <MegaLoader size={50} />
@@ -193,10 +236,13 @@ const PlansNoAuth = () => {
                             size={20}
                           />
                         }
-                        height={300}
-                        slideSize={width > 768 ? "33%" : "100%"}
+                        height={280}
+                        slideSize={width > 1200 ? "50%" : "100%"}
                         slideGap="md"
                         align="start"
+                        withControls
+                        withIndicators
+                        loop
                       >
                         {courses?.data?.map((course) => (
                           <Carousel.Slide key={course.id}>
@@ -204,98 +250,42 @@ const PlansNoAuth = () => {
                               whileHover={{ scale: 1.02 }}
                               transition={{ duration: 0.2 }}
                             >
-                              <Card
-                                shadow="sm"
-                                padding="lg"
-                                radius="md"
-                                style={{ position: "relative" }}
-                                onMouseEnter={() => setHoveredCourse(course.id)}
-                                onMouseLeave={() => setHoveredCourse(null)}
-                              >
-                                <Card.Section>
+                              <Card className="course-card">
+                                <div className="course-image">
                                   <Image
                                     src={
                                       course.thumbnail ||
                                       course.images[0] ||
                                       "https://placehold.co/600x400"
                                     }
-                                    height={160}
                                     alt={course.name}
                                   />
-                                  {hoveredCourse === course.id && (
-                                    <Overlay
-                                      color="#000"
-                                      backgroundOpacity={0.6}
-                                      center
-                                    >
-                                      <Button
-                                        variant="white"
-                                        color="dark"
-                                        leftSection={<IconLock size={16} />}
-                                      >
-                                        Unlock Course
-                                      </Button>
-                                    </Overlay>
-                                  )}
-                                </Card.Section>
-
-                                <Group justify="space-between" mt="md" mb="xs">
-                                  <Text fw={500} lineClamp={2}>
-                                    {course.name}
+                                </div>
+                                <div className="course-content">
+                                  <Title order={3}>{course.name}</Title>
+                                  <Text
+                                    size="sm"
+                                    c={Colors.GrayTertiary}
+                                    lineClamp={3}
+                                  >
+                                    {course.description}
                                   </Text>
-                                </Group>
-
-                                <Text
-                                  size="sm"
-                                  c="dimmed"
-                                  mb="sm"
-                                  lineClamp={2}
-                                  style={{
-                                    height: "50px",
-                                  }}
-                                >
-                                  {getEllipsisFromString(
-                                    course.description,
-                                    64
-                                  )}
-                                </Text>
-
-                                <Group gap={8} mb="md">
-                                  <Badge color="green" variant="light">
-                                    {course.isActive ? "Active" : "Inactive"}
-                                  </Badge>
-                                </Group>
-
-                                <Button
-                                  variant="light"
-                                  color={Colors.PurplePrimary}
-                                  fullWidth
-                                  mt="md"
-                                  radius="md"
-                                >
-                                  View Course
-                                </Button>
+                                </div>
                               </Card>
                             </motion.div>
                           </Carousel.Slide>
                         ))}
                       </Carousel>
                     ) : (
-                      <DisplayAlert
-                        title="No Courses Found"
-                        children={
-                          <Text>
-                            There are currently no courses available for this
-                            plan!
-                          </Text>
-                        }
-                      />
+                      <Text c="dimmed" ta="center" py="xl">
+                        No courses available for this plan
+                      </Text>
                     )}
                   </>
                 )}
-              </div>
-            )}
-          </Container>
+              </Container>
+            </div>
+          )}
         </motion.div>
       </div>
     </>
