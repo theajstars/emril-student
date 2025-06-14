@@ -10,7 +10,6 @@ import {
 import "@mantine/core/styles.css";
 import "@mantine/dropzone/styles.css";
 import "@mantine/notifications/styles.css";
-import "@mantine/carousel/styles.css";
 import "@mantine/dates/styles.css";
 import { Notifications } from "@mantine/notifications";
 
@@ -70,10 +69,6 @@ const mantineTheme = createMantineTheme({
 
 const router = createBrowserRouter([
   {
-    path: "*",
-    element: <Error404 />,
-  },
-  {
     path: "/",
     element: <Home />,
   },
@@ -101,7 +96,6 @@ const router = createBrowserRouter([
         path: "/d/",
         element: <Overview />,
       },
-
       {
         path: "/d/courses",
         element: <Courses />,
@@ -131,6 +125,10 @@ const router = createBrowserRouter([
         element: <Conversations />,
       },
     ],
+  },
+  {
+    path: "*",
+    element: <Error404 />,
   },
 ]);
 
