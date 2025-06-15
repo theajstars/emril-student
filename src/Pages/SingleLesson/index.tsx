@@ -1,9 +1,14 @@
 import React, { useContext } from "react";
 import { useParams } from "react-router-dom";
-import { AppContext } from "../Dashboard";
 
 import { Text } from "@mantine/core";
+
+import { HMSRoomProvider } from "@100mslive/react-sdk";
+
+import { AppContext } from "../Dashboard";
+
 import "./styles.scss";
+
 const SingleLesson: React.FC = () => {
   const { lessonID } = useParams();
   const context = useContext(AppContext);

@@ -13,6 +13,8 @@ import "@mantine/notifications/styles.css";
 import "@mantine/dates/styles.css";
 import { Notifications } from "@mantine/notifications";
 
+import { HMSRoomProvider } from "@100mslive/react-sdk";
+
 import { createContext, useState, useEffect } from "react";
 import { AllFatherContextProps } from "./Context/AllFatherContext";
 import { TeacherProfileProps } from "./Lib/types";
@@ -166,27 +168,29 @@ export default function App() {
   }, []);
 
   return (
-    <MantineProvider theme={mantineTheme} defaultColorScheme={theme}>
-      <AllFatherContext.Provider
-        value={{
-          profile,
-          setProfile,
-          logout,
-          theme,
-          setTheme,
-          toggleTheme,
-        }}
-      >
-        <Notifications
-          styles={{
-            root: {
-              zIndex: 9999999999999,
-            },
+    <HMSRoomProvider>
+      <MantineProvider theme={mantineTheme} defaultColorScheme={theme}>
+        <AllFatherContext.Provider
+          value={{
+            profile,
+            setProfile,
+            logout,
+            theme,
+            setTheme,
+            toggleTheme,
           }}
-          position="bottom-right"
-        />
-        <RouterProvider router={router} />
-      </AllFatherContext.Provider>
-    </MantineProvider>
+        >
+          <Notifications
+            styles={{
+              root: {
+                zIndex: 9999999999999,
+              },
+            }}
+            position="bottom-right"
+          />
+          <RouterProvider router={router} />
+        </AllFatherContext.Provider>
+      </MantineProvider>
+    </HMSRoomProvider>
   );
 }
