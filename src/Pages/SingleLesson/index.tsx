@@ -47,6 +47,7 @@ const MeetingRoom: React.FC<{ token: string; userName: string }> = ({
           authToken: token,
           captureNetworkQualityInPreview: true,
           rememberDeviceSelection: true,
+          initEndpoint: "https://prod-init.100ms.live",
         });
       } catch (error) {
         console.error("Failed to join room:", error);
@@ -79,25 +80,47 @@ const MeetingRoom: React.FC<{ token: string; userName: string }> = ({
   return (
     <div className="meeting-container">
       <div className="video-grid">
-        {peers.map((peer) => (
-          <div key={peer.id} className="video-tile">
-            <video
-              ref={(node) => {
-                if (node) {
-                  hmsActions.attachVideo(peer.id, node);
-                }
-              }}
-              autoPlay
-              muted
-              playsInline
-            />
-            <div className="peer-info">
-              <Text size="sm" c="white">
-                {peer.name} {peer.id === localPeer?.id ? "(You)" : ""}
-              </Text>
-            </div>
+        {/* Local video */}
+        <div className="video-tile">
+          <video
+            ref={(node) => {
+              if (node) {
+                hmsActions.attachVideo(localPeer?.id || "", node);
+              }
+            }}
+            autoPlay
+            muted
+            playsInline
+          />
+          <div className="peer-info">
+            <Text size="sm" c="white">
+              {localPeer?.name} (You)
+            </Text>
           </div>
-        ))}
+        </div>
+
+        {/* Remote videos */}
+        {peers
+          .filter((peer) => peer.id !== localPeer?.id)
+          .map((peer) => (
+            <div key={peer.id} className="video-tile">
+              <video
+                ref={(node) => {
+                  if (node) {
+                    hmsActions.attachVideo(peer.id, node);
+                  }
+                }}
+                autoPlay
+                muted
+                playsInline
+              />
+              <div className="peer-info">
+                <Text size="sm" c="white">
+                  {peer.name}
+                </Text>
+              </div>
+            </div>
+          ))}
       </div>
       <div className="controls">
         <Group justify="center" gap="md">
@@ -149,7 +172,7 @@ const SingleLesson: React.FC = () => {
       try {
         // Using the provided token and room ID
         const userToken =
-          "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2Nlc3Nfa2V5IjoiNjg0ZDllMmMxNDVjYjRlODQ0OWFmYzNkIiwidHlwZSI6ImFwcCIsInZlcnNpb24iOjIsImlhdCI6MTc0OTk2NTI2MiwibmJmIjoxNzQ5OTY1MjYyLCJleHAiOjE3NTAwNTE2NjIsInJvb21faWQiOiI2ODRlNTlkODczZmMzODRjNTNlMDZlZTkiLCJyb2xlIjoidGVhY2hlciIsInVzZXJfaWQiOiI2N3NKcjQ3RlhOeW9nQjlMQlVwc3BMVDdOdE9ocnRLNyIsImp0aSI6ImU0ZTJlNDIzLTVjMmQtNGRjNS1iMTVlLWEyZDA2NWM0NDlkNyJ9.Ixm7-PKEJW0oD83nA-qhUewgGLY9JY3U6uGpF4jyckU";
+          "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2Nlc3Nfa2V5IjoiNjg0ZDllMmMxNDVjYjRlODQ0OWFmYzNkIiwidHlwZSI6ImFwcCIsInZlcnNpb24iOjIsImlhdCI6MTc0OTk2NTY3NSwibmJmIjoxNzQ5OTY1Njc1LCJleHAiOjE3NTAwNTIwNzUsInJvb21faWQiOiI2ODRlNTlkODczZmMzODRjNTNlMDZlZTkiLCJyb2xlIjoidGVhY2hlciIsInVzZXJfaWQiOiI2N3NKcjQ3RlhOeW9nQjlMQlVwc3BMVDdOdE9ocnRLNyIsImp0aSI6ImIyNTBiZTdjLTE2MDEtNDJkYi1hNDU1LWU3NDkwMjY0MTM1ZCJ9.I093OcmwSbl5QbwzAcbqUxeneuMJ1LinlPS-JqExNio";
         setToken(userToken);
         setIsLoading(false);
       } catch (error) {
