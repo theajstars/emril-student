@@ -287,6 +287,16 @@ const SingleCourse: React.FC = () => {
                         <div className="lesson-actions">
                           <Anchor
                             component="button"
+                            onClick={() => navigate(`/d/lesson/${lesson.id}`)}
+                            className="action-button primary"
+                          >
+                            <IconPlayerPlay size={14} />
+                            <Text fw={500} size="sm">
+                              Join Lesson
+                            </Text>
+                          </Anchor>
+                          <Anchor
+                            component="button"
                             onClick={() =>
                               navigate(`/d/assessments/${lesson.id}`)
                             }
