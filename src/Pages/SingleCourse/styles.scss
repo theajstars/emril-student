@@ -159,13 +159,13 @@
 
   .mantine-Accordion-root {
     .mantine-Accordion-item {
-      border: 1px solid rgba(0, 0, 0, 0.05);
-      background: white;
+      border: 1px solid var(--mantine-color-gray-3);
+      background: var(--mantine-color-body);
       transition: all 0.2s ease;
 
       &:hover {
         transform: translateY(-1px);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
       }
 
       .lesson-header {
@@ -178,7 +178,11 @@
             width: 28px;
             height: 28px;
             border-radius: 50%;
-            background: linear-gradient(45deg, #228be6, #4dabf7);
+            background: linear-gradient(
+              45deg,
+              var(--mantine-color-blue-6),
+              var(--mantine-color-blue-4)
+            );
             display: flex;
             align-items: center;
             justify-content: center;
@@ -196,20 +200,23 @@
             display: flex;
             align-items: center;
             gap: 8px;
+            color: var(--mantine-color-text);
           }
 
           .lesson-duration {
             display: flex;
             align-items: center;
-            background: #f8f9fa;
+            background: var(--mantine-color-gray-0);
             padding: 4px 12px;
             border-radius: 20px;
+            color: var(--mantine-color-text);
           }
         }
       }
 
       .lesson-content {
         padding: 16px 0;
+        color: var(--mantine-color-text);
 
         .lesson-actions {
           display: flex;
@@ -220,16 +227,16 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            color: var(--blue-primary);
+            color: var(--mantine-color-blue-6);
             padding: 8px 16px;
             border-radius: 8px;
-            border: 1px solid rgba(34, 139, 230, 0.2);
+            border: 1px solid var(--mantine-color-blue-3);
             transition: all 0.2s ease;
-            background: white;
+            background: var(--mantine-color-body);
 
             &:hover {
-              background: rgba(34, 139, 230, 0.05);
-              border-color: var(--blue-primary);
+              background: var(--mantine-color-blue-0);
+              border-color: var(--mantine-color-blue-6);
               transform: translateY(-1px);
             }
           }
