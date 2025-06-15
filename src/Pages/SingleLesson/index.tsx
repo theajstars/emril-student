@@ -172,7 +172,7 @@ const SingleLesson: React.FC = () => {
       try {
         // Using the provided token and room ID
         const userToken =
-          "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2Nlc3Nfa2V5IjoiNjg0ZDllMmMxNDVjYjRlODQ0OWFmYzNkIiwidHlwZSI6ImFwcCIsInZlcnNpb24iOjIsImlhdCI6MTc0OTk2NTY3NSwibmJmIjoxNzQ5OTY1Njc1LCJleHAiOjE3NTAwNTIwNzUsInJvb21faWQiOiI2ODRlNTlkODczZmMzODRjNTNlMDZlZTkiLCJyb2xlIjoidGVhY2hlciIsInVzZXJfaWQiOiI2N3NKcjQ3RlhOeW9nQjlMQlVwc3BMVDdOdE9ocnRLNyIsImp0aSI6ImIyNTBiZTdjLTE2MDEtNDJkYi1hNDU1LWU3NDkwMjY0MTM1ZCJ9.I093OcmwSbl5QbwzAcbqUxeneuMJ1LinlPS-JqExNio";
+          "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2Nlc3Nfa2V5IjoiNjg0ZDllMmMxNDVjYjRlODQ0OWFmYzNkIiwidHlwZSI6ImFwcCIsInZlcnNpb24iOjIsImlhdCI6MTc0OTk2NjE4MiwibmJmIjoxNzQ5OTY2MTgyLCJleHAiOjE3NTAwNTI1ODIsInJvb21faWQiOiI2ODRlNTlkODczZmMzODRjNTNlMDZlZTkiLCJyb2xlIjoidGVhY2hlciIsInVzZXJfaWQiOiI2N3NKcjQ3RlhOeW9nQjlMQlVwc3BMVDdOdE9ocnRLNyIsImp0aSI6ImM1MDZmNTcyLWFhYzYtNGQzMy1iOWE0LWE2MzdiZWQyZTlhMSJ9.mTlIJQBseOyp_sv9bX-YzF3EUa3WfzgWqqWwfzdsIXY";
         setToken(userToken);
         setIsLoading(false);
       } catch (error) {
