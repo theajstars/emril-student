@@ -1,33 +1,38 @@
 import React from "react";
-import { Box, Container, Grid, Paper, Text } from "@mantine/core";
+import { Box, Container, Grid } from "@mantine/core";
 import styles from "./Home2.module.scss";
+import { Header } from "./Header";
+import { Hero } from "./Hero";
+import { StudentWorkCard } from "./StudentWorkCard";
+import { WhatYoullLearn } from "./WhatYoullLearn";
+import { CourseContent } from "./CourseContent";
+import { GetAccess } from "./GetAccess";
+import { Footer } from "./Footer";
 
 const Home2: React.FC = () => {
   return (
     <Box className={styles.wrapper}>
       <Container size="xl" className={styles.inner}>
-        {/* Header will go here */}
+        <Header />
 
         <Grid gutter={40}>
           {/* Left Column */}
           <Grid.Col span={{ base: 12, lg: 7 }}>
-            <Paper className={styles.heroSection} p="xl" radius="lg">
-              <Text>Hero Content</Text>
-            </Paper>
-            <Box mt="xl">
-              <Text>Get Access Section</Text>
+            <Box className={styles.heroSection} p="xl">
+              <Hero />
             </Box>
+            <GetAccess />
           </Grid.Col>
 
           {/* Right Column */}
           <Grid.Col span={{ base: 12, lg: 5 }}>
-            <Paper className={styles.sidebar} p="xl" radius="lg">
-              <Text>Sidebar Content</Text>
-            </Paper>
+            <StudentWorkCard />
+            <WhatYoullLearn />
+            <CourseContent />
           </Grid.Col>
         </Grid>
 
-        {/* Footer will go here */}
+        <Footer />
       </Container>
     </Box>
   );

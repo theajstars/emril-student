@@ -1,0 +1,237 @@
+// Home2 Styles
+
+:root {
+  --home2-bg: #f0f7f4;
+  --home2-primary-blue: #0f1bfa;
+  --home2-accent-green: #b9ff66;
+  --home2-text-light: #ffffff;
+  --home2-text-dark: #000000;
+  --home2-card-bg: #ffffff;
+  --home2-border-color: #e0e0e0;
+}
+
+.wrapper {
+  background-color: var(--home2-bg);
+  padding-top: 40px;
+  padding-bottom: 80px;
+  min-height: 100vh;
+}
+
+.inner {
+  position: relative;
+}
+
+.heroSection {
+  background-color: var(--home2-primary-blue);
+  color: var(--home2-text-light);
+  position: relative;
+  overflow: hidden;
+
+  // For the abstract blob shapes in the background
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.05);
+    filter: blur(20px);
+  }
+
+  &::before {
+    width: 400px;
+    height: 400px;
+    top: -100px;
+    right: -100px;
+  }
+
+  &::after {
+    width: 300px;
+    height: 300px;
+    bottom: -150px;
+    left: -50px;
+  }
+}
+
+.sidebar {
+  background-color: var(--home2-card-bg);
+  color: var(--home2-text-dark);
+}
+
+.header {
+  height: 80px;
+  margin-bottom: 40px;
+  background-color: transparent;
+}
+
+.logoText {
+  color: var(--home2-text-dark);
+}
+
+.link {
+  display: block;
+  line-height: 1;
+  padding: 8px 12px;
+  border-radius: var(--mantine-radius-sm);
+  text-decoration: none;
+  color: var(--home2-text-dark);
+  font-size: var(--mantine-font-size-sm);
+  font-weight: 500;
+
+  &:hover {
+    background-color: var(--mantine-color-gray-0);
+  }
+}
+
+.actionButton {
+  color: var(--home2-text-dark);
+}
+
+.signInButton {
+  border-color: var(--home2-border-color);
+  color: var(--home2-text-dark);
+
+  &:hover {
+    background-color: var(--home2-text-dark);
+    color: var(--home2-text-light);
+  }
+}
+
+.heroInner {
+  padding-bottom: 80px;
+  position: relative;
+  z-index: 1;
+}
+
+.heroBadge {
+  color: var(--home2-text-light);
+  border-color: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(5px);
+}
+
+.heroTitle {
+  font-size: 80px;
+  font-weight: 900;
+  line-height: 1.1;
+  margin-top: 20px;
+  color: var(--home2-text-light);
+}
+
+.heroDescription {
+  max-width: 500px;
+  font-size: var(--mantine-font-size-lg);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.heroButton {
+  background-color: var(--home2-accent-green);
+  color: var(--home2-text-dark);
+  font-weight: 700;
+
+  &:hover {
+    background-color: lighten(#b9ff66, 5%);
+  }
+}
+
+.teachersLabel {
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.teachersNames {
+  color: var(--home2-text-light);
+  font-weight: 500;
+}
+
+.blobImage {
+  position: absolute;
+  top: 50px;
+  right: -50px;
+  width: 500px;
+  height: auto;
+  z-index: -1;
+  opacity: 0.9;
+}
+
+.sidebarCard {
+  background-color: var(--home2-card-bg);
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+
+.studentWorkImageContainer {
+  height: 180px;
+  overflow: hidden;
+}
+
+.viewWorkButton {
+  background-color: var(--home2-primary-blue);
+
+  &:hover {
+    background-color: darken(#0f1bfa, 5%);
+  }
+}
+
+.companyLogoWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 60px;
+  background-color: var(--mantine-color-gray-0);
+}
+
+.learnSection {
+  background-color: var(--home2-card-bg);
+  border: 1px solid var(--home2-border-color);
+  border-radius: var(--mantine-radius-lg);
+}
+
+.sectionTitle {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--home2-text-dark);
+}
+
+.courseContentSection {
+  background-color: var(--home2-card-bg);
+  border-radius: var(--mantine-radius-lg);
+
+  .mantine-Accordion-item {
+    background-color: var(--mantine-color-gray-0);
+  }
+}
+
+.getAccessSection {
+  margin-top: 40px;
+}
+
+.accessList {
+  color: var(--mantine-color-gray-7);
+}
+
+.footer {
+  background-color: var(--home2-text-dark);
+  color: var(--home2-text-light);
+  border-radius: var(--mantine-radius-lg);
+}
+
+.footerTitle {
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: var(--mantine-font-size-sm);
+  font-weight: 700;
+  margin-bottom: var(--mantine-spacing-sm);
+}
+
+.footerLink {
+  display: block;
+  color: var(--mantine-color-gray-5);
+  font-size: var(--mantine-font-size-sm);
+  padding-top: 3px;
+  padding-bottom: 3px;
+
+  &:hover {
+    color: var(--home2-text-light);
+    text-decoration: none;
+  }
+}
