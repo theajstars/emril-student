@@ -9,6 +9,7 @@ import { CourseContent } from "./CourseContent";
 import { GetAccess } from "./GetAccess";
 import { Footer } from "./Footer";
 import { TeachersSection } from "./TeachersSection";
+import { Testimonials } from "./Testimonials";
 
 const Home2: React.FC = () => {
   return (
@@ -30,6 +31,7 @@ const Home2: React.FC = () => {
             <StudentWorkCard />
             <WhatYoullLearn />
             <CourseContent />
+            <Testimonials />
           </Grid.Col>
         </Grid>
 

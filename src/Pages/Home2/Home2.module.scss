@@ -253,3 +253,42 @@
   border: 4px solid var(--home2-primary-blue);
   box-shadow: 0 0 15px rgba(15, 27, 250, 0.3);
 }
+
+.testimonialsSection {
+  background-color: var(--home2-card-bg);
+  border-radius: var(--mantine-radius-lg);
+  padding: var(--mantine-spacing-xl);
+}
+
+.testimonialCard {
+  background: linear-gradient(
+    135deg,
+    var(--mantine-color-gray-0),
+    var(--mantine-color-gray-1)
+  );
+  border: 1px solid var(--home2-border-color);
+  position: relative;
+}
+
+.quoteIcon {
+  color: var(--home2-primary-blue);
+  opacity: 0.1;
+  position: absolute;
+  top: 15px;
+  right: 20px;
+}
+
+.quoteText {
+  font-style: italic;
+  color: var(--mantine-color-gray-8);
+}
+
+.carouselRoot {
+  // styles for carousel root
+}
+.carouselControls {
+  // styles for carousel controls
+}
+.carouselIndicator {
+  background-color: var(--home2-primary-blue);
+}
