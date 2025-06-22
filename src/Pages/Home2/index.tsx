@@ -24,6 +24,7 @@ const Home2: React.FC = () => {
               <Hero />
             </Box>
             <GetAccess />
+            <Testimonials />
           </Grid.Col>
 
           {/* Right Column */}
@@ -31,7 +32,6 @@ const Home2: React.FC = () => {
             <StudentWorkCard />
             <WhatYoullLearn />
             <CourseContent />
-            <Testimonials />
           </Grid.Col>
         </Grid>
 
