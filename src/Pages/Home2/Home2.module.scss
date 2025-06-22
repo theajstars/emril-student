@@ -865,3 +865,14 @@
   color: #d1d5db; /* Lighter Gray Text */
   line-height: 1.5;
 }
+
+.themeToggle {
+  color: var(--home2-text-dark);
+  background-color: transparent;
+  border: 1px solid var(--home2-border-color);
+
+  &:hover {
+    background-color: var(--mantine-color-gray-0);
+    border-color: var(--home2-primary-blue);
+  }
+}

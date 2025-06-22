@@ -1,29 +1,53 @@
-import React from "react";
-import { Group, Button, Box, Burger, Drawer, Text, Image } from "@mantine/core";
+import React, { useContext } from "react";
+import {
+  Group,
+  Button,
+  Box,
+  Burger,
+  Drawer,
+  Text,
+  Image,
+  ActionIcon,
+  Tooltip,
+} from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import { IconSearch, IconShoppingCart, IconBrain } from "@tabler/icons-react";
+import {
+  IconSearch,
+  IconShoppingCart,
+  IconBrain,
+  IconSun,
+  IconMoon,
+} from "@tabler/icons-react";
+import { motion } from "framer-motion";
+import { Link, useLocation } from "react-router-dom";
 import styles from "./Home2.module.scss";
 import cx from "clsx";
 import { AppName, LogoSmall } from "../../Lib/data";
-
-const links = [
-  { link: "#", label: "Courses" },
-  { link: "#", label: "Teachers" },
-  { link: "#", label: "About us" },
-];
+import { AllFatherContext } from "../../App";
+import { RouteList } from "../../Lib/routes";
 
 export function Header() {
   const [opened, { toggle }] = useDisclosure(false);
+  const location = useLocation();
+  const context = useContext(AllFatherContext);
 
-  const items = links.map((link) => (
-    <a
-      key={link.label}
-      href={link.link}
-      className={styles.link}
-      onClick={(event) => event.preventDefault()}
-    >
-      {link.label}
-    </a>
+  const { theme, toggleTheme } = context || {
+    theme: "light",
+    toggleTheme: () => {},
+  };
+
+  const items = RouteList.map((link) => (
+    <Link to={link.link} key={link.label}>
+      <Button
+        className={styles.link}
+        size="xs"
+        fz={14}
+        variant={location.pathname === link.link ? "filled" : "subtle"}
+        onClick={() => {}}
+      >
+        {link.label}
+      </Button>
+    </Link>
   ));
 
   return (
@@ -50,6 +74,50 @@ export function Header() {
               Cart (0)
             </Text>
           </Button>
+
+          {/* Dark Mode Toggle */}
+          <Tooltip
+            label={
+              theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+            }
+            position="bottom"
+            withArrow
+          >
+            <ActionIcon
+              onClick={toggleTheme}
+              className={styles.themeToggle}
+              variant="subtle"
+              size="lg"
+              radius="md"
+              styles={{
+                root: {
+                  transition: "all 0.3s ease",
+                  "&:hover": {
+                    backgroundColor: "rgba(98, 0, 238, 0.1)",
+                    transform: "scale(1.1)",
+                  },
+                },
+              }}
+            >
+              <motion.div
+                key={theme}
+                initial={{ scale: 0, rotate: -180 }}
+                animate={{ scale: 1, rotate: 0 }}
+                transition={{
+                  type: "spring",
+                  stiffness: 200,
+                  damping: 10,
+                }}
+              >
+                {theme === "dark" ? (
+                  <IconSun size={18} />
+                ) : (
+                  <IconMoon size={18} />
+                )}
+              </motion.div>
+            </ActionIcon>
+          </Tooltip>
+
           <Button
             variant="default"
             radius="xl"
@@ -81,6 +149,49 @@ export function Header() {
             <IconShoppingCart size={20} />
             <Text span>Cart (0)</Text>
           </Button>
+
+          {/* Dark Mode Toggle in Mobile Menu */}
+          <Tooltip
+            label={
+              theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+            }
+            position="bottom"
+            withArrow
+          >
+            <ActionIcon
+              onClick={toggleTheme}
+              variant="subtle"
+              size="lg"
+              radius="md"
+              styles={{
+                root: {
+                  transition: "all 0.3s ease",
+                  "&:hover": {
+                    backgroundColor: "rgba(98, 0, 238, 0.1)",
+                    transform: "scale(1.1)",
+                  },
+                },
+              }}
+            >
+              <motion.div
+                key={theme}
+                initial={{ scale: 0, rotate: -180 }}
+                animate={{ scale: 1, rotate: 0 }}
+                transition={{
+                  type: "spring",
+                  stiffness: 200,
+                  damping: 10,
+                }}
+              >
+                {theme === "dark" ? (
+                  <IconSun size={18} />
+                ) : (
+                  <IconMoon size={18} />
+                )}
+              </motion.div>
+            </ActionIcon>
+          </Tooltip>
+
           <Button variant="default" radius="xl" fullWidth>
             Sign In
           </Button>
