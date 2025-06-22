@@ -763,16 +763,29 @@
 .teacherName {
   font-weight: 700;
   font-size: 1.2rem;
-  color: #1a3622;
+  color: #212529;
 }
 
 .teacherTitle {
   font-weight: 500;
-  color: #5c5f66;
+  color: #495057;
 }
 
 .teacherDescription {
   font-size: 0.9rem;
-  color: #6c757d;
+  color: #495057;
   line-height: 1.6;
+}
+
+.socialLinks {
+  /* Styles for the container of social icons */
+}
+
+.socialIcon {
+  color: #868e96;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: #343a40;
+  }
 }
