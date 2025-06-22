@@ -8,13 +8,14 @@ const teacherAvatars = [
   "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face",
 ];
 
-// A placeholder URL for the 3D blob image
-const blobImageUrl =
-  "https://static.vecteezy.com/system/resources/previews/024/093/989/original/3d-green-blob-free-png.png";
-
 export function Hero() {
   return (
     <Box className={styles.heroInner}>
+      {/* Floating decorative elements */}
+      <div className={styles.floatingCircle1}></div>
+      <div className={styles.floatingCircle2}></div>
+      <div className={styles.floatingCircle3}></div>
+
       <Group>
         <Badge variant="outline" className={styles.heroBadge}>
           BEGINNER
@@ -69,15 +70,6 @@ export function Hero() {
           </Text>
         </Group>
       </Group>
-
-      <motion.img
-        src={blobImageUrl}
-        alt="Abstract 3D Shape"
-        className={styles.blobImage}
-        initial={{ opacity: 0, scale: 0.5, rotate: -45 }}
-        animate={{ opacity: 1, scale: 1, rotate: 0 }}
-        transition={{ type: "spring", stiffness: 50, duration: 1, delay: 0.6 }}
-      />
     </Box>
   );
 }
