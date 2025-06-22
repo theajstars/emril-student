@@ -316,72 +316,8 @@
 }
 
 .teachersSectionWrapper {
-  padding: 40px 0;
-}
-
-.teacherCard {
-  transition: all 0.3s ease;
-  background: white;
-  border: 1px solid var(--home2-border-color);
-  overflow: hidden;
-
-  &:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-    border-color: var(--home2-primary-blue);
-  }
-}
-
-.teacherCardHeader {
-  background: linear-gradient(
-    135deg,
-    var(--home2-primary-blue) 0%,
-    var(--home2-secondary-blue) 100%
-  );
-  padding: 2rem;
-  text-align: center;
-  position: relative;
-
-  &::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="white" opacity="0.1"/><circle cx="10" cy="60" r="0.5" fill="white" opacity="0.1"/><circle cx="90" cy="40" r="0.5" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
-    opacity: 0.3;
-  }
-}
-
-.teacherAvatar {
-  border: 4px solid white;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-  position: relative;
-  z-index: 1;
-}
-
-.subjectBadge {
-  background: var(--mantine-color-gray-0);
-  color: var(--home2-primary-blue);
-  border: 1px solid var(--home2-border-color);
-  font-weight: 500;
-
-  &:hover {
-    background: var(--home2-primary-blue);
-    color: white;
-  }
-}
-
-.viewAllButton {
-  border-color: var(--home2-primary-blue);
-  color: var(--home2-primary-blue);
-  font-weight: 600;
-
-  &:hover {
-    background: var(--home2-primary-blue);
-    color: white;
-  }
+  padding: 80px 0;
+  background-color: #ffffff;
 }
 
 .testimonialsSection {
@@ -674,16 +610,18 @@
 }
 
 .teacherCardClean {
-  background: white;
-  border: 1px solid var(--home2-border-color);
-  transition: all 0.3s ease;
-  height: 260px;
+  background: #ffffff;
+  border: 1px solid #e9ecef;
+  transition: all 0.2s ease;
+  height: 320px;
   min-width: 380px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  margin: 0 12px;
 
   &:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-    border-color: var(--home2-primary-blue);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    border-color: #dee2e6;
   }
 }
 
@@ -695,49 +633,50 @@
 }
 
 .teacherAvatarClean {
-  border: 3px solid var(--home2-primary-blue);
-  box-shadow: 0 4px 12px rgba(15, 27, 250, 0.15);
-  transition: transform 0.3s ease;
+  border: 2px solid #f8f9fa;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease;
 
   &:hover {
-    transform: scale(1.05);
+    transform: scale(1.02);
   }
 }
 
 .ratingGroupClean {
-  background: rgba(255, 215, 0, 0.08);
+  background: #fff8e1;
   padding: 0.25rem 0.5rem;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 215, 0, 0.2);
+  border-radius: 6px;
+  border: 1px solid #ffe082;
 }
 
 .subjectBadgeClean {
-  background: var(--mantine-color-gray-0);
-  color: var(--home2-primary-blue);
-  border: 1px solid var(--home2-border-color);
-  font-weight: 500;
-  transition: all 0.3s ease;
+  background: #f8f9fa;
+  color: #6c757d;
+  border: 1px solid #e9ecef;
+  font-weight: 400;
+  transition: all 0.2s ease;
 
   &:hover {
-    background: var(--home2-primary-blue);
-    color: white;
+    background: #e9ecef;
+    color: #495057;
     transform: translateY(-1px);
   }
 }
 
 .moreBadgeClean {
-  background: var(--mantine-color-gray-1);
-  color: var(--mantine-color-gray-6);
-  border: 1px solid var(--home2-border-color);
+  background: #f1f3f4;
+  color: #9aa0a6;
+  border: 1px solid #e8eaed;
 }
 
 .socialButtonClean {
-  transition: all 0.3s ease;
-  border-radius: 6px;
+  transition: all 0.2s ease;
+  border-radius: 4px;
+  color: #6c757d;
 
   &:hover {
-    background: var(--home2-primary-blue);
-    color: white;
+    background: #f8f9fa;
+    color: #495057;
     transform: translateY(-1px);
   }
 }
@@ -745,11 +684,14 @@
 .carouselWrapper {
   padding: 0 20px;
   margin: 0 -20px;
+  background: #ffffff;
 }
 
 .carouselRoot {
+  background: #ffffff;
+
   .mantine-Carousel-viewport {
-    padding: 10px 0;
+    padding: 20px 0;
   }
 }
 
@@ -758,25 +700,79 @@
   transform: translateY(-50%);
 
   .mantine-Carousel-control {
-    background: white;
-    border: 1px solid var(--home2-border-color);
-    color: var(--home2-primary-blue);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    background: #ffffff;
+    border: 1px solid #e9ecef;
+    color: #6c757d;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 
     &:hover {
-      background: var(--home2-primary-blue);
-      color: white;
-      transform: scale(1.05);
+      background: #f8f9fa;
+      color: #495057;
+      transform: scale(1.02);
     }
   }
 }
 
 .carouselIndicator {
-  background: var(--mantine-color-gray-3);
-  transition: all 0.3s ease;
+  background: #dee2e6;
+  transition: all 0.2s ease;
 
   &[data-active] {
-    background: var(--home2-primary-blue);
-    transform: scale(1.2);
+    background: #6c757d;
+    transform: scale(1.1);
   }
+}
+
+.teacherCardFinal {
+  background-color: #ffffff;
+  border: 1px solid #e9ecef;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+  }
+}
+
+.teacherImageContainer {
+  background-color: #f1f3f5;
+  border-radius: var(--mantine-radius-lg) var(--mantine-radius-lg) 0 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 280px;
+}
+
+.teacherImageFinal {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.teacherInfo {
+  text-align: left;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.teacherName {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #1a3622;
+}
+
+.teacherTitle {
+  font-weight: 500;
+  color: #5c5f66;
+}
+
+.teacherDescription {
+  font-size: 0.9rem;
+  color: #6c757d;
+  line-height: 1.6;
 }
