@@ -9,7 +9,7 @@ import {
   Title,
   Group,
   ActionIcon,
-  Divider,
+  Overlay,
 } from "@mantine/core";
 import { motion } from "framer-motion";
 import { IconBrandLinkedin, IconAt } from "@tabler/icons-react";
@@ -107,43 +107,42 @@ export function TeachersSection() {
       viewport={{ once: true, amount: 0.5 }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
     >
-      <Paper className={styles.teacherCardFinal} radius="lg" withBorder>
-        <Box className={styles.teacherImageContainer}>
+      <Paper className={styles.teacherCardRedesign} radius="lg" withBorder>
+        <Box className={styles.teacherImageContainerRedesign}>
           <Image
             src={teacher.image}
             alt={teacher.name}
-            className={styles.teacherImageFinal}
+            className={styles.teacherImageRedesign}
           />
+          <Overlay className={styles.socialOverlay} opacity={0} zIndex={1}>
+            <Group gap="sm">
+              <ActionIcon
+                component="a"
+                href={teacher.linkedin}
+                variant="filled"
+                radius="xl"
+                className={styles.socialIconRedesign}
+              >
+                <IconBrandLinkedin size={18} />
+              </ActionIcon>
+              <ActionIcon
+                component="a"
+                href={`mailto:${teacher.email}`}
+                variant="filled"
+                radius="xl"
+                className={styles.socialIconRedesign}
+              >
+                <IconAt size={18} />
+              </ActionIcon>
+            </Group>
+          </Overlay>
         </Box>
-        <Stack className={styles.teacherInfo} gap="xs" p="xl">
-          <Box style={{ flexGrow: 1 }}>
-            <Text className={styles.teacherName}>{teacher.name}</Text>
-            <Text className={styles.teacherTitle}>{teacher.title}</Text>
-            <Text className={styles.teacherDescription}>
-              {teacher.description}
-            </Text>
-          </Box>
-          <Divider mt="sm" />
-          <Group gap="xs" mt="xs" className={styles.socialLinks}>
-            <ActionIcon
-              component="a"
-              href={teacher.linkedin}
-              variant="subtle"
-              color="gray"
-              className={styles.socialIcon}
-            >
-              <IconBrandLinkedin size={18} />
-            </ActionIcon>
-            <ActionIcon
-              component="a"
-              href={`mailto:${teacher.email}`}
-              variant="subtle"
-              color="gray"
-              className={styles.socialIcon}
-            >
-              <IconAt size={18} />
-            </ActionIcon>
-          </Group>
+        <Stack className={styles.teacherInfoRedesign} gap={4} p="xl">
+          <Text className={styles.teacherNameRedesign}>{teacher.name}</Text>
+          <Text className={styles.teacherTitleRedesign}>{teacher.title}</Text>
+          <Text className={styles.teacherDescriptionRedesign} mt="xs">
+            {teacher.description}
+          </Text>
         </Stack>
       </Paper>
     </motion.div>

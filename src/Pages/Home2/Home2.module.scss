@@ -789,3 +789,80 @@
     color: #343a40;
   }
 }
+
+.teacherCardRedesign {
+  background-color: #1f2937; /* Dark Gray */
+  border: 1px solid #374151; /* Darker Border */
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+
+    .socialOverlay {
+      opacity: 1;
+    }
+  }
+}
+
+.teacherImageContainerRedesign {
+  position: relative;
+  background-color: #f1f3f5;
+  border-radius: var(--mantine-radius-lg) var(--mantine-radius-lg) 0 0;
+  overflow: hidden;
+  height: 280px;
+}
+
+.teacherImageRedesign {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.socialOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.3s ease;
+}
+
+.socialIconRedesign {
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #212529;
+
+  &:hover {
+    background-color: #ffffff;
+    transform: scale(1.1);
+  }
+}
+
+.teacherInfoRedesign {
+  text-align: left;
+}
+
+.teacherNameRedesign {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #f9fafb; /* Light Text */
+}
+
+.teacherTitleRedesign {
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: #d1d5db; /* Lighter Gray Text */
+}
+
+.teacherDescriptionRedesign {
+  font-size: 0.9rem;
+  color: #d1d5db; /* Lighter Gray Text */
+  line-height: 1.5;
+}
