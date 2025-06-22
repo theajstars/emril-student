@@ -4,38 +4,36 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import "@mantine/carousel/styles.css";
 import {
   createTheme as createMantineTheme,
-  MantineProvider,
   MantineColorsTuple,
+  MantineProvider,
 } from "@mantine/core";
 import "@mantine/core/styles.css";
-import "@mantine/dropzone/styles.css";
-import "@mantine/notifications/styles.css";
 import "@mantine/dates/styles.css";
+import "@mantine/dropzone/styles.css";
 import { Notifications } from "@mantine/notifications";
+import "@mantine/notifications/styles.css";
 
-import { HMSRoomProvider } from "@100mslive/react-sdk";
-
-import { createContext, useState, useEffect } from "react";
+import { createContext, useEffect, useState } from "react";
 import { AllFatherContextProps } from "./Context/AllFatherContext";
-import { TeacherProfileProps } from "./Lib/types";
 import { ThemeValueProps } from "./Context/AppContext";
+import { TeacherProfileProps } from "./Lib/types";
 
-import Login from "./Pages/Login";
 import Courses from "./Pages/Courses";
 import Dashboard from "./Pages/Dashboard";
 import Home from "./Pages/Home";
+import Login from "./Pages/Login";
 import Overview from "./Pages/Overview";
 import PlansNoAuth from "./Pages/PlansNoAuth";
 import Signup from "./Pages/Signup";
 import SingleCourse from "./Pages/SingleCourse";
 import SingleLesson from "./Pages/SingleLesson";
 
-import "./styles/index.scss";
-import PurchasePlan from "./Pages/PurchasePlan";
-import CourseAssessments from "./Pages/CourseAssessments";
-import SingleAssessment from "./Pages/SingleAssessment";
-import Error404 from "./Pages/Error404";
 import Conversations from "./Pages/Conversations";
+import CourseAssessments from "./Pages/CourseAssessments";
+import Error404 from "./Pages/Error404";
+import PurchasePlan from "./Pages/PurchasePlan";
+import SingleAssessment from "./Pages/SingleAssessment";
+import "./styles/index.scss";
 
 // Enhanced AllFatherContext with theme support
 export type EnhancedAllFatherContextProps = AllFatherContextProps & {
@@ -168,29 +166,27 @@ export default function App() {
   }, []);
 
   return (
-    <HMSRoomProvider>
-      <MantineProvider theme={mantineTheme} defaultColorScheme={theme}>
-        <AllFatherContext.Provider
-          value={{
-            profile,
-            setProfile,
-            logout,
-            theme,
-            setTheme,
-            toggleTheme,
+    <MantineProvider theme={mantineTheme} defaultColorScheme={theme}>
+      <AllFatherContext.Provider
+        value={{
+          profile,
+          setProfile,
+          logout,
+          theme,
+          setTheme,
+          toggleTheme,
+        }}
+      >
+        <Notifications
+          styles={{
+            root: {
+              zIndex: 9999999999999,
+            },
           }}
-        >
-          <Notifications
-            styles={{
-              root: {
-                zIndex: 9999999999999,
-              },
-            }}
-            position="bottom-right"
-          />
-          <RouterProvider router={router} />
-        </AllFatherContext.Provider>
-      </MantineProvider>
-    </HMSRoomProvider>
+          position="bottom-right"
+        />
+        <RouterProvider router={router} />
+      </AllFatherContext.Provider>
+    </MantineProvider>
   );
 }
