@@ -320,17 +320,68 @@
 }
 
 .teacherCard {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  background-color: var(--home2-card-bg);
+  transition: all 0.3s ease;
+  background: white;
+  border: 1px solid var(--home2-border-color);
+  overflow: hidden;
+
   &:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--mantine-shadow-md);
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    border-color: var(--home2-primary-blue);
+  }
+}
+
+.teacherCardHeader {
+  background: linear-gradient(
+    135deg,
+    var(--home2-primary-blue) 0%,
+    var(--home2-secondary-blue) 100%
+  );
+  padding: 2rem;
+  text-align: center;
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="white" opacity="0.1"/><circle cx="10" cy="60" r="0.5" fill="white" opacity="0.1"/><circle cx="90" cy="40" r="0.5" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+    opacity: 0.3;
   }
 }
 
 .teacherAvatar {
-  border: 4px solid var(--home2-primary-blue);
-  box-shadow: 0 0 15px rgba(15, 27, 250, 0.3);
+  border: 4px solid white;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  position: relative;
+  z-index: 1;
+}
+
+.subjectBadge {
+  background: var(--mantine-color-gray-0);
+  color: var(--home2-primary-blue);
+  border: 1px solid var(--home2-border-color);
+  font-weight: 500;
+
+  &:hover {
+    background: var(--home2-primary-blue);
+    color: white;
+  }
+}
+
+.viewAllButton {
+  border-color: var(--home2-primary-blue);
+  color: var(--home2-primary-blue);
+  font-weight: 600;
+
+  &:hover {
+    background: var(--home2-primary-blue);
+    color: white;
+  }
 }
 
 .testimonialsSection {
@@ -370,4 +421,362 @@
 }
 .carouselIndicator {
   background-color: var(--home2-primary-blue);
+}
+
+.teacherCardNew {
+  background: white;
+  border: 1px solid var(--home2-border-color);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(
+      90deg,
+      var(--home2-primary-blue),
+      var(--home2-accent-green)
+    );
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+  }
+
+  &:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+    border-color: var(--home2-primary-blue);
+
+    &::before {
+      transform: scaleX(1);
+    }
+  }
+}
+
+.teacherCardTop {
+  background: linear-gradient(
+    135deg,
+    var(--home2-primary-blue) 0%,
+    #667eea 100%
+  );
+  padding: 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(
+      circle,
+      rgba(255, 255, 255, 0.1) 0%,
+      transparent 70%
+    );
+    animation: rotate 20s linear infinite;
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.teacherAvatarNew {
+  border: 4px solid white;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  position: relative;
+  z-index: 2;
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+.ratingGroup {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 0.5rem 0.75rem;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  z-index: 2;
+}
+
+.statsRow {
+  padding: 1rem 0;
+  border-top: 1px solid var(--mantine-color-gray-2);
+  border-bottom: 1px solid var(--mantine-color-gray-2);
+}
+
+.subjectBadgeNew {
+  background: var(--mantine-color-gray-0);
+  color: var(--home2-primary-blue);
+  border: 1px solid var(--home2-border-color);
+  font-weight: 500;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: var(--home2-primary-blue);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(15, 27, 250, 0.3);
+  }
+}
+
+.socialLinks {
+  margin-top: 1rem;
+}
+
+.socialButton {
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: var(--home2-primary-blue);
+    color: white;
+    transform: translateY(-2px);
+  }
+}
+
+.viewAllButtonNew {
+  background: linear-gradient(135deg, var(--home2-primary-blue), #667eea);
+  color: white;
+  font-weight: 600;
+  border: none;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(15, 27, 250, 0.4);
+    background: linear-gradient(135deg, #667eea, var(--home2-primary-blue));
+  }
+}
+
+.teacherCardCarousel {
+  background: white;
+  border: 1px solid var(--home2-border-color);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  height: 180px;
+  min-width: 400px;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    border-color: var(--home2-primary-blue);
+  }
+}
+
+.avatarSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 100px;
+}
+
+.teacherAvatarCarousel {
+  border: 3px solid var(--home2-primary-blue);
+  box-shadow: 0 5px 15px rgba(15, 27, 250, 0.2);
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+.ratingGroupCarousel {
+  background: rgba(255, 215, 0, 0.1);
+  padding: 0.25rem 0.5rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.subjectBadgeCarousel {
+  background: var(--mantine-color-gray-0);
+  color: var(--home2-primary-blue);
+  border: 1px solid var(--home2-border-color);
+  font-weight: 500;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: var(--home2-primary-blue);
+    color: white;
+    transform: translateY(-1px);
+  }
+}
+
+.moreBadge {
+  background: var(--mantine-color-gray-1);
+  color: var(--mantine-color-gray-6);
+  border: 1px solid var(--home2-border-color);
+}
+
+.socialButtonCarousel {
+  transition: all 0.3s ease;
+  border-radius: 8px;
+
+  &:hover {
+    background: var(--home2-primary-blue);
+    color: white;
+    transform: translateY(-1px);
+  }
+}
+
+.carouselWrapper {
+  padding: 0 20px;
+  margin: 0 -20px;
+}
+
+.carouselRoot {
+  .mantine-Carousel-viewport {
+    padding: 10px 0;
+  }
+}
+
+.carouselControls {
+  top: 50%;
+  transform: translateY(-50%);
+
+  .mantine-Carousel-control {
+    background: white;
+    border: 1px solid var(--home2-border-color);
+    color: var(--home2-primary-blue);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+    &:hover {
+      background: var(--home2-primary-blue);
+      color: white;
+      transform: scale(1.1);
+    }
+  }
+}
+
+.carouselIndicator {
+  background: var(--home2-primary-blue);
+  transition: all 0.3s ease;
+
+  &[data-active] {
+    background: var(--home2-accent-green);
+    transform: scale(1.2);
+  }
+}
+
+.teacherCardClean {
+  background: white;
+  border: 1px solid var(--home2-border-color);
+  transition: all 0.3s ease;
+  height: 260px;
+  min-width: 380px;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    border-color: var(--home2-primary-blue);
+  }
+}
+
+.avatarSectionClean {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 80px;
+}
+
+.teacherAvatarClean {
+  border: 3px solid var(--home2-primary-blue);
+  box-shadow: 0 4px 12px rgba(15, 27, 250, 0.15);
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+.ratingGroupClean {
+  background: rgba(255, 215, 0, 0.08);
+  padding: 0.25rem 0.5rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.subjectBadgeClean {
+  background: var(--mantine-color-gray-0);
+  color: var(--home2-primary-blue);
+  border: 1px solid var(--home2-border-color);
+  font-weight: 500;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: var(--home2-primary-blue);
+    color: white;
+    transform: translateY(-1px);
+  }
+}
+
+.moreBadgeClean {
+  background: var(--mantine-color-gray-1);
+  color: var(--mantine-color-gray-6);
+  border: 1px solid var(--home2-border-color);
+}
+
+.socialButtonClean {
+  transition: all 0.3s ease;
+  border-radius: 6px;
+
+  &:hover {
+    background: var(--home2-primary-blue);
+    color: white;
+    transform: translateY(-1px);
+  }
+}
+
+.carouselWrapper {
+  padding: 0 20px;
+  margin: 0 -20px;
+}
+
+.carouselRoot {
+  .mantine-Carousel-viewport {
+    padding: 10px 0;
+  }
+}
+
+.carouselControls {
+  top: 50%;
+  transform: translateY(-50%);
+
+  .mantine-Carousel-control {
+    background: white;
+    border: 1px solid var(--home2-border-color);
+    color: var(--home2-primary-blue);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+    &:hover {
+      background: var(--home2-primary-blue);
+      color: white;
+      transform: scale(1.05);
+    }
+  }
+}
+
+.carouselIndicator {
+  background: var(--mantine-color-gray-3);
+  transition: all 0.3s ease;
+
+  &[data-active] {
+    background: var(--home2-primary-blue);
+    transform: scale(1.2);
+  }
 }
