@@ -8,6 +8,7 @@ import { WhatYoullLearn } from "./WhatYoullLearn";
 import { CourseContent } from "./CourseContent";
 import { GetAccess } from "./GetAccess";
 import { Footer } from "./Footer";
+import { TeachersSection } from "./TeachersSection";
 
 const Home2: React.FC = () => {
   return (
@@ -31,6 +32,8 @@ const Home2: React.FC = () => {
             <CourseContent />
           </Grid.Col>
         </Grid>
+
+        <TeachersSection />
 
         <Footer />
       </Container>
