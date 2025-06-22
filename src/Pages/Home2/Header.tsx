@@ -1,9 +1,10 @@
 import React from "react";
-import { Group, Button, Box, Burger, Drawer, Text } from "@mantine/core";
+import { Group, Button, Box, Burger, Drawer, Text, Image } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import { IconSearch, IconShoppingCart, IconBrain } from "@tabler/icons-react";
 import styles from "./Home2.module.scss";
 import cx from "clsx";
+import { AppName, LogoSmall } from "../../Lib/data";
 
 const links = [
   { link: "#", label: "Courses" },
@@ -29,9 +30,9 @@ export function Header() {
     <header className={styles.header}>
       <Group justify="space-between" h="100%">
         <Group>
-          <IconBrain size={30} color="var(--home2-accent-green)" />
-          <Text fw={700} fz="lg" className={styles.logoText}>
-            D-SCHOOL
+          <Image src={LogoSmall} alt={AppName} width={40} height={40} />
+          <Text size="xl" fw={700} className={styles.logoText}>
+            {AppName}
           </Text>
         </Group>
 
