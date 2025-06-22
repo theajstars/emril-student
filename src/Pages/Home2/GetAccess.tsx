@@ -1,6 +1,10 @@
 import React from "react";
 import { Box, Text, List, ThemeIcon, Image } from "@mantine/core";
-import { IconCircleCheck } from "@tabler/icons-react";
+import {
+  IconCircleCheck,
+  IconCheck,
+  IconArrowRight,
+} from "@tabler/icons-react";
 import styles from "./Home2.module.scss";
 
 const accessFeatures = [
@@ -10,7 +14,7 @@ const accessFeatures = [
 ];
 
 const accessImageUrl =
-  "https://images.unsplash.com/photo-1554141421-a37c352ab550?w=800&q=80";
+  "https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?q=80&w=2512&auto=format&fit=crop";
 
 export function GetAccess() {
   const items = accessFeatures.map((feature, index) => (

@@ -10,7 +10,7 @@ const teacherAvatars = [
 
 // A placeholder URL for the 3D blob image
 const blobImageUrl =
-  "https://crello-prod.s3.us-west-2.amazonaws.com/images/50334814-16f3-44f2-895c-a5793f7733f3.png";
+  "https://static.vecteezy.com/system/resources/previews/024/093/989/original/3d-green-blob-free-png.png";
 
 export function Hero() {
   return (
