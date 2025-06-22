@@ -801,16 +801,11 @@
   &:hover {
     transform: translateY(-5px);
     box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
-
-    .socialOverlay {
-      opacity: 1;
-    }
   }
 }
 
 .teacherImageContainerRedesign {
-  position: relative;
-  background-color: #f1f3f5;
+  background-color: #374151; /* Match border */
   border-radius: var(--mantine-radius-lg) var(--mantine-radius-lg) 0 0;
   overflow: hidden;
   height: 280px;
@@ -836,17 +831,21 @@
 }
 
 .socialIconRedesign {
-  background-color: rgba(255, 255, 255, 0.9);
-  color: #212529;
+  color: #9ca3af; /* Lighter gray for icons */
+  background-color: transparent;
+  transition: all 0.2s ease;
 
   &:hover {
-    background-color: #ffffff;
-    transform: scale(1.1);
+    color: #f9fafb; /* White on hover */
+    background-color: rgba(255, 255, 255, 0.1);
   }
 }
 
 .teacherInfoRedesign {
   text-align: left;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
 }
 
 .teacherNameRedesign {

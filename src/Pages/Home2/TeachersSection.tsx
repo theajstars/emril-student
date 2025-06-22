@@ -9,7 +9,7 @@ import {
   Title,
   Group,
   ActionIcon,
-  Overlay,
+  Divider,
 } from "@mantine/core";
 import { motion } from "framer-motion";
 import { IconBrandLinkedin, IconAt } from "@tabler/icons-react";
@@ -114,35 +114,34 @@ export function TeachersSection() {
             alt={teacher.name}
             className={styles.teacherImageRedesign}
           />
-          <Overlay className={styles.socialOverlay} opacity={0} zIndex={1}>
-            <Group gap="sm">
-              <ActionIcon
-                component="a"
-                href={teacher.linkedin}
-                variant="filled"
-                radius="xl"
-                className={styles.socialIconRedesign}
-              >
-                <IconBrandLinkedin size={18} />
-              </ActionIcon>
-              <ActionIcon
-                component="a"
-                href={`mailto:${teacher.email}`}
-                variant="filled"
-                radius="xl"
-                className={styles.socialIconRedesign}
-              >
-                <IconAt size={18} />
-              </ActionIcon>
-            </Group>
-          </Overlay>
         </Box>
         <Stack className={styles.teacherInfoRedesign} gap={4} p="xl">
-          <Text className={styles.teacherNameRedesign}>{teacher.name}</Text>
-          <Text className={styles.teacherTitleRedesign}>{teacher.title}</Text>
-          <Text className={styles.teacherDescriptionRedesign} mt="xs">
-            {teacher.description}
-          </Text>
+          <Box style={{ flexGrow: 1 }}>
+            <Text className={styles.teacherNameRedesign}>{teacher.name}</Text>
+            <Text className={styles.teacherTitleRedesign}>{teacher.title}</Text>
+            <Text className={styles.teacherDescriptionRedesign} mt="xs">
+              {teacher.description}
+            </Text>
+          </Box>
+          <Divider mt="sm" />
+          <Group gap="xs" mt="xs">
+            <ActionIcon
+              component="a"
+              href={teacher.linkedin}
+              variant="subtle"
+              className={styles.socialIconRedesign}
+            >
+              <IconBrandLinkedin size={18} />
+            </ActionIcon>
+            <ActionIcon
+              component="a"
+              href={`mailto:${teacher.email}`}
+              variant="subtle"
+              className={styles.socialIconRedesign}
+            >
+              <IconAt size={18} />
+            </ActionIcon>
+          </Group>
         </Stack>
       </Paper>
     </motion.div>
