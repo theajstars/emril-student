@@ -85,7 +85,22 @@ const VideoParticipant: React.FC<{
 
   useEffect(() => {
     if (videoRef.current && webcamStream) {
-      videoRef.current.srcObject = webcamStream as unknown as MediaStream;
+      try {
+        // Check if the stream is already a MediaStream
+        if (webcamStream instanceof MediaStream) {
+          videoRef.current.srcObject = webcamStream;
+        } else {
+          // Try to convert it to MediaStream
+          const mediaStream = webcamStream as any;
+          if (mediaStream && typeof mediaStream.getTracks === "function") {
+            videoRef.current.srcObject = mediaStream;
+          } else {
+            console.warn("Invalid stream format for video element");
+          }
+        }
+      } catch (error) {
+        console.error("Error setting video stream:", error);
+      }
     }
   }, [webcamStream]);
 
