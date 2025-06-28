@@ -123,6 +123,8 @@ export function Header() {
             radius="xl"
             size="md"
             className={styles.signInButton}
+            component={Link}
+            to="/login"
           >
             Sign In
           </Button>
