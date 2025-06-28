@@ -9,23 +9,16 @@ import {
   Paper,
   Group,
   Stack,
-  Divider,
   ActionIcon,
   Tooltip,
   Container,
-  Box,
   Title,
-  rem,
 } from "@mantine/core";
 import { useForm } from "@mantine/form";
 import { motion } from "framer-motion";
 import {
-  IconEye,
-  IconEyeOff,
   IconMail,
   IconLock,
-  IconBrandGoogle,
-  IconBrandGithub,
   IconSun,
   IconMoon,
   IconArrowRight,
@@ -111,11 +104,6 @@ const Login: React.FC = () => {
         }
       }
     }
-  };
-
-  const handleSocialLogin = (provider: string) => {
-    // Placeholder for social login functionality
-    console.log(`Logging in with ${provider}`);
   };
 
   return (
@@ -284,34 +272,6 @@ const Login: React.FC = () => {
                   </Button>
                 </Stack>
               </form>
-
-              {/* Divider */}
-              <Divider
-                label="or continue with"
-                labelPosition="center"
-                my="lg"
-                className="divider"
-              />
-
-              {/* Social Login Buttons */}
-              <Group gap="sm" grow>
-                <Button
-                  variant="outline"
-                  leftSection={<IconBrandGoogle size={16} />}
-                  onClick={() => handleSocialLogin("Google")}
-                  className="social-button google"
-                >
-                  Google
-                </Button>
-                <Button
-                  variant="outline"
-                  leftSection={<IconBrandGithub size={16} />}
-                  onClick={() => handleSocialLogin("GitHub")}
-                  className="social-button github"
-                >
-                  GitHub
-                </Button>
-              </Group>
 
               {/* Sign Up Link */}
               <Text ta="center" mt="lg" className="signup-text">
