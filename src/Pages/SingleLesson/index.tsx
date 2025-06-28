@@ -1,58 +1,44 @@
-import React, { useState, useEffect, useRef } from "react";
 import {
-  Box,
-  Container,
-  Grid,
-  Paper,
-  Tabs,
-  Text,
+  ActionIcon,
+  Alert,
   Avatar,
-  Group,
-  Stack,
   Badge,
   Button,
-  TextInput,
-  ScrollArea,
-  ActionIcon,
-  Tooltip,
-  Divider,
   Card,
-  Flex,
-  rem,
+  Container,
+  Divider,
+  Grid,
+  Group,
   Loader,
-  Alert,
+  Paper,
+  ScrollArea,
+  Stack,
+  Tabs,
+  Text,
+  TextInput,
+  Tooltip,
 } from "@mantine/core";
 import {
-  IconMessageCircle,
-  IconUsers,
-  IconSend,
-  IconMicrophone,
-  IconMicrophoneOff,
-  IconVideo,
-  IconVideoOff,
-  IconScreenShare,
-  IconScreenShareOff,
-  IconSettings,
-  IconMaximize,
-  IconMinimize,
-  IconVolume,
-  IconVolumeOff,
+  IconAlertCircle,
   IconChevronLeft,
   IconChevronRight,
   IconCrown,
+  IconMaximize,
+  IconMessageCircle,
+  IconMicrophone,
+  IconMicrophoneOff,
+  IconMinimize,
+  IconScreenShare,
+  IconScreenShareOff,
+  IconSend,
+  IconSettings,
   IconUser,
-  IconMessage,
-  IconAlertCircle,
+  IconUsers,
+  IconVideo,
+  IconVideoOff,
 } from "@tabler/icons-react";
-import { motion, AnimatePresence } from "framer-motion";
-import { useDisclosure } from "@mantine/hooks";
-import {
-  MeetingProvider,
-  useMeeting,
-  useParticipant,
-  usePubSub,
-} from "@videosdk.live/react-sdk";
-import { VIDEO_SDK_CONFIG, generateToken } from "./videosdk.config";
+import { AnimatePresence, motion } from "framer-motion";
+import React, { useEffect, useRef, useState } from "react";
 import styles from "./SingleLesson.module.scss";
 
 interface Message {
@@ -73,33 +59,35 @@ interface Participant {
   avatar?: string;
 }
 
-// Video Participant Component
+// Video Participant Component (Mock)
 const VideoParticipant: React.FC<{
   participantId: string;
   isTeacher?: boolean;
 }> = ({ participantId, isTeacher = false }) => {
-  const { webcamStream, micStream, webcamOn, micOn, displayName } =
-    useParticipant(participantId);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const { localParticipant } = useMeeting();
-  const isLocal = localParticipant?.id === participantId;
+  const [isVideoOn, setIsVideoOn] = useState(true);
+  const [isMicOn, setIsMicOn] = useState(true);
+  const [displayName, setDisplayName] = useState("Student");
 
+  // Mock participant data
   useEffect(() => {
-    if (videoRef.current && webcamStream) {
-      videoRef.current.srcObject = webcamStream as unknown as MediaStream;
+    if (isTeacher) {
+      setDisplayName("Dr. Sarah Johnson");
+    } else {
+      setDisplayName(`Student ${participantId}`);
     }
-  }, [webcamStream]);
+  }, [participantId, isTeacher]);
 
   return (
     <div className={styles.studentVideoWrapper}>
-      {webcamOn ? (
-        <video
-          ref={videoRef}
-          className={styles.studentVideo}
-          autoPlay
-          muted={isLocal}
-          playsInline
-        />
+      {isVideoOn ? (
+        <div className={styles.studentVideo}>
+          <div className={styles.videoPlaceholder}>
+            <IconUser size={48} />
+            <Text size="sm" c="dimmed" mt={8}>
+              {displayName}
+            </Text>
+          </div>
+        </div>
       ) : (
         <div className={styles.studentPlaceholder}>
           <IconUser size={32} />
@@ -108,7 +96,7 @@ const VideoParticipant: React.FC<{
 
       {/* Status Indicators */}
       <div className={styles.studentStatus}>
-        {!micOn && (
+        {!isMicOn && (
           <ActionIcon size="xs" radius="xl" className={styles.statusIcon}>
             <IconMicrophoneOff size={12} />
           </ActionIcon>
@@ -118,109 +106,149 @@ const VideoParticipant: React.FC<{
       {/* Name */}
       <div className={styles.studentName}>
         <Text size="xs" fw={500} c="white" truncate>
-          {displayName} {isLocal && "(You)"}
+          {displayName}
         </Text>
       </div>
     </div>
   );
 };
 
-// Main Lesson Component with VideoSDK
+// Main Lesson Component (UI Only)
 const SingleLessonContent: React.FC = () => {
   const [activeTab, setActiveTab] = useState<string>("participants");
   const [messages, setMessages] = useState<Message[]>([]);
   const [newMessage, setNewMessage] = useState("");
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [currentStudentIndex, setCurrentStudentIndex] = useState(0);
-  const [meetingError, setMeetingError] = useState<string | null>(null);
   const [isConnecting, setIsConnecting] = useState(false);
   const [isJoined, setIsJoined] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
-  const teacherVideoRef = useRef<HTMLVideoElement>(null);
 
-  // VideoSDK Hooks
-  const { participants, join, leave, meetingId, localParticipant } = useMeeting(
+  // Mock participants data
+  const [participants] = useState<Participant[]>([
     {
-      onMeetingJoined: () => {
-        console.log("Meeting joined successfully");
-        setIsJoined(true);
-        setIsConnecting(false);
-      },
-      onMeetingLeft: () => {
-        console.log("Meeting left");
-        setIsJoined(false);
-      },
-      onError: (error) => {
-        console.error("Meeting error:", error);
-        setMeetingError(error.message);
-        setIsConnecting(false);
-      },
-    }
-  );
-
-  const { publish, messages: chatMessages } = usePubSub("chat-message");
+      id: "1",
+      name: "Dr. Sarah Johnson",
+      isTeacher: true,
+      isSpeaking: true,
+      isVideoOn: true,
+      isAudioOn: true,
+      avatar:
+        "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&crop=face",
+    },
+    {
+      id: "2",
+      name: "Alex Chen",
+      isTeacher: false,
+      isSpeaking: false,
+      isVideoOn: true,
+      isAudioOn: true,
+      avatar:
+        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face",
+    },
+    {
+      id: "3",
+      name: "Maria Garcia",
+      isTeacher: false,
+      isSpeaking: false,
+      isVideoOn: false,
+      isAudioOn: true,
+      avatar:
+        "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face",
+    },
+    {
+      id: "4",
+      name: "James Wilson",
+      isTeacher: false,
+      isSpeaking: false,
+      isVideoOn: true,
+      isAudioOn: false,
+      avatar:
+        "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face",
+    },
+    {
+      id: "5",
+      name: "Emma Davis",
+      isTeacher: false,
+      isSpeaking: false,
+      isVideoOn: true,
+      isAudioOn: true,
+      avatar:
+        "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&h=150&fit=crop&crop=face",
+    },
+  ]);
 
   // Local controls state
   const [isMicEnabled, setIsMicEnabled] = useState(true);
   const [isCameraEnabled, setIsCameraEnabled] = useState(true);
   const [isScreenShareEnabled, setIsScreenShareEnabled] = useState(false);
 
-  // Get teacher (first participant or local participant)
-  const teacher =
-    participants.size > 0 ? Array.from(participants.values())[0] : null;
-  const students = Array.from(participants.values()).slice(1);
+  // Get teacher and students
+  const teacher = participants.find((p) => p.isTeacher);
+  const students = participants.filter((p) => !p.isTeacher);
 
   // Auto-scroll to bottom of messages
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
 
-  // Handle chat messages from VideoSDK
+  // Mock messages
   useEffect(() => {
-    if (chatMessages && chatMessages.length > 0) {
-      const newMessages = chatMessages.map((msg) => ({
-        id: msg.id,
-        sender: msg.senderName,
-        message: msg.message,
-        timestamp: new Date(msg.timestamp),
-        isTeacher: msg.senderName === "Dr. Sarah Johnson",
-      }));
-      setMessages(newMessages);
-    }
-  }, [chatMessages]);
+    setMessages([
+      {
+        id: "1",
+        sender: "Dr. Sarah Johnson",
+        message:
+          "Welcome everyone! Today we'll be covering advanced React patterns.",
+        timestamp: new Date(Date.now() - 300000),
+        isTeacher: true,
+      },
+      {
+        id: "2",
+        sender: "Alex Chen",
+        message: "Excited to learn about this!",
+        timestamp: new Date(Date.now() - 240000),
+        isTeacher: false,
+      },
+      {
+        id: "3",
+        sender: "Maria Garcia",
+        message: "Can we go over the previous concepts first?",
+        timestamp: new Date(Date.now() - 180000),
+        isTeacher: false,
+      },
+      {
+        id: "4",
+        sender: "Dr. Sarah Johnson",
+        message:
+          "Absolutely! Let me quickly recap the key points from last session.",
+        timestamp: new Date(Date.now() - 120000),
+        isTeacher: true,
+      },
+    ]);
+  }, []);
 
-  // Join meeting on component mount
+  // Simulate joining meeting
   useEffect(() => {
-    const joinMeeting = async () => {
-      try {
-        setIsConnecting(true);
-        const token = await generateToken("lesson-123");
-        await join();
-      } catch (error) {
-        console.error("Failed to join meeting:", error);
-        setMeetingError("Failed to join meeting");
-        setIsConnecting(false);
-      }
-    };
+    const timer = setTimeout(() => {
+      setIsConnecting(false);
+      setIsJoined(true);
+    }, 2000);
 
-    if (!isJoined && !isConnecting) {
-      joinMeeting();
-    }
-  }, [join, isJoined, isConnecting]);
+    return () => clearTimeout(timer);
+  }, []);
 
   const handleSendMessage = () => {
     if (newMessage.trim()) {
       const message: Message = {
         id: Date.now().toString(),
-        sender: localParticipant?.displayName || "You",
+        sender: "You",
         message: newMessage,
         timestamp: new Date(),
-        isTeacher: localParticipant?.displayName === "Dr. Sarah Johnson",
+        isTeacher: false,
       };
       setMessages((prev) => [...prev, message]);
       setNewMessage("");
-      // Publish message to other participants
-      publish(newMessage, { persist: true });
     }
   };
 
@@ -258,28 +286,6 @@ const SingleLessonContent: React.FC = () => {
             <Text size="lg" c="dimmed">
               Joining lesson...
             </Text>
-          </Stack>
-        </Container>
-      </div>
-    );
-  }
-
-  // Show error state
-  if (meetingError) {
-    return (
-      <div className={styles.lessonContainer}>
-        <Container fluid className={styles.mainContainer}>
-          <Stack align="center" justify="center" h="100vh">
-            <Alert
-              icon={<IconAlertCircle size={16} />}
-              title="Connection Error"
-              color="red"
-            >
-              {meetingError}
-            </Alert>
-            <Button onClick={() => window.location.reload()}>
-              Retry Connection
-            </Button>
           </Stack>
         </Container>
       </div>
@@ -430,10 +436,10 @@ const SingleLessonContent: React.FC = () => {
                     <div className={styles.teacherInfo}>
                       <Group gap="sm" align="center">
                         <Avatar size="sm" radius="xl">
-                          {teacher.displayName?.charAt(0)}
+                          {teacher.name.charAt(0)}
                         </Avatar>
                         <Text size="sm" fw={600} c="white">
-                          {teacher.displayName}
+                          {teacher.name}
                         </Text>
                         <Badge size="xs" variant="light" color="yellow">
                           <IconCrown size={12} />
@@ -530,7 +536,7 @@ const SingleLessonContent: React.FC = () => {
                 <Tabs.Panel value="participants" className={styles.tabPanel}>
                   <ScrollArea h={600} className={styles.participantsList}>
                     <Stack gap="sm">
-                      {Array.from(participants.values()).map((participant) => (
+                      {participants.map((participant) => (
                         <motion.div
                           key={participant.id}
                           initial={{ opacity: 0, x: 20 }}
@@ -544,16 +550,14 @@ const SingleLessonContent: React.FC = () => {
                           >
                             <Group gap="sm" align="center">
                               <Avatar size="md" radius="xl">
-                                {participant.displayName?.charAt(0)}
+                                {participant.name.charAt(0)}
                               </Avatar>
                               <div className={styles.participantInfo}>
                                 <Group gap="xs" align="center">
                                   <Text size="sm" fw={500} truncate>
-                                    {participant.displayName}{" "}
-                                    {participant.id === localParticipant?.id &&
-                                      "(You)"}
+                                    {participant.name}
                                   </Text>
-                                  {participant.id === teacher?.id && (
+                                  {participant.isTeacher && (
                                     <Badge
                                       size="xs"
                                       variant="light"
@@ -565,10 +569,10 @@ const SingleLessonContent: React.FC = () => {
                                   )}
                                 </Group>
                                 <Group gap="xs" mt={4}>
-                                  {!participant.micOn && (
+                                  {!participant.isAudioOn && (
                                     <IconMicrophoneOff size={12} color="red" />
                                   )}
-                                  {!participant.webcamOn && (
+                                  {!participant.isVideoOn && (
                                     <IconVideoOff size={12} color="red" />
                                   )}
                                 </Group>
@@ -661,22 +665,9 @@ const SingleLessonContent: React.FC = () => {
   );
 };
 
-// Wrapper component with MeetingProvider
+// Main component
 const SingleLesson: React.FC = () => {
-  return (
-    <MeetingProvider
-      config={{
-        meetingId: "lesson-123",
-        micEnabled: true,
-        webcamEnabled: true,
-        name: "Student",
-        debugMode: false,
-      }}
-      token={VIDEO_SDK_CONFIG.apiKey}
-    >
-      <SingleLessonContent />
-    </MeetingProvider>
-  );
+  return <SingleLessonContent />;
 };
 
 export default SingleLesson;
