@@ -192,9 +192,6 @@ const Login: React.FC = () => {
                       checked={isKeepTeacherLoggedIn}
                       onChange={(e) => setKeepTeacherLoggedIn(e.target.checked)}
                       label="Keep me logged in"
-                      classNames={{
-                        label: "checkbox-label",
-                      }}
                     />
                     <Text
                       component={Link}
@@ -229,7 +226,7 @@ const Login: React.FC = () => {
 
               {/* Sign Up Link */}
               <Text ta="center" mt="lg" className="signup-text">
-                Don't have an account?{" "}
+                Don't have an account? &nbsp;
                 <Text
                   component={Link}
                   to="/sign-up"

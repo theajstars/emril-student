@@ -11,7 +11,7 @@
   --login-border: #e2e8f0;
   --login-input-bg: #f8fafc;
   --login-input-border: #e2e8f0;
-  --login-input-focus: #0f1bfa;
+  --login-input-focus: var(--white);
   --login-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
     0 10px 10px -5px rgba(0, 0, 0, 0.04);
   --login-shadow-hover: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
@@ -160,44 +160,6 @@
     transform: translateY(-2px);
   }
 
-  // Beautiful Form Inputs
-  .form-input {
-    background: var(--login-input-bg) !important;
-    border: 2px solid var(--login-input-border) !important;
-    border-radius: 16px !important;
-    padding: 16px 20px !important;
-    font-size: 16px !important;
-    font-weight: 500 !important;
-    color: var(--login-text) !important;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
-
-    &:hover {
-      border-color: #cbd5e1 !important;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
-      transform: translateY(-1px) !important;
-    }
-
-    &:focus {
-      background: white !important;
-      border-color: var(--login-input-focus) !important;
-      box-shadow: 0 0 0 4px rgba(15, 27, 250, 0.1),
-        0 8px 20px rgba(15, 27, 250, 0.15) !important;
-      transform: translateY(-2px) !important;
-      outline: none !important;
-    }
-
-    &::placeholder {
-      color: #94a3b8 !important;
-      font-weight: 400 !important;
-    }
-
-    // Left section (icons) styling
-    &[data-with-left-section="true"] {
-      padding-left: 48px !important;
-    }
-  }
-
   // Left section container for icons
   .mantine-TextInput-leftSection,
   .mantine-PasswordInput-leftSection {
@@ -212,9 +174,13 @@
     color: var(--login-input-focus) !important;
   }
 
+  .form-input {
+    background: var(--login-input-bg) !important;
+  }
+
   .form-label {
     font-weight: 600 !important;
-    color: var(--login-text) !important;
+    color: var(--white) !important;
     margin-bottom: 8px !important;
     font-size: 14px !important;
     letter-spacing: 0.025em !important;
@@ -231,19 +197,6 @@
       color: var(--login-input-focus) !important;
       background: rgba(15, 27, 250, 0.1) !important;
       transform: scale(1.1) !important;
-    }
-  }
-
-  // Checkbox Styling
-  .checkbox-label {
-    color: var(--login-text) !important;
-    font-weight: 500 !important;
-    cursor: pointer !important;
-    transition: color 0.3s ease !important;
-    font-size: 14px !important;
-
-    &:hover {
-      color: var(--login-input-focus) !important;
     }
   }
 
@@ -271,8 +224,7 @@
     border: none !important;
     font-weight: 600 !important;
     font-size: 16px !important;
-    padding: 16px 24px !important;
-    border-radius: 16px !important;
+
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
     position: relative !important;
     overflow: hidden !important;
@@ -315,15 +267,15 @@
 
   // Sign Up Text
   .signup-text {
-    color: var(--login-text-muted) !important;
-    font-size: 14px !important;
+    color: var(--green-primary) !important;
+    font-size: 16px !important;
   }
 
   .signup-link {
     color: var(--login-input-focus) !important;
     text-decoration: none !important;
     transition: all 0.3s ease !important;
-    font-weight: 600 !important;
+    font-weight: 700 !important;
 
     &:hover {
       color: var(--login-secondary) !important;
