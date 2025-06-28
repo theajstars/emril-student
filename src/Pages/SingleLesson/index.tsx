@@ -49,24 +49,9 @@ import styles from "./SingleLesson.module.scss";
 
 // VideoSDK Configuration
 const VIDEO_SDK_CONFIG = {
-  apiKey: "YOUR_VIDEOSDK_API_KEY", // Replace with your actual API key
-  tokenServerUrl: "https://your-token-server.com/generate-token", // Replace with your token server URL
-};
-
-// Token generation function
-const generateToken = async (roomID: string): Promise<string> => {
-  try {
-    // Option 1: Use your token server
-    const response = await fetch(
-      `${VIDEO_SDK_CONFIG.tokenServerUrl}?roomID=${roomID}`
-    );
-    const data = await response.json();
-    return data.token;
-  } catch (error) {
-    console.error("Failed to generate token:", error);
-    // Option 2: Use a test token (for development only)
-    return "YOUR_TEST_TOKEN"; // Replace with a valid test token
-  }
+  apiKey: "8976454a-2c29-4e4e-b027-7fe2795e0887",
+  token:
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcGlrZXkiOiI4OTc2NDU0YS0yYzI5LTRlNGUtYjAyNy03ZmUyNzk1ZTA4ODciLCJwZXJtaXNzaW9ucyI6WyJhbGxvd19qb2luIl0sInZlcnNpb24iOjIsInJvb21JZCI6ImJhbGxzYWNrcy1pc3RmIiwicGFydGljaXBhbnRJZCI6Imx4dmRwbHd0IiwiaWF0IjoxNzUxMTIyMjMyLCJleHAiOjE3NTExMjk0MzJ9.C-sU9LEnvJnJQOFxvd6LiDHoHqb9tYZR8X3v2IOJ5CE",
 };
 
 interface Message {
@@ -149,7 +134,6 @@ const SingleLessonContent: React.FC<{ roomID: string }> = ({ roomID }) => {
   const [meetingError, setMeetingError] = useState<string | null>(null);
   const [isConnecting, setIsConnecting] = useState(false);
   const [isJoined, setIsJoined] = useState(false);
-  const [token, setToken] = useState<string>("");
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   // VideoSDK Hooks
@@ -210,17 +194,11 @@ const SingleLessonContent: React.FC<{ roomID: string }> = ({ roomID }) => {
         setIsConnecting(true);
         setMeetingError(null);
 
-        // Extract roomID from the provided roomData
-
         if (!roomID) {
           throw new Error("No room ID provided");
         }
 
         console.log("Joining meeting with roomID:", roomID);
-
-        // Generate token for the room
-        const generatedToken = await generateToken(roomID);
-        setToken(generatedToken);
 
         // Join the meeting
         await join();
@@ -695,8 +673,6 @@ const SingleLessonContent: React.FC<{ roomID: string }> = ({ roomID }) => {
 const SingleLesson: React.FC = () => {
   const roomID = "4957-la64-tiv8";
 
-  // Debug logging
-
   if (!roomID) {
     return (
       <div className={styles.lessonContainer}>
@@ -724,7 +700,7 @@ const SingleLesson: React.FC = () => {
         name: "Student",
         debugMode: false,
       }}
-      token={VIDEO_SDK_CONFIG.apiKey}
+      token={VIDEO_SDK_CONFIG.token}
     >
       <SingleLessonContent roomID={roomID} />
     </MeetingProvider>
