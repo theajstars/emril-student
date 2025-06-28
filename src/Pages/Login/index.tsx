@@ -1,4 +1,4 @@
-import React, { useState, useContext } from "react";
+import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   Button,
@@ -9,8 +9,6 @@ import {
   Paper,
   Group,
   Stack,
-  ActionIcon,
-  Tooltip,
   Container,
   Title,
 } from "@mantine/core";
@@ -19,8 +17,6 @@ import { motion } from "framer-motion";
 import {
   IconMail,
   IconLock,
-  IconSun,
-  IconMoon,
   IconArrowRight,
   IconCheck,
 } from "@tabler/icons-react";
@@ -41,16 +37,10 @@ import {
 import { NonPaginatedResponse } from "../../Lib/responses";
 import { LoginResponse } from "../../Lib/types";
 import { PerformRequest } from "../../Lib/usePerformRequest";
-import { AllFatherContext } from "../../App";
 import "./styles.scss";
 
 const Login: React.FC = () => {
   const navigate = useNavigate();
-  const context = useContext(AllFatherContext);
-  const { theme, toggleTheme } = context || {
-    theme: "light",
-    toggleTheme: () => {},
-  };
 
   interface LoginFormProps {
     email: string;
@@ -114,42 +104,6 @@ const Login: React.FC = () => {
         <div className="shape shape-2"></div>
         <div className="shape shape-3"></div>
         <div className="shape shape-4"></div>
-      </div>
-
-      {/* Theme Toggle */}
-      <div className="theme-toggle-container">
-        <Tooltip
-          label={
-            theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
-          }
-          position="bottom"
-          withArrow
-        >
-          <ActionIcon
-            onClick={toggleTheme}
-            className="theme-toggle"
-            variant="subtle"
-            size="lg"
-            radius="md"
-          >
-            <motion.div
-              key={theme}
-              initial={{ scale: 0, rotate: -180 }}
-              animate={{ scale: 1, rotate: 0 }}
-              transition={{
-                type: "spring",
-                stiffness: 200,
-                damping: 10,
-              }}
-            >
-              {theme === "dark" ? (
-                <IconSun size={18} />
-              ) : (
-                <IconMoon size={18} />
-              )}
-            </motion.div>
-          </ActionIcon>
-        </Tooltip>
       </div>
 
       <Container size="sm" className="login-container">
