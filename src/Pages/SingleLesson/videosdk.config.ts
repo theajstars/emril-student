@@ -48,6 +48,7 @@ export const generateToken = async (meetingId: string): Promise<string> => {
   } catch (error) {
     console.error("Error generating token:", error);
     // Return a placeholder token for development
+    // In production, you should implement proper token generation
     return "YOUR_VIDEOSDK_TOKEN";
   }
 };
@@ -79,3 +80,62 @@ export interface ChatMessage {
   timestamp: number;
   type: "text" | "system" | "file";
 }
+
+/*
+SETUP INSTRUCTIONS:
+
+1. Install VideoSDK:
+   npm install @videosdk.live/react-sdk
+
+2. Get your API key from VideoSDK dashboard:
+   - Go to https://app.videosdk.live/
+   - Sign up and get your API key
+   - Add it to your .env file:
+     REACT_APP_VIDEOSDK_API_KEY=your_api_key_here
+
+3. Set up token generation (REQUIRED for production):
+   - Create a backend endpoint that generates tokens
+   - The endpoint should call VideoSDK's token generation API
+   - Example Node.js endpoint:
+   
+   app.get('/api/videosdk/token', async (req, res) => {
+     const { meetingId } = req.query;
+     const response = await fetch('https://api.videosdk.live/v2/token', {
+       method: 'POST',
+       headers: {
+         'Content-Type': 'application/json',
+       },
+       body: JSON.stringify({
+         roomId: meetingId,
+         participantId: `participant-${Date.now()}`,
+       }),
+     });
+     const data = await response.json();
+     res.json({ token: data.token });
+   });
+
+4. Update your .env file:
+   REACT_APP_VIDEOSDK_API_KEY=your_api_key_here
+   REACT_APP_VIDEOSDK_TOKEN_ENDPOINT=http://localhost:3001/api/videosdk/token
+
+5. For development/testing, you can use VideoSDK's test tokens:
+   - Go to VideoSDK dashboard
+   - Generate a test token
+   - Use it temporarily in the generateToken function
+
+6. Enable permissions in your browser:
+   - Camera and microphone access
+   - Screen sharing (if needed)
+
+7. Test the integration:
+   - Open the lesson page
+   - Allow camera/microphone permissions
+   - You should see your video stream
+   - Other participants can join using the same meeting ID
+
+TROUBLESHOOTING:
+- If you see "Failed to join meeting", check your API key and token
+- If video doesn't show, check browser permissions
+- If audio doesn't work, check microphone permissions
+- For production, always use proper token generation from your backend
+*/

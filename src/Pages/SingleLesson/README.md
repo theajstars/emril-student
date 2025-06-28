@@ -1,227 +1,268 @@
-# SingleLesson Component with VideoSDK.live Integration
+# SingleLesson Component with VideoSDK Integration
 
-A beautiful and feature-rich lesson interface with real-time video conferencing capabilities using VideoSDK.live.
+A beautiful, modern video lesson interface built with React, Mantine UI, and VideoSDK.live for real-time video conferencing.
 
 ## Features
 
-- 🎥 **Real-time Video Conferencing** - Powered by VideoSDK.live
-- 💬 **Live Chat** - Real-time messaging between participants
-- 📚 **Lesson Materials** - Access to course materials and downloads
-- 👥 **Participant Management** - View and manage lesson participants
-- 🎨 **Beautiful UI** - Modern, responsive design with dark/light theme support
-- 📱 **Mobile Responsive** - Optimized for all device sizes
-- 🎯 **Interactive Controls** - Microphone, camera, screen sharing, and hand raising
+### 🎥 Video Conferencing
 
-## Setup Instructions
+- **Theatre Mode**: Large teacher video display
+- **Student Carousel**: Scrollable grid of student videos
+- **Real-time Video/Audio**: Powered by VideoSDK.live
+- **Screen Sharing**: Built-in screen sharing capabilities
+- **Video Controls**: Mute, camera toggle, screen share, fullscreen
 
-### 1. VideoSDK.live Account Setup
+### 💬 Chat System
 
-1. Sign up for a free account at [VideoSDK.live](https://videosdk.live/)
-2. Get your API key from the dashboard
-3. Set up token generation on your backend
+- **Real-time Messaging**: Live chat with all participants
+- **Message Persistence**: Chat history maintained during session
+- **Teacher/Student Indicators**: Visual distinction between roles
+- **Timestamp Display**: Real-time message timestamps
 
-### 2. Environment Variables
+### 👥 Participant Management
 
-Create a `.env` file in your project root:
+- **Live Participant List**: Real-time participant updates
+- **Status Indicators**: Audio/video status for each participant
+- **Role Badges**: Teacher/student role identification
+- **Speaking Indicators**: Visual feedback for active speakers
 
-```env
-REACT_APP_VIDEOSDK_API_KEY=your_videosdk_api_key_here
-REACT_APP_VIDEOSDK_TOKEN_ENDPOINT=/api/videosdk/token
+### 🎨 Beautiful UI
+
+- **Modern Design**: Clean, professional interface
+- **Responsive Layout**: Works on desktop and tablet
+- **Smooth Animations**: Framer Motion animations
+- **Dark/Light Theme**: Theme-aware styling
+- **Custom Styling**: SCSS modules for precise control
+
+## VideoSDK Integration
+
+### Prerequisites
+
+1. **VideoSDK Account**: Sign up at [VideoSDK.live](https://app.videosdk.live/)
+2. **API Key**: Get your API key from the VideoSDK dashboard
+3. **Node.js Backend**: For token generation (required for production)
+
+### Installation
+
+1. **Install VideoSDK package**:
+
+   ```bash
+   npm install @videosdk.live/react-sdk
+   ```
+
+2. **Set up environment variables**:
+   Create a `.env` file in your project root:
+
+   ```env
+   REACT_APP_VIDEOSDK_API_KEY=your_videosdk_api_key_here
+   REACT_APP_VIDEOSDK_TOKEN_ENDPOINT=http://localhost:3001/api/videosdk/token
+   ```
+
+3. **Set up token generation server**:
+
+   Create a new file `token-server.js`:
+
+   ```javascript
+   const express = require("express");
+   const cors = require("cors");
+   const fetch = require("node-fetch");
+
+   const app = express();
+   const PORT = 3001;
+
+   app.use(cors());
+   app.use(express.json());
+
+   const VIDEOSDK_API_KEY = "YOUR_VIDEOSDK_API_KEY";
+
+   app.get("/api/videosdk/token", async (req, res) => {
+     try {
+       const { meetingId } = req.query;
+       const participantId = `participant-${Date.now()}-${Math.random()
+         .toString(36)
+         .substr(2, 9)}`;
+
+       const response = await fetch("https://api.videosdk.live/v2/token", {
+         method: "POST",
+         headers: {
+           "Content-Type": "application/json",
+           Authorization: VIDEOSDK_API_KEY,
+         },
+         body: JSON.stringify({
+           roomId: meetingId,
+           participantId: participantId,
+         }),
+       });
+
+       const data = await response.json();
+       res.json({ token: data.token, participantId });
+     } catch (error) {
+       res.status(500).json({ error: "Failed to generate token" });
+     }
+   });
+
+   app.listen(PORT, () => {
+     console.log(`Token server running on http://localhost:${PORT}`);
+   });
+   ```
+
+4. **Install server dependencies**:
+
+   ```bash
+   npm install express cors node-fetch
+   ```
+
+5. **Start the token server**:
+   ```bash
+   node token-server.js
+   ```
+
+### Configuration
+
+The component uses the following configuration in `videosdk.config.ts`:
+
+```typescript
+export const VIDEO_SDK_CONFIG = {
+  apiKey: process.env.REACT_APP_VIDEOSDK_API_KEY,
+  defaultConfig: {
+    meetingId: "lesson-123",
+    micEnabled: true,
+    webcamEnabled: true,
+    name: "Student",
+    debugMode: false,
+  },
+  tokenEndpoint: process.env.REACT_APP_VIDEOSDK_TOKEN_ENDPOINT,
+};
 ```
 
-### 3. Backend Token Generation
-
-You'll need to implement a token generation endpoint on your backend. Here's an example using Node.js:
-
-```javascript
-// Example backend endpoint for token generation
-app.get("/api/videosdk/token", async (req, res) => {
-  const { meetingId } = req.query;
-
-  try {
-    const response = await fetch("https://api.videosdk.live/v2/token", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: process.env.VIDEOSDK_API_KEY,
-      },
-      body: JSON.stringify({
-        roomId: meetingId,
-        participantId: `participant_${Date.now()}`,
-      }),
-    });
-
-    const data = await response.json();
-    res.json({ token: data.token });
-  } catch (error) {
-    res.status(500).json({ error: "Failed to generate token" });
-  }
-});
-```
-
-### 4. Component Usage
+### Usage
 
 ```tsx
 import SingleLesson from "./Pages/SingleLesson";
 
-// In your router
-<Route path="/d/lesson/:lessonID" element={<SingleLesson />} />;
+function App() {
+  return (
+    <div>
+      <SingleLesson />
+    </div>
+  );
+}
 ```
 
 ## Component Structure
 
 ### Main Components
 
-- **SingleLesson** - Main container component
-- **ParticipantView** - Individual video participant display
-- **ChatMessage** - Chat message component
-- **VideoControls** - Video control buttons
+1. **SingleLesson**: Main wrapper with MeetingProvider
+2. **SingleLessonContent**: Core lesson interface
+3. **VideoParticipant**: Individual video participant display
 
-### Features Breakdown
+### Key Features
 
-#### Video Conferencing
+- **MeetingProvider**: VideoSDK context provider
+- **useMeeting**: Main meeting hook for connection management
+- **useParticipant**: Individual participant data and streams
+- **usePubSub**: Real-time messaging system
 
-- Real-time video and audio streaming
-- Participant management
-- Screen sharing capabilities
-- Video quality optimization
+## Styling
 
-#### Chat System
+The component uses SCSS modules for styling:
 
-- Real-time messaging
-- Message history
-- Participant avatars
-- Timestamp display
+- `SingleLesson.module.scss`: Main component styles
+- Responsive design with CSS Grid
+- Custom animations and transitions
+- Theme-aware color schemes
 
-#### Lesson Materials
+## Browser Permissions
 
-- Course agenda display
-- Downloadable materials
-- Instructor information
-- Progress tracking
+The component requires the following browser permissions:
 
-#### Participant Management
-
-- Online/offline status
-- Role-based permissions
-- Participant list
-- Status indicators
-
-## Customization
-
-### Styling
-
-The component uses CSS modules and CSS variables for easy customization:
-
-```scss
-// Customize colors in variables.scss
-:root {
-  --purple-primary: #6b22ab;
-  --blue-primary: #1971c2;
-  --green-primary: #0b9851;
-}
-```
-
-### Configuration
-
-Modify the VideoSDK configuration in `videosdk.config.ts`:
-
-```typescript
-export const VIDEO_SDK_CONFIG = {
-  apiKey: process.env.REACT_APP_VIDEOSDK_API_KEY,
-  defaultConfig: {
-    meetingId: "default-meeting",
-    micEnabled: true,
-    webcamEnabled: true,
-    name: "Student",
-    debugMode: false,
-  },
-  // ... other config options
-};
-```
-
-## API Integration
-
-### Lesson Data Structure
-
-```typescript
-interface LessonData {
-  id: string;
-  title: string;
-  description: string;
-  duration: string;
-  instructor: {
-    name: string;
-    avatar: string;
-    title: string;
-  };
-  materials: Array<{
-    id: number;
-    name: string;
-    type: string;
-    url: string;
-  }>;
-  agenda: string[];
-  participants: Array<{
-    id: number;
-    name: string;
-    avatar: string;
-    status: string;
-  }>;
-}
-```
-
-### Chat Message Structure
-
-```typescript
-interface ChatMessage {
-  id: number;
-  name: string;
-  avatar?: string;
-  text: string;
-  timestamp: number;
-  type: "text" | "system" | "file";
-}
-```
-
-## Browser Compatibility
-
-- Chrome 80+
-- Firefox 75+
-- Safari 13+
-- Edge 80+
-
-## Performance Optimization
-
-- Lazy loading of video streams
-- Optimized re-renders using React.memo
-- Efficient state management
-- CSS animations using transform instead of layout properties
+- **Camera Access**: For video streaming
+- **Microphone Access**: For audio communication
+- **Screen Sharing**: For screen share functionality
 
 ## Troubleshooting
 
 ### Common Issues
 
-1. **Video not loading**: Check browser permissions and VideoSDK token
-2. **Audio issues**: Verify microphone permissions
-3. **Connection problems**: Check network connectivity and VideoSDK configuration
+1. **"Failed to join meeting"**
 
-### Debug Mode
+   - Check your VideoSDK API key
+   - Verify token generation is working
+   - Check network connectivity
 
-Enable debug mode in the VideoSDK configuration for detailed logging:
+2. **Video not showing**
 
-```typescript
-debugMode: true;
-```
+   - Allow camera permissions in browser
+   - Check if camera is being used by another application
+   - Verify VideoSDK configuration
 
-## Contributing
+3. **Audio not working**
 
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests if applicable
-5. Submit a pull request
+   - Allow microphone permissions
+   - Check system audio settings
+   - Verify microphone is not muted
 
-## License
+4. **Token generation errors**
+   - Check your backend server is running
+   - Verify API key in token server
+   - Check network connectivity to VideoSDK API
 
-This component is part of the Emril Student platform and follows the same licensing terms.
+### Development vs Production
+
+**Development**:
+
+- Use test tokens from VideoSDK dashboard
+- Run token server locally
+- Enable debug mode for troubleshooting
+
+**Production**:
+
+- Implement proper token generation on your backend
+- Use environment variables for API keys
+- Add authentication and rate limiting
+- Deploy token server to production environment
+
+## API Reference
+
+### VideoSDK Hooks Used
+
+- `useMeeting()`: Main meeting management
+- `useParticipant(participantId)`: Individual participant data
+- `usePubSub(topic)`: Real-time messaging
+
+### Key Properties
+
+- `participants`: Map of all meeting participants
+- `localParticipant`: Current user's participant data
+- `webcamStream`: Video stream for participant
+- `micStream`: Audio stream for participant
+- `webcamOn`: Camera status
+- `micOn`: Microphone status
+
+## Performance Considerations
+
+- Video streams are automatically optimized by VideoSDK
+- Chat messages are persisted during the session
+- Participant list updates in real-time
+- Efficient re-rendering with React hooks
+
+## Security
+
+- Always use proper token generation in production
+- Never expose API keys in client-side code
+- Implement authentication for your token server
+- Use HTTPS in production
+
+## Support
+
+For VideoSDK-specific issues:
+
+- [VideoSDK Documentation](https://docs.videosdk.live/)
+- [VideoSDK Support](https://support.videosdk.live/)
+
+For component-specific issues:
+
+- Check the troubleshooting section above
+- Review the configuration setup
+- Verify all dependencies are installed

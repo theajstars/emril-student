@@ -19,6 +19,8 @@ import {
   Card,
   Flex,
   rem,
+  Loader,
+  Alert,
 } from "@mantine/core";
 import {
   IconMessageCircle,
@@ -40,9 +42,17 @@ import {
   IconCrown,
   IconUser,
   IconMessage,
+  IconAlertCircle,
 } from "@tabler/icons-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useDisclosure } from "@mantine/hooks";
+import {
+  MeetingProvider,
+  useMeeting,
+  useParticipant,
+  usePubSub,
+} from "@videosdk.live/react-sdk";
+import { VIDEO_SDK_CONFIG, generateToken } from "./videosdk.config";
 import styles from "./SingleLesson.module.scss";
 
 interface Message {
@@ -63,127 +73,154 @@ interface Participant {
   avatar?: string;
 }
 
-const SingleLesson: React.FC = () => {
+// Video Participant Component
+const VideoParticipant: React.FC<{
+  participantId: string;
+  isTeacher?: boolean;
+}> = ({ participantId, isTeacher = false }) => {
+  const { webcamStream, micStream, webcamOn, micOn, displayName } =
+    useParticipant(participantId);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const { localParticipant } = useMeeting();
+  const isLocal = localParticipant?.id === participantId;
+
+  useEffect(() => {
+    if (videoRef.current && webcamStream) {
+      videoRef.current.srcObject = webcamStream as unknown as MediaStream;
+    }
+  }, [webcamStream]);
+
+  return (
+    <div className={styles.studentVideoWrapper}>
+      {webcamOn ? (
+        <video
+          ref={videoRef}
+          className={styles.studentVideo}
+          autoPlay
+          muted={isLocal}
+          playsInline
+        />
+      ) : (
+        <div className={styles.studentPlaceholder}>
+          <IconUser size={32} />
+        </div>
+      )}
+
+      {/* Status Indicators */}
+      <div className={styles.studentStatus}>
+        {!micOn && (
+          <ActionIcon size="xs" radius="xl" className={styles.statusIcon}>
+            <IconMicrophoneOff size={12} />
+          </ActionIcon>
+        )}
+      </div>
+
+      {/* Name */}
+      <div className={styles.studentName}>
+        <Text size="xs" fw={500} c="white" truncate>
+          {displayName} {isLocal && "(You)"}
+        </Text>
+      </div>
+    </div>
+  );
+};
+
+// Main Lesson Component with VideoSDK
+const SingleLessonContent: React.FC = () => {
   const [activeTab, setActiveTab] = useState<string>("participants");
   const [messages, setMessages] = useState<Message[]>([]);
   const [newMessage, setNewMessage] = useState("");
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [currentStudentIndex, setCurrentStudentIndex] = useState(0);
+  const [meetingError, setMeetingError] = useState<string | null>(null);
+  const [isConnecting, setIsConnecting] = useState(false);
+  const [isJoined, setIsJoined] = useState(false);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const teacherVideoRef = useRef<HTMLVideoElement>(null);
+
+  // VideoSDK Hooks
+  const { participants, join, leave, meetingId, localParticipant } = useMeeting(
+    {
+      onMeetingJoined: () => {
+        console.log("Meeting joined successfully");
+        setIsJoined(true);
+        setIsConnecting(false);
+      },
+      onMeetingLeft: () => {
+        console.log("Meeting left");
+        setIsJoined(false);
+      },
+      onError: (error) => {
+        console.error("Meeting error:", error);
+        setMeetingError(error.message);
+        setIsConnecting(false);
+      },
+    }
+  );
+
+  const { publish, messages: chatMessages } = usePubSub("chat-message");
+
+  // Local controls state
   const [isMicEnabled, setIsMicEnabled] = useState(true);
   const [isCameraEnabled, setIsCameraEnabled] = useState(true);
   const [isScreenShareEnabled, setIsScreenShareEnabled] = useState(false);
-  const messagesEndRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
 
-  // Mock data for demonstration
-  const [participantsList, setParticipantsList] = useState<Participant[]>([
-    {
-      id: "1",
-      name: "Dr. Sarah Johnson",
-      isTeacher: true,
-      isSpeaking: true,
-      isVideoOn: true,
-      isAudioOn: true,
-      avatar:
-        "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&crop=face",
-    },
-    {
-      id: "2",
-      name: "Alex Chen",
-      isTeacher: false,
-      isSpeaking: false,
-      isVideoOn: true,
-      isAudioOn: true,
-      avatar:
-        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face",
-    },
-    {
-      id: "3",
-      name: "Maria Garcia",
-      isTeacher: false,
-      isSpeaking: false,
-      isVideoOn: false,
-      isAudioOn: true,
-      avatar:
-        "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face",
-    },
-    {
-      id: "4",
-      name: "James Wilson",
-      isTeacher: false,
-      isSpeaking: false,
-      isVideoOn: true,
-      isAudioOn: false,
-      avatar:
-        "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face",
-    },
-    {
-      id: "5",
-      name: "Emma Davis",
-      isTeacher: false,
-      isSpeaking: false,
-      isVideoOn: true,
-      isAudioOn: true,
-      avatar:
-        "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&h=150&fit=crop&crop=face",
-    },
-  ]);
-
-  const students = participantsList.filter((p) => !p.isTeacher);
-  const studentsPerPage = 4;
+  // Get teacher (first participant or local participant)
+  const teacher =
+    participants.size > 0 ? Array.from(participants.values())[0] : null;
+  const students = Array.from(participants.values()).slice(1);
 
   // Auto-scroll to bottom of messages
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
 
-  // Mock messages
+  // Handle chat messages from VideoSDK
   useEffect(() => {
-    setMessages([
-      {
-        id: "1",
-        sender: "Dr. Sarah Johnson",
-        message:
-          "Welcome everyone! Today we'll be covering advanced React patterns.",
-        timestamp: new Date(Date.now() - 300000),
-        isTeacher: true,
-      },
-      {
-        id: "2",
-        sender: "Alex Chen",
-        message: "Excited to learn about this!",
-        timestamp: new Date(Date.now() - 240000),
-        isTeacher: false,
-      },
-      {
-        id: "3",
-        sender: "Maria Garcia",
-        message: "Can we go over the previous concepts first?",
-        timestamp: new Date(Date.now() - 180000),
-        isTeacher: false,
-      },
-      {
-        id: "4",
-        sender: "Dr. Sarah Johnson",
-        message:
-          "Absolutely! Let me quickly recap the key points from last session.",
-        timestamp: new Date(Date.now() - 120000),
-        isTeacher: true,
-      },
-    ]);
-  }, []);
+    if (chatMessages && chatMessages.length > 0) {
+      const newMessages = chatMessages.map((msg) => ({
+        id: msg.id,
+        sender: msg.senderName,
+        message: msg.message,
+        timestamp: new Date(msg.timestamp),
+        isTeacher: msg.senderName === "Dr. Sarah Johnson",
+      }));
+      setMessages(newMessages);
+    }
+  }, [chatMessages]);
+
+  // Join meeting on component mount
+  useEffect(() => {
+    const joinMeeting = async () => {
+      try {
+        setIsConnecting(true);
+        const token = await generateToken("lesson-123");
+        await join();
+      } catch (error) {
+        console.error("Failed to join meeting:", error);
+        setMeetingError("Failed to join meeting");
+        setIsConnecting(false);
+      }
+    };
+
+    if (!isJoined && !isConnecting) {
+      joinMeeting();
+    }
+  }, [join, isJoined, isConnecting]);
 
   const handleSendMessage = () => {
     if (newMessage.trim()) {
       const message: Message = {
         id: Date.now().toString(),
-        sender: "You",
+        sender: localParticipant?.displayName || "You",
         message: newMessage,
         timestamp: new Date(),
-        isTeacher: false,
+        isTeacher: localParticipant?.displayName === "Dr. Sarah Johnson",
       };
       setMessages((prev) => [...prev, message]);
       setNewMessage("");
+      // Publish message to other participants
+      publish(newMessage, { persist: true });
     }
   };
 
@@ -196,22 +233,58 @@ const SingleLesson: React.FC = () => {
 
   const nextStudents = () => {
     setCurrentStudentIndex((prev) =>
-      prev + studentsPerPage >= students.length ? 0 : prev + studentsPerPage
+      prev + 4 >= students.length ? 0 : prev + 4
     );
   };
 
   const prevStudents = () => {
     setCurrentStudentIndex((prev) =>
-      prev - studentsPerPage < 0
-        ? Math.max(0, students.length - studentsPerPage)
-        : prev - studentsPerPage
+      prev - 4 < 0 ? Math.max(0, students.length - 4) : prev - 4
     );
   };
 
   const currentStudents = students.slice(
     currentStudentIndex,
-    currentStudentIndex + studentsPerPage
+    currentStudentIndex + 4
   );
+
+  // Show loading state
+  if (isConnecting) {
+    return (
+      <div className={styles.lessonContainer}>
+        <Container fluid className={styles.mainContainer}>
+          <Stack align="center" justify="center" h="100vh">
+            <Loader size="xl" color="blue" />
+            <Text size="lg" c="dimmed">
+              Joining lesson...
+            </Text>
+          </Stack>
+        </Container>
+      </div>
+    );
+  }
+
+  // Show error state
+  if (meetingError) {
+    return (
+      <div className={styles.lessonContainer}>
+        <Container fluid className={styles.mainContainer}>
+          <Stack align="center" justify="center" h="100vh">
+            <Alert
+              icon={<IconAlertCircle size={16} />}
+              title="Connection Error"
+              color="red"
+            >
+              {meetingError}
+            </Alert>
+            <Button onClick={() => window.location.reload()}>
+              Retry Connection
+            </Button>
+          </Stack>
+        </Container>
+      </div>
+    );
+  }
 
   return (
     <div className={styles.lessonContainer}>
@@ -227,13 +300,21 @@ const SingleLesson: React.FC = () => {
                 withBorder
               >
                 <div className={styles.videoWrapper}>
-                  <video
-                    ref={videoRef}
-                    className={styles.teacherVideo}
-                    autoPlay
-                    muted
-                    playsInline
-                  />
+                  {teacher ? (
+                    <VideoParticipant
+                      participantId={teacher.id}
+                      isTeacher={true}
+                    />
+                  ) : (
+                    <div className={styles.teacherVideo}>
+                      <Stack align="center" justify="center" h="100%">
+                        <Loader size="lg" color="white" />
+                        <Text c="white" size="sm">
+                          Waiting for teacher...
+                        </Text>
+                      </Stack>
+                    </div>
+                  )}
 
                   {/* Video Controls Overlay */}
                   <div className={styles.videoControls}>
@@ -345,22 +426,22 @@ const SingleLesson: React.FC = () => {
                   </div>
 
                   {/* Teacher Info Overlay */}
-                  <div className={styles.teacherInfo}>
-                    <Group gap="sm" align="center">
-                      <Avatar
-                        src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&crop=face"
-                        size="sm"
-                        radius="xl"
-                      />
-                      <Text size="sm" fw={600} c="white">
-                        Dr. Sarah Johnson
-                      </Text>
-                      <Badge size="xs" variant="light" color="yellow">
-                        <IconCrown size={12} />
-                        Teacher
-                      </Badge>
-                    </Group>
-                  </div>
+                  {teacher && (
+                    <div className={styles.teacherInfo}>
+                      <Group gap="sm" align="center">
+                        <Avatar size="sm" radius="xl">
+                          {teacher.displayName?.charAt(0)}
+                        </Avatar>
+                        <Text size="sm" fw={600} c="white">
+                          {teacher.displayName}
+                        </Text>
+                        <Badge size="xs" variant="light" color="yellow">
+                          <IconCrown size={12} />
+                          Teacher
+                        </Badge>
+                      </Group>
+                    </div>
+                  )}
                 </div>
               </Paper>
 
@@ -374,24 +455,26 @@ const SingleLesson: React.FC = () => {
                   <Text size="sm" fw={600} c="dimmed">
                     Students ({students.length})
                   </Text>
-                  <Group gap="xs">
-                    <ActionIcon
-                      onClick={prevStudents}
-                      className={styles.carouselButton}
-                      size="sm"
-                      radius="xl"
-                    >
-                      <IconChevronLeft size={16} />
-                    </ActionIcon>
-                    <ActionIcon
-                      onClick={nextStudents}
-                      className={styles.carouselButton}
-                      size="sm"
-                      radius="xl"
-                    >
-                      <IconChevronRight size={16} />
-                    </ActionIcon>
-                  </Group>
+                  {students.length > 4 && (
+                    <Group gap="xs">
+                      <ActionIcon
+                        onClick={prevStudents}
+                        className={styles.carouselButton}
+                        size="sm"
+                        radius="xl"
+                      >
+                        <IconChevronLeft size={16} />
+                      </ActionIcon>
+                      <ActionIcon
+                        onClick={nextStudents}
+                        className={styles.carouselButton}
+                        size="sm"
+                        radius="xl"
+                      >
+                        <IconChevronRight size={16} />
+                      </ActionIcon>
+                    </Group>
+                  )}
                 </Group>
 
                 <Group gap="md" className={styles.studentsGrid}>
@@ -410,43 +493,7 @@ const SingleLesson: React.FC = () => {
                           radius="md"
                           withBorder
                         >
-                          <div className={styles.studentVideoWrapper}>
-                            {student.isVideoOn ? (
-                              <video
-                                className={styles.studentVideo}
-                                autoPlay
-                                muted
-                                playsInline
-                              />
-                            ) : (
-                              <div className={styles.studentPlaceholder}>
-                                <IconUser size={32} />
-                              </div>
-                            )}
-
-                            {/* Student Status Indicators */}
-                            <div className={styles.studentStatus}>
-                              {!student.isAudioOn && (
-                                <ActionIcon
-                                  size="xs"
-                                  radius="xl"
-                                  className={styles.statusIcon}
-                                >
-                                  <IconMicrophoneOff size={12} />
-                                </ActionIcon>
-                              )}
-                              {student.isSpeaking && (
-                                <div className={styles.speakingIndicator} />
-                              )}
-                            </div>
-
-                            {/* Student Name */}
-                            <div className={styles.studentName}>
-                              <Text size="xs" fw={500} c="white" truncate>
-                                {student.name}
-                              </Text>
-                            </div>
-                          </div>
+                          <VideoParticipant participantId={student.id} />
                         </Card>
                       </motion.div>
                     ))}
@@ -483,7 +530,7 @@ const SingleLesson: React.FC = () => {
                 <Tabs.Panel value="participants" className={styles.tabPanel}>
                   <ScrollArea h={600} className={styles.participantsList}>
                     <Stack gap="sm">
-                      {participantsList.map((participant) => (
+                      {Array.from(participants.values()).map((participant) => (
                         <motion.div
                           key={participant.id}
                           initial={{ opacity: 0, x: 20 }}
@@ -496,20 +543,17 @@ const SingleLesson: React.FC = () => {
                             withBorder
                           >
                             <Group gap="sm" align="center">
-                              <Avatar
-                                src={participant.avatar}
-                                size="md"
-                                radius="xl"
-                                className={
-                                  participant.isSpeaking ? styles.speaking : ""
-                                }
-                              />
+                              <Avatar size="md" radius="xl">
+                                {participant.displayName?.charAt(0)}
+                              </Avatar>
                               <div className={styles.participantInfo}>
                                 <Group gap="xs" align="center">
                                   <Text size="sm" fw={500} truncate>
-                                    {participant.name}
+                                    {participant.displayName}{" "}
+                                    {participant.id === localParticipant?.id &&
+                                      "(You)"}
                                   </Text>
-                                  {participant.isTeacher && (
+                                  {participant.id === teacher?.id && (
                                     <Badge
                                       size="xs"
                                       variant="light"
@@ -521,14 +565,11 @@ const SingleLesson: React.FC = () => {
                                   )}
                                 </Group>
                                 <Group gap="xs" mt={4}>
-                                  {!participant.isAudioOn && (
+                                  {!participant.micOn && (
                                     <IconMicrophoneOff size={12} color="red" />
                                   )}
-                                  {!participant.isVideoOn && (
+                                  {!participant.webcamOn && (
                                     <IconVideoOff size={12} color="red" />
-                                  )}
-                                  {participant.isSpeaking && (
-                                    <div className={styles.speakingDot} />
                                   )}
                                 </Group>
                               </div>
@@ -557,16 +598,8 @@ const SingleLesson: React.FC = () => {
                             }`}
                           >
                             <Group gap="sm" align="flex-start">
-                              <Avatar
-                                src={
-                                  message.isTeacher
-                                    ? "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&crop=face"
-                                    : undefined
-                                }
-                                size="sm"
-                                radius="xl"
-                              >
-                                {!message.isTeacher && <IconUser size={16} />}
+                              <Avatar size="sm" radius="xl">
+                                {message.sender.charAt(0)}
                               </Avatar>
                               <div className={styles.messageContent}>
                                 <Group gap="xs" align="center">
@@ -625,6 +658,24 @@ const SingleLesson: React.FC = () => {
         </Grid>
       </Container>
     </div>
+  );
+};
+
+// Wrapper component with MeetingProvider
+const SingleLesson: React.FC = () => {
+  return (
+    <MeetingProvider
+      config={{
+        meetingId: "lesson-123",
+        micEnabled: true,
+        webcamEnabled: true,
+        name: "Student",
+        debugMode: false,
+      }}
+      token={VIDEO_SDK_CONFIG.apiKey}
+    >
+      <SingleLessonContent />
+    </MeetingProvider>
   );
 };
 
