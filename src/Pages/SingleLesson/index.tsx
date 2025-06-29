@@ -52,7 +52,7 @@ import styles from "./SingleLesson.module.scss";
 const VIDEO_SDK_CONFIG = {
   apiKey: "8976454a-2c29-4e4e-b027-7fe2795e0887",
   token:
-    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcGlrZXkiOiI4OTc2NDU0YS0yYzI5LTRlNGUtYjAyNy03ZmUyNzk1ZTA4ODciLCJwZXJtaXNzaW9ucyI6WyJhbGxvd19qb2luIl0sInZlcnNpb24iOjIsInJvb21JZCI6ImJhbGxzYWNrcy1pc3RmIiwicGFydGljaXBhbnRJZCI6Imx4dmRwbHd0IiwiaWF0IjoxNzUxMTY4MjAyLCJleHAiOjE3NTExNzU0MDJ9.aiIPAuzbou_EOcbJxyMkf0q3UBSnBGisbPFaympYy7I",
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcGlrZXkiOiI4OTc2NDU0YS0yYzI5LTRlNGUtYjAyNy03ZmUyNzk1ZTA4ODciLCJwZXJtaXNzaW9ucyI6WyJhbGxvd19qb2luIl0sInZlcnNpb24iOjIsImlhdCI6MTc1MTE3NDgyMCwiZXhwIjoxNzUxMTgyMDIwfQ.F_O_I_8JyGmEGpD1PyMSgfGfq3P6JLqbP-Rp-CQVdIw",
 };
 
 interface Message {
@@ -796,7 +796,7 @@ const SingleLessonContent: React.FC<{ roomID: string }> = ({ roomID }) => {
 
 // Wrapper component with MeetingProvider
 const SingleLesson: React.FC = () => {
-  const roomID = "nk73-nnm1-kaws";
+  const roomID = "btu5-z925-iivc";
 
   if (!roomID) {
     return (
