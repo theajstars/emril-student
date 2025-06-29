@@ -186,20 +186,6 @@ const VideoParticipant: React.FC<{
             }}
           />
           {/* Fallback text to show if video element is rendering */}
-          <div
-            style={{
-              position: "absolute",
-              top: "10px",
-              left: "10px",
-              background: "rgba(0,0,0,0.7)",
-              color: "white",
-              padding: "4px 8px",
-              fontSize: "12px",
-              borderRadius: "4px",
-            }}
-          >
-            Video Element Active
-          </div>
         </div>
       ) : (
         <div className={styles.studentPlaceholder}>
@@ -596,11 +582,6 @@ const SingleLessonContent: React.FC<{ roomID: string }> = ({ roomID }) => {
                         <Text size="sm" fw={600} c="white">
                           {teacher.displayName}
                         </Text>
-                        <Badge size="xs" variant="light" color="yellow">
-                          <IconCrown size={12} />
-                          Teacher
-                          {isMicOn ? "Yes" : "No"}
-                        </Badge>
                       </Group>
                     </div>
                   )}
@@ -715,16 +696,6 @@ const SingleLessonContent: React.FC<{ roomID: string }> = ({ roomID }) => {
                                     {participant.id === localParticipant?.id &&
                                       "(You)"}
                                   </Text>
-                                  {participant.id === teacher?.id && (
-                                    <Badge
-                                      size="xs"
-                                      variant="light"
-                                      color="yellow"
-                                    >
-                                      <IconCrown size={10} />
-                                      Teacher
-                                    </Badge>
-                                  )}
                                 </Group>
                                 <Group gap="xs" mt={4}>
                                   {!participant.micOn && (
