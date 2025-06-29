@@ -282,33 +282,6 @@ const Signup: React.FC = () => {
                     {isLoading ? "Creating Account..." : "Create Account"}
                   </Button>
 
-                  {/* Divider */}
-                  <Divider
-                    label="or"
-                    labelPosition="center"
-                    className="divider"
-                  />
-
-                  {/* Social Signup Options */}
-                  <Group gap="sm" justify="center">
-                    <Button
-                      variant="outline"
-                      size="md"
-                      radius="md"
-                      className="social-button"
-                    >
-                      Continue with Google
-                    </Button>
-                    <Button
-                      variant="outline"
-                      size="md"
-                      radius="md"
-                      className="social-button"
-                    >
-                      Continue with Twitter
-                    </Button>
-                  </Group>
-
                   {/* Login Link */}
                   <Group justify="center" className="login-link-group">
                     <Text size="sm" c="dimmed">
