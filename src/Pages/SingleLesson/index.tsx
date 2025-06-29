@@ -32,6 +32,7 @@ import {
   IconScreenShareOff,
   IconSend,
   IconSettings,
+  IconTrash,
   IconUser,
   IconUsers,
   IconVideo,
@@ -51,7 +52,7 @@ import styles from "./SingleLesson.module.scss";
 const VIDEO_SDK_CONFIG = {
   apiKey: "8976454a-2c29-4e4e-b027-7fe2795e0887",
   token:
-    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcGlrZXkiOiI4OTc2NDU0YS0yYzI5LTRlNGUtYjAyNy03ZmUyNzk1ZTA4ODciLCJwZXJtaXNzaW9ucyI6WyJhbGxvd19qb2luIl0sInZlcnNpb24iOjIsInJvb21JZCI6ImJhbGxzYWNrcy1pc3RmIiwicGFydGljaXBhbnRJZCI6Imx4dmRwbHd0IiwiaWF0IjoxNzUxMTIyMjMyLCJleHAiOjE3NTExMjk0MzJ9.C-sU9LEnvJnJQOFxvd6LiDHoHqb9tYZR8X3v2IOJ5CE",
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcGlrZXkiOiI4OTc2NDU0YS0yYzI5LTRlNGUtYjAyNy03ZmUyNzk1ZTA4ODciLCJwZXJtaXNzaW9ucyI6WyJhbGxvd19qb2luIl0sInZlcnNpb24iOjIsInJvb21JZCI6ImJhbGxzYWNrcy1pc3RmIiwicGFydGljaXBhbnRJZCI6Imx4dmRwbHd0IiwiaWF0IjoxNzUxMTY4MjAyLCJleHAiOjE3NTExNzU0MDJ9.aiIPAuzbou_EOcbJxyMkf0q3UBSnBGisbPFaympYy7I",
 };
 
 interface Message {
@@ -152,36 +153,43 @@ const SingleLessonContent: React.FC<{ roomID: string }> = ({ roomID }) => {
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   // VideoSDK Hooks
-  const { participants, join, leave, meetingId, localParticipant } = useMeeting(
-    {
-      onMeetingJoined: () => {
-        console.log("Meeting joined successfully");
-        setIsJoined(true);
-        setIsConnecting(false);
-      },
-      onMeetingLeft: () => {
-        console.log("Meeting left");
-        setIsJoined(false);
-      },
-      onError: (error) => {
-        console.error("Meeting error:", error);
-        setMeetingError(error.message);
-        setIsConnecting(false);
-      },
-    }
-  );
+  const {
+    participants,
+    join,
+    leave,
+    meetingId,
+    localParticipant,
+    toggleMic,
+    toggleWebcam,
+    toggleScreenShare,
+  } = useMeeting({
+    onMeetingJoined: () => {
+      console.log("Meeting joined successfully");
+      setIsJoined(true);
+      setIsConnecting(false);
+    },
+    onMeetingLeft: () => {
+      console.log("Meeting left");
+      setIsJoined(false);
+    },
+    onError: (error) => {
+      console.error("Meeting error:", error);
+      setMeetingError(error.message);
+      setIsConnecting(false);
+    },
+  });
 
   const { publish, messages: chatMessages } = usePubSub("chat-message");
-
-  // Local controls state
-  const [isMicEnabled, setIsMicEnabled] = useState(true);
-  const [isCameraEnabled, setIsCameraEnabled] = useState(true);
-  const [isScreenShareEnabled, setIsScreenShareEnabled] = useState(false);
 
   // Get teacher and students from VideoSDK participants
   const teacher =
     participants.size > 0 ? Array.from(participants.values())[0] : null;
   const students = Array.from(participants.values()).slice(1);
+
+  // Get local participant's media status
+  const isMicOn = localParticipant?.micOn || false;
+  const isWebcamOn = localParticipant?.webcamOn || false;
+  const isScreenShareOn = false; // We'll track this with local state if needed
 
   // Auto-scroll to bottom of messages
   useEffect(() => {
@@ -347,18 +355,21 @@ const SingleLessonContent: React.FC<{ roomID: string }> = ({ roomID }) => {
                       className={styles.controlsGroup}
                     >
                       <Group gap="sm">
-                        <Tooltip label={isMicEnabled ? "Mute" : "Unmute"}>
+                        <Tooltip label={isMicOn ? "Mute" : "Unmute"}>
                           <ActionIcon
-                            onClick={() => setIsMicEnabled(!isMicEnabled)}
+                            onClick={() => toggleMic()}
                             className={`${styles.controlButton} ${
-                              isMicEnabled ? styles.active : styles.inactive
+                              localParticipant?.micOn
+                                ? styles.active
+                                : styles.inactive
                             }`}
                             size="lg"
                             radius="xl"
                           >
-                            {isMicEnabled ? (
+                            {localParticipant?.micOn ? (
                               <IconMicrophone size={20} />
                             ) : (
+                              // <IconTrash />
                               <IconMicrophoneOff size={20} />
                             )}
                           </ActionIcon>
@@ -366,20 +377,22 @@ const SingleLessonContent: React.FC<{ roomID: string }> = ({ roomID }) => {
 
                         <Tooltip
                           label={
-                            isCameraEnabled
+                            localParticipant?.webcamOn
                               ? "Turn off camera"
                               : "Turn on camera"
                           }
                         >
                           <ActionIcon
-                            onClick={() => setIsCameraEnabled(!isCameraEnabled)}
+                            onClick={() => toggleWebcam()}
                             className={`${styles.controlButton} ${
-                              isCameraEnabled ? styles.active : styles.inactive
+                              localParticipant?.webcamOn
+                                ? styles.active
+                                : styles.inactive
                             }`}
                             size="lg"
                             radius="xl"
                           >
-                            {isCameraEnabled ? (
+                            {localParticipant?.webcamOn ? (
                               <IconVideo size={20} />
                             ) : (
                               <IconVideoOff size={20} />
@@ -389,24 +402,18 @@ const SingleLessonContent: React.FC<{ roomID: string }> = ({ roomID }) => {
 
                         <Tooltip
                           label={
-                            isScreenShareEnabled
-                              ? "Stop sharing"
-                              : "Share screen"
+                            isScreenShareOn ? "Stop sharing" : "Share screen"
                           }
                         >
                           <ActionIcon
-                            onClick={() =>
-                              setIsScreenShareEnabled(!isScreenShareEnabled)
-                            }
+                            onClick={() => toggleScreenShare()}
                             className={`${styles.controlButton} ${
-                              isScreenShareEnabled
-                                ? styles.active
-                                : styles.inactive
+                              isScreenShareOn ? styles.active : styles.inactive
                             }`}
                             size="lg"
                             radius="xl"
                           >
-                            {isScreenShareEnabled ? (
+                            {isScreenShareOn ? (
                               <IconScreenShareOff size={20} />
                             ) : (
                               <IconScreenShare size={20} />
@@ -461,6 +468,7 @@ const SingleLessonContent: React.FC<{ roomID: string }> = ({ roomID }) => {
                         <Badge size="xs" variant="light" color="yellow">
                           <IconCrown size={12} />
                           Teacher
+                          {isMicOn ? "Yes" : "No"}
                         </Badge>
                       </Group>
                     </div>
@@ -686,7 +694,7 @@ const SingleLessonContent: React.FC<{ roomID: string }> = ({ roomID }) => {
 
 // Wrapper component with MeetingProvider
 const SingleLesson: React.FC = () => {
-  const roomID = "4957-la64-tiv8";
+  const roomID = "nk73-nnm1-kaws";
 
   if (!roomID) {
     return (
