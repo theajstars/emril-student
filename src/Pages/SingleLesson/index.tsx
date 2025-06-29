@@ -87,37 +87,129 @@ const VideoParticipant: React.FC<{
   useEffect(() => {
     if (videoRef.current && webcamStream) {
       try {
-        // Check if the stream is already a MediaStream
-        if (webcamStream instanceof MediaStream) {
-          videoRef.current.srcObject = webcamStream;
-        } else {
-          // Try to convert it to MediaStream
-          const mediaStream = webcamStream as any;
-          if (mediaStream && typeof mediaStream.getTracks === "function") {
+        console.log("Setting video stream for participant:", participantId);
+        console.log("Stream type:", typeof webcamStream);
+        console.log("Stream object:", webcamStream);
+
+        // VideoSDK streams have a 'track' property that contains the actual MediaStreamTrack
+        if (
+          webcamStream &&
+          typeof webcamStream === "object" &&
+          (webcamStream as any).track
+        ) {
+          const track = (webcamStream as any).track;
+          console.log("Found track:", track);
+
+          // Create a new MediaStream from the track
+          if (track && track.kind === "video") {
+            const mediaStream = new MediaStream([track]);
             videoRef.current.srcObject = mediaStream;
-          } else {
-            console.warn("Invalid stream format for video element");
+
+            console.log(
+              "Created MediaStream with track:",
+              mediaStream.getTracks()
+            );
+
+            // Ensure video plays
+            const playPromise = videoRef.current.play();
+            if (playPromise !== undefined) {
+              playPromise.catch((error) => {
+                console.error("Error playing video:", error);
+              });
+            }
           }
+        } else {
+          console.warn("No video track found in stream");
         }
+
+        // Add event listeners for debugging
+        videoRef.current.onloadedmetadata = () => {
+          console.log("Video metadata loaded for participant:", participantId);
+          console.log(
+            "Video dimensions:",
+            videoRef.current?.videoWidth,
+            "x",
+            videoRef.current?.videoHeight
+          );
+        };
+
+        videoRef.current.oncanplay = () => {
+          console.log("Video can play for participant:", participantId);
+        };
+
+        videoRef.current.onerror = (e) => {
+          console.error("Video error for participant:", participantId, e);
+        };
+
+        videoRef.current.onloadeddata = () => {
+          console.log("Video data loaded for participant:", participantId);
+        };
       } catch (error) {
         console.error("Error setting video stream:", error);
       }
+    } else if (videoRef.current && !webcamStream) {
+      // Clear the video element when no stream
+      videoRef.current.srcObject = null;
+      console.log("No webcam stream for participant:", participantId);
     }
-  }, [webcamStream]);
+  }, [webcamStream, participantId]);
+
+  // Debug logging
+  useEffect(() => {
+    console.log(`Participant ${participantId}:`, {
+      webcamOn,
+      micOn,
+      displayName,
+      hasStream: !!webcamStream,
+      isLocal,
+      streamType: typeof webcamStream,
+      streamKeys: webcamStream ? Object.keys(webcamStream as any) : [],
+    });
+  }, [participantId, webcamOn, micOn, displayName, webcamStream, isLocal]);
 
   return (
     <div className={styles.studentVideoWrapper}>
       {webcamOn ? (
-        <video
-          ref={videoRef}
-          className={styles.studentVideo}
-          autoPlay
-          muted={isLocal}
-          playsInline
-        />
+        <div style={{ position: "relative", width: "100%", height: "100%" }}>
+          <video
+            ref={videoRef}
+            className={styles.studentVideo}
+            autoPlay
+            muted={isLocal}
+            playsInline
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              backgroundColor: "#000",
+              border: "2px solid red", // Add border to see if video element is rendering
+            }}
+          />
+          {/* Fallback text to show if video element is rendering */}
+          <div
+            style={{
+              position: "absolute",
+              top: "10px",
+              left: "10px",
+              background: "rgba(0,0,0,0.7)",
+              color: "white",
+              padding: "4px 8px",
+              fontSize: "12px",
+              borderRadius: "4px",
+            }}
+          >
+            Video Element Active
+          </div>
+        </div>
       ) : (
         <div className={styles.studentPlaceholder}>
           <IconUser size={32} />
+          <Text size="sm" c="dimmed" mt={8}>
+            {displayName || "Participant"}
+          </Text>
+          <Text size="xs" c="dimmed">
+            Camera off
+          </Text>
         </div>
       )}
 
@@ -133,7 +225,7 @@ const VideoParticipant: React.FC<{
       {/* Name */}
       <div className={styles.studentName}>
         <Text size="xs" fw={500} c="white" truncate>
-          {displayName} {isLocal && "(You)"}
+          {displayName || "Participant"} {isLocal && "(You)"}
         </Text>
       </div>
     </div>
@@ -222,9 +314,12 @@ const SingleLessonContent: React.FC<{ roomID: string }> = ({ roomID }) => {
         }
 
         console.log("Joining meeting with roomID:", roomID);
+        console.log("VideoSDK Config:", VIDEO_SDK_CONFIG);
 
         // Join the meeting
         await join();
+
+        console.log("Join call completed");
       } catch (error) {
         console.error("Failed to join meeting:", error);
         setMeetingError(
@@ -238,6 +333,42 @@ const SingleLessonContent: React.FC<{ roomID: string }> = ({ roomID }) => {
       joinMeeting();
     }
   }, [join, isJoined, isConnecting, roomID]);
+
+  // Debug meeting state
+  useEffect(() => {
+    console.log("Meeting state:", {
+      isJoined,
+      isConnecting,
+      participantsCount: participants.size,
+      localParticipant: localParticipant
+        ? {
+            id: localParticipant.id,
+            displayName: localParticipant.displayName,
+            micOn: localParticipant.micOn,
+            webcamOn: localParticipant.webcamOn,
+          }
+        : null,
+    });
+
+    // Test local camera access if meeting is joined
+    if (isJoined && localParticipant) {
+      navigator.mediaDevices
+        .getUserMedia({ video: true, audio: true })
+        .then((stream) => {
+          console.log(
+            "Local camera test successful:",
+            stream.getTracks().length,
+            "tracks"
+          );
+          stream.getTracks().forEach((track) => {
+            console.log("Track:", track.kind, track.enabled, track.readyState);
+          });
+        })
+        .catch((error) => {
+          console.error("Local camera test failed:", error);
+        });
+    }
+  }, [isJoined, isConnecting, participants.size, localParticipant]);
 
   const handleSendMessage = () => {
     if (newMessage.trim()) {
