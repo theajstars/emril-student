@@ -30,8 +30,9 @@ import {
 import { motion } from "framer-motion";
 import React, { useEffect, useState } from "react";
 import "./styles.scss";
-
+import { useNavigate } from "react-router-dom";
 const Home3: React.FC = () => {
+  const navigate = useNavigate();
   const theme = useMantineTheme();
   const [mobileMenuOpened, setMobileMenuOpened] = useState(false);
   const [searchModalOpened, setSearchModalOpened] = useState(false);
@@ -208,7 +209,14 @@ const Home3: React.FC = () => {
               >
                 <IconSearch size={20} />
               </ActionIcon>
-              <Button variant="outline" radius="xl" size="md">
+              <Button
+                onClick={() => {
+                  navigate("/login");
+                }}
+                variant="outline"
+                radius="xl"
+                size="md"
+              >
                 Sign In
               </Button>
               <Button radius="xl" size="md" className="cta-button">
@@ -308,7 +316,8 @@ const Home3: React.FC = () => {
       {/* Hero Section */}
       <section id="home" className="hero-section">
         <Container size="xl">
-          <Grid gutter={60} align="center" h="100vh">
+          <Grid gutter={60} align="center">
+            {/* <Grid gutter={60} align="center" h="100vh"> */}
             <Grid.Col span={{ base: 12, md: 6 }}>
               <motion.div
                 initial={{ opacity: 0, x: -50 }}
