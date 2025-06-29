@@ -35,6 +35,7 @@ import PurchasePlan from "./Pages/PurchasePlan";
 import SingleAssessment from "./Pages/SingleAssessment";
 import "./styles/index.scss";
 import Home2 from "./Pages/Home2";
+import Home3 from "./Pages/Home3";
 
 // Enhanced AllFatherContext with theme support
 export type EnhancedAllFatherContextProps = AllFatherContextProps & {
@@ -71,7 +72,7 @@ const mantineTheme = createMantineTheme({
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <Home2 />,
+    element: <Home3 />,
   },
   {
     path: "/plans",

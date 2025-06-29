@@ -1,0 +1,479 @@
+import {
+  ActionIcon,
+  Avatar,
+  Badge,
+  Button,
+  Card,
+  Container,
+  Grid,
+  Group,
+  Image,
+  Modal,
+  Stack,
+  Text,
+  TextInput,
+  useMantineTheme,
+} from "@mantine/core";
+import {
+  IconArrowRight,
+  IconBook,
+  IconClock,
+  IconMenu2,
+  IconSchool,
+  IconSearch,
+  IconTrophy,
+  IconUser,
+  IconUsers,
+  IconVideo,
+  IconX,
+} from "@tabler/icons-react";
+import { motion } from "framer-motion";
+import React, { useEffect, useState } from "react";
+import "./styles.scss";
+
+const Home3: React.FC = () => {
+  const theme = useMantineTheme();
+  const [mobileMenuOpened, setMobileMenuOpened] = useState(false);
+  const [searchModalOpened, setSearchModalOpened] = useState(false);
+  const [activeTestimonial, setActiveTestimonial] = useState(0);
+
+  // Auto-rotate testimonials
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveTestimonial((prev) => (prev + 1) % testimonials.length);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const testimonials = [
+    {
+      name: "Sarah Johnson",
+      role: "Medical Student",
+      avatar:
+        "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&crop=face",
+      text: "The live lessons here transformed my understanding of complex medical concepts. The interactive approach makes learning engaging and effective.",
+      rating: 5,
+    },
+    {
+      name: "Michael Chen",
+      role: "Engineering Student",
+      avatar:
+        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face",
+      text: "Outstanding quality of instruction and the real-time interaction with teachers has accelerated my learning journey significantly.",
+      rating: 5,
+    },
+    {
+      name: "Emily Rodriguez",
+      role: "Law Student",
+      avatar:
+        "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face",
+      text: "The platform's intuitive design and expert-led sessions have made my studies more productive than ever before.",
+      rating: 5,
+    },
+  ];
+
+  const courses = [
+    {
+      id: 1,
+      title: "Advanced Medical Sciences",
+      instructor: "Dr. Sarah Johnson",
+      duration: "12 weeks",
+      students: 1247,
+      rating: 4.9,
+      price: "$299",
+      originalPrice: "$399",
+      image:
+        "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=400&h=250&fit=crop",
+      category: "Medical",
+      level: "Advanced",
+    },
+    {
+      id: 2,
+      title: "Engineering Fundamentals",
+      instructor: "Prof. Michael Chen",
+      duration: "8 weeks",
+      students: 892,
+      rating: 4.8,
+      price: "$199",
+      originalPrice: "$249",
+      image:
+        "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=400&h=250&fit=crop",
+      category: "Engineering",
+      level: "Intermediate",
+    },
+    {
+      id: 3,
+      title: "Legal Studies & Practice",
+      instructor: "Attorney Emily Rodriguez",
+      duration: "10 weeks",
+      students: 567,
+      rating: 4.7,
+      price: "$249",
+      originalPrice: "$299",
+      image:
+        "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=400&h=250&fit=crop",
+      category: "Law",
+      level: "Beginner",
+    },
+    {
+      id: 4,
+      title: "Computer Science Essentials",
+      instructor: "Dr. Alex Thompson",
+      duration: "6 weeks",
+      students: 2156,
+      rating: 4.9,
+      price: "$179",
+      originalPrice: "$229",
+      image:
+        "https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?w=400&h=250&fit=crop",
+      category: "Technology",
+      level: "Beginner",
+    },
+  ];
+
+  const stats = [
+    { label: "Active Students", value: "50,000+", icon: IconUsers },
+    { label: "Expert Instructors", value: "200+", icon: IconSchool },
+    { label: "Live Sessions", value: "1000+", icon: IconClock },
+    { label: "Success Rate", value: "95%", icon: IconTrophy },
+  ];
+
+  const features = [
+    {
+      icon: IconVideo,
+      title: "Live Interactive Sessions",
+      description:
+        "Real-time learning with expert instructors and peer interaction",
+    },
+    {
+      icon: IconBook,
+      title: "Comprehensive Materials",
+      description: "Access to extensive study materials, notes, and resources",
+    },
+    {
+      icon: IconUsers,
+      title: "Community Learning",
+      description:
+        "Connect with fellow students and build lasting relationships",
+    },
+    {
+      icon: IconClock,
+      title: "Flexible Scheduling",
+      description: "Learn at your own pace with 24/7 access to course content",
+    },
+  ];
+
+  return (
+    <div className="home3-container">
+      {/* Header */}
+      <header className="header">
+        <Container size="xl">
+          <Group justify="space-between" align="center" h={80}>
+            {/* Logo */}
+            <Group gap="md">
+              <div className="logo">
+                <IconBook size={32} color={theme.colors.blue[6]} />
+                <Text size="xl" fw={700} c="blue.6">
+                  EduLive
+                </Text>
+              </div>
+            </Group>
+
+            {/* Desktop Navigation */}
+            <Group gap="xl" className="nav-desktop">
+              <Text component="a" href="#home" className="nav-link">
+                Home
+              </Text>
+              <Text component="a" href="#courses" className="nav-link">
+                Courses
+              </Text>
+              <Text component="a" href="#about" className="nav-link">
+                About
+              </Text>
+              <Text component="a" href="#testimonials" className="nav-link">
+                Testimonials
+              </Text>
+              <Text component="a" href="#contact" className="nav-link">
+                Contact
+              </Text>
+            </Group>
+
+            {/* Header Actions */}
+            <Group gap="md" className="header-actions">
+              <ActionIcon
+                variant="subtle"
+                size="lg"
+                onClick={() => setSearchModalOpened(true)}
+                className="search-btn"
+              >
+                <IconSearch size={20} />
+              </ActionIcon>
+              <Button variant="outline" radius="xl" size="md">
+                Sign In
+              </Button>
+              <Button radius="xl" size="md" className="cta-button">
+                Get Started
+              </Button>
+            </Group>
+
+            {/* Mobile Menu Button */}
+            <ActionIcon
+              variant="subtle"
+              size="lg"
+              className="mobile-menu-btn"
+              onClick={() => setMobileMenuOpened(true)}
+            >
+              <IconMenu2 size={24} />
+            </ActionIcon>
+          </Group>
+        </Container>
+      </header>
+
+      {/* Mobile Menu */}
+      <Modal
+        opened={mobileMenuOpened}
+        onClose={() => setMobileMenuOpened(false)}
+        fullScreen
+        transitionProps={{ transition: "fade", duration: 200 }}
+        className="mobile-menu-modal"
+      >
+        <Container size="xl" h="100%">
+          <Group justify="space-between" align="center" h={80}>
+            <div className="logo">
+              <IconBook size={32} color={theme.colors.blue[6]} />
+              <Text size="xl" fw={700} c="blue.6">
+                EduLive
+              </Text>
+            </div>
+            <ActionIcon
+              variant="subtle"
+              size="lg"
+              onClick={() => setMobileMenuOpened(false)}
+            >
+              <IconX size={24} />
+            </ActionIcon>
+          </Group>
+          <Stack gap="xl" mt={60} className="mobile-nav">
+            <Text component="a" href="#home" className="mobile-nav-link">
+              Home
+            </Text>
+            <Text component="a" href="#courses" className="mobile-nav-link">
+              Courses
+            </Text>
+            <Text component="a" href="#about" className="mobile-nav-link">
+              About
+            </Text>
+            <Text
+              component="a"
+              href="#testimonials"
+              className="mobile-nav-link"
+            >
+              Testimonials
+            </Text>
+            <Text component="a" href="#contact" className="mobile-nav-link">
+              Contact
+            </Text>
+            <Group gap="md" mt="xl">
+              <Button variant="outline" radius="xl" size="md" fullWidth>
+                Sign In
+              </Button>
+              <Button radius="xl" size="md" fullWidth className="cta-button">
+                Get Started
+              </Button>
+            </Group>
+          </Stack>
+        </Container>
+      </Modal>
+
+      {/* Search Modal */}
+      <Modal
+        opened={searchModalOpened}
+        onClose={() => setSearchModalOpened(false)}
+        size="lg"
+        centered
+        title="Search Courses"
+      >
+        <Stack gap="md">
+          <TextInput
+            placeholder="Search for courses, instructors, or topics..."
+            size="lg"
+            leftSection={<IconSearch size={20} />}
+          />
+          <Button fullWidth size="lg" radius="xl">
+            Search
+          </Button>
+        </Stack>
+      </Modal>
+
+      {/* Hero Section */}
+      <section id="home" className="hero-section">
+        <Container size="xl">
+          <Grid gutter={60} align="center" h="100vh">
+            <Grid.Col span={{ base: 12, md: 6 }}>
+              <motion.div
+                initial={{ opacity: 0, x: -50 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.8 }}
+              >
+                <Stack gap="xl">
+                  <div className="hero-badge">
+                    <Badge size="lg" variant="light" color="blue">
+                      #1 Online Learning Platform
+                    </Badge>
+                  </div>
+                  <div className="hero-content">
+                    <Text size="3rem" fw={800} lh={1.2} className="hero-title">
+                      Transform Your Education with{" "}
+                      <span className="gradient-text">Live Learning</span>
+                    </Text>
+                    <Text
+                      size="lg"
+                      c="dimmed"
+                      mt="md"
+                      className="hero-subtitle"
+                    >
+                      Experience the future of education with interactive live
+                      sessions, expert instructors, and a community of
+                      passionate learners.
+                    </Text>
+                  </div>
+                  <Group gap="md" className="hero-actions">
+                    <Button size="lg" radius="xl" className="primary-btn">
+                      Start Learning
+                      <IconArrowRight size={20} />
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="lg"
+                      radius="xl"
+                      className="secondary-btn"
+                    >
+                      <IconVideo size={20} />
+                      Watch Demo
+                    </Button>
+                  </Group>
+                  <Group gap="xl" className="hero-stats">
+                    {stats.map((stat, index) => (
+                      <motion.div
+                        key={stat.label}
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.6, delay: index * 0.1 }}
+                        className="stat-item"
+                      >
+                        <Group gap="sm">
+                          <stat.icon size={24} color={theme.colors.blue[6]} />
+                          <div>
+                            <Text size="lg" fw={700} c="blue.6">
+                              {stat.value}
+                            </Text>
+                            <Text size="sm" c="dimmed">
+                              {stat.label}
+                            </Text>
+                          </div>
+                        </Group>
+                      </motion.div>
+                    ))}
+                  </Group>
+                </Stack>
+              </motion.div>
+            </Grid.Col>
+            <Grid.Col span={{ base: 12, md: 6 }}>
+              <motion.div
+                initial={{ opacity: 0, x: 50 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.8, delay: 0.2 }}
+                className="hero-visual"
+              >
+                <div className="hero-image-container">
+                  <Image
+                    src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&h=400&fit=crop"
+                    alt="Students learning online"
+                    radius="lg"
+                    className="hero-image"
+                  />
+                  <div className="floating-card">
+                    <Group gap="sm">
+                      <Avatar size="md" radius="xl">
+                        <IconUser size={20} />
+                      </Avatar>
+                      <div>
+                        <Text size="sm" fw={600}>
+                          Live Session
+                        </Text>
+                        <Text size="xs" c="dimmed">
+                          2,847 students online
+                        </Text>
+                      </div>
+                    </Group>
+                  </div>
+                </div>
+              </motion.div>
+            </Grid.Col>
+          </Grid>
+        </Container>
+      </section>
+
+      {/* Features Section */}
+      <section className="features-section">
+        <Container size="xl">
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="section-header"
+          >
+            <Text ta="center" size="2.5rem" fw={700} className="section-title">
+              Why Choose EduLive?
+            </Text>
+            <Text
+              ta="center"
+              size="lg"
+              c="dimmed"
+              mt="md"
+              className="section-subtitle"
+            >
+              Discover the advantages that make us the preferred choice for
+              online education
+            </Text>
+          </motion.div>
+
+          <Grid gutter={40} mt={60}>
+            {features.map((feature, index) => (
+              <Grid.Col key={feature.title} span={{ base: 12, sm: 6, lg: 3 }}>
+                <motion.div
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: index * 0.1 }}
+                  viewport={{ once: true }}
+                >
+                  <Card className="feature-card" radius="lg" withBorder>
+                    <Stack gap="md" align="center" ta="center">
+                      <div className="feature-icon">
+                        <feature.icon size={32} color={theme.colors.blue[6]} />
+                      </div>
+                      <div>
+                        <Text size="lg" fw={600} mb="xs">
+                          {feature.title}
+                        </Text>
+                        <Text size="sm" c="dimmed" lh={1.6}>
+                          {feature.description}
+                        </Text>
+                      </div>
+                    </Stack>
+                  </Card>
+                </motion.div>
+              </Grid.Col>
+            ))}
+          </Grid>
+        </Container>
+      </section>
+
+      {/* Courses Section */}
+      <section id="courses" className="courses-s"></section>
+    </div>
+  );
+};
+
+export default Home3;
