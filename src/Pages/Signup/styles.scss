@@ -1,27 +1,396 @@
-.signup-container {
-  background: url("../../Assets/IMG/backgrounds/doodle-bg-3.jpg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  height: 100vh;
-  width: 100vw;
-  position: fixed;
+// Signup Page Styles
+
+:root {
+  --signup-primary: #667eea;
+  --signup-secondary: #764ba2;
+  --signup-accent: #f093fb;
+  --signup-bg: #f8fafc;
+  --signup-card-bg: #ffffff;
+  --signup-text: #1a202c;
+  --signup-text-muted: #64748b;
+  --signup-border: #e2e8f0;
+  --signup-input-bg: #f8fafc;
+  --signup-input-border: #e2e8f0;
+  --signup-input-focus: var(--signup-primary);
+  --signup-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --signup-shadow-hover: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.signup-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="%23ffffff" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+    opacity: 0.3;
+    z-index: 1;
+  }
+}
+
+// Background Shapes Animation
+.background-shapes {
+  position: absolute;
   top: 0;
   left: 0;
-  z-index: -1;
-  .link {
-    color: var(--blue-primary);
-  }
-  .content {
-    max-width: 600px;
-    width: 100%;
-    background-color: white;
-    border-radius: 10px;
-    padding: 20px;
-    .logo {
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  z-index: 0;
+
+  .shape {
+    position: absolute;
+    border-radius: 50%;
+    background: linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.1),
+      rgba(255, 255, 255, 0.05)
+    );
+    backdrop-filter: blur(10px);
+    animation: float 20s ease-in-out infinite;
+
+    &.shape-1 {
+      width: 350px;
+      height: 350px;
+      top: -175px;
+      right: -175px;
+      animation-delay: 0s;
+    }
+
+    &.shape-2 {
+      width: 250px;
+      height: 250px;
+      bottom: -125px;
+      left: -125px;
+      animation-delay: -5s;
+    }
+
+    &.shape-3 {
+      width: 200px;
+      height: 200px;
+      top: 50%;
+      left: -100px;
+      animation-delay: -10s;
+    }
+
+    &.shape-4 {
+      width: 150px;
+      height: 150px;
+      top: 20%;
+      right: 15%;
+      animation-delay: -15s;
+    }
+
+    &.shape-5 {
       width: 100px;
       height: 100px;
-      margin-bottom: 20px;
+      bottom: 30%;
+      right: 10%;
+      animation-delay: -20s;
     }
   }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  33% {
+    transform: translateY(-30px) rotate(120deg);
+  }
+  66% {
+    transform: translateY(20px) rotate(240deg);
+  }
+}
+
+// Signup Container
+.signup-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 500px;
+}
+
+.signup-content {
+  width: 100%;
+}
+
+// Logo Section
+.logo-section {
+  text-align: center;
+  margin-bottom: 2rem;
+
+  .logo {
+    height: 70px;
+    width: auto;
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+  }
+
+  .app-title {
+    color: white;
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .welcome-text {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.1rem;
+    font-weight: 400;
+  }
+}
+
+// Signup Form
+.signup-form {
+  background: var(--signup-card-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: var(--signup-shadow);
+  transition: all 0.3s ease;
+
+  &:hover {
+    box-shadow: var(--signup-shadow-hover);
+    transform: translateY(-2px);
+  }
+
+  // Left section container for icons
+  .mantine-TextInput-leftSection,
+  .mantine-PasswordInput-leftSection {
+    left: 16px !important;
+    color: #64748b !important;
+    transition: color 0.3s ease !important;
+  }
+
+  // Icon color changes on focus
+  .form-input:focus + .mantine-TextInput-leftSection,
+  .form-input:focus ~ .mantine-PasswordInput-leftSection {
+    color: var(--signup-input-focus) !important;
+  }
+
+  .form-input {
+    background: var(--signup-input-bg) !important;
+    border: 1px solid var(--signup-input-border) !important;
+    transition: all 0.3s ease !important;
+
+    &:focus {
+      border-color: var(--signup-input-focus) !important;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1) !important;
+    }
+  }
+
+  .form-label {
+    font-weight: 600 !important;
+    color: var(--signup-text) !important;
+    margin-bottom: 8px !important;
+    font-size: 14px !important;
+    letter-spacing: 0.025em !important;
+  }
+
+  // Password Toggle Button
+  .password-toggle {
+    color: #64748b !important;
+    transition: all 0.3s ease !important;
+    border-radius: 8px !important;
+    padding: 4px !important;
+
+    &:hover {
+      color: var(--signup-input-focus) !important;
+      background: rgba(102, 126, 234, 0.1) !important;
+      transform: scale(1.1) !important;
+    }
+  }
+
+  // Checkbox styling
+  .checkbox-label {
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    color: var(--signup-text-muted) !important;
+  }
+
+  // Terms links
+  .terms-link {
+    color: var(--signup-primary) !important;
+    text-decoration: none !important;
+    font-weight: 600 !important;
+    transition: color 0.3s ease !important;
+
+    &:hover {
+      color: var(--signup-secondary) !important;
+      text-decoration: underline !important;
+    }
+  }
+
+  // Signup Button
+  .signup-button {
+    background: linear-gradient(
+      135deg,
+      var(--signup-primary) 0%,
+      var(--signup-secondary) 100%
+    ) !important;
+    border: none !important;
+    color: white !important;
+    font-weight: 600 !important;
+    font-size: 16px !important;
+    padding: 12px 24px !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3) !important;
+
+    &:hover {
+      transform: translateY(-2px) !important;
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4) !important;
+    }
+
+    &:active {
+      transform: translateY(0) !important;
+    }
+
+    &:disabled {
+      opacity: 0.7 !important;
+      transform: none !important;
+    }
+  }
+
+  // Divider
+  .divider {
+    margin: 1.5rem 0 !important;
+
+    .mantine-Divider-label {
+      background: var(--signup-card-bg) !important;
+      color: var(--signup-text-muted) !important;
+      font-size: 14px !important;
+      font-weight: 500 !important;
+      padding: 0 1rem !important;
+    }
+  }
+
+  // Social Buttons
+  .social-button {
+    border: 2px solid var(--signup-border) !important;
+    color: var(--signup-text) !important;
+    font-weight: 500 !important;
+    transition: all 0.3s ease !important;
+    background: transparent !important;
+
+    &:hover {
+      border-color: var(--signup-primary) !important;
+      color: var(--signup-primary) !important;
+      background: rgba(102, 126, 234, 0.05) !important;
+      transform: translateY(-1px) !important;
+    }
+  }
+
+  // Login Link Group
+  .login-link-group {
+    margin-top: 1rem !important;
+
+    .login-link {
+      color: var(--signup-primary) !important;
+      text-decoration: none !important;
+      font-weight: 600 !important;
+      transition: color 0.3s ease !important;
+
+      &:hover {
+        color: var(--signup-secondary) !important;
+        text-decoration: underline !important;
+      }
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .signup-page {
+    padding: 1rem 0.5rem;
+  }
+
+  .signup-container {
+    max-width: 100%;
+  }
+
+  .logo-section {
+    .app-title {
+      font-size: 1.8rem;
+    }
+
+    .welcome-text {
+      font-size: 1rem;
+    }
+  }
+
+  .signup-form {
+    padding: 1.5rem !important;
+
+    .social-button {
+      width: 100%;
+      margin-bottom: 0.5rem;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .signup-form {
+    padding: 1rem !important;
+
+    .form-input {
+      font-size: 16px !important; // Prevents zoom on iOS
+    }
+  }
+
+  .logo-section {
+    .logo {
+      height: 60px;
+    }
+
+    .app-title {
+      font-size: 1.6rem;
+    }
+  }
+}
+
+// Loading Animation
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.signup-button[data-loading="true"] {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+// Focus styles for accessibility
+.form-input:focus-visible {
+  outline: 2px solid var(--signup-primary) !important;
+  outline-offset: 2px !important;
+}
+
+// Error states
+.form-input[data-error="true"] {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
+}
+
+// Success states
+.form-input[data-success="true"] {
+  border-color: #10b981 !important;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1) !important;
 }

@@ -175,7 +175,7 @@ const Home3: React.FC = () => {
               <div className="logo">
                 <IconBook size={32} color={theme.colors.blue[6]} />
                 <Text size="xl" fw={700} c="blue.6">
-                  EduLive
+                  Emril Academy
                 </Text>
               </div>
             </Group>
@@ -250,7 +250,7 @@ const Home3: React.FC = () => {
             <div className="logo">
               <IconBook size={32} color={theme.colors.blue[6]} />
               <Text size="xl" fw={700} c="blue.6">
-                EduLive
+                Emril Academy
               </Text>
             </div>
             <ActionIcon
@@ -434,7 +434,7 @@ const Home3: React.FC = () => {
             className="section-header"
           >
             <Text ta="center" size="2.5rem" fw={700} className="section-title">
-              Why Choose EduLive?
+              Why Choose Emril Academy?
             </Text>
             <Text
               ta="center"
