@@ -396,7 +396,18 @@ const Conversations: React.FC = () => {
     );
 
     return (
-      <Paper className="chat-area" radius="md" h="100%">
+      <Paper
+        className="chat-area"
+        radius="md"
+        h={600}
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          height: 600,
+          minHeight: 400,
+          maxHeight: 700,
+        }}
+      >
         <Stack gap={0} h="100%">
           {/* Chat Header */}
           <Group className="chat-header" justify="space-between" p="lg">
@@ -456,7 +467,12 @@ const Conversations: React.FC = () => {
           <Divider />
 
           {/* Messages Area */}
-          <ScrollArea flex={1} p="lg" className="messages-area">
+          <ScrollArea
+            flex={1}
+            p="lg"
+            className="messages-area"
+            style={{ flex: 1, minHeight: 0, maxHeight: 400 }}
+          >
             <Stack gap="md">
               {isLoadingMessages ? (
                 <Center py="xl">
@@ -507,7 +523,16 @@ const Conversations: React.FC = () => {
           <Divider />
 
           {/* Message Input */}
-          <Box className="message-input-area" p="lg">
+          <Box
+            className="message-input-area"
+            p="lg"
+            style={{
+              position: "sticky",
+              bottom: 0,
+              background: "white",
+              zIndex: 2,
+            }}
+          >
             <Group gap="md" align="flex-end">
               <ActionIcon variant="subtle" color="gray" size="lg">
                 <IconPaperclip size={18} />

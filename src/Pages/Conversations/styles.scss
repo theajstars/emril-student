@@ -182,6 +182,11 @@
   }
 
   .chat-area {
+    display: flex;
+    flex-direction: column;
+    height: 600px;
+    min-height: 400px;
+    max-height: 700px;
     background: var(--paper-bg);
     border: 1px solid var(--border-light);
     transition: all 0.3s ease;
@@ -224,6 +229,10 @@
     }
 
     .messages-area {
+      flex: 1;
+      min-height: 0;
+      max-height: 400px;
+      overflow-y: auto;
       background: var(--bg-primary);
       transition: background-color 0.3s ease;
 
@@ -274,6 +283,10 @@
     }
 
     .message-input-area {
+      position: sticky;
+      bottom: 0;
+      background: white;
+      z-index: 2;
       background: var(--bg-secondary);
       border-top: 1px solid var(--border-light);
       transition: all 0.3s ease;
