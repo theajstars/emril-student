@@ -13,6 +13,7 @@ import {
 } from "@mantine/core";
 import { motion } from "framer-motion";
 import { IconBrandLinkedin, IconAt } from "@tabler/icons-react";
+import { useTranslation } from "react-i18next";
 import styles from "./Home2.module.scss";
 
 const teachers = [
@@ -99,6 +100,8 @@ const teachers = [
 ];
 
 export function TeachersSection() {
+  const { t } = useTranslation();
+
   const teacherCards = teachers.map((teacher, index) => (
     <motion.div
       key={teacher.name}

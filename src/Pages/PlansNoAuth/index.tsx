@@ -21,6 +21,7 @@ import {
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import DisplayAlert from "../../Components/DisplayAlert";
 import MegaLoader from "../../Components/MegaLoader";
 import PlanCard from "../../Components/PlanCard";
@@ -36,6 +37,7 @@ import "./styles.scss";
 import { useViewportSize } from "@mantine/hooks";
 
 const PlansNoAuth = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { width } = useViewportSize();
   const [duration, setDuration] = useState<"monthly" | "yearly">("monthly");
@@ -102,15 +104,14 @@ const PlansNoAuth = () => {
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ delay: 0.2 }}
               >
-                Start Your Learning Journey Today
+                {t("home.hero.title")}
               </motion.h1>
               <motion.p
                 initial={{ y: 20, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ delay: 0.3 }}
               >
-                Choose from our carefully curated plans and unlock access to
-                premium courses designed to help you achieve your goals
+                {t("home.hero.subtitle")}
               </motion.p>
             </div>
           </div>
@@ -126,7 +127,7 @@ const PlansNoAuth = () => {
                           <Title order={3}>{plan.name}</Title>
                           <div className="price">
                             ${plan.price}
-                            <span className="period">/mo</span>
+                            <span className="period">{t("plans.monthly")}</span>
                           </div>
                           <Text size="sm" c="dimmed" mt="md">
                             {plan.description}
@@ -139,35 +140,39 @@ const PlansNoAuth = () => {
                                 size={20}
                                 color={Colors.PurplePrimary}
                               />
-                              <Text>Access to all courses</Text>
+                              <Text>
+                                {t("home.features.expertInstructors")}
+                              </Text>
                             </Group>
                             <Group gap="sm">
                               <IconCheck
                                 size={20}
                                 color={Colors.PurplePrimary}
                               />
-                              <Text>Certificate of completion</Text>
+                              <Text>{t("home.features.certification")}</Text>
                             </Group>
                             <Group gap="sm">
                               <IconCheck
                                 size={20}
                                 color={Colors.PurplePrimary}
                               />
-                              <Text>24/7 Support</Text>
+                              <Text>24/7 {t("common.help")}</Text>
                             </Group>
                             <Group gap="sm">
                               <IconCheck
                                 size={20}
                                 color={Colors.PurplePrimary}
                               />
-                              <Text>Lifetime access</Text>
+                              <Text>{t("home.features.flexibleLearning")}</Text>
                             </Group>
                             <Group gap="sm">
                               <IconCheck
                                 size={20}
                                 color={Colors.PurplePrimary}
                               />
-                              <Text>Regular updates</Text>
+                              <Text>
+                                {t("home.features.expertInstructorsDesc")}
+                              </Text>
                             </Group>
                           </Stack>
                         </div>
@@ -185,12 +190,12 @@ const PlansNoAuth = () => {
                             }}
                           >
                             {plan.id === selectedPlan
-                              ? "Selected"
-                              : "Select Plan"}
+                              ? t("plans.selected")
+                              : t("plans.selectPlan")}
                           </Button>
                           {plan.id === selectedPlan && (
                             <Text size="sm" c="dimmed" mt="md">
-                              Click to view available courses
+                              {t("plans.viewCourses")}
                             </Text>
                           )}
                         </div>
@@ -206,10 +211,8 @@ const PlansNoAuth = () => {
             <div className="courses-section">
               <Container size="lg">
                 <div className="section-header">
-                  <Title order={2}>Available Courses</Title>
-                  <Text>
-                    Explore the courses included in your selected plan
-                  </Text>
+                  <Title order={2}>{t("courses.title")}</Title>
+                  <Text>{t("courses.courseDetails")}</Text>
                 </div>
 
                 {isLoadingCourses ? (
@@ -278,7 +281,7 @@ const PlansNoAuth = () => {
                       </Carousel>
                     ) : (
                       <Text c="dimmed" ta="center" py="xl">
-                        No courses available for this plan
+                        {t("courses.noCourses")}
                       </Text>
                     )}
                   </>

@@ -46,13 +46,14 @@ import {
 } from "@videosdk.live/react-sdk";
 import { AnimatePresence, motion } from "framer-motion";
 import React, { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import styles from "./SingleLesson.module.scss";
 
 // VideoSDK Configuration
 const VIDEO_SDK_CONFIG = {
   apiKey: "8976454a-2c29-4e4e-b027-7fe2795e0887",
   token:
-    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcGlrZXkiOiI4OTc2NDU0YS0yYzI5LTRlNGUtYjAyNy03ZmUyNzk1ZTA4ODciLCJwZXJtaXNzaW9ucyI6WyJhbGxvd19qb2luIl0sInZlcnNpb24iOjIsImlhdCI6MTc1MTE3NDgyMCwiZXhwIjoxNzUxMTgyMDIwfQ.F_O_I_8JyGmEGpD1PyMSgfGfq3P6JLqbP-Rp-CQVdIw",
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcGlrZXkiOiI4OTc2NDU0YS0yYzI5LTRlNGUtYjAyNy03ZmUyNzk1ZTA4ODciLCJwZXJtaXNzaW9ucyI6WyJhbGxvd19qb2luIl0sInZlcnNpb24iOjIsImlhdCI6MTc1MTI4NjM2MSwiZXhwIjoxNzUxMjkzNTYxfQ.RaoW_moSDiE_OQN12O9ktmHNwSdYkQf8BYt9Nfz2ayw",
 };
 
 interface Message {
@@ -78,6 +79,7 @@ const VideoParticipant: React.FC<{
   participantId: string;
   isTeacher?: boolean;
 }> = ({ participantId, isTeacher = false }) => {
+  const { t } = useTranslation();
   const { webcamStream, micStream, webcamOn, micOn, displayName } =
     useParticipant(participantId);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -191,10 +193,10 @@ const VideoParticipant: React.FC<{
         <div className={styles.studentPlaceholder}>
           <IconUser size={32} />
           <Text size="sm" c="dimmed" mt={8}>
-            {displayName || "Participant"}
+            {displayName || t("lessons.students")}
           </Text>
           <Text size="xs" c="dimmed">
-            Camera off
+            {t("lessons.students")}
           </Text>
         </div>
       )}
@@ -211,7 +213,7 @@ const VideoParticipant: React.FC<{
       {/* Name */}
       <div className={styles.studentName}>
         <Text size="xs" fw={500} c="white" truncate>
-          {displayName || "Participant"} {isLocal && "(You)"}
+          {displayName || t("lessons.students")} {isLocal && "(You)"}
         </Text>
       </div>
     </div>
@@ -220,6 +222,7 @@ const VideoParticipant: React.FC<{
 
 // Main Lesson Component with VideoSDK
 const SingleLessonContent: React.FC<{ roomID: string }> = ({ roomID }) => {
+  const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState<string>("participants");
   const [messages, setMessages] = useState<Message[]>([]);
   const [newMessage, setNewMessage] = useState("");
@@ -404,7 +407,7 @@ const SingleLessonContent: React.FC<{ roomID: string }> = ({ roomID }) => {
           <Stack align="center" justify="center" h="100vh">
             <Loader size="xl" color="blue" />
             <Text size="lg" c="dimmed">
-              Joining lesson...
+              {t("lessons.title")}
             </Text>
           </Stack>
         </Container>
@@ -420,13 +423,13 @@ const SingleLessonContent: React.FC<{ roomID: string }> = ({ roomID }) => {
           <Stack align="center" justify="center" h="100vh">
             <Alert
               icon={<IconAlertCircle size={16} />}
-              title="Connection Error"
+              title={t("error.network.title")}
               color="red"
             >
               {meetingError}
             </Alert>
             <Button onClick={() => window.location.reload()}>
-              Retry Connection
+              {t("error.network.retry")}
             </Button>
           </Stack>
         </Container>
@@ -458,7 +461,7 @@ const SingleLessonContent: React.FC<{ roomID: string }> = ({ roomID }) => {
                       <Stack align="center" justify="center" h="100%">
                         <Loader size="lg" color="white" />
                         <Text c="white" size="sm">
-                          Waiting for teacher...
+                          {t("lessons.students")}
                         </Text>
                       </Stack>
                     </div>
@@ -472,7 +475,11 @@ const SingleLessonContent: React.FC<{ roomID: string }> = ({ roomID }) => {
                       className={styles.controlsGroup}
                     >
                       <Group gap="sm">
-                        <Tooltip label={isMicOn ? "Mute" : "Unmute"}>
+                        <Tooltip
+                          label={
+                            isMicOn ? t("common.mute") : t("common.unmute")
+                          }
+                        >
                           <ActionIcon
                             onClick={() => toggleMic()}
                             className={`${styles.controlButton} ${
@@ -495,8 +502,8 @@ const SingleLessonContent: React.FC<{ roomID: string }> = ({ roomID }) => {
                         <Tooltip
                           label={
                             localParticipant?.webcamOn
-                              ? "Turn off camera"
-                              : "Turn on camera"
+                              ? t("common.turnOffCamera")
+                              : t("common.turnOnCamera")
                           }
                         >
                           <ActionIcon
@@ -519,7 +526,9 @@ const SingleLessonContent: React.FC<{ roomID: string }> = ({ roomID }) => {
 
                         <Tooltip
                           label={
-                            isScreenShareOn ? "Stop sharing" : "Share screen"
+                            isScreenShareOn
+                              ? t("common.stopSharing")
+                              : t("common.shareScreen")
                           }
                         >
                           <ActionIcon
@@ -540,7 +549,7 @@ const SingleLessonContent: React.FC<{ roomID: string }> = ({ roomID }) => {
                       </Group>
 
                       <Group gap="sm">
-                        <Tooltip label="Settings">
+                        <Tooltip label={t("common.settings")}>
                           <ActionIcon
                             className={styles.controlButton}
                             size="lg"
@@ -552,7 +561,9 @@ const SingleLessonContent: React.FC<{ roomID: string }> = ({ roomID }) => {
 
                         <Tooltip
                           label={
-                            isFullscreen ? "Exit fullscreen" : "Fullscreen"
+                            isFullscreen
+                              ? t("common.exitFullscreen")
+                              : t("common.fullscreen")
                           }
                         >
                           <ActionIcon
@@ -596,7 +607,7 @@ const SingleLessonContent: React.FC<{ roomID: string }> = ({ roomID }) => {
                   className={styles.carouselHeader}
                 >
                   <Text size="sm" fw={600} c="dimmed">
-                    Students ({students.length})
+                    {t("lessons.studentCount", { count: students.length })}
                   </Text>
                   {students.length > 4 && (
                     <Group gap="xs">
@@ -659,14 +670,14 @@ const SingleLessonContent: React.FC<{ roomID: string }> = ({ roomID }) => {
                     leftSection={<IconUsers size={16} />}
                     className={styles.tab}
                   >
-                    Participants
+                    {t("lessons.students")}
                   </Tabs.Tab>
                   <Tabs.Tab
                     value="chat"
                     leftSection={<IconMessageCircle size={16} />}
                     className={styles.tab}
                   >
-                    Chat
+                    {t("conversations.title")}
                   </Tabs.Tab>
                 </Tabs.List>
 
@@ -765,7 +776,7 @@ const SingleLessonContent: React.FC<{ roomID: string }> = ({ roomID }) => {
 
                     <Group gap="sm" className={styles.messageInput}>
                       <TextInput
-                        placeholder="Type a message..."
+                        placeholder={t("conversations.typeMessage")}
                         value={newMessage}
                         onChange={(e) => setNewMessage(e.target.value)}
                         onKeyPress={handleKeyPress}
@@ -796,7 +807,8 @@ const SingleLessonContent: React.FC<{ roomID: string }> = ({ roomID }) => {
 
 // Wrapper component with MeetingProvider
 const SingleLesson: React.FC = () => {
-  const roomID = "btu5-z925-iivc";
+  const { t } = useTranslation();
+  const roomID = "dk3f-4zh0-998y";
 
   if (!roomID) {
     return (
@@ -805,10 +817,10 @@ const SingleLesson: React.FC = () => {
           <Stack align="center" justify="center" h="100vh">
             <Alert
               icon={<IconAlertCircle size={16} />}
-              title="Missing Room Data"
+              title={t("error.404.title")}
               color="red"
             >
-              No room ID provided. Please provide valid room data.
+              {t("error.404.message")}
             </Alert>
           </Stack>
         </Container>

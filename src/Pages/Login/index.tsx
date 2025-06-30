@@ -20,6 +20,7 @@ import {
   IconArrowRight,
   IconCheck,
 } from "@tabler/icons-react";
+import { useTranslation } from "react-i18next";
 
 import {
   Colors,
@@ -40,6 +41,7 @@ import { PerformRequest } from "../../Lib/usePerformRequest";
 import "./styles.scss";
 
 const Login: React.FC = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   interface LoginFormProps {
@@ -53,10 +55,9 @@ const Login: React.FC = () => {
       password: "",
     },
     validate: {
-      email: (value) =>
-        validateEmail(value) ? null : "Please enter a valid email!",
+      email: (value) => (validateEmail(value) ? null : t("auth.email")),
       password: (value) =>
-        value && value.length >= 6 ? null : "At LEAST 6 characters!",
+        value && value.length >= 6 ? null : t("auth.password"),
     },
   });
 
@@ -88,9 +89,9 @@ const Login: React.FC = () => {
           localStorage.setItem("t", r.data.data.token);
           navigate("/d/courses");
         } else if (r.status === HttpErrorCodesObj.NotFound) {
-          DefaultErrorNotification("Account does not exist!");
+          DefaultErrorNotification(t("auth.login"));
         } else if (r.status === HttpErrorCodesObj.Unauthorized) {
-          DefaultErrorNotification("Invalid email or password");
+          DefaultErrorNotification(t("auth.login"));
         }
       }
     }
@@ -125,7 +126,7 @@ const Login: React.FC = () => {
               {AppName}
             </Title>
             <Text className="welcome-text" size="lg" c="dimmed">
-              Welcome back! Please sign in to your account
+              {t("auth.welcomeBack")}
             </Text>
           </motion.div>
 
@@ -146,8 +147,8 @@ const Login: React.FC = () => {
                   {/* Email Input */}
                   <TextInput
                     leftSection={<IconMail size={16} />}
-                    label="Email Address"
-                    placeholder="Enter your email"
+                    label={t("auth.email")}
+                    placeholder={t("auth.email")}
                     size="md"
                     radius="md"
                     variant="filled"
@@ -166,8 +167,8 @@ const Login: React.FC = () => {
                   {/* Password Input */}
                   <PasswordInput
                     leftSection={<IconLock size={16} />}
-                    label="Password"
-                    placeholder="Enter your password"
+                    label={t("auth.password")}
+                    placeholder={t("auth.password")}
                     size="md"
                     radius="md"
                     variant="filled"
@@ -191,7 +192,7 @@ const Login: React.FC = () => {
                     <Checkbox
                       checked={isKeepTeacherLoggedIn}
                       onChange={(e) => setKeepTeacherLoggedIn(e.target.checked)}
-                      label="Keep me logged in"
+                      label={t("auth.rememberMe")}
                     />
                     <Text
                       component={Link}
@@ -199,7 +200,7 @@ const Login: React.FC = () => {
                       className="forgot-password-link"
                       size="sm"
                     >
-                      Forgot password?
+                      {t("auth.forgotPassword")}
                     </Text>
                   </Group>
 
@@ -219,14 +220,14 @@ const Login: React.FC = () => {
                       )
                     }
                   >
-                    {isLoggingIn ? "Signing in..." : "Sign In"}
+                    {isLoggingIn ? t("auth.login") : t("auth.signIn")}
                   </Button>
                 </Stack>
               </form>
 
               {/* Sign Up Link */}
               <Text ta="center" mt="lg" className="signup-text">
-                Don't have an account? &nbsp;
+                {t("auth.dontHaveAccount")} &nbsp;
                 <Text
                   component={Link}
                   to="/sign-up"
@@ -234,7 +235,7 @@ const Login: React.FC = () => {
                   span
                   fw={600}
                 >
-                  Sign up
+                  {t("auth.signUp")}
                 </Text>
               </Text>
             </Paper>

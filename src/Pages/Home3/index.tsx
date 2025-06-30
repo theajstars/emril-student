@@ -29,11 +29,14 @@ import {
 } from "@tabler/icons-react";
 import { motion } from "framer-motion";
 import React, { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import "./styles.scss";
 import { useNavigate } from "react-router-dom";
+
 const Home3: React.FC = () => {
   const navigate = useNavigate();
   const theme = useMantineTheme();
+  const { t } = useTranslation();
   const [mobileMenuOpened, setMobileMenuOpened] = useState(false);
   const [searchModalOpened, setSearchModalOpened] = useState(false);
   const [activeTestimonial, setActiveTestimonial] = useState(0);
@@ -52,7 +55,7 @@ const Home3: React.FC = () => {
       role: "Medical Student",
       avatar:
         "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&crop=face",
-      text: "The live lessons here transformed my understanding of complex medical concepts. The interactive approach makes learning engaging and effective.",
+      text: t("home.testimonials.medicalStudent"),
       rating: 5,
     },
     {
@@ -60,7 +63,7 @@ const Home3: React.FC = () => {
       role: "Engineering Student",
       avatar:
         "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face",
-      text: "Outstanding quality of instruction and the real-time interaction with teachers has accelerated my learning journey significantly.",
+      text: t("home.testimonials.engineeringStudent"),
       rating: 5,
     },
     {
@@ -68,7 +71,7 @@ const Home3: React.FC = () => {
       role: "Law Student",
       avatar:
         "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face",
-      text: "The platform's intuitive design and expert-led sessions have made my studies more productive than ever before.",
+      text: t("home.testimonials.lawStudent"),
       rating: 5,
     },
   ];
@@ -133,34 +136,40 @@ const Home3: React.FC = () => {
   ];
 
   const stats = [
-    { label: "Active Students", value: "50,000+", icon: IconUsers },
-    { label: "Expert Instructors", value: "200+", icon: IconSchool },
-    { label: "Live Sessions", value: "1000+", icon: IconClock },
-    { label: "Success Rate", value: "95%", icon: IconTrophy },
+    {
+      label: t("home.stats.activeStudents"),
+      value: "50,000+",
+      icon: IconUsers,
+    },
+    {
+      label: t("home.stats.expertInstructors"),
+      value: "200+",
+      icon: IconSchool,
+    },
+    { label: t("home.stats.liveSessions"), value: "1000+", icon: IconClock },
+    { label: t("home.stats.successRate"), value: "95%", icon: IconTrophy },
   ];
 
   const features = [
     {
       icon: IconVideo,
-      title: "Live Interactive Sessions",
-      description:
-        "Real-time learning with expert instructors and peer interaction",
+      title: t("home.features.liveSessions"),
+      description: t("home.features.liveSessionsDesc"),
     },
     {
       icon: IconBook,
-      title: "Comprehensive Materials",
-      description: "Access to extensive study materials, notes, and resources",
+      title: t("home.features.comprehensiveMaterials"),
+      description: t("home.features.comprehensiveMaterialsDesc"),
     },
     {
       icon: IconUsers,
-      title: "Community Learning",
-      description:
-        "Connect with fellow students and build lasting relationships",
+      title: t("home.features.communityLearning"),
+      description: t("home.features.communityLearningDesc"),
     },
     {
       icon: IconClock,
-      title: "Flexible Scheduling",
-      description: "Learn at your own pace with 24/7 access to course content",
+      title: t("home.features.flexibleScheduling"),
+      description: t("home.features.flexibleSchedulingDesc"),
     },
   ];
 
@@ -183,19 +192,19 @@ const Home3: React.FC = () => {
             {/* Desktop Navigation */}
             <Group gap="xl" className="nav-desktop">
               <Text component="a" href="#home" className="nav-link">
-                Home
+                {t("navigation.home")}
               </Text>
               <Text component="a" href="#courses" className="nav-link">
-                Courses
+                {t("navigation.courses")}
               </Text>
               <Text component="a" href="#about" className="nav-link">
-                About
+                {t("navigation.about")}
               </Text>
               <Text component="a" href="#testimonials" className="nav-link">
-                Testimonials
+                {t("navigation.testimonials")}
               </Text>
               <Text component="a" href="#contact" className="nav-link">
-                Contact
+                {t("navigation.contact")}
               </Text>
             </Group>
 
@@ -217,10 +226,10 @@ const Home3: React.FC = () => {
                 radius="xl"
                 size="md"
               >
-                Sign In
+                {t("auth.signIn")}
               </Button>
               <Button radius="xl" size="md" className="cta-button">
-                Get Started
+                {t("home.hero.getStarted")}
               </Button>
             </Group>
 
@@ -263,30 +272,30 @@ const Home3: React.FC = () => {
           </Group>
           <Stack gap="xl" mt={60} className="mobile-nav">
             <Text component="a" href="#home" className="mobile-nav-link">
-              Home
+              {t("navigation.home")}
             </Text>
             <Text component="a" href="#courses" className="mobile-nav-link">
-              Courses
+              {t("navigation.courses")}
             </Text>
             <Text component="a" href="#about" className="mobile-nav-link">
-              About
+              {t("navigation.about")}
             </Text>
             <Text
               component="a"
               href="#testimonials"
               className="mobile-nav-link"
             >
-              Testimonials
+              {t("navigation.testimonials")}
             </Text>
             <Text component="a" href="#contact" className="mobile-nav-link">
-              Contact
+              {t("navigation.contact")}
             </Text>
             <Group gap="md" mt="xl">
               <Button variant="outline" radius="xl" size="md" fullWidth>
-                Sign In
+                {t("auth.signIn")}
               </Button>
               <Button radius="xl" size="md" fullWidth className="cta-button">
-                Get Started
+                {t("home.hero.getStarted")}
               </Button>
             </Group>
           </Stack>
@@ -299,16 +308,16 @@ const Home3: React.FC = () => {
         onClose={() => setSearchModalOpened(false)}
         size="lg"
         centered
-        title="Search Courses"
+        title={t("common.search")}
       >
         <Stack gap="md">
           <TextInput
-            placeholder="Search for courses, instructors, or topics..."
+            placeholder={t("common.search")}
             size="lg"
             leftSection={<IconSearch size={20} />}
           />
           <Button fullWidth size="lg" radius="xl">
-            Search
+            {t("common.search")}
           </Button>
         </Stack>
       </Modal>
@@ -348,7 +357,7 @@ const Home3: React.FC = () => {
                   </div>
                   <Group gap="md" className="hero-actions">
                     <Button size="lg" radius="xl" className="primary-btn">
-                      Start Learning
+                      {t("home.hero.startLearningNow")}
                       <IconArrowRight size={20} />
                     </Button>
                     <Button
@@ -434,7 +443,7 @@ const Home3: React.FC = () => {
             className="section-header"
           >
             <Text ta="center" size="2.5rem" fw={700} className="section-title">
-              Why Choose Emril Academy?
+              {t("home.features.title")}
             </Text>
             <Text
               ta="center"

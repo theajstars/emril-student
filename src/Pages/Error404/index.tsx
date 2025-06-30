@@ -2,10 +2,12 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import { Button, Text } from "@mantine/core";
 import { IconArrowLeft, IconHome } from "@tabler/icons-react";
+import { useTranslation } from "react-i18next";
 import { Colors } from "../../Lib/data";
 import "./styles.scss";
 
 const Error404: React.FC = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   return (
@@ -27,11 +29,10 @@ const Error404: React.FC = () => {
 
         <div className="error-message">
           <Text fw={700} fz={32} c="dark.7" mb={16}>
-            Oops! Page Not Found
+            {t("error.404.title")}
           </Text>
           <Text fz="lg" c="dimmed" mb={32} maw={500} ta="center">
-            The page you're looking for doesn't exist or has been moved. Let's
-            get you back on track!
+            {t("error.404.message")}
           </Text>
         </div>
 
@@ -44,7 +45,7 @@ const Error404: React.FC = () => {
             onClick={() => navigate(-1)}
             className="back-button"
           >
-            Go Back
+            {t("error.404.goBack")}
           </Button>
           <Button
             leftSection={<IconHome size={20} />}
@@ -53,7 +54,7 @@ const Error404: React.FC = () => {
             onClick={() => navigate("/d")}
             className="home-button"
           >
-            Back to Home
+            {t("error.404.goHome")}
           </Button>
         </div>
       </div>

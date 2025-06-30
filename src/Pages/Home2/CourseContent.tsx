@@ -1,5 +1,6 @@
 import React from "react";
 import { Accordion, Box, Text, Image, Group, Button } from "@mantine/core";
+import { useTranslation } from "react-i18next";
 import styles from "./Home2.module.scss";
 
 const courseItems = [
@@ -50,6 +51,8 @@ const courseItems = [
 ];
 
 export function CourseContent() {
+  const { t } = useTranslation();
+
   const items = courseItems.map((item) => (
     <Accordion.Item key={item.value} value={item.value}>
       <Accordion.Control>{item.title}</Accordion.Control>
@@ -71,7 +74,7 @@ export function CourseContent() {
         {items}
       </Accordion>
       <Button variant="default" fullWidth mt="lg" size="md" radius="xl">
-        Show all
+        {t("courses.showMore")}
       </Button>
     </Box>
   );

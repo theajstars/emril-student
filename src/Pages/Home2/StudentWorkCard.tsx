@@ -16,6 +16,7 @@ import {
   IconBrandFigma,
   IconDatabase,
 } from "@tabler/icons-react";
+import { useTranslation } from "react-i18next";
 import styles from "./Home2.module.scss";
 import cx from "clsx";
 
@@ -34,6 +35,8 @@ const companies = [
 ];
 
 export function StudentWorkCard() {
+  const { t } = useTranslation();
+
   const logos = companies.map((company) => (
     <Paper key={company.name} withBorder className={styles.companyLogoWrapper}>
       <company.icon size={24} color="var(--mantine-color-gray-6)" />

@@ -50,6 +50,7 @@ import {
   orderByChild,
 } from "firebase/database";
 import { motion } from "framer-motion";
+import { useTranslation } from "react-i18next";
 
 import { Endpoints } from "../../Lib/endpoints";
 import {
@@ -68,6 +69,7 @@ import { Colors } from "../../Lib/data";
 dayjs.extend(relativeTime);
 
 const Conversations: React.FC = () => {
+  const { t } = useTranslation();
   const context = useContext(AppContext);
   const { width } = useViewportSize();
   const isMobile = width < 768;
@@ -205,8 +207,9 @@ const Conversations: React.FC = () => {
     const diffMinutes = now.diff(date, "minute");
     const diffHours = now.diff(date, "hour");
 
-    if (diffMinutes < 1) return "Just now";
-    if (diffMinutes < 60) return `${diffMinutes} min ago`;
+    if (diffMinutes < 1) return t("common.justNow");
+    if (diffMinutes < 60)
+      return t("common.aboutMinutes", { count: diffMinutes });
     if (now.isSame(date, "day")) return date.format("h:mm A");
     if (now.subtract(1, "day").isSame(date, "day"))
       return date.format("MMM D, h:mm A");
@@ -253,10 +256,10 @@ const Conversations: React.FC = () => {
             </Avatar>
             <div>
               <Title order={2} className="conversations-title">
-                Messages
+                {t("conversations.title")}
               </Title>
               <Text size="sm" c="dimmed">
-                {filteredConversations.length} conversations
+                {filteredConversations.length} {t("conversations.title")}
               </Text>
             </div>
           </Group>
@@ -270,7 +273,7 @@ const Conversations: React.FC = () => {
               <Center py="xl">
                 <Stack align="center" gap="md">
                   <Loader size="lg" />
-                  <Text c="dimmed">Loading conversations...</Text>
+                  <Text c="dimmed">{t("common.loading")}</Text>
                 </Stack>
               </Center>
             ) : filteredConversations.length > 0 ? (
@@ -327,7 +330,7 @@ const Conversations: React.FC = () => {
                             {lastMessages[conversation.id]?.message ||
                               conversation.lastMessage?.message || (
                                 <span style={{ color: "#aaa" }}>
-                                  No messages yet
+                                  {t("conversations.noConversations")}
                                 </span>
                               )}
                           </Text>
@@ -345,12 +348,12 @@ const Conversations: React.FC = () => {
                   </Avatar>
                   <div style={{ textAlign: "center" }}>
                     <Text fw={500} mb={4}>
-                      No conversations found
+                      {t("conversations.noConversations")}
                     </Text>
                     <Text size="sm" c="dimmed">
                       {searchQuery
-                        ? "Try adjusting your search"
-                        : "Start a new conversation"}
+                        ? t("conversations.searchConversations")
+                        : t("conversations.startConversation")}
                     </Text>
                   </div>
                 </Stack>
@@ -379,10 +382,10 @@ const Conversations: React.FC = () => {
               </Avatar>
               <div style={{ textAlign: "center" }}>
                 <Title order={2} mb="md" className="welcome-title">
-                  Welcome to Messages
+                  {t("conversations.title")}
                 </Title>
                 <Text size="lg" c="dimmed" maw={400}>
-                  Select a conversation from the sidebar to start chatting.
+                  {t("conversations.title")}
                 </Text>
               </div>
             </Stack>
@@ -440,14 +443,14 @@ const Conversations: React.FC = () => {
                 </Menu.Target>
                 <Menu.Dropdown>
                   <Menu.Item leftSection={<IconPin size={16} />}>
-                    Pin conversation
+                    {t("conversations.title")}
                   </Menu.Item>
                   <Menu.Item leftSection={<IconArchive size={16} />}>
-                    Archive
+                    {t("conversations.title")}
                   </Menu.Item>
                   <Menu.Divider />
                   <Menu.Item leftSection={<IconTrash size={16} />} color="red">
-                    Delete
+                    {t("common.delete")}
                   </Menu.Item>
                 </Menu.Dropdown>
               </Menu>
@@ -470,7 +473,7 @@ const Conversations: React.FC = () => {
                 </Center>
               ) : messages.length === 0 ? (
                 <Text c="dimmed" ta="center">
-                  No messages yet.
+                  {t("conversations.noConversations")}
                 </Text>
               ) : (
                 messages.map((msg) => (
@@ -525,7 +528,7 @@ const Conversations: React.FC = () => {
           >
             <Group gap="md" align="flex-end">
               <Textarea
-                placeholder="Type your message..."
+                placeholder={t("conversations.typeMessage")}
                 value={newMessage}
                 onChange={(e) => setNewMessage(e.target.value)}
                 onKeyDown={(e) => {
@@ -591,7 +594,7 @@ const Conversations: React.FC = () => {
                   leftSection={<IconMessageCircle size={20} />}
                   radius="md"
                 >
-                  Open Conversations
+                  {t("conversations.title")}
                 </Button>
               ) : (
                 renderChatArea()

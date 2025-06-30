@@ -19,32 +19,34 @@ import {
   IconChevronRight,
 } from "@tabler/icons-react";
 import { motion } from "framer-motion";
+import { useTranslation } from "react-i18next";
 import { Colors } from "../../Lib/data";
 
 const Footer = () => {
+  const { t } = useTranslation();
+
   const footerLinks = {
     company: [
-      "About Us",
-      "Careers",
-      "Press",
-      "Partners",
-      "Blog",
-      "Success Stories",
+      t("footer.aboutUs"),
+      t("footer.careers"),
+      t("footer.press"),
+      t("footer.partners"),
+      t("footer.blog"),
+      t("footer.successStories"),
     ],
     resources: [
-      "Help Center",
-
-      "Terms of Service",
-      "Privacy Policy",
-      "Accessibility",
-      "Contact Us",
+      t("footer.helpCenter"),
+      t("footer.termsOfService"),
+      t("footer.privacyPolicy"),
+      t("footer.accessibility"),
+      t("footer.contactUs"),
     ],
     teaching: [
-      "Join Our Team",
-      "Teaching Resources",
-      "Instructors",
-      "Teacher Training",
-      "Teacher Handbook",
+      t("footer.joinOurTeam"),
+      t("footer.teachingResources"),
+      t("footer.instructors"),
+      t("footer.teacherTraining"),
+      t("footer.teacherHandbook"),
     ],
   };
 
@@ -76,8 +78,7 @@ const Footer = () => {
                 EmrilLearn
               </Title>
               <Text size="sm" mb="xl" c="gray.3">
-                Transform your career with expert-led courses. Learn at your own
-                pace, anywhere, anytime.
+                {t("footer.tagline")}
               </Text>
               <Group gap="xs">
                 {socialLinks.map((social) => (
@@ -110,7 +111,7 @@ const Footer = () => {
                 transition={{ duration: 0.5, delay: 0.1 }}
               >
                 <Title order={4} mb="md" c="white" tt="capitalize">
-                  {category}
+                  {t(`footer.${category}`)}
                 </Title>
                 <Stack gap="xs">
                   {links.map((link) => (
@@ -150,7 +151,7 @@ const Footer = () => {
               paddingTop: 20,
             }}
           >
-            © {new Date().getFullYear()} EmrilLearn. All rights reserved.
+            {t("footer.copyright", { year: new Date().getFullYear() })}
           </Text>
         </motion.div>
       </Container>

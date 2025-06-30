@@ -1,5 +1,6 @@
 import React from "react";
 import { Box, Text, Group, Avatar, Stack } from "@mantine/core";
+import { useTranslation } from "react-i18next";
 import styles from "./Home2.module.scss";
 
 const instructors = [
@@ -27,6 +28,8 @@ const studentAvatars = [
 ];
 
 export function WhatYoullLearn() {
+  const { t } = useTranslation();
+
   const instructorProfiles = instructors.map((instructor) => (
     <Group key={instructor.name} mt="lg" align="flex-start">
       <Avatar src={instructor.image} size="lg" radius="xl" />

@@ -24,6 +24,7 @@ import {
   IconBook,
   IconMessageCircle,
 } from "@tabler/icons-react";
+import { useTranslation } from "react-i18next";
 import MegaLoader from "../../Components/MegaLoader";
 import { Colors, HttpErrorCodes } from "../../Lib/data";
 import { Endpoints } from "../../Lib/endpoints";
@@ -36,6 +37,7 @@ import "./styles.scss";
 import dayjs from "dayjs";
 
 const SingleCourse: React.FC = () => {
+  const { t } = useTranslation();
   const context = useContext(AppContext);
   const { courseID } = useParams();
   const navigate = useNavigate();
@@ -127,15 +129,17 @@ const SingleCourse: React.FC = () => {
                       radius="xl"
                       mt={8}
                     >
-                      {course?.data.isActive ? "Active" : "Inactive"}
+                      {course?.data.isActive
+                        ? t("common.active")
+                        : t("common.inactive")}
                     </Badge>
                   </div>
 
                   <div className="course-description">
                     <Spoiler
                       maxHeight={70}
-                      showLabel="Show more"
-                      hideLabel="Hide"
+                      showLabel={t("courses.showMore")}
+                      hideLabel={t("courses.hide")}
                     >
                       <Text fz={15} lh={1.7} c="dimmed">
                         {course?.data.description}
@@ -153,7 +157,7 @@ const SingleCourse: React.FC = () => {
                   >
                     <div className="meta-section">
                       <Text fw={600} fz="sm" c="dimmed" mb={8}>
-                        Created On
+                        {t("common.createdAt")}
                       </Text>
                       <Text fw={500} fz="lg">
                         {dayjs(course?.data.createdAt).format("MMMM DD, YYYY")}
@@ -162,7 +166,7 @@ const SingleCourse: React.FC = () => {
                     <Divider my="md" />
                     <div className="meta-section">
                       <Text fw={600} fz="sm" c="dimmed" mb={8}>
-                        Course Status
+                        {t("common.status")}
                       </Text>
                       <Badge
                         color={course?.data.isActive ? "green" : "red"}
@@ -171,7 +175,9 @@ const SingleCourse: React.FC = () => {
                         radius="xl"
                         w="fit-content"
                       >
-                        {course?.data.isActive ? "Active" : "Inactive"}
+                        {course?.data.isActive
+                          ? t("common.active")
+                          : t("common.inactive")}
                       </Badge>
                     </div>
                   </Paper>
@@ -197,7 +203,7 @@ const SingleCourse: React.FC = () => {
                               {teacher?.data?.name}
                             </Text>
                             <Text fz="sm" c="dimmed" mt={2}>
-                              Course Instructor
+                              {t("lessons.students")}
                             </Text>
                             <Link
                               to={`/d/conversations?c=${teacher?.data?.conversationID}`}
@@ -208,7 +214,7 @@ const SingleCourse: React.FC = () => {
                                   size={16}
                                 />
                                 <Text c={Colors.BluePrimary} fz="sm">
-                                  Message
+                                  {t("common.messages")}
                                 </Text>
                               </div>
                             </Link>
@@ -227,10 +233,10 @@ const SingleCourse: React.FC = () => {
                                 textDecorationStyle: "dashed",
                               }}
                             >
-                              No teacher assigned
+                              {t("lessons.students")}
                             </Text>
                             <Text fz="sm" c="dimmed" mt={2}>
-                              This course is currently unassigned
+                              {t("lessons.students")}
                             </Text>
                           </>
                         )}
@@ -243,7 +249,7 @@ const SingleCourse: React.FC = () => {
 
             <Divider my={32} color="gray.2" style={{ opacity: 0.5 }} />
             <Text fw={600} fz={21} c={Colors.PurplePrimary} mb={3}>
-              Lessons
+              {t("lessons.title")}
             </Text>
             <Box mt={10}>
               <Accordion variant="separated" radius="md">
@@ -272,8 +278,10 @@ const SingleCourse: React.FC = () => {
                             <IconClock size={16} style={{ opacity: 0.5 }} />
                             <Text size="sm" ml={6} c="dimmed">
                               {lesson.runTimes?.[0]
-                                ? `${Math.round(lesson.runTimes[0] / 60)} mins`
-                                : "Duration N/A"}
+                                ? `${Math.round(lesson.runTimes[0] / 60)} ${t(
+                                    "lessons.minutes"
+                                  )}`
+                                : t("lessons.durationNA")}
                             </Text>
                           </div>
                         </div>
@@ -292,7 +300,7 @@ const SingleCourse: React.FC = () => {
                           >
                             <IconPlayerPlay size={14} />
                             <Text fw={500} size="sm">
-                              Join Lesson
+                              {t("courses.joinLesson")}
                             </Text>
                           </Anchor>
                           <Anchor
@@ -304,7 +312,7 @@ const SingleCourse: React.FC = () => {
                           >
                             <IconFileText size={14} />
                             <Text fw={500} size="sm">
-                              View Assessments
+                              {t("courses.viewAssessments")}
                             </Text>
                           </Anchor>
                           <Anchor
@@ -316,7 +324,7 @@ const SingleCourse: React.FC = () => {
                           >
                             <IconDownload size={14} />
                             <Text fw={500} size="sm">
-                              Download Materials
+                              {t("courses.downloadMaterials")}
                             </Text>
                           </Anchor>
                         </div>
@@ -335,10 +343,10 @@ const SingleCourse: React.FC = () => {
                       style={{ opacity: 0.5 }}
                     />
                     <Text fw={600} fz={20} mt={16} c={Colors.BluePrimary}>
-                      No Lessons Available
+                      {t("lessons.title")}
                     </Text>
                     <Text fz="sm" c="dimmed" ta="center" mt={8}>
-                      Check back later for new content
+                      {t("lessons.title")}
                     </Text>
                   </div>
                 </Paper>

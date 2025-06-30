@@ -15,9 +15,12 @@ import { Grid } from "@mantine/core";
 import { Title } from "@mantine/core";
 import { IconMail, IconPhone } from "@tabler/icons-react";
 import { motion } from "framer-motion";
+import { useTranslation } from "react-i18next";
 import { Colors } from "../../../Lib/data";
 
 export default function HomeContact() {
+  const { t } = useTranslation();
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 50 }}
@@ -26,27 +29,35 @@ export default function HomeContact() {
       viewport={{ once: true }}
     >
       <Title order={2} mb={30} mt={50}>
-        Contact Us
+        {t("home.contact.title")}
       </Title>
       <Grid>
         <Grid.Col span={{ base: 12, md: 6 }}>
           <Paper shadow="sm" p="xl" radius="md">
             <Stack>
-              <TextInput label="Name" placeholder="Your name" required />
-              <TextInput label="Email" placeholder="your@email.com" required />
               <TextInput
-                label="Subject"
-                placeholder="How can we help?"
+                label={t("home.contact.name")}
+                placeholder={t("home.contact.namePlaceholder")}
+                required
+              />
+              <TextInput
+                label={t("home.contact.email")}
+                placeholder={t("home.contact.emailPlaceholder")}
+                required
+              />
+              <TextInput
+                label={t("home.contact.subject")}
+                placeholder={t("home.contact.subjectPlaceholder")}
                 required
               />
               <Textarea
-                label="Message"
-                placeholder="Your message"
+                label={t("home.contact.message")}
+                placeholder={t("home.contact.messagePlaceholder")}
                 minRows={4}
                 required
               />
               <Button color={Colors.PurplePrimary} fullWidth>
-                Send Message
+                {t("home.contact.sendMessage")}
               </Button>
             </Stack>
           </Paper>
@@ -57,9 +68,9 @@ export default function HomeContact() {
               <Group>
                 <IconMail size={24} color={Colors.PurplePrimary} />
                 <div>
-                  <Text fw={500}>Email</Text>
+                  <Text fw={500}>{t("home.contact.email")}</Text>
                   <Text size="sm" c="dimmed">
-                    support@emrillearn.com
+                    {t("home.contact.supportEmail")}
                   </Text>
                 </div>
               </Group>
@@ -68,9 +79,9 @@ export default function HomeContact() {
               <Group>
                 <IconPhone size={24} color={Colors.PurplePrimary} />
                 <div>
-                  <Text fw={500}>Phone</Text>
+                  <Text fw={500}>{t("home.contact.phone")}</Text>
                   <Text size="sm" c="dimmed">
-                    +1 (555) 123-4567
+                    {t("home.contact.phoneNumber")}
                   </Text>
                 </div>
               </Group>
@@ -79,9 +90,9 @@ export default function HomeContact() {
               <Group>
                 <IconMapPin size={24} color={Colors.PurplePrimary} />
                 <div>
-                  <Text fw={500}>Address</Text>
+                  <Text fw={500}>{t("home.contact.address")}</Text>
                   <Text size="sm" c="dimmed">
-                    123 Learning Street, Education City, ED 12345
+                    {t("home.contact.addressText")}
                   </Text>
                 </div>
               </Group>

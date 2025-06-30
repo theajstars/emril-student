@@ -23,6 +23,7 @@ import {
 } from "@tabler/icons-react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import Footer from "../../Components/Footer";
 import PlanCard from "../../Components/PlanCard";
 import { Colors } from "../../Lib/data";
@@ -34,8 +35,10 @@ import HomeContact from "./_home_contact";
 import HomeFAQ from "./_home_faq";
 import HomeHero from "./_home_hero";
 import TopNav from "../../Components/TopNav";
+
 const Home = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const [hoveredCourse, setHoveredCourse] = useState<number | null>(null);
 
   const featuredCourses = [
@@ -127,7 +130,7 @@ const Home = () => {
                               color="dark"
                               leftSection={<IconPlayerPlay size={16} />}
                             >
-                              Preview Course
+                              {t("courses.previewCourse")}
                             </Button>
                           </Overlay>
                         )}

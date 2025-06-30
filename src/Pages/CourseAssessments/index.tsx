@@ -16,6 +16,7 @@ import { IconEye, IconClock } from "@tabler/icons-react";
 import React, { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import dayjs from "dayjs";
+import { useTranslation } from "react-i18next";
 
 import MegaLoader from "../../Components/MegaLoader";
 import { Colors } from "../../Lib/data";
@@ -47,6 +48,7 @@ interface AssessmentProps {
 }
 
 const CourseAssessments: React.FC = () => {
+  const { t } = useTranslation();
   const { lessonID } = useParams();
   const navigate = useNavigate();
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
@@ -87,7 +89,7 @@ const CourseAssessments: React.FC = () => {
       <div className="course-assessments-container">
         <Group justify="space-between" mb={20}>
           <Text fw={700} fz={24} c={Colors.PurplePrimary}>
-            Course Assessments
+            {t("courses.courseAssessments")}
           </Text>
         </Group>
 
@@ -109,13 +111,15 @@ const CourseAssessments: React.FC = () => {
                     color={assessment.isActive ? "green" : "red"}
                     variant="light"
                   >
-                    {assessment.isActive ? "Active" : "Inactive"}
+                    {assessment.isActive
+                      ? t("common.active")
+                      : t("common.inactive")}
                   </Badge>
                 </Group>
 
                 <Group gap="xs" mb="md">
                   <Badge variant="light" color="blue">
-                    {assessment.questions?.length || 0} Questions
+                    {assessment.questions?.length || 0} {t("courses.questions")}
                   </Badge>
                   {/* <Badge variant="light" color="grape">
                     {assessment.attempts?.length || 0} Attempts
@@ -125,7 +129,8 @@ const CourseAssessments: React.FC = () => {
                 <Group gap="xs" mb="md" className="created-date">
                   <IconClock size={14} style={{ opacity: 0.5 }} />
                   <Text size="sm" c="dimmed">
-                    Created {dayjs(assessment.createdAt).format("MMM DD, YYYY")}
+                    {t("common.createdAt")}{" "}
+                    {dayjs(assessment.createdAt).format("MMM DD, YYYY")}
                   </Text>
                 </Group>
 
@@ -136,7 +141,7 @@ const CourseAssessments: React.FC = () => {
                   leftSection={<IconEye size={16} />}
                   onClick={() => navigate(`/d/assessment/${assessment.id}`)}
                 >
-                  View Assessment
+                  {t("courses.viewCourse")}
                 </Button>
               </Card>
             </Grid>
@@ -149,9 +154,9 @@ const CourseAssessments: React.FC = () => {
             mt={20}
             style={{ textAlign: "center", background: "#f8f9fa" }}
           >
-            <Text fw={500}>No assessments available</Text>
+            <Text fw={500}>{t("assessments.noAssessments")}</Text>
             <Text size="sm" c="dimmed">
-              Check back later for new assessments
+              {t("assessments.noAssessments")}
             </Text>
           </Paper>
         )}

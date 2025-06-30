@@ -2,6 +2,7 @@ import React from "react";
 import { Box, Text, Group, Avatar, Paper, Rating } from "@mantine/core";
 import { Carousel } from "@mantine/carousel";
 import { motion } from "framer-motion";
+import { useTranslation } from "react-i18next";
 import styles from "./Home2.module.scss";
 import { IconQuote } from "@tabler/icons-react";
 
@@ -36,6 +37,8 @@ const testimonials = [
 ];
 
 export function Testimonials() {
+  const { t } = useTranslation();
+
   const slides = testimonials.map((t) => (
     <Carousel.Slide key={t.name}>
       <Paper p="xl" radius="lg" className={styles.testimonialCard}>
@@ -60,7 +63,7 @@ export function Testimonials() {
   return (
     <Box mt="xl" className={styles.testimonialsSection}>
       <Text component="h2" className={styles.sectionTitle} mb="lg">
-        What Students Say
+        {t("home.testimonials.title")}
       </Text>
       <Carousel
         slideSize="100%"

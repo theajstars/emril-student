@@ -3,7 +3,12 @@
     "dashboard": "Dashboard",
     "myLearning": "My Learning",
     "plans": "Plans",
-    "logout": "Logout"
+    "logout": "Logout",
+    "home": "Home",
+    "courses": "Courses",
+    "about": "About",
+    "testimonials": "Testimonials",
+    "contact": "Contact"
   },
   "overview": {
     "title": "My Learning Overview",
@@ -32,13 +37,239 @@
     "noCourses": "No courses found",
     "enrollNow": "Enroll Now",
     "viewCourse": "View Course",
-    "courseDetails": "Course Details"
+    "courseDetails": "Course Details",
+    "active": "Active",
+    "inactive": "Inactive",
+    "showMore": "Show more",
+    "hide": "Hide",
+    "joinLesson": "Join Lesson",
+    "viewAssessments": "View Assessments",
+    "downloadMaterials": "Download Materials",
+    "lessonNumber": "Lesson {{number}}",
+    "questions": "Questions",
+    "attempts": "Attempts",
+    "created": "Created",
+    "courseAssessments": "Course Assessments",
+    "previewCourse": "Preview Course",
+    "instructor": "Instructor",
+    "students": "Students",
+    "rating": "Rating",
+    "price": "Price",
+    "originalPrice": "Original Price",
+    "duration": "Duration",
+    "weeks": "weeks",
+    "category": "Category",
+    "level": "Level",
+    "beginner": "Beginner",
+    "intermediate": "Intermediate",
+    "advanced": "Advanced"
   },
   "lessons": {
     "title": "Lesson",
     "duration": "Duration",
     "minutes": "min",
-    "durationNA": "Duration N/A"
+    "durationNA": "Duration N/A",
+    "lessonContent": "Lesson Content",
+    "students": "Students",
+    "studentCount": "Students ({{count}})"
+  },
+  "plans": {
+    "title": "Learning Plans",
+    "selectPlan": "Select Plan",
+    "selected": "Selected",
+    "viewCourses": "View Courses",
+    "purchase": "Purchase",
+    "monthly": "/month",
+    "billedAnnually": "billed annually",
+    "selectedPlan": "Selected Plan",
+    "totalCost": "Total Cost",
+    "continue": "Continue",
+    "hide": "Hide",
+    "show": "Show",
+    "checkout": "Checkout",
+    "total": "Total",
+    "mustLogin": "You must log in to continue!",
+    "verifyEmail": "You must verify your email first! Check your inbox",
+    "login": "Login",
+    "checkoutCompleted": "Checkout completed",
+    "doNotClose": "Please DO NOT close this window!",
+    "paymentError": "Could not complete payment!",
+    "checkoutError": "Could not create checkout!",
+    "transactionCancelled": "Transaction Cancelled!"
+  },
+  "auth": {
+    "login": "Login",
+    "signup": "Sign Up",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "forgotPassword": "Forgot Password?",
+    "rememberMe": "Remember Me",
+    "dontHaveAccount": "Don't have an account?",
+    "alreadyHaveAccount": "Already have an account?",
+    "signIn": "Sign In",
+    "signUp": "Sign Up",
+    "logout": "Logout",
+    "welcomeBack": "Welcome Back",
+    "createAccount": "Create Account",
+    "termsOfService": "I agree to the Terms of Service",
+    "privacyPolicy": "Privacy Policy"
+  },
+  "home": {
+    "hero": {
+      "title": "Transform Your Learning Journey",
+      "subtitle": "Master new skills with expert-led courses designed for your success",
+      "getStarted": "Get Started",
+      "learnMore": "Learn More",
+      "unlockPotential": "Unlock Your Potential with Expert-Led Courses",
+      "joinMillions": "Join millions of learners worldwide and transform your career with our premium online courses. Learn at your own pace, anytime, anywhere.",
+      "startLearningNow": "Start Learning Now"
+    },
+    "features": {
+      "title": "Why Choose EmrilLearn",
+      "expertInstructors": "Expert Instructors",
+      "expertInstructorsDesc": "Learn from industry professionals with years of experience",
+      "flexibleLearning": "Flexible Learning",
+      "flexibleLearningDesc": "Study at your own pace, anywhere, anytime",
+      "certification": "Certification",
+      "certificationDesc": "Earn certificates to boost your career prospects",
+      "liveSessions": "Live Interactive Sessions",
+      "liveSessionsDesc": "Real-time learning with expert instructors and peer interaction",
+      "comprehensiveMaterials": "Comprehensive Materials",
+      "comprehensiveMaterialsDesc": "Access to extensive study materials, notes, and resources",
+      "communityLearning": "Community Learning",
+      "communityLearningDesc": "Connect with fellow students and build lasting relationships",
+      "flexibleScheduling": "Flexible Scheduling",
+      "flexibleSchedulingDesc": "Learn at your own pace with 24/7 access to course content"
+    },
+    "testimonials": {
+      "title": "What Our Students Say",
+      "student1": "EmrilLearn transformed my career. The courses are practical and engaging.",
+      "student2": "The instructors are amazing and the platform is so easy to use.",
+      "student3": "I've learned more in 3 months than I did in 2 years of traditional education.",
+      "medicalStudent": "The live lessons here transformed my understanding of complex medical concepts. The interactive approach makes learning engaging and effective.",
+      "engineeringStudent": "Outstanding quality of instruction and the real-time interaction with teachers has accelerated my learning journey significantly.",
+      "lawStudent": "The platform's intuitive design and expert-led sessions have made my studies more productive than ever before."
+    },
+    "faq": {
+      "title": "Frequently Asked Questions",
+      "getStarted": {
+        "question": "How do I get started with a course?",
+        "answer": "Getting started is easy! Simply browse our course catalog, select a course that interests you, and click 'Enroll Now'. You'll have immediate access to all course materials and can start learning right away."
+      },
+      "payment": {
+        "question": "What payment methods do you accept?",
+        "answer": "We accept all major credit cards (Visa, MasterCard, American Express), PayPal, and various other payment methods depending on your region. All payments are secure and encrypted."
+      },
+      "refund": {
+        "question": "Can I get a refund if I'm not satisfied?",
+        "answer": "Yes! We offer a 30-day money-back guarantee for all courses. If you're not satisfied with your purchase, you can request a full refund within 30 days of enrollment."
+      },
+      "certificates": {
+        "question": "Do you offer certificates upon completion?",
+        "answer": "Yes, all our courses come with a certificate of completion. You can download your certificate as soon as you finish the course requirements."
+      },
+      "access": {
+        "question": "How long do I have access to a course?",
+        "answer": "Once you enroll in a course, you have lifetime access to all course materials, including any future updates. You can learn at your own pace and revisit the content whenever you want."
+      }
+    },
+    "contact": {
+      "title": "Contact Us",
+      "name": "Name",
+      "namePlaceholder": "Your name",
+      "email": "Email",
+      "emailPlaceholder": "your@email.com",
+      "subject": "Subject",
+      "subjectPlaceholder": "How can we help?",
+      "message": "Message",
+      "messagePlaceholder": "Your message",
+      "sendMessage": "Send Message",
+      "supportEmail": "support@emrillearn.com",
+      "phone": "Phone",
+      "phoneNumber": "+1 (555) 123-4567",
+      "address": "Address",
+      "addressText": "123 Learning Street, Education City, ED 12345"
+    },
+    "stats": {
+      "activeStudents": "Active Students",
+      "expertInstructors": "Expert Instructors",
+      "liveSessions": "Live Sessions",
+      "successRate": "Success Rate"
+    }
+  },
+  "assessments": {
+    "title": "Assessments",
+    "noAssessments": "No assessments available",
+    "startAssessment": "Start Assessment",
+    "continueAssessment": "Continue Assessment",
+    "submitAssessment": "Submit Assessment",
+    "assessmentComplete": "Assessment Complete",
+    "score": "Score",
+    "timeRemaining": "Time Remaining",
+    "question": "Question",
+    "of": "of",
+    "next": "Next",
+    "previous": "Previous",
+    "finish": "Finish",
+    "confirmSubmit": "Are you sure you want to submit?",
+    "submitting": "Submitting...",
+    "submitted": "Assessment submitted successfully!"
+  },
+  "conversations": {
+    "title": "Conversations",
+    "noConversations": "No conversations yet",
+    "startConversation": "Start Conversation",
+    "searchConversations": "Search conversations...",
+    "typeMessage": "Type your message...",
+    "send": "Send",
+    "online": "Online",
+    "offline": "Offline",
+    "lastSeen": "Last seen",
+    "unreadMessages": "Unread messages"
+  },
+  "error": {
+    "404": {
+      "title": "Page Not Found",
+      "message": "The page you're looking for doesn't exist.",
+      "goHome": "Go Home",
+      "goBack": "Go Back"
+    },
+    "500": {
+      "title": "Server Error",
+      "message": "Something went wrong on our end. Please try again later.",
+      "retry": "Retry"
+    },
+    "network": {
+      "title": "Network Error",
+      "message": "Please check your internet connection and try again.",
+      "retry": "Retry"
+    }
+  },
+  "footer": {
+    "company": "Company",
+    "resources": "Resources",
+    "teaching": "Teaching",
+    "aboutUs": "About Us",
+    "careers": "Careers",
+    "press": "Press",
+    "partners": "Partners",
+    "blog": "Blog",
+    "successStories": "Success Stories",
+    "helpCenter": "Help Center",
+    "termsOfService": "Terms of Service",
+    "privacyPolicy": "Privacy Policy",
+    "accessibility": "Accessibility",
+    "contactUs": "Contact Us",
+    "joinOurTeam": "Join Our Team",
+    "teachingResources": "Teaching Resources",
+    "instructors": "Instructors",
+    "teacherTraining": "Teacher Training",
+    "teacherHandbook": "Teacher Handbook",
+    "copyright": "© {{year}} EmrilLearn. All rights reserved.",
+    "tagline": "Transform your career with expert-led courses. Learn at your own pace, anywhere, anytime."
   },
   "common": {
     "loading": "Loading...",

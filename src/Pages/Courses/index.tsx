@@ -41,6 +41,7 @@ import {
 
 import { GridRenderCellParams } from "@mui/x-data-grid";
 import dayjs from "dayjs";
+import { useTranslation } from "react-i18next";
 
 import { Colors, YesOrNoList } from "../../Lib/data";
 import { CourseProps, PaginationProps, PlanProps } from "../../Lib/types";
@@ -70,6 +71,7 @@ const gridItemProps: GridProps = {
   },
 };
 const Courses: React.FC = () => {
+  const { t } = useTranslation();
   const context = useContext(AppContext);
   const theme = useMantineTheme();
   const { colorScheme } = useMantineColorScheme();
@@ -148,10 +150,10 @@ const Courses: React.FC = () => {
                 WebkitTextFillColor: "transparent",
               }}
             >
-              My Courses
+              {t("courses.title")}
             </Text>
             <Text c="dimmed" fz="sm" mt={4}>
-              Explore and manage your purchased courses
+              {t("courses.courseDetails")}
             </Text>
           </div>
           <div className="flex-row align-center">
@@ -164,7 +166,7 @@ const Courses: React.FC = () => {
               radius="xl"
               size="md"
             >
-              Refresh Courses
+              {t("common.refresh")} {t("courses.title")}
             </Button>
           </div>
         </div>
@@ -190,11 +192,10 @@ const Courses: React.FC = () => {
                       style={{ opacity: 0.5 }}
                     />
                     <Text fw={600} fz={20} mt={16} c={Colors.BluePrimary}>
-                      No Courses Found
+                      {t("courses.noCourses")}
                     </Text>
                     <Text fz="sm" c="dimmed" ta="center" mt={8}>
-                      You haven't purchased any courses yet. Start your learning
-                      journey today!
+                      {t("courses.noCourses")}
                     </Text>
                   </div>
                 </Paper>
@@ -256,7 +257,7 @@ const Courses: React.FC = () => {
                               radius="md"
                               size="sm"
                             >
-                              View Details
+                              {t("courses.viewCourse")}
                             </Button>
                           </div>
                         </Card>
@@ -313,7 +314,7 @@ const Courses: React.FC = () => {
                   WebkitTextFillColor: "transparent",
                 }}
               >
-                Course Details
+                {t("courses.courseDetails")}
               </Text>
             </div>
             <ActionIcon
@@ -373,11 +374,13 @@ const Courses: React.FC = () => {
                           w={130}
                           radius="xl"
                         >
-                          {viewingCourse.isActive ? "Active" : "Inactive"}
+                          {viewingCourse.isActive
+                            ? t("common.active")
+                            : t("common.inactive")}
                         </Badge>
                       </div>
                       <Text c="dimmed" fz="sm" mt={4}>
-                        Created on{" "}
+                        {t("common.createdAt")}{" "}
                         {dayjs(viewingCourse.createdAt).format("MMMM DD, YYYY")}
                       </Text>
                     </div>
@@ -390,7 +393,7 @@ const Courses: React.FC = () => {
                       className="description-card"
                     >
                       <Text fw={600} mb={12} c={Colors.BluePrimary}>
-                        Description
+                        {t("common.description")}
                       </Text>
                       <Text>{viewingCourse.description}</Text>
                     </Paper>
@@ -411,7 +414,7 @@ const Courses: React.FC = () => {
                             },
                           })}
                         >
-                          View Full Course
+                          {t("courses.viewCourse")}
                         </Button>
                       </Link>
                     </div>

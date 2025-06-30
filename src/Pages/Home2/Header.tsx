@@ -20,6 +20,7 @@ import {
 } from "@tabler/icons-react";
 import { motion } from "framer-motion";
 import { Link, useLocation } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import styles from "./Home2.module.scss";
 import cx from "clsx";
 import { AppName, LogoSmall } from "../../Lib/data";
@@ -30,6 +31,7 @@ export function Header() {
   const [opened, { toggle }] = useDisclosure(false);
   const location = useLocation();
   const context = useContext(AllFatherContext);
+  const { t } = useTranslation();
 
   const { theme, toggleTheme } = context || {
     theme: "light",
@@ -78,7 +80,7 @@ export function Header() {
           {/* Dark Mode Toggle */}
           <Tooltip
             label={
-              theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+              theme === "dark" ? t("theme.lightMode") : t("theme.darkMode")
             }
             position="bottom"
             withArrow
@@ -126,7 +128,7 @@ export function Header() {
             component={Link}
             to="/login"
           >
-            Sign In
+            {t("auth.signIn")}
           </Button>
         </Group>
 
@@ -155,7 +157,7 @@ export function Header() {
           {/* Dark Mode Toggle in Mobile Menu */}
           <Tooltip
             label={
-              theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+              theme === "dark" ? t("theme.lightMode") : t("theme.darkMode")
             }
             position="bottom"
             withArrow
@@ -195,7 +197,7 @@ export function Header() {
           </Tooltip>
 
           <Button variant="default" radius="xl" fullWidth>
-            Sign In
+            {t("auth.signIn")}
           </Button>
         </Group>
       </Drawer>

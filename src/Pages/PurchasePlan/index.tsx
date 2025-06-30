@@ -18,6 +18,7 @@ import { IconChevronRight } from "@tabler/icons-react";
 
 import { usePaystackPayment } from "react-paystack";
 import { HookConfig as PaystackHookConfig } from "react-paystack/dist/types";
+import { useTranslation } from "react-i18next";
 
 import {
   Colors,
@@ -40,6 +41,7 @@ import { DefaultSuccessNotification } from "../../Lib/methods";
 import "./styles.scss";
 
 const PurchasePlan: React.FC = () => {
+  const { t } = useTranslation();
   const { planID } = useParams();
   const navigate = useNavigate();
   const isRenewalPayment = false;
@@ -100,7 +102,7 @@ const PurchasePlan: React.FC = () => {
     if (rCheckout) {
       if (rCheckout.status === HttpSuccessCodesObj.Created) {
         localStorage.setItem("checkout", rCheckout.data.data.id);
-        DefaultSuccessNotification("Checkout completed");
+        DefaultSuccessNotification(t("plans.checkoutCompleted"));
         const { paystackReference, amount } = rCheckout.data.data;
 
         initializePayment({
@@ -114,7 +116,7 @@ const PurchasePlan: React.FC = () => {
           },
           onSuccess: async () => {
             StartPaymentLoading();
-            DefaultSuccessNotification("Please DO NOT close this window!");
+            DefaultSuccessNotification(t("plans.doNotClose"));
             const rCreateTransaction = await PerformRequest<
               NonPaginatedResponse<{
                 transaction: TransactionProps;
@@ -140,7 +142,7 @@ const PurchasePlan: React.FC = () => {
                   ).route,
               callback: () => {
                 StopPaymentLoading();
-                DefaultErrorNotification("Could not complete payment!");
+                DefaultErrorNotification(t("plans.paymentError"));
               },
             });
             if (rCreateTransaction) {
@@ -152,19 +154,19 @@ const PurchasePlan: React.FC = () => {
                 }
               }
               if (rCreateTransaction.status === HttpSuccessCodesObj.Created) {
-                DefaultSuccessNotification("Your payment was SUCCESSFUL!");
+                DefaultSuccessNotification(t("plans.checkoutCompleted"));
                 navigate("/d/courses");
               }
             }
           },
           onClose: () => {
-            DefaultErrorNotification("Transaction Cancelled!");
+            DefaultErrorNotification(t("plans.transactionCancelled"));
           },
         });
       } else if (rCheckout.status === HttpErrorCodesObj.Conflict) {
-        DefaultErrorNotification("You are already subscribed to this plan!");
+        DefaultErrorNotification(t("plans.checkoutError"));
       } else {
-        DefaultErrorNotification("Could not create checkout!");
+        DefaultErrorNotification(t("plans.checkoutError"));
       }
     }
   };
@@ -197,7 +199,7 @@ const PurchasePlan: React.FC = () => {
             height: "100vh",
           }}
         >
-          <Text>Plan not found</Text>
+          <Text>{t("plans.title")}</Text>
         </div>
       </Container>
     );
@@ -210,7 +212,7 @@ const PurchasePlan: React.FC = () => {
           <Stack gap="xl">
             <div className="component-header">
               <Text fw={600} size="xl">
-                Plan Details
+                {t("plans.title")}
               </Text>
             </div>
 
@@ -244,7 +246,7 @@ const PurchasePlan: React.FC = () => {
                   loading={isPaymentLoading}
                   disabled={isPaymentLoading}
                 >
-                  Confirm Purchase
+                  {t("plans.purchase")}
                 </Button>
               </Group>
             </Stack>

@@ -1,5 +1,6 @@
 import React from "react";
 import { Box, Text, Group, SimpleGrid, Anchor } from "@mantine/core";
+import { useTranslation } from "react-i18next";
 import styles from "./Home2.module.scss";
 
 const footerLinks = {
@@ -20,6 +21,8 @@ const footerLinks = {
 };
 
 export function Footer() {
+  const { t } = useTranslation();
+
   const columns = Object.keys(footerLinks).map((key) => (
     <Box key={key}>
       <Text className={styles.footerTitle}>{key}</Text>

@@ -23,6 +23,7 @@ import {
   IconArrowRight,
   IconCheck,
 } from "@tabler/icons-react";
+import { useTranslation } from "react-i18next";
 
 import {
   Colors,
@@ -44,6 +45,7 @@ import { PerformRequest } from "../../Lib/usePerformRequest";
 import "./styles.scss";
 
 const Signup: React.FC = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   const signupForm = useForm({
@@ -56,24 +58,18 @@ const Signup: React.FC = () => {
       agreeToTerms: false,
     },
     validate: {
-      name: (value) =>
-        value.length < 3 ? "Name must be at least 3 characters" : null,
-      email: (value) =>
-        validateEmail(value) ? null : "Please enter a valid email!",
-      phone: (value) =>
-        value.length < 10 ? "Please enter a valid phone number" : null,
+      name: (value) => (value.length < 3 ? t("auth.firstName") : null),
+      email: (value) => (validateEmail(value) ? null : t("auth.email")),
+      phone: (value) => (value.length < 10 ? t("common.phone") : null),
       password: (value) =>
-        value.length < ValidPasswordLength
-          ? `Password must be at least ${ValidPasswordLength} characters`
-          : null,
+        value.length < ValidPasswordLength ? t("auth.password") : null,
       confirmPassword: (value, values) =>
         value.length < ValidPasswordLength
-          ? `Confirm Password must be at least ${ValidPasswordLength} characters`
+          ? t("auth.confirmPassword")
           : value !== values.password
-          ? "Passwords do not match"
+          ? t("auth.password")
           : null,
-      agreeToTerms: (value) =>
-        !value ? "You must agree to the terms and conditions" : null,
+      agreeToTerms: (value) => (!value ? t("auth.termsOfService") : null),
     },
   });
 
@@ -97,17 +93,17 @@ const Signup: React.FC = () => {
       if (r) {
         if (r.status === HttpSuccessCodesObj.Created) {
           localStorage.setItem("t", r?.data?.data?.token);
-          DefaultSuccessNotification("Signup successful");
+          DefaultSuccessNotification(t("auth.signUp"));
           navigate("/d/overview");
         } else if (r.status === HttpErrorCodesObj.NotFound) {
-          DefaultErrorNotification("User not found");
+          DefaultErrorNotification(t("auth.signUp"));
         } else if (r.status === HttpErrorCodesObj.Conflict) {
-          DefaultErrorNotification("User already exists");
+          DefaultErrorNotification(t("auth.signUp"));
         } else if (r.status === HttpErrorCodesObj.Unauthorized) {
-          DefaultErrorNotification("Invalid email or password");
+          DefaultErrorNotification(t("auth.signUp"));
         }
       } else {
-        DefaultErrorNotification("Signup failed");
+        DefaultErrorNotification(t("auth.signUp"));
       }
     }
   };
@@ -142,7 +138,7 @@ const Signup: React.FC = () => {
               {AppName}
             </Title>
             <Text className="welcome-text" size="lg" c="dimmed">
-              Join our learning community today
+              {t("auth.createAccount")}
             </Text>
           </motion.div>
 
@@ -163,8 +159,8 @@ const Signup: React.FC = () => {
                   {/* Name Input */}
                   <TextInput
                     leftSection={<IconUser size={16} />}
-                    label="Full Name"
-                    placeholder="Enter your full name"
+                    label={t("auth.firstName")}
+                    placeholder={t("auth.firstName")}
                     size="md"
                     radius="md"
                     variant="filled"
@@ -178,8 +174,8 @@ const Signup: React.FC = () => {
                   {/* Email Input */}
                   <TextInput
                     leftSection={<IconMail size={16} />}
-                    label="Email Address"
-                    placeholder="Enter your email"
+                    label={t("auth.email")}
+                    placeholder={t("auth.email")}
                     size="md"
                     radius="md"
                     variant="filled"
@@ -193,8 +189,8 @@ const Signup: React.FC = () => {
                   {/* Phone Input */}
                   <TextInput
                     leftSection={<IconPhone size={16} />}
-                    label="Phone Number"
-                    placeholder="Enter your phone number"
+                    label={t("common.phone")}
+                    placeholder={t("common.phone")}
                     size="md"
                     radius="md"
                     variant="filled"
@@ -209,8 +205,8 @@ const Signup: React.FC = () => {
                   <Group gap="md" grow>
                     <PasswordInput
                       leftSection={<IconLock size={16} />}
-                      label="Password"
-                      placeholder="Create a password"
+                      label={t("auth.password")}
+                      placeholder={t("auth.password")}
                       size="md"
                       radius="md"
                       variant="filled"
@@ -225,8 +221,8 @@ const Signup: React.FC = () => {
                     />
                     <PasswordInput
                       leftSection={<IconLock size={16} />}
-                      label="Confirm Password"
-                      placeholder="Confirm your password"
+                      label={t("auth.confirmPassword")}
+                      placeholder={t("auth.confirmPassword")}
                       size="md"
                       radius="md"
                       variant="filled"
@@ -249,13 +245,13 @@ const Signup: React.FC = () => {
                     }
                     label={
                       <Text size="sm" c="dimmed">
-                        I agree to the{" "}
+                        {t("auth.termsOfService")}{" "}
                         <Link to="/terms" className="terms-link">
-                          Terms of Service
+                          {t("footer.termsOfService")}
                         </Link>{" "}
-                        and{" "}
+                        {t("common.and")}{" "}
                         <Link to="/privacy" className="terms-link">
-                          Privacy Policy
+                          {t("footer.privacyPolicy")}
                         </Link>
                       </Text>
                     }
@@ -279,15 +275,17 @@ const Signup: React.FC = () => {
                       )
                     }
                   >
-                    {isLoading ? "Creating Account..." : "Create Account"}
+                    {isLoading
+                      ? t("auth.createAccount")
+                      : t("auth.createAccount")}
                   </Button>
 
                   {/* Login Link */}
                   <Group justify="center" className="login-link-group">
                     <Text size="sm" c="dimmed">
-                      Already have an account?{" "}
+                      {t("auth.alreadyHaveAccount")}{" "}
                       <Link to="/login" className="login-link">
-                        Sign in here
+                        {t("auth.signIn")}
                       </Link>
                     </Text>
                   </Group>

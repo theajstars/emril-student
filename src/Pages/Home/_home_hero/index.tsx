@@ -7,9 +7,12 @@ import { motion } from "framer-motion";
 import { Colors } from "../../../Lib/data";
 
 import { IconPlayerPlay } from "@tabler/icons-react";
+import { useTranslation } from "react-i18next";
 
 export default function HomeHero() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
+
   const fadeIn = {
     initial: { opacity: 0, y: 20 },
     animate: { opacity: 1, y: 0 },
@@ -20,12 +23,10 @@ export default function HomeHero() {
       <Grid.Col span={{ base: 12, md: 6 }}>
         <motion.div {...fadeIn}>
           <Title order={1} size={rem(48)} mb={20}>
-            Unlock Your Potential with Expert-Led Courses
+            {t("home.hero.unlockPotential")}
           </Title>
           <Text size="lg" c="dimmed" mb={30}>
-            Join millions of learners worldwide and transform your career with
-            our premium online courses. Learn at your own pace, anytime,
-            anywhere.
+            {t("home.hero.joinMillions")}
           </Text>
           <Button
             size="lg"
@@ -33,7 +34,7 @@ export default function HomeHero() {
             leftSection={<IconPlayerPlay size={20} />}
             onClick={() => navigate("/courses")}
           >
-            Start Learning Now
+            {t("home.hero.startLearningNow")}
           </Button>
         </motion.div>
       </Grid.Col>

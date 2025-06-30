@@ -5,6 +5,7 @@ import {
   IconCheck,
   IconArrowRight,
 } from "@tabler/icons-react";
+import { useTranslation } from "react-i18next";
 import styles from "./Home2.module.scss";
 
 const accessFeatures = [
@@ -17,6 +18,8 @@ const accessImageUrl =
   "https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?q=80&w=2512&auto=format&fit=crop";
 
 export function GetAccess() {
+  const { t } = useTranslation();
+
   const items = accessFeatures.map((feature, index) => (
     <List.Item
       key={index}

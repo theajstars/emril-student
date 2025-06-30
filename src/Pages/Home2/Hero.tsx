@@ -1,6 +1,7 @@
 import React from "react";
 import { Box, Text, Group, Button, Badge, Avatar } from "@mantine/core";
 import { motion } from "framer-motion";
+import { useTranslation } from "react-i18next";
 import styles from "./Home2.module.scss";
 
 const teacherAvatars = [
@@ -9,6 +10,8 @@ const teacherAvatars = [
 ];
 
 export function Hero() {
+  const { t } = useTranslation();
+
   return (
     <Box className={styles.heroInner}>
       {/* Floating decorative elements */}
@@ -18,10 +21,10 @@ export function Hero() {
 
       <Group>
         <Badge variant="outline" className={styles.heroBadge}>
-          BEGINNER
+          {t("courses.beginner")}
         </Badge>
         <Badge variant="outline" className={styles.heroBadge}>
-          COURSE
+          {t("courses.title").toUpperCase()}
         </Badge>
       </Group>
 
