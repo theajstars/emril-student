@@ -142,7 +142,10 @@ export interface LessonProps {
 export type ProfileTypeProps = "student" | "teacher" | "admin";
 export interface ConversationProps {
   id: string;
-  participants: string[];
+  studentID: string;
+  participantID: string;
+  participantName: string;
+  studentName: string;
   createdAt: DateTimestampProps;
   createdBy?: string;
   lastMessageOn?: DateTimestampProps;

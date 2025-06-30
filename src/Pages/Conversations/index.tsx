@@ -50,6 +50,7 @@ import {
   IconMoodSmile,
   IconPaperclip,
   IconUserPlus,
+  IconUser,
 } from "@tabler/icons-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useDisclosure, useViewportSize } from "@mantine/hooks";
@@ -65,11 +66,6 @@ const Conversations: React.FC = () => {
   const { width } = useViewportSize();
   const isMobile = width < 768;
   const [opened, { open, close }] = useDisclosure(false);
-
-  const [pagination, setPagination] = useState<PaginationProps>({
-    page: 1,
-    limit: 20,
-  });
 
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedConversation, setSelectedConversation] = useState<
@@ -87,9 +83,8 @@ const Conversations: React.FC = () => {
     isLoading: isLoadingConversations,
     reloadData: reloadConversations,
   } = usePerformRequest<PaginatedResponse<ConversationProps[]>>({
-    method: Endpoints.GetConversations(pagination.page, pagination.limit)
-      .method,
-    route: Endpoints.GetConversations(pagination.page, pagination.limit).route,
+    method: Endpoints.GetConversations().method,
+    route: Endpoints.GetConversations().route,
   });
 
   // State for participant conversation
@@ -205,16 +200,7 @@ const Conversations: React.FC = () => {
           </Group>
         </Group>
 
-        {/* Search */}
-        <TextInput
-          placeholder="Search conversations..."
-          leftSection={<IconSearch size={16} />}
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          radius="md"
-          className="search-input"
-        />
-
+        <Divider w="100%" />
         {/* Conversations List */}
         <ScrollArea flex={1} scrollbarSize={4} className="conversations-scroll">
           <Stack gap="xs">
@@ -230,14 +216,78 @@ const Conversations: React.FC = () => {
                 const isSelected = selectedConversation === conversation.id;
                 const hasUnread =
                   !conversation.lastMessage || Math.random() > 0.5; // Mock unread status
-
                 return (
                   <motion.div
                     key={conversation.id}
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.3, delay: index * 0.1 }}
-                  ></motion.div>
+                    transition={{ duration: 0.3, delay: index * 0.07 }}
+                  >
+                    <UnstyledButton
+                      className={`conversation-item${
+                        isSelected ? " selected" : ""
+                      }`}
+                      onClick={() => handleConversationSelect(conversation.id)}
+                      style={{ width: "100%", display: "block" }}
+                      aria-label={`Open conversation with ${conversation.participantName}`}
+                    >
+                      <Group align="flex-start" gap="md" wrap="nowrap">
+                        <Indicator
+                          disabled={!hasUnread}
+                          color="red"
+                          size={10}
+                          offset={3}
+                          position="top-end"
+                        >
+                          <Avatar
+                            size="md"
+                            radius="xl"
+                            color="violet"
+                            src={undefined /* TODO: add avatar if available */}
+                          >
+                            <IconUser size={20} />
+                          </Avatar>
+                        </Indicator>
+                        <Box style={{ flex: 1, minWidth: 0 }}>
+                          <Group
+                            justify="space-between"
+                            align="flex-start"
+                            wrap="nowrap"
+                          >
+                            <Text
+                              fw={500}
+                              truncate="end"
+                              style={{ maxWidth: 140 }}
+                            >
+                              {conversation.participantName}
+                            </Text>
+                            <Text
+                              size="xs"
+                              c="dimmed"
+                              style={{ whiteSpace: "nowrap" }}
+                            >
+                              {conversation.lastMessage?.createdAt
+                                ? formatTime(conversation.lastMessage.createdAt)
+                                : formatTime(conversation.createdAt)}
+                            </Text>
+                          </Group>
+                          <Text
+                            size="sm"
+                            c="dimmed"
+                            truncate="end"
+                            mt={2}
+                            style={{ maxWidth: 180 }}
+                          >
+                            {conversation.lastMessage?.message || (
+                              <span style={{ color: "#aaa" }}>
+                                No messages yet
+                              </span>
+                            )}
+                          </Text>
+                        </Box>
+                      </Group>
+                    </UnstyledButton>
+                  </motion.div>
                 );
               })
             ) : (
@@ -285,20 +335,9 @@ const Conversations: React.FC = () => {
                   Welcome to Messages
                 </Title>
                 <Text size="lg" c="dimmed" maw={400}>
-                  Select a conversation from the sidebar to start chatting, or
-                  create a new conversation to connect with teachers and
-                  support.
+                  Select a conversation from the sidebar to start chatting.
                 </Text>
               </div>
-              <Button
-                size="lg"
-                radius="md"
-                variant="gradient"
-                gradient={{ from: "violet", to: "cyan", deg: 45 }}
-                leftSection={<IconUserPlus size={20} />}
-              >
-                Start New Conversation
-              </Button>
             </Stack>
           </Center>
         </Paper>
@@ -326,29 +365,10 @@ const Conversations: React.FC = () => {
                 </ActionIcon>
               )}
               <Group gap="md">
-                <Indicator
-                  color="green"
-                  size={8}
-                  offset={5}
-                  position="bottom-end"
-                ></Indicator>
                 <div>
                   <Text fw={500} size="lg">
-                    {"Ts"}
+                    {conversation?.participantName}
                   </Text>
-                  <Group gap={4}>
-                    <Badge
-                      size="sm"
-                      variant="light"
-                      radius="sm"
-                      color={Colors.BluePrimary}
-                    >
-                      {"Teacher"}
-                    </Badge>
-                    <Text size="xs" c="green">
-                      ● Online
-                    </Text>
-                  </Group>
                 </div>
               </Group>
             </Group>

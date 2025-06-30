@@ -1,6 +1,6 @@
 import { EndpointReponseProps, ProfileTypeProps } from "../types";
-// const baseURL = "http://localhost:8080";
-const baseURL = process.env.REACT_APP_BASE_URL;
+const baseURL = "http://localhost:8080";
+// const baseURL = process.env.REACT_APP_BASE_URL;
 export const Endpoints = {
   GetTeacherLogin: (): EndpointReponseProps => {
     return {
@@ -120,9 +120,9 @@ export const Endpoints = {
     };
   },
 
-  GetConversations: (page: number, limit: number): EndpointReponseProps => {
+  GetConversations: (): EndpointReponseProps => {
     return {
-      route: `${baseURL}/student/conversations?page=${page}&limit=${limit}`,
+      route: `${baseURL}/student/conversations`,
       method: "GET",
     };
   },
