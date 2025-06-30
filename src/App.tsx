@@ -18,6 +18,10 @@ import { AllFatherContextProps } from "./Context/AllFatherContext";
 import { ThemeValueProps } from "./Context/AppContext";
 import { TeacherProfileProps } from "./Lib/types";
 
+// i18n imports
+import "./Lib/i18n";
+import { LanguageProvider } from "./Lib/i18n/LanguageContext";
+
 import Courses from "./Pages/Courses";
 import Dashboard from "./Pages/Dashboard";
 import Home from "./Pages/Home";
@@ -169,26 +173,28 @@ export default function App() {
 
   return (
     <MantineProvider theme={mantineTheme} defaultColorScheme={theme}>
-      <AllFatherContext.Provider
-        value={{
-          profile,
-          setProfile,
-          logout,
-          theme,
-          setTheme,
-          toggleTheme,
-        }}
-      >
-        <Notifications
-          styles={{
-            root: {
-              zIndex: 9999999999999,
-            },
+      <LanguageProvider>
+        <AllFatherContext.Provider
+          value={{
+            profile,
+            setProfile,
+            logout,
+            theme,
+            setTheme,
+            toggleTheme,
           }}
-          position="bottom-right"
-        />
-        <RouterProvider router={router} />
-      </AllFatherContext.Provider>
+        >
+          <Notifications
+            styles={{
+              root: {
+                zIndex: 9999999999999,
+              },
+            }}
+            position="bottom-right"
+          />
+          <RouterProvider router={router} />
+        </AllFatherContext.Provider>
+      </LanguageProvider>
     </MantineProvider>
   );
 }

@@ -34,6 +34,7 @@ import {
 } from "@tabler/icons-react";
 import { Link } from "react-router-dom";
 import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import "./styles.scss";
 import { Colors } from "../../Lib/data";
 
@@ -41,6 +42,7 @@ const Overview: React.FC = () => {
   const [showAllUpcoming, setShowAllUpcoming] = useState(false);
   const [showAllPast, setShowAllPast] = useState(false);
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
+  const { t } = useTranslation();
 
   const { data: calendar, isLoading: isLoadingCalendar } = usePerformRequest<
     NonPaginatedResponse<LessonProps[]>
@@ -156,12 +158,12 @@ const Overview: React.FC = () => {
               {lesson.title}
             </Text>
             <Text size="xs" c="dimmed">
-              Course ID: {lesson.courseID}
+              {t("overview.courseId")}: {lesson.courseID}
             </Text>
           </div>
         </Group>
         <Badge color={isUpcoming ? "blue" : "gray"} variant="light">
-          {isUpcoming ? "Upcoming" : "Completed"}
+          {isUpcoming ? t("overview.upcoming") : t("overview.completed")}
         </Badge>
       </Group>
 
@@ -199,9 +201,9 @@ const Overview: React.FC = () => {
           component={Link}
           to={`/d/lesson/${lesson.id}`}
         >
-          {isUpcoming ? "Join Lesson" : "Review"}
+          {isUpcoming ? t("overview.joinLesson") : t("overview.review")}
         </Button>
-        <Tooltip label="View Course">
+        <Tooltip label={t("overview.viewCourse")}>
           <ActionIcon
             variant="subtle"
             color={isUpcoming ? "blue" : "gray"}
@@ -246,17 +248,17 @@ const Overview: React.FC = () => {
 
         <div>
           <Title order={3} c="dimmed" mb="xs">
-            No Lessons Today
+            {t("overview.noLessonsToday")}
           </Title>
           <Text size="sm" c="dimmed" mb="lg">
-            {formatSelectedDate(selectedDate!)} is a free day!
+            {formatSelectedDate(selectedDate!)} {t("overview.freeDay")}
           </Text>
         </div>
 
         <Group gap="sm">
           <IconCoffee size={20} color="#64748b" />
           <Text size="sm" c="dimmed">
-            Perfect time to take a break
+            {t("overview.perfectTime")}
           </Text>
         </Group>
 
@@ -267,7 +269,7 @@ const Overview: React.FC = () => {
           mt="md"
           onClick={() => setSelectedDate(null)}
         >
-          View All Lessons
+          {t("overview.viewAllLessons")}
         </Button>
       </Stack>
     </Card>
@@ -277,7 +279,7 @@ const Overview: React.FC = () => {
     <Container maxWidth="lg" className="overview-container">
       <div className="component-header">
         <Title order={2} mb="lg">
-          My Learning Overview
+          {t("overview.title")}
         </Title>
       </div>
 
@@ -289,7 +291,7 @@ const Overview: React.FC = () => {
               <Title order={4} mb="md" c={Colors.PurplePrimary}>
                 <Group>
                   <IconCalendar size={24} />
-                  Learning Calendar
+                  {t("overview.learningCalendar")}
                 </Group>
               </Title>
               <Calendar
@@ -404,7 +406,8 @@ const Overview: React.FC = () => {
                   <Title order={3}>
                     <Group>
                       <IconCalendar size={24} />
-                      Lessons for {formatSelectedDate(selectedDate)}
+                      {t("overview.lessonsFor")}{" "}
+                      {formatSelectedDate(selectedDate)}
                     </Group>
                   </Title>
                   <Badge color="purple" variant="filled">
@@ -431,7 +434,7 @@ const Overview: React.FC = () => {
                 <Title order={3}>
                   <Group>
                     <IconClock size={24} />
-                    Upcoming Lessons
+                    {t("overview.upcomingLessons")}
                   </Group>
                 </Title>
                 <Badge color="blue" variant="filled">
@@ -462,17 +465,17 @@ const Overview: React.FC = () => {
                       }
                     >
                       {showAllUpcoming
-                        ? "Show less"
-                        : `View ${
-                            upcomingLessons.length - 3
-                          } more upcoming lessons`}
+                        ? t("overview.showLess")
+                        : t("overview.viewMoreUpcoming", {
+                            count: upcomingLessons.length - 3,
+                          })}
                     </Button>
                   )}
                 </Stack>
               ) : (
                 <Stack gap="md">
                   <Text c="dimmed" ta="center" py="xl">
-                    No upcoming lessons scheduled
+                    {t("overview.noUpcomingLessons")}
                   </Text>
                   {/* Debug info */}
                   <Paper p="sm" bg="gray.1" radius="md">
@@ -504,7 +507,7 @@ const Overview: React.FC = () => {
                 <Title order={3}>
                   <Group>
                     <IconBook size={24} />
-                    Recent Lessons
+                    {t("overview.recentLessons")}
                   </Group>
                 </Title>
                 <Badge color="gray" variant="filled">
@@ -535,16 +538,16 @@ const Overview: React.FC = () => {
                       }
                     >
                       {showAllPast
-                        ? "Show less"
-                        : `View ${
-                            pastLessons.length - 3
-                          } more completed lessons`}
+                        ? t("overview.showLess")
+                        : t("overview.viewMoreCompleted", {
+                            count: pastLessons.length - 3,
+                          })}
                     </Button>
                   )}
                 </Stack>
               ) : (
                 <Text c="dimmed" ta="center" py="xl">
-                  No completed lessons yet
+                  {t("overview.noCompletedLessons")}
                 </Text>
               )}
             </Paper>

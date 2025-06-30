@@ -11,6 +11,8 @@ import { Colors, LogoSmall } from "../../Lib/data";
 import { AllFatherContext } from "../../App";
 import "./styles.scss";
 import { RouteList } from "../../Lib/routes";
+import { useTranslation } from "react-i18next";
+import LanguageSelector from "../../Lib/i18n/LanguageSelector";
 
 const TopNav: React.FC = () => {
   const navigate = useNavigate();
@@ -19,6 +21,7 @@ const TopNav: React.FC = () => {
   const [active, setActive] = useState(RouteList[0].link);
   const [scroll] = useWindowScroll();
   const location = useLocation();
+  const { t } = useTranslation();
 
   const { theme, toggleTheme } = context || {
     theme: "light",
@@ -57,7 +60,7 @@ const TopNav: React.FC = () => {
           setActive(link.link);
         }}
       >
-        {link.label}
+        {t(`navigation.${link.label}`)}
       </Button>
     </Link>
   ));
@@ -94,9 +97,7 @@ const TopNav: React.FC = () => {
               {/* Dark Mode Toggle */}
               <Tooltip
                 label={
-                  theme === "dark"
-                    ? "Switch to light mode"
-                    : "Switch to dark mode"
+                  theme === "dark" ? t("theme.lightMode") : t("theme.darkMode")
                 }
                 position="bottom"
                 withArrow
@@ -142,6 +143,9 @@ const TopNav: React.FC = () => {
                 </ActionIcon>
               </Tooltip>
 
+              {/* Language Selector */}
+              <LanguageSelector scrollY={scroll.y} theme={theme} />
+
               <Button
                 className="logout-button"
                 size="xs"
@@ -164,7 +168,7 @@ const TopNav: React.FC = () => {
                   },
                 }}
               >
-                Logout
+                {t("navigation.logout")}
               </Button>
             </Group>
 
