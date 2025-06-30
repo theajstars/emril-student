@@ -1,82 +1,71 @@
-import React, { useState, useEffect, useMemo, useContext } from "react";
+import dayjs from "dayjs";
+import relativeTime from "dayjs/plugin/relativeTime";
+import React, { useContext, useEffect, useMemo, useState } from "react";
 
 import { Container as MuiContainer } from "@mui/material";
 
 import {
-  Container,
-  Paper,
-  Grid,
-  Stack,
-  Group,
-  Text,
-  Title,
-  TextInput,
   ActionIcon,
-  Badge,
   Avatar,
   Box,
-  ScrollArea,
-  Divider,
   Button,
-  Loader,
   Center,
-  Flex,
-  Card,
-  Transition,
-  UnstyledButton,
-  Indicator,
-  Tooltip,
-  Menu,
-  Textarea,
-  Burger,
+  Container,
+  Divider,
   Drawer,
+  Grid,
+  Group,
+  Indicator,
+  Loader,
+  Menu,
+  Paper,
+  ScrollArea,
+  Stack,
+  Text,
+  Textarea,
+  Title,
+  Tooltip,
+  UnstyledButton,
 } from "@mantine/core";
-import {
-  IconSearch,
-  IconSend,
-  IconDots,
-  IconPin,
-  IconArchive,
-  IconTrash,
-  IconMessageCircle,
-  IconUsers,
-  IconClock,
-  IconCheck,
-  IconChecks,
-  IconPlus,
-  IconArrowLeft,
-  IconPhone,
-  IconVideo,
-  IconMoodSmile,
-  IconPaperclip,
-  IconUserPlus,
-  IconUser,
-} from "@tabler/icons-react";
-import { motion, AnimatePresence } from "framer-motion";
 import { useDisclosure, useViewportSize } from "@mantine/hooks";
 import {
-  onValue,
-  ref as dbRef,
-  query as dbQuery,
-  orderByChild,
-  limitToLast,
-  off as dbOff,
-} from "firebase/database";
-
-import "./styles.scss";
-import { PerformRequest, usePerformRequest } from "../../Lib/usePerformRequest";
-import { PaginatedResponse } from "../../Lib/responses";
-import { ConversationProps, PaginationProps } from "../../Lib/types";
-import { Endpoints } from "../../Lib/endpoints";
-import { Colors } from "../../Lib/data";
+  IconArchive,
+  IconArrowLeft,
+  IconDots,
+  IconMessageCircle,
+  IconMoodSmile,
+  IconPaperclip,
+  IconPhone,
+  IconPin,
+  IconSend,
+  IconTrash,
+  IconUser,
+  IconVideo,
+} from "@tabler/icons-react";
 import {
+  off as dbOff,
+  query as dbQuery,
+  ref as dbRef,
+  limitToLast,
+  onValue,
+  orderByChild,
+} from "firebase/database";
+import { motion } from "framer-motion";
+
+import { Endpoints } from "../../Lib/endpoints";
+import {
+  firebaseDatabase,
   sendMessage,
   subscribeToMessages,
-  firebaseDatabase,
 } from "../../Lib/firebase";
-import { MessageProps } from "../../Lib/types";
 import { generateRandomString } from "../../Lib/methods";
+import { PaginatedResponse } from "../../Lib/responses";
+import { ConversationProps, MessageProps } from "../../Lib/types";
+import { PerformRequest, usePerformRequest } from "../../Lib/usePerformRequest";
 import { AppContext } from "../Dashboard";
+import "./styles.scss";
+
+dayjs.extend(relativeTime);
 
 const Conversations: React.FC = () => {
   const context = useContext(AppContext);
@@ -211,14 +200,17 @@ const Conversations: React.FC = () => {
   }, [conversations, searchQuery]);
 
   const formatTime = (timestamp: number) => {
-    const date = new Date(timestamp);
-    const now = new Date();
-    const diffHours = (now.getTime() - date.getTime()) / (1000 * 60 * 60);
+    const now = dayjs();
+    const date = dayjs(timestamp);
+    const diffMinutes = now.diff(date, "minute");
+    const diffHours = now.diff(date, "hour");
 
-    if (diffHours < 1) return "Just now";
-    if (diffHours < 24) return `${Math.floor(diffHours)}h ago`;
-    if (diffHours < 48) return "Yesterday";
-    return date.toLocaleDateString();
+    if (diffMinutes < 1) return "Just now";
+    if (diffMinutes < 60) return `${diffMinutes} min ago`;
+    if (now.isSame(date, "day")) return date.format("h:mm A");
+    if (now.subtract(1, "day").isSame(date, "day"))
+      return date.format("MMM D, h:mm A");
+    return date.format("MMM D, YYYY, h:mm A");
   };
 
   const handleSendMessage = async () => {
