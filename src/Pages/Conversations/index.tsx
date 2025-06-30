@@ -33,7 +33,6 @@ import {
   IconArrowLeft,
   IconDots,
   IconMessageCircle,
-  IconMoodSmile,
   IconPaperclip,
   IconPhone,
   IconPin,
@@ -64,6 +63,7 @@ import { ConversationProps, MessageProps } from "../../Lib/types";
 import { PerformRequest, usePerformRequest } from "../../Lib/usePerformRequest";
 import { AppContext } from "../Dashboard";
 import "./styles.scss";
+import { Colors } from "../../Lib/data";
 
 dayjs.extend(relativeTime);
 
@@ -126,7 +126,7 @@ const Conversations: React.FC = () => {
           route: endpoint.route,
         });
 
-        if (response.status === 200 && response.data) {
+        if ([200, 201].includes(response.status) && response.data) {
           setParticipantConversation(response.data);
         }
       } catch (error) {
@@ -431,17 +431,7 @@ const Conversations: React.FC = () => {
               </Group>
             </Group>
 
-            <Group>
-              <Tooltip label="Voice call">
-                <ActionIcon variant="subtle" color="blue" size="lg">
-                  <IconPhone size={18} />
-                </ActionIcon>
-              </Tooltip>
-              <Tooltip label="Video call">
-                <ActionIcon variant="subtle" color="blue" size="lg">
-                  <IconVideo size={18} />
-                </ActionIcon>
-              </Tooltip>
+            <Group display="none">
               <Menu>
                 <Menu.Target>
                   <ActionIcon variant="subtle" color="gray" size="lg">
@@ -534,10 +524,6 @@ const Conversations: React.FC = () => {
             }}
           >
             <Group gap="md" align="flex-end">
-              <ActionIcon variant="subtle" color="gray" size="lg">
-                <IconPaperclip size={18} />
-              </ActionIcon>
-
               <Textarea
                 placeholder="Type your message..."
                 value={newMessage}
@@ -551,20 +537,16 @@ const Conversations: React.FC = () => {
                 autosize
                 minRows={1}
                 maxRows={4}
+                spellCheck={false}
                 radius="md"
                 flex={1}
                 className="message-textarea"
               />
 
-              <ActionIcon variant="subtle" color="gray" size="lg">
-                <IconMoodSmile size={18} />
-              </ActionIcon>
-
               <ActionIcon
                 size="lg"
                 radius="md"
-                variant="gradient"
-                gradient={{ from: "violet", to: "cyan", deg: 45 }}
+                color={Colors.PurplePrimary}
                 onClick={handleSendMessage}
                 disabled={!newMessage.trim()}
                 className="send-button"
