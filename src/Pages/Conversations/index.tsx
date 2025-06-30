@@ -54,6 +54,14 @@ import {
 } from "@tabler/icons-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useDisclosure, useViewportSize } from "@mantine/hooks";
+import {
+  onValue,
+  ref as dbRef,
+  query as dbQuery,
+  orderByChild,
+  limitToLast,
+  off as dbOff,
+} from "firebase/database";
 
 import "./styles.scss";
 import { PerformRequest, usePerformRequest } from "../../Lib/usePerformRequest";
@@ -61,7 +69,11 @@ import { PaginatedResponse } from "../../Lib/responses";
 import { ConversationProps, PaginationProps } from "../../Lib/types";
 import { Endpoints } from "../../Lib/endpoints";
 import { Colors } from "../../Lib/data";
-import { sendMessage, subscribeToMessages } from "../../Lib/firebase";
+import {
+  sendMessage,
+  subscribeToMessages,
+  firebaseDatabase,
+} from "../../Lib/firebase";
 import { MessageProps } from "../../Lib/types";
 import { generateRandomString } from "../../Lib/methods";
 import { AppContext } from "../Dashboard";
@@ -103,6 +115,11 @@ const Conversations: React.FC = () => {
   // State for messages and loading
   const [messages, setMessages] = useState<MessageProps[]>([]);
   const [isLoadingMessages, setIsLoadingMessages] = useState(false);
+
+  // State for last messages
+  const [lastMessages, setLastMessages] = useState<
+    Record<string, MessageProps | null>
+  >({});
 
   // Effect to fetch conversation with specific participant if "c" parameter exists
   useEffect(() => {
@@ -160,6 +177,33 @@ const Conversations: React.FC = () => {
     });
     return () => unsubscribe();
   }, [selectedConversation]);
+
+  useEffect(() => {
+    // Subscribe to the last message for each conversation
+    const listeners: (() => void)[] = [];
+    if (conversations && conversations.data && conversations.data.length > 0) {
+      conversations.data.forEach((conversation) => {
+        const q = dbQuery(
+          dbRef(firebaseDatabase, `messages/${conversation.id}`),
+          orderByChild("createdAt"),
+          limitToLast(1)
+        );
+        const handler = onValue(q, (snapshot) => {
+          const data = snapshot.val();
+          let lastMsg: MessageProps | null = null;
+          if (data) {
+            const arr = Object.values(data) as MessageProps[];
+            lastMsg = arr[0];
+          }
+          setLastMessages((prev) => ({ ...prev, [conversation.id]: lastMsg }));
+        });
+        listeners.push(() => dbOff(q, "value", handler));
+      });
+    }
+    return () => {
+      listeners.forEach((unsub) => unsub());
+    };
+  }, [conversations]);
 
   const filteredConversations = useMemo(() => {
     const conversationsToUse = conversations?.data ?? [];
@@ -304,11 +348,12 @@ const Conversations: React.FC = () => {
                             mt={2}
                             style={{ maxWidth: 180 }}
                           >
-                            {conversation.lastMessage?.message || (
-                              <span style={{ color: "#aaa" }}>
-                                No messages yet
-                              </span>
-                            )}
+                            {lastMessages[conversation.id]?.message ||
+                              conversation.lastMessage?.message || (
+                                <span style={{ color: "#aaa" }}>
+                                  No messages yet
+                                </span>
+                              )}
                           </Text>
                         </Box>
                       </Group>
