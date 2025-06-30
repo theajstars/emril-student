@@ -294,22 +294,15 @@ const Conversations: React.FC = () => {
                       aria-label={`Open conversation with ${conversation.participantName}`}
                     >
                       <Group align="flex-start" gap="md" wrap="nowrap">
-                        <Indicator
-                          disabled={!hasUnread}
-                          color="red"
-                          size={10}
-                          offset={3}
-                          position="top-end"
+                        <Avatar
+                          size="md"
+                          radius="xl"
+                          color="violet"
+                          src={undefined /* TODO: add avatar if available */}
                         >
-                          <Avatar
-                            size="md"
-                            radius="xl"
-                            color="violet"
-                            src={undefined /* TODO: add avatar if available */}
-                          >
-                            <IconUser size={20} />
-                          </Avatar>
-                        </Indicator>
+                          <IconUser size={20} />
+                        </Avatar>
+
                         <Box style={{ flex: 1, minWidth: 0 }}>
                           <Group
                             justify="space-between"
@@ -322,15 +315,6 @@ const Conversations: React.FC = () => {
                               style={{ maxWidth: 140 }}
                             >
                               {conversation.participantName}
-                            </Text>
-                            <Text
-                              size="xs"
-                              c="dimmed"
-                              style={{ whiteSpace: "nowrap" }}
-                            >
-                              {conversation.lastMessage?.createdAt
-                                ? formatTime(conversation.lastMessage.createdAt)
-                                : formatTime(conversation.createdAt)}
                             </Text>
                           </Group>
                           <Text
