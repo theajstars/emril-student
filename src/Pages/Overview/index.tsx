@@ -256,7 +256,7 @@ const Overview: React.FC = () => {
         <Group gap="sm">
           <IconCoffee size={20} color="#64748b" />
           <Text size="sm" c="dimmed">
-            Perfect time to review previous lessons or take a break
+            Perfect time to take a break
           </Text>
         </Group>
 
