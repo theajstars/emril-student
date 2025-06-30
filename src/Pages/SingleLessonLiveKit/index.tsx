@@ -10,12 +10,26 @@ import {
 import { Room, Track } from "livekit-client";
 import "@livekit/components-styles";
 import { useEffect, useState } from "react";
+import { usePerformRequest } from "../../Lib/usePerformRequest";
+import { NonPaginatedResponse } from "../../Lib/responses";
+import { RoomProps } from "../../Lib/types";
+import { Endpoints } from "../../Lib/endpoints";
+import { useParams } from "react-router-dom";
 
-const serverUrl = "wss://emrilacademy-j49lb9ms.livekit.cloud";
-const token =
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NTEyOTQzOTEsImlzcyI6IkFQSVM5bm1tWGEzR0FyNyIsIm5iZiI6MTc1MTI4NzE5MSwic3ViIjoicXVpY2tzdGFydCB1c2VyIHF2MzNpaCIsInZpZGVvIjp7ImNhblB1Ymxpc2giOnRydWUsImNhblB1Ymxpc2hEYXRhIjp0cnVlLCJjYW5TdWJzY3JpYmUiOnRydWUsInJvb20iOiJxdWlja3N0YXJ0IHJvb20iLCJyb29tSm9pbiI6dHJ1ZX19._jch3ZQ7-OISmHJahHAZW6Kpa1Pd9DxpPxfgWMbDU80";
+const serverUrl = process.env.REACT_APP_LIVEKIT_SERVER_URL as string;
 
 export default function SingleLessonLiveKit() {
+  const { lessonID } = useParams();
+  const {
+    isLoading: isLoadingLessonRoom,
+    data: lessonRoom,
+    reloadData: reloadLessonRomo,
+  } = usePerformRequest<
+    NonPaginatedResponse<{ room: RoomProps; token: string }>
+  >({
+    method: Endpoints.GetLessonRoomDetails(lessonID as string).method,
+    route: Endpoints.GetLessonRoomDetails(lessonID as string).route,
+  });
   const [room] = useState(
     () =>
       new Room({
@@ -28,20 +42,24 @@ export default function SingleLessonLiveKit() {
 
   // Connect to room
   useEffect(() => {
-    let mounted = true;
+    if (lessonRoom && lessonRoom?.data) {
+      console.log("Ballsacks");
+      console.log("lessonRoom", lessonRoom.data.token);
+      let mounted = true;
 
-    const connect = async () => {
-      if (mounted) {
-        await room.connect(serverUrl, token);
-      }
-    };
-    connect();
+      const connect = async () => {
+        if (mounted) {
+          await room.connect(serverUrl, lessonRoom?.data?.token as string);
+        }
+      };
+      connect();
 
-    return () => {
-      mounted = false;
-      room.disconnect();
-    };
-  }, [room]);
+      //   return () => {
+      //     mounted = false;
+      //     //   room.disconnect();
+      //   };
+    }
+  }, [lessonRoom, isLoadingLessonRoom]);
 
   return (
     <RoomContext.Provider value={room}>

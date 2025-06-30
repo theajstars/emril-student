@@ -164,3 +164,16 @@ export interface EntityProps {
   email: string;
   entityType: ProfileTypeProps;
 }
+
+export interface RoomProps {
+  id: string;
+  lessonID: string;
+  lessonTitle: string;
+  roomID: string;
+  token: string; // TOKEN USED BY TEACHER TO JOIN THE ROOM
+  isActive: boolean;
+  createdAt: number;
+  createdBy: string;
+  updatedAt: number;
+  updatedBy: string;
+}

@@ -97,6 +97,12 @@ export const Endpoints = {
       method: "GET",
     };
   },
+  GetLessonRoomDetails: (lessonID: string): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/room/${lessonID}`,
+      method: "GET",
+    };
+  },
   GetAssessmentsUnderLesson: (
     lessonID: string,
     page: number,
