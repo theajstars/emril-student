@@ -29,6 +29,8 @@ import {
   IconPlayerPlay,
   IconChevronDown,
   IconChevronUp,
+  IconCalendarOff,
+  IconCoffee,
 } from "@tabler/icons-react";
 import { Link } from "react-router-dom";
 import { useMemo, useState } from "react";
@@ -38,6 +40,7 @@ import { Colors } from "../../Lib/data";
 const Overview: React.FC = () => {
   const [showAllUpcoming, setShowAllUpcoming] = useState(false);
   const [showAllPast, setShowAllPast] = useState(false);
+  const [selectedDate, setSelectedDate] = useState<Date | null>(null);
 
   const { data: calendar, isLoading: isLoadingCalendar } = usePerformRequest<
     NonPaginatedResponse<LessonProps[]>
@@ -102,6 +105,16 @@ const Overview: React.FC = () => {
     return { upcomingLessons: upcoming, pastLessons: past, lessonDates: dates };
   }, [lessons]);
 
+  // Get lessons for selected date
+  const selectedDateLessons = useMemo(() => {
+    if (!selectedDate) return [];
+
+    return lessons.filter((lesson) => {
+      const lessonDate = new Date(lesson.initialRunTime);
+      return lessonDate.toDateString() === selectedDate.toDateString();
+    });
+  }, [lessons, selectedDate]);
+
   const formatDate = (timestamp: number) => {
     return new Date(timestamp).toLocaleDateString("en-US", {
       month: "short",
@@ -109,6 +122,15 @@ const Overview: React.FC = () => {
       year: "numeric",
       hour: "2-digit",
       minute: "2-digit",
+    });
+  };
+
+  const formatSelectedDate = (date: Date) => {
+    return date.toLocaleDateString("en-US", {
+      weekday: "long",
+      year: "numeric",
+      month: "long",
+      day: "numeric",
     });
   };
 
@@ -193,6 +215,64 @@ const Overview: React.FC = () => {
     </Card>
   );
 
+  const renderNoLessonsCard = () => (
+    <Card
+      shadow="sm"
+      padding="xl"
+      radius="lg"
+      withBorder
+      className="no-lessons-card"
+      style={{
+        background: "linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%)",
+        border: "2px dashed #cbd5e1",
+        textAlign: "center",
+      }}
+    >
+      <Stack align="center" gap="md">
+        <div
+          style={{
+            width: "80px",
+            height: "80px",
+            borderRadius: "50%",
+            background: "linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            marginBottom: "16px",
+          }}
+        >
+          <IconCalendarOff size={40} color="#64748b" />
+        </div>
+
+        <div>
+          <Title order={3} c="dimmed" mb="xs">
+            No Lessons Today
+          </Title>
+          <Text size="sm" c="dimmed" mb="lg">
+            {formatSelectedDate(selectedDate!)} is a free day!
+          </Text>
+        </div>
+
+        <Group gap="sm">
+          <IconCoffee size={20} color="#64748b" />
+          <Text size="sm" c="dimmed">
+            Perfect time to review previous lessons or take a break
+          </Text>
+        </Group>
+
+        <Button
+          variant="subtle"
+          color="gray"
+          size="sm"
+          mt="md"
+          onClick={() => setSelectedDate(null)}
+        >
+          View All Lessons
+        </Button>
+      </Stack>
+    </Card>
+  );
+
   return (
     <Container maxWidth="lg" className="overview-container">
       <div className="component-header">
@@ -228,6 +308,11 @@ const Overview: React.FC = () => {
                       lessonDate.toDateString() === dateObj.toDateString()
                   ).length;
 
+                  // Check if this date is selected
+                  const isSelected =
+                    selectedDate &&
+                    selectedDate.toDateString() === dateObj.toDateString();
+
                   return (
                     <Tooltip
                       label={
@@ -244,7 +329,7 @@ const Overview: React.FC = () => {
                       <div
                         className={`calendar-day-wrapper ${
                           hasLesson ? "has-lesson" : ""
-                        }`}
+                        } ${isSelected ? "selected" : ""}`}
                         style={{
                           position: "relative",
                           width: "100%",
@@ -253,30 +338,37 @@ const Overview: React.FC = () => {
                           alignItems: "center",
                           justifyContent: "center",
                           borderRadius: "6px",
-                          background: hasLesson
+                          background: isSelected
+                            ? "linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%)"
+                            : hasLesson
                             ? lessonsOnDay > 1
                               ? "linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
                               : "linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)"
                             : "transparent",
                           transition: "all 0.2s ease",
-                          boxShadow: hasLesson
+                          boxShadow: isSelected
+                            ? "0 4px 12px rgba(255, 107, 107, 0.4)"
+                            : hasLesson
                             ? "0 2px 8px rgba(99, 102, 241, 0.3)"
                             : "none",
+                          cursor: "pointer",
                         }}
+                        onClick={() => setSelectedDate(dateObj)}
                       >
                         <span
                           style={{
                             position: "relative",
-                            fontWeight: hasLesson ? 600 : 400,
-                            color: hasLesson ? "#ffffff" : "inherit",
-                            fontSize: hasLesson ? "14px" : "13px",
+                            fontWeight: isSelected || hasLesson ? 600 : 400,
+                            color:
+                              isSelected || hasLesson ? "#ffffff" : "inherit",
+                            fontSize: isSelected || hasLesson ? "14px" : "13px",
                           }}
                         >
                           {dateObj.getDate()}
                         </span>
 
                         {/* Simple lesson count indicator for multiple lessons */}
-                        {lessonsOnDay > 1 && (
+                        {lessonsOnDay > 1 && !isSelected && (
                           <div
                             style={{
                               position: "absolute",
@@ -305,6 +397,34 @@ const Overview: React.FC = () => {
         {/* Lessons Section */}
         <Grid.Col span={{ base: 12, md: 8 }}>
           <Stack gap="lg">
+            {/* Selected Date Lessons */}
+            {selectedDate && (
+              <Paper shadow="sm" p="lg" radius="md" withBorder>
+                <Flex justify="space-between" align="center" mb="md">
+                  <Title order={3}>
+                    <Group>
+                      <IconCalendar size={24} />
+                      Lessons for {formatSelectedDate(selectedDate)}
+                    </Group>
+                  </Title>
+                  <Badge color="purple" variant="filled">
+                    {selectedDateLessons.length}
+                  </Badge>
+                </Flex>
+
+                {selectedDateLessons.length > 0 ? (
+                  <Stack gap="md">
+                    {selectedDateLessons.map((lesson) => {
+                      const isUpcoming = lesson.initialRunTime > Date.now();
+                      return renderLessonCard(lesson, isUpcoming);
+                    })}
+                  </Stack>
+                ) : (
+                  renderNoLessonsCard()
+                )}
+              </Paper>
+            )}
+
             {/* Upcoming Lessons */}
             <Paper shadow="sm" p="lg" radius="md" withBorder>
               <Flex justify="space-between" align="center" mb="md">

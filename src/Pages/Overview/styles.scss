@@ -173,6 +173,23 @@
             box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4) !important;
           }
         }
+
+        &.selected {
+          background: linear-gradient(
+            135deg,
+            #ff6b6b 0%,
+            #ee5a24 100%
+          ) !important;
+          border-radius: 6px;
+          transform: scale(1.1);
+          box-shadow: 0 4px 12px rgba(255, 107, 107, 0.4) !important;
+          z-index: 10;
+
+          &:hover {
+            transform: scale(1.15);
+            box-shadow: 0 6px 16px rgba(255, 107, 107, 0.6) !important;
+          }
+        }
       }
     }
   }
