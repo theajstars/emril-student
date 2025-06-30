@@ -40,6 +40,7 @@ import SingleAssessment from "./Pages/SingleAssessment";
 import "./styles/index.scss";
 import Home2 from "./Pages/Home2";
 import Home3 from "./Pages/Home3";
+import SingleLessonLiveKit from "./Pages/SingleLessonLiveKit";
 
 // Enhanced AllFatherContext with theme support
 export type EnhancedAllFatherContextProps = AllFatherContextProps & {
@@ -112,7 +113,8 @@ const router = createBrowserRouter([
       },
       {
         path: "/d/lesson/:lessonID",
-        element: <SingleLesson />,
+        element: <SingleLessonLiveKit />,
+        // element: <SingleLesson />,
       },
       {
         path: "/d/assessments/:lessonID",

@@ -5,6 +5,9 @@
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.0",
+    "@livekit/components-react": "^2.9.12",
+    "@livekit/components-styles": "^1.1.6",
+    "@livekit/react-core": "^1.1.0",
     "@mantine/carousel": "^7.17.2",
     "@mantine/core": "^7.15.3",
     "@mantine/dates": "^7.15.3",
@@ -31,6 +34,7 @@
     "framer-motion": "^11.17.0",
     "i18next": "^25.2.1",
     "i18next-browser-languagedetector": "^8.2.0",
+    "livekit-client": "^2.14.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-i18next": "^15.5.3",
