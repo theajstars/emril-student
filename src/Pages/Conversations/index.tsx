@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useContext } from "react";
 
 import { Container as MuiContainer } from "@mui/material";
 
@@ -61,8 +61,13 @@ import { PaginatedResponse } from "../../Lib/responses";
 import { ConversationProps, PaginationProps } from "../../Lib/types";
 import { Endpoints } from "../../Lib/endpoints";
 import { Colors } from "../../Lib/data";
+import { sendMessage, subscribeToMessages } from "../../Lib/firebase";
+import { MessageProps } from "../../Lib/types";
+import { generateRandomString } from "../../Lib/methods";
+import { AppContext } from "../Dashboard";
 
 const Conversations: React.FC = () => {
+  const context = useContext(AppContext);
   const { width } = useViewportSize();
   const isMobile = width < 768;
   const [opened, { open, close }] = useDisclosure(false);
@@ -94,6 +99,10 @@ const Conversations: React.FC = () => {
     isLoadingParticipantConversation,
     setIsLoadingParticipantConversation,
   ] = useState(false);
+
+  // State for messages and loading
+  const [messages, setMessages] = useState<MessageProps[]>([]);
+  const [isLoadingMessages, setIsLoadingMessages] = useState(false);
 
   // Effect to fetch conversation with specific participant if "c" parameter exists
   useEffect(() => {
@@ -139,6 +148,19 @@ const Conversations: React.FC = () => {
     }
   }, [participantConversation, conversationParticipantID]);
 
+  useEffect(() => {
+    if (!selectedConversation) {
+      setMessages([]);
+      return;
+    }
+    setIsLoadingMessages(true);
+    const unsubscribe = subscribeToMessages(selectedConversation, (msgs) => {
+      setMessages(msgs.sort((a, b) => a.createdAt - b.createdAt));
+      setIsLoadingMessages(false);
+    });
+    return () => unsubscribe();
+  }, [selectedConversation]);
+
   const filteredConversations = useMemo(() => {
     const conversationsToUse = conversations?.data ?? [];
     return conversationsToUse;
@@ -155,11 +177,15 @@ const Conversations: React.FC = () => {
     return date.toLocaleDateString();
   };
 
-  const handleSendMessage = () => {
-    if (!newMessage.trim()) return;
-
-    // Here you would typically send the message via API
-    console.log("Sending message:", newMessage);
+  const handleSendMessage = async () => {
+    if (!newMessage.trim() || !selectedConversation) return;
+    const message: MessageProps = {
+      id: generateRandomString(16),
+      message: newMessage.trim(),
+      senderID: context?.profile?.conversationID as string,
+      createdAt: Date.now(),
+    };
+    await sendMessage(selectedConversation, message);
     setNewMessage("");
   };
 
@@ -410,7 +436,51 @@ const Conversations: React.FC = () => {
 
           {/* Messages Area */}
           <ScrollArea flex={1} p="lg" className="messages-area">
-            <Stack gap="md"></Stack>
+            <Stack gap="md">
+              {isLoadingMessages ? (
+                <Center py="xl">
+                  <Loader size="lg" />
+                </Center>
+              ) : messages.length === 0 ? (
+                <Text c="dimmed" ta="center">
+                  No messages yet.
+                </Text>
+              ) : (
+                messages.map((msg) => (
+                  <Group
+                    key={msg.id}
+                    align="flex-end"
+                    justify={
+                      msg.senderID === context?.profile?.conversationID
+                        ? "flex-end"
+                        : "flex-start"
+                    }
+                    style={{ width: "100%" }}
+                  >
+                    <Paper
+                      radius="md"
+                      p="md"
+                      withBorder
+                      bg={
+                        msg.senderID === context?.profile?.conversationID
+                          ? "blue.1"
+                          : "gray.0"
+                      }
+                      style={{
+                        maxWidth: 350,
+                        minWidth: 60,
+                        wordBreak: "break-word",
+                      }}
+                    >
+                      <Text size="sm">{msg.message}</Text>
+                      <Text size="xs" c="dimmed" mt={4} ta="right">
+                        {formatTime(msg.createdAt)}
+                      </Text>
+                    </Paper>
+                  </Group>
+                ))
+              )}
+            </Stack>
           </ScrollArea>
 
           <Divider />

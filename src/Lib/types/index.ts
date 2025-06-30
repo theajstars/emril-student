@@ -140,6 +140,12 @@ export interface LessonProps {
 }
 
 export type ProfileTypeProps = "student" | "teacher" | "admin";
+export interface MessageProps {
+  id: string;
+  message: string;
+  senderID: string;
+  createdAt: DateTimestampProps;
+}
 export interface ConversationProps {
   id: string;
   studentID: string;
@@ -149,11 +155,7 @@ export interface ConversationProps {
   createdAt: DateTimestampProps;
   createdBy?: string;
   lastMessageOn?: DateTimestampProps;
-  lastMessage?: {
-    message: string;
-    senderID: string;
-    createdAt: DateTimestampProps;
-  };
+  lastMessage?: MessageProps;
 }
 
 export interface EntityProps {
