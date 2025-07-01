@@ -24,23 +24,20 @@ import { LanguageProvider } from "./Lib/i18n/LanguageContext";
 
 import Courses from "./Pages/Courses";
 import Dashboard from "./Pages/Dashboard";
-import Home from "./Pages/Home";
 import Login from "./Pages/Login";
 import Overview from "./Pages/Overview";
 import PlansNoAuth from "./Pages/PlansNoAuth";
 import Signup from "./Pages/Signup";
 import SingleCourse from "./Pages/SingleCourse";
-import SingleLesson from "./Pages/SingleLesson";
 
 import Conversations from "./Pages/Conversations";
 import CourseAssessments from "./Pages/CourseAssessments";
 import Error404 from "./Pages/Error404";
+import Home from "./Pages/Home";
 import PurchasePlan from "./Pages/PurchasePlan";
 import SingleAssessment from "./Pages/SingleAssessment";
-import "./styles/index.scss";
-import Home2 from "./Pages/Home2";
-import Home3 from "./Pages/Home3";
 import SingleLessonLiveKit from "./Pages/SingleLessonLiveKit";
+import "./styles/index.scss";
 
 // Enhanced AllFatherContext with theme support
 export type EnhancedAllFatherContextProps = AllFatherContextProps & {
@@ -77,7 +74,7 @@ const mantineTheme = createMantineTheme({
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <Home3 />,
+    element: <Home />,
   },
   {
     path: "/plans",
