@@ -40,6 +40,7 @@ const Home3: React.FC = () => {
   const [mobileMenuOpened, setMobileMenuOpened] = useState(false);
   const [searchModalOpened, setSearchModalOpened] = useState(false);
   const [activeTestimonial, setActiveTestimonial] = useState(0);
+  const [expanded, setExpanded] = useState<number | null>(null);
 
   // Auto-rotate testimonials
   useEffect(() => {
@@ -170,6 +171,42 @@ const Home3: React.FC = () => {
       icon: IconClock,
       title: t("home.features.flexibleScheduling"),
       description: t("home.features.flexibleSchedulingDesc"),
+    },
+  ];
+
+  // Teacher and student profiles for the grid
+  const profiles = [
+    {
+      name: "Dr. Sarah Johnson",
+      avatar:
+        "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&crop=face",
+      title: "Lead Medical Sciences Instructor",
+      description:
+        "PhD in Biomedical Sciences from Harvard. 15+ years teaching and research in medical education. Published author in top journals. Specializes in human physiology, clinical research, and student mentorship. Former Chief Resident at Boston General Hospital. Skills: Medical Research, Clinical Practice, Academic Writing, Mentorship.",
+    },
+    {
+      name: "Prof. Michael Chen",
+      avatar:
+        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face",
+      title: "Engineering Fundamentals Instructor",
+      description:
+        "MSc in Mechanical Engineering, MIT. 10+ years in academia and industry. Led engineering teams at Tesla and SpaceX. Passionate about hands-on learning and robotics. Skills: Mechanical Design, Robotics, CAD, Project Management, STEM Education.",
+    },
+    {
+      name: "Attorney Emily Rodriguez",
+      avatar:
+        "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face",
+      title: "Law & Legal Studies Instructor",
+      description:
+        "JD from Yale Law School. Practiced at top law firms in New York. 8+ years teaching law and ethics. Expert in legal research, litigation, and public speaking. Skills: Legal Research, Litigation, Ethics, Public Speaking, Academic Leadership.",
+    },
+    {
+      name: "Sarah Williams",
+      avatar:
+        "https://images.unsplash.com/photo-1511367461989-f85a21fda167?w=150&h=150&fit=crop&crop=face",
+      title: "Student Ambassador",
+      description:
+        "BSc in Computer Science, Emril Academy. Dean's List 2022-2024. Led the student coding club and organized multiple hackathons. Passionate about peer mentoring and community building. Skills: Python, JavaScript, Public Speaking, Event Organization, Peer Tutoring.",
     },
   ];
 
@@ -599,73 +636,68 @@ const Home3: React.FC = () => {
             </Text>
           </motion.div>
           <Grid gutter={32} mt={60}>
-            {[
-              {
-                name: "Dr. Sarah Johnson",
-                avatar:
-                  "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&crop=face",
-                title: "Lead Medical Sciences Instructor",
-                description:
-                  "PhD in Biomedical Sciences from Harvard. 15+ years teaching and research in medical education. Published author in top journals. Specializes in human physiology, clinical research, and student mentorship. Former Chief Resident at Boston General Hospital. Skills: Medical Research, Clinical Practice, Academic Writing, Mentorship.",
-              },
-              {
-                name: "Prof. Michael Chen",
-                avatar:
-                  "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face",
-                title: "Engineering Fundamentals Instructor",
-                description:
-                  "MSc in Mechanical Engineering, MIT. 10+ years in academia and industry. Led engineering teams at Tesla and SpaceX. Passionate about hands-on learning and robotics. Skills: Mechanical Design, Robotics, CAD, Project Management, STEM Education.",
-              },
-              {
-                name: "Attorney Emily Rodriguez",
-                avatar:
-                  "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face",
-                title: "Law & Legal Studies Instructor",
-                description:
-                  "JD from Yale Law School. Practiced at top law firms in New York. 8+ years teaching law and ethics. Expert in legal research, litigation, and public speaking. Skills: Legal Research, Litigation, Ethics, Public Speaking, Academic Leadership.",
-              },
-              {
-                name: "Sarah Williams",
-                avatar:
-                  "https://images.unsplash.com/photo-1511367461989-f85a21fda167?w=150&h=150&fit=crop&crop=face",
-                title: "Student Ambassador",
-                description:
-                  "BSc in Computer Science, Emril Academy. Dean's List 2022-2024. Led the student coding club and organized multiple hackathons. Passionate about peer mentoring and community building. Skills: Python, JavaScript, Public Speaking, Event Organization, Peer Tutoring.",
-              },
-            ].map((profile, idx) => (
-              <Grid.Col key={profile.name} span={{ base: 12, sm: 6, lg: 3 }}>
-                <motion.div
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: idx * 0.1 }}
-                  viewport={{ once: true }}
-                >
-                  <Card
-                    className="teacher-card-dark"
-                    radius="lg"
-                    shadow="md"
-                    withBorder
+            {profiles.map((profile, idx) => {
+              const isLong = profile.description.length > 180;
+              const isExpanded = expanded === idx;
+              return (
+                <Grid.Col key={profile.name} span={{ base: 12, sm: 6, lg: 3 }}>
+                  <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: idx * 0.1 }}
+                    viewport={{ once: true }}
                   >
-                    <Stack gap="md" align="center" ta="center">
-                      <Avatar src={profile.avatar} size={80} radius="xl" />
-                      <Text size="lg" fw={700} mt="sm" c="white">
-                        {profile.name}
-                      </Text>
-                      <Text size="sm" c="dimmed" fw={600}>
-                        {profile.title}
-                      </Text>
-                      <Text
-                        size="sm"
-                        c="gray.2"
-                        className="teacher-description"
-                      >
-                        {profile.description}
-                      </Text>
-                    </Stack>
-                  </Card>
-                </motion.div>
-              </Grid.Col>
-            ))}
+                    <Card
+                      className={`teacher-card-dark${
+                        isExpanded ? " expanded" : ""
+                      }`}
+                      radius="lg"
+                      shadow="md"
+                      withBorder
+                    >
+                      <Stack gap="md" align="center" ta="center">
+                        <Avatar src={profile.avatar} size={80} radius="xl" />
+                        <Text size="lg" fw={700} mt="sm" c="white">
+                          {profile.name}
+                        </Text>
+                        <Text size="sm" c="dimmed" fw={600}>
+                          {profile.title}
+                        </Text>
+                        <Text
+                          size="sm"
+                          c="gray.2"
+                          className="teacher-description"
+                          style={
+                            isExpanded
+                              ? {
+                                  WebkitLineClamp: "unset",
+                                  maxHeight: "none",
+                                  minHeight: 0,
+                                }
+                              : {}
+                          }
+                        >
+                          {profile.description}
+                        </Text>
+                        {isLong && (
+                          <Button
+                            variant="subtle"
+                            size="xs"
+                            mt={-8}
+                            onClick={() => setExpanded(isExpanded ? null : idx)}
+                            style={{ color: "#a78bfa" }}
+                          >
+                            {isExpanded
+                              ? t("common.showLess", "Show Less")
+                              : t("common.readMore", "Read More")}
+                          </Button>
+                        )}
+                      </Stack>
+                    </Card>
+                  </motion.div>
+                </Grid.Col>
+              );
+            })}
           </Grid>
         </Container>
       </section>
