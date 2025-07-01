@@ -41,6 +41,9 @@ const Home3: React.FC = () => {
   const [searchModalOpened, setSearchModalOpened] = useState(false);
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const [expanded, setExpanded] = useState<number | null>(null);
+  const [testimonialExpanded, setTestimonialExpanded] = useState<number | null>(
+    null
+  );
 
   // Auto-rotate testimonials
   useEffect(() => {
@@ -552,59 +555,93 @@ const Home3: React.FC = () => {
             </Text>
           </motion.div>
           <Grid gutter={32} mt={60}>
-            {testimonials.map((testimonial, idx) => (
-              <Grid.Col
-                key={testimonial.name}
-                span={{ base: 12, sm: 6, md: 4 }}
-              >
-                <motion.div
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: idx * 0.1 }}
-                  viewport={{ once: true }}
+            {testimonials.map((testimonial, idx) => {
+              const isLong = testimonial.text.length > 180;
+              const isExpanded = testimonialExpanded === idx;
+              return (
+                <Grid.Col
+                  key={testimonial.name}
+                  span={{ base: 12, sm: 6, md: 4 }}
                 >
-                  <Card
-                    className="testimonial-card-dark"
-                    radius="lg"
-                    shadow="md"
-                    withBorder
+                  <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: idx * 0.1 }}
+                    viewport={{ once: true }}
                   >
-                    <Stack gap="md" align="center" ta="center">
-                      <Avatar src={testimonial.avatar} size={70} radius="xl" />
-                      <Text size="lg" fw={700} mt="sm" c="white">
-                        {testimonial.name}
-                      </Text>
-                      <Text size="sm" c="dimmed">
-                        {testimonial.role}
-                      </Text>
-                      <Group gap={2} mt={4}>
-                        {[...Array(testimonial.rating)].map((_, i) => (
-                          <svg
-                            key={i}
-                            width="18"
-                            height="18"
-                            viewBox="0 0 24 24"
-                            fill="#facc15"
-                            stroke="none"
-                            xmlns="http://www.w3.org/2000/svg"
+                    <Card
+                      className={`testimonial-card-dark${
+                        isExpanded ? " expanded" : ""
+                      }`}
+                      radius="lg"
+                      shadow="md"
+                      withBorder
+                    >
+                      <Stack gap="md" align="center" ta="center">
+                        <Avatar
+                          src={testimonial.avatar}
+                          size={70}
+                          radius="xl"
+                        />
+                        <Text size="lg" fw={700} mt="sm" c="white">
+                          {testimonial.name}
+                        </Text>
+                        <Text size="sm" c="dimmed">
+                          {testimonial.role}
+                        </Text>
+                        <Group gap={2} mt={4}>
+                          {[...Array(testimonial.rating)].map((_, i) => (
+                            <svg
+                              key={i}
+                              width="18"
+                              height="18"
+                              viewBox="0 0 24 24"
+                              fill="#facc15"
+                              stroke="none"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                            </svg>
+                          ))}
+                        </Group>
+                        <Text
+                          size="md"
+                          mt="md"
+                          c="gray.2"
+                          className="testimonial-text"
+                          style={
+                            isExpanded
+                              ? {
+                                  WebkitLineClamp: "unset",
+                                  maxHeight: "none",
+                                  minHeight: 0,
+                                }
+                              : {}
+                          }
+                        >
+                          {testimonial.text}
+                        </Text>
+                        {isLong && (
+                          <Button
+                            variant="subtle"
+                            size="xs"
+                            mt={-8}
+                            onClick={() =>
+                              setTestimonialExpanded(isExpanded ? null : idx)
+                            }
+                            style={{ color: "#a78bfa" }}
                           >
-                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-                          </svg>
-                        ))}
-                      </Group>
-                      <Text
-                        size="md"
-                        mt="md"
-                        c="gray.2"
-                        className="testimonial-text"
-                      >
-                        {testimonial.text}
-                      </Text>
-                    </Stack>
-                  </Card>
-                </motion.div>
-              </Grid.Col>
-            ))}
+                            {isExpanded
+                              ? t("common.showLess", "Show Less")
+                              : t("common.readMore", "Read More")}
+                          </Button>
+                        )}
+                      </Stack>
+                    </Card>
+                  </motion.div>
+                </Grid.Col>
+              );
+            })}
           </Grid>
         </Container>
       </section>
