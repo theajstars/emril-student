@@ -114,7 +114,7 @@
     "logout": "Logout",
     "welcomeBack": "Welcome Back",
     "createAccount": "Create Account",
-    "termsOfService": "I agree to the Terms of Service",
+    "termsOfService": "I agree to the ",
     "privacyPolicy": "Privacy Policy"
   },
   "home": {
@@ -274,6 +274,7 @@
   "common": {
     "loading": "Loading...",
     "error": "Error",
+    "and": "and",
     "success": "Success",
     "cancel": "Cancel",
     "save": "Save",

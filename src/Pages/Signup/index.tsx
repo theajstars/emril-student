@@ -13,6 +13,7 @@ import {
   Checkbox,
   Divider,
 } from "@mantine/core";
+import { Carousel } from "@mantine/carousel";
 import { useForm } from "@mantine/form";
 import { motion } from "framer-motion";
 import {
@@ -202,8 +203,9 @@ const Signup: React.FC = () => {
                   />
 
                   {/* Password Inputs */}
-                  <Group gap="md" grow>
+                  <div className="flex-row passwords align-center width-100 justify-between">
                     <PasswordInput
+                      className="password"
                       leftSection={<IconLock size={16} />}
                       label={t("auth.password")}
                       placeholder={t("auth.password")}
@@ -220,6 +222,7 @@ const Signup: React.FC = () => {
                       }}
                     />
                     <PasswordInput
+                      className="password"
                       leftSection={<IconLock size={16} />}
                       label={t("auth.confirmPassword")}
                       placeholder={t("auth.confirmPassword")}
@@ -235,7 +238,7 @@ const Signup: React.FC = () => {
                         visibilityToggle: "password-toggle",
                       }}
                     />
-                  </Group>
+                  </div>
 
                   {/* Terms and Conditions */}
                   <Checkbox

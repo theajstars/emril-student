@@ -114,7 +114,7 @@
     "logout": "Sair",
     "welcomeBack": "Bem-vindo de Volta",
     "createAccount": "Criar Conta",
-    "termsOfService": "Concordo com os Termos de Serviço",
+    "termsOfService": "Concordo com os",
     "privacyPolicy": "Política de Privacidade"
   },
   "home": {
@@ -274,6 +274,7 @@
   "common": {
     "loading": "Carregando...",
     "error": "Erro",
+    "and": "e",
     "success": "Sucesso",
     "cancel": "Cancelar",
     "save": "Salvar",
