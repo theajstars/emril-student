@@ -1,0 +1,96 @@
+.testimonials-section {
+  padding: 80px 0 60px 0;
+  background: var(--mantine-color-dark-8);
+  .section-header {
+    margin-bottom: 2.5rem;
+  }
+  .testimonial-card-dark {
+    background: var(--mantine-color-dark-6);
+    border: 1.5px solid var(--mantine-color-dark-4);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.18);
+    border-radius: 1.5rem;
+    color: #fff;
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    .testimonial-text {
+      font-size: 1.08rem;
+      color: var(--mantine-color-gray-3);
+      font-style: italic;
+      margin-top: 1.2rem;
+      font-family: "Inter", "Montserrat", "Segoe UI", Arial, sans-serif;
+    }
+    svg {
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+    }
+  }
+}
+
+.teachers-section {
+  padding: 80px 0 60px 0;
+  background: var(--mantine-color-dark-8);
+  .section-header {
+    margin-bottom: 2.5rem;
+  }
+  .teacher-card-dark {
+    background: var(--mantine-color-dark-6);
+    border: 1.5px solid var(--mantine-color-dark-4);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.18);
+    border-radius: 1.5rem;
+    color: #fff;
+    min-height: 340px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: box-shadow 0.2s, transform 0.2s;
+    .teacher-description {
+      color: var(--mantine-color-gray-3);
+      font-size: 1.01rem;
+      margin-top: 0.7rem;
+      font-family: "Inter", "Montserrat", "Segoe UI", Arial, sans-serif;
+      text-align: center;
+    }
+    &:hover {
+      box-shadow: 0 12px 40px 0 rgba(80, 0, 120, 0.18);
+      transform: translateY(-4px) scale(1.03);
+      border-color: var(--mantine-color-violet-7);
+    }
+  }
+}
+
+.section-title {
+  font-family: "Inter", "Montserrat", "Segoe UI", Arial, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #fff;
+  background: linear-gradient(
+    90deg,
+    var(--mantine-color-violet-5),
+    var(--mantine-color-violet-2) 80%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.section-subtitle {
+  color: var(--mantine-color-violet-3);
+  font-size: 1.1rem;
+  margin-top: 0.5rem;
+  font-family: "Inter", "Montserrat", "Segoe UI", Arial, sans-serif;
+}
+
+@media (max-width: 900px) {
+  .testimonials-section,
+  .teachers-section {
+    padding: 48px 0 32px 0;
+    .testimonial-card-dark,
+    .teacher-card-dark {
+      min-height: 220px;
+      padding: 1.2rem 0.5rem;
+    }
+  }
+  .section-title {
+    font-size: 2rem !important;
+  }
+}

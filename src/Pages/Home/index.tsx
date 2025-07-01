@@ -488,6 +488,191 @@ const Home3: React.FC = () => {
         </Container>
       </section>
 
+      {/* Testimonials Section */}
+      <section id="testimonials" className="testimonials-section">
+        <Container size="xl">
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+            viewport={{ once: true }}
+            className="section-header"
+          >
+            <Text ta="center" size="2.5rem" fw={700} className="section-title">
+              {t("home.testimonials.title", "What Our Students Say")}
+            </Text>
+            <Text
+              ta="center"
+              size="lg"
+              c="dimmed"
+              mt="md"
+              className="section-subtitle"
+            >
+              {t(
+                "home.testimonials.subtitle",
+                "Real stories from real students."
+              )}
+            </Text>
+          </motion.div>
+          <Grid gutter={32} mt={60}>
+            {testimonials.map((testimonial, idx) => (
+              <Grid.Col
+                key={testimonial.name}
+                span={{ base: 12, sm: 6, md: 4 }}
+              >
+                <motion.div
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: idx * 0.1 }}
+                  viewport={{ once: true }}
+                >
+                  <Card
+                    className="testimonial-card-dark"
+                    radius="lg"
+                    shadow="md"
+                    withBorder
+                  >
+                    <Stack gap="md" align="center" ta="center">
+                      <Avatar src={testimonial.avatar} size={70} radius="xl" />
+                      <Text size="lg" fw={700} mt="sm" c="white">
+                        {testimonial.name}
+                      </Text>
+                      <Text size="sm" c="dimmed">
+                        {testimonial.role}
+                      </Text>
+                      <Group gap={2} mt={4}>
+                        {[...Array(testimonial.rating)].map((_, i) => (
+                          <svg
+                            key={i}
+                            width="18"
+                            height="18"
+                            viewBox="0 0 24 24"
+                            fill="#facc15"
+                            stroke="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                          </svg>
+                        ))}
+                      </Group>
+                      <Text
+                        size="md"
+                        mt="md"
+                        c="gray.2"
+                        className="testimonial-text"
+                      >
+                        {testimonial.text}
+                      </Text>
+                    </Stack>
+                  </Card>
+                </motion.div>
+              </Grid.Col>
+            ))}
+          </Grid>
+        </Container>
+      </section>
+
+      {/* Teacher Profiles Section */}
+      <section id="teachers" className="teachers-section">
+        <Container size="xl">
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+            viewport={{ once: true }}
+            className="section-header"
+          >
+            <Text ta="center" size="2.5rem" fw={700} className="section-title">
+              {t("home.teachers.title", "Meet Our Expert Instructors")}
+            </Text>
+            <Text
+              ta="center"
+              size="lg"
+              c="dimmed"
+              mt="md"
+              className="section-subtitle"
+            >
+              {t(
+                "home.teachers.subtitle",
+                "Learn from the best minds in the industry."
+              )}
+            </Text>
+          </motion.div>
+          <Grid gutter={32} mt={60}>
+            {[
+              {
+                name: "Dr. Sarah Johnson",
+                avatar:
+                  "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&crop=face",
+                title: "Lead Medical Sciences Instructor",
+                description:
+                  "PhD in Biomedical Sciences from Harvard. 15+ years teaching and research in medical education. Published author in top journals. Specializes in human physiology, clinical research, and student mentorship. Former Chief Resident at Boston General Hospital. Skills: Medical Research, Clinical Practice, Academic Writing, Mentorship.",
+              },
+              {
+                name: "Prof. Michael Chen",
+                avatar:
+                  "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face",
+                title: "Engineering Fundamentals Instructor",
+                description:
+                  "MSc in Mechanical Engineering, MIT. 10+ years in academia and industry. Led engineering teams at Tesla and SpaceX. Passionate about hands-on learning and robotics. Skills: Mechanical Design, Robotics, CAD, Project Management, STEM Education.",
+              },
+              {
+                name: "Attorney Emily Rodriguez",
+                avatar:
+                  "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face",
+                title: "Law & Legal Studies Instructor",
+                description:
+                  "JD from Yale Law School. Practiced at top law firms in New York. 8+ years teaching law and ethics. Expert in legal research, litigation, and public speaking. Skills: Legal Research, Litigation, Ethics, Public Speaking, Academic Leadership.",
+              },
+              {
+                name: "Dr. Alex Thompson",
+                avatar:
+                  "https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?w=150&h=150&fit=crop&crop=face",
+                title: "Computer Science Instructor",
+                description:
+                  "PhD in Computer Science, Stanford. 12+ years in software engineering and teaching. Former Senior Engineer at Google. Specializes in algorithms, AI, and software architecture. Skills: Algorithms, Artificial Intelligence, Software Architecture, Teaching, Python, JavaScript.",
+              },
+            ].map((teacher, idx) => (
+              <Grid.Col
+                key={teacher.name}
+                span={{ base: 12, sm: 6, md: 6, lg: 3 }}
+              >
+                <motion.div
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: idx * 0.1 }}
+                  viewport={{ once: true }}
+                >
+                  <Card
+                    className="teacher-card-dark"
+                    radius="lg"
+                    shadow="md"
+                    withBorder
+                  >
+                    <Stack gap="md" align="center" ta="center">
+                      <Avatar src={teacher.avatar} size={80} radius="xl" />
+                      <Text size="lg" fw={700} mt="sm" c="white">
+                        {teacher.name}
+                      </Text>
+                      <Text size="sm" c="dimmed" fw={600}>
+                        {teacher.title}
+                      </Text>
+                      <Text
+                        size="sm"
+                        c="gray.2"
+                        className="teacher-description"
+                      >
+                        {teacher.description}
+                      </Text>
+                    </Stack>
+                  </Card>
+                </motion.div>
+              </Grid.Col>
+            ))}
+          </Grid>
+        </Container>
+      </section>
+
       {/* Courses Section */}
       <section id="courses" className="courses-s"></section>
     </div>
