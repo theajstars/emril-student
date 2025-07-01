@@ -583,7 +583,7 @@ const Home3: React.FC = () => {
             className="section-header"
           >
             <Text ta="center" size="2.5rem" fw={700} className="section-title">
-              {t("home.teachers.title", "Meet Our Expert Instructors")}
+              {t("home.teachers.title", "Meet Our Community")}
             </Text>
             <Text
               ta="center"
@@ -594,7 +594,7 @@ const Home3: React.FC = () => {
             >
               {t(
                 "home.teachers.subtitle",
-                "Learn from the best minds in the industry."
+                "Learn from the best minds—and join our top students."
               )}
             </Text>
           </motion.div>
@@ -625,18 +625,15 @@ const Home3: React.FC = () => {
                   "JD from Yale Law School. Practiced at top law firms in New York. 8+ years teaching law and ethics. Expert in legal research, litigation, and public speaking. Skills: Legal Research, Litigation, Ethics, Public Speaking, Academic Leadership.",
               },
               {
-                name: "Dr. Alex Thompson",
+                name: "Sarah Williams",
                 avatar:
-                  "https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?w=150&h=150&fit=crop&crop=face",
-                title: "Computer Science Instructor",
+                  "https://images.unsplash.com/photo-1511367461989-f85a21fda167?w=150&h=150&fit=crop&crop=face",
+                title: "Student Ambassador",
                 description:
-                  "PhD in Computer Science, Stanford. 12+ years in software engineering and teaching. Former Senior Engineer at Google. Specializes in algorithms, AI, and software architecture. Skills: Algorithms, Artificial Intelligence, Software Architecture, Teaching, Python, JavaScript.",
+                  "BSc in Computer Science, Emril Academy. Dean's List 2022-2024. Led the student coding club and organized multiple hackathons. Passionate about peer mentoring and community building. Skills: Python, JavaScript, Public Speaking, Event Organization, Peer Tutoring.",
               },
-            ].map((teacher, idx) => (
-              <Grid.Col
-                key={teacher.name}
-                span={{ base: 12, sm: 6, md: 6, lg: 3 }}
-              >
+            ].map((profile, idx) => (
+              <Grid.Col key={profile.name} span={{ base: 12, sm: 6, lg: 3 }}>
                 <motion.div
                   initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -650,19 +647,19 @@ const Home3: React.FC = () => {
                     withBorder
                   >
                     <Stack gap="md" align="center" ta="center">
-                      <Avatar src={teacher.avatar} size={80} radius="xl" />
+                      <Avatar src={profile.avatar} size={80} radius="xl" />
                       <Text size="lg" fw={700} mt="sm" c="white">
-                        {teacher.name}
+                        {profile.name}
                       </Text>
                       <Text size="sm" c="dimmed" fw={600}>
-                        {teacher.title}
+                        {profile.title}
                       </Text>
                       <Text
                         size="sm"
                         c="gray.2"
                         className="teacher-description"
                       >
-                        {teacher.description}
+                        {profile.description}
                       </Text>
                     </Stack>
                   </Card>
