@@ -1,4 +1,4 @@
-import { Container } from "@mui/material";
+import { Container } from "@mantine/core";
 // import { Container } from "@mantine/core";
 import {
   Text,
@@ -37,6 +37,8 @@ import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import "./styles.scss";
 import { Colors } from "../../Lib/data";
+import MegaLoader from "../../Components/MegaLoader";
+import { motion } from "framer-motion";
 
 const Overview: React.FC = () => {
   const [showAllUpcoming, setShowAllUpcoming] = useState(false);
@@ -276,284 +278,318 @@ const Overview: React.FC = () => {
   );
 
   return (
-    <Container maxWidth="lg" className="overview-container">
-      <div className="component-header">
-        <Title order={2} mb="lg">
-          {t("overview.title")}
-        </Title>
-      </div>
+    <>
+      <motion.div
+        initial={{ opacity: 1 }}
+        animate={{
+          opacity: isLoadingCalendar ? 1 : 0,
+          pointerEvents: isLoadingCalendar ? "auto" : "none",
+        }}
+        transition={{ duration: 0.5 }}
+        style={{
+          position: "fixed",
+          top: 0,
+          left: 0,
+          width: "100vw",
+          height: "100vh",
+          background: "linear-gradient(120deg, #18122B 60%, #a78bfa 100%)",
+          zIndex: 9999,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <MegaLoader size={64} color="violet" type="bars" />
+      </motion.div>
+      <div
+        style={{
+          opacity: isLoadingCalendar ? 0 : 1,
+          transition: "opacity 0.5s",
+        }}
+      >
+        <Container size="xl" className="overview-container">
+          <div className="component-header">
+            <Title order={2} mb="lg">
+              {t("overview.title")}
+            </Title>
+          </div>
 
-      <Grid>
-        {/* Calendar Section */}
-        <Grid.Col span={{ base: 12, md: 4 }}>
-          <Paper shadow="sm" p="lg" radius="md" withBorder>
-            <div className="flex-col align-center width-100">
-              <Title order={4} mb="md" c={Colors.PurplePrimary}>
-                <Group>
-                  <IconCalendar size={24} />
-                  {t("overview.learningCalendar")}
-                </Group>
-              </Title>
-              <Calendar
-                size="md"
-                renderDay={(date) => {
-                  const dateObj = new Date(date);
-                  const hasLesson = lessonDates.some(
-                    (lessonDate) =>
-                      lessonDate.toDateString() === dateObj.toDateString()
-                  );
-
-                  // Count lessons on this day for different styling
-                  const lessonsOnDay = lessonDates.filter(
-                    (lessonDate) =>
-                      lessonDate.toDateString() === dateObj.toDateString()
-                  ).length;
-
-                  // Check if this date is selected
-                  const isSelected =
-                    selectedDate &&
-                    selectedDate.toDateString() === dateObj.toDateString();
-
-                  return (
-                    <Tooltip
-                      label={
-                        hasLesson
-                          ? `${lessonsOnDay} lesson${
-                              lessonsOnDay > 1 ? "s" : ""
-                            } on this day`
-                          : ""
-                      }
-                      disabled={!hasLesson}
-                      withArrow
-                      position="top"
-                    >
-                      <div
-                        className={`calendar-day-wrapper ${
-                          hasLesson ? "has-lesson" : ""
-                        } ${isSelected ? "selected" : ""}`}
-                        style={{
-                          position: "relative",
-                          width: "100%",
-                          height: "100%",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          borderRadius: "6px",
-                          background: isSelected
-                            ? "linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%)"
-                            : hasLesson
-                            ? lessonsOnDay > 1
-                              ? "linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
-                              : "linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)"
-                            : "transparent",
-                          transition: "all 0.2s ease",
-                          boxShadow: isSelected
-                            ? "0 4px 12px rgba(255, 107, 107, 0.4)"
-                            : hasLesson
-                            ? "0 2px 8px rgba(99, 102, 241, 0.3)"
-                            : "none",
-                          cursor: "pointer",
-                        }}
-                        onClick={() => setSelectedDate(dateObj)}
-                      >
-                        <span
-                          style={{
-                            position: "relative",
-                            fontWeight: isSelected || hasLesson ? 600 : 400,
-                            color:
-                              isSelected || hasLesson ? "#ffffff" : "inherit",
-                            fontSize: isSelected || hasLesson ? "14px" : "13px",
-                          }}
-                        >
-                          {dateObj.getDate()}
-                        </span>
-
-                        {/* Simple lesson count indicator for multiple lessons */}
-                        {lessonsOnDay > 1 && !isSelected && (
-                          <div
-                            style={{
-                              position: "absolute",
-                              top: "-3px",
-                              right: "-3px",
-                              width: "8px",
-                              height: "8px",
-                              background: "#ff6b6b",
-                              borderRadius: "50%",
-                              fontSize: "7px",
-                              fontWeight: "bold",
-                              color: "white",
-                              border: "1px solid white",
-                            }}
-                          />
-                        )}
-                      </div>
-                    </Tooltip>
-                  );
-                }}
-              />
-            </div>
-          </Paper>
-        </Grid.Col>
-
-        {/* Lessons Section */}
-        <Grid.Col span={{ base: 12, md: 8 }}>
-          <Stack gap="lg">
-            {/* Selected Date Lessons */}
-            {selectedDate && (
+          <Grid>
+            {/* Calendar Section */}
+            <Grid.Col span={{ base: 12, md: 4 }}>
               <Paper shadow="sm" p="lg" radius="md" withBorder>
-                <Flex justify="space-between" align="center" mb="md">
-                  <Title order={3}>
+                <div className="flex-col align-center width-100">
+                  <Title order={4} mb="md" c={Colors.PurplePrimary}>
                     <Group>
                       <IconCalendar size={24} />
-                      {t("overview.lessonsFor")}{" "}
-                      {formatSelectedDate(selectedDate)}
+                      {t("overview.learningCalendar")}
                     </Group>
                   </Title>
-                  <Badge color="purple" variant="filled">
-                    {selectedDateLessons.length}
-                  </Badge>
-                </Flex>
+                  <Calendar
+                    size="md"
+                    renderDay={(date) => {
+                      const dateObj = new Date(date);
+                      const hasLesson = lessonDates.some(
+                        (lessonDate) =>
+                          lessonDate.toDateString() === dateObj.toDateString()
+                      );
 
-                {selectedDateLessons.length > 0 ? (
-                  <Stack gap="md">
-                    {selectedDateLessons.map((lesson) => {
-                      const isUpcoming = lesson.initialRunTime > Date.now();
-                      return renderLessonCard(lesson, isUpcoming);
-                    })}
-                  </Stack>
-                ) : (
-                  renderNoLessonsCard()
-                )}
+                      // Count lessons on this day for different styling
+                      const lessonsOnDay = lessonDates.filter(
+                        (lessonDate) =>
+                          lessonDate.toDateString() === dateObj.toDateString()
+                      ).length;
+
+                      // Check if this date is selected
+                      const isSelected =
+                        selectedDate &&
+                        selectedDate.toDateString() === dateObj.toDateString();
+
+                      return (
+                        <Tooltip
+                          label={
+                            hasLesson
+                              ? `${lessonsOnDay} lesson${
+                                  lessonsOnDay > 1 ? "s" : ""
+                                } on this day`
+                              : ""
+                          }
+                          disabled={!hasLesson}
+                          withArrow
+                          position="top"
+                        >
+                          <div
+                            className={`calendar-day-wrapper ${
+                              hasLesson ? "has-lesson" : ""
+                            } ${isSelected ? "selected" : ""}`}
+                            style={{
+                              position: "relative",
+                              width: "100%",
+                              height: "100%",
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              borderRadius: "6px",
+                              background: isSelected
+                                ? "linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%)"
+                                : hasLesson
+                                ? lessonsOnDay > 1
+                                  ? "linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
+                                  : "linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)"
+                                : "transparent",
+                              transition: "all 0.2s ease",
+                              boxShadow: isSelected
+                                ? "0 4px 12px rgba(255, 107, 107, 0.4)"
+                                : hasLesson
+                                ? "0 2px 8px rgba(99, 102, 241, 0.3)"
+                                : "none",
+                              cursor: "pointer",
+                            }}
+                            onClick={() => setSelectedDate(dateObj)}
+                          >
+                            <span
+                              style={{
+                                position: "relative",
+                                fontWeight: isSelected || hasLesson ? 600 : 400,
+                                color:
+                                  isSelected || hasLesson
+                                    ? "#ffffff"
+                                    : "inherit",
+                                fontSize:
+                                  isSelected || hasLesson ? "14px" : "13px",
+                              }}
+                            >
+                              {dateObj.getDate()}
+                            </span>
+
+                            {/* Simple lesson count indicator for multiple lessons */}
+                            {lessonsOnDay > 1 && !isSelected && (
+                              <div
+                                style={{
+                                  position: "absolute",
+                                  top: "-3px",
+                                  right: "-3px",
+                                  width: "8px",
+                                  height: "8px",
+                                  background: "#ff6b6b",
+                                  borderRadius: "50%",
+                                  fontSize: "7px",
+                                  fontWeight: "bold",
+                                  color: "white",
+                                  border: "1px solid white",
+                                }}
+                              />
+                            )}
+                          </div>
+                        </Tooltip>
+                      );
+                    }}
+                  />
+                </div>
               </Paper>
-            )}
+            </Grid.Col>
 
-            {/* Upcoming Lessons */}
-            <Paper shadow="sm" p="lg" radius="md" withBorder>
-              <Flex justify="space-between" align="center" mb="md">
-                <Title order={3}>
-                  <Group>
-                    <IconClock size={24} />
-                    {t("overview.upcomingLessons")}
-                  </Group>
-                </Title>
-                <Badge color="blue" variant="filled">
-                  {upcomingLessons.length}
-                </Badge>
-              </Flex>
+            {/* Lessons Section */}
+            <Grid.Col span={{ base: 12, md: 8 }}>
+              <Stack gap="lg">
+                {/* Selected Date Lessons */}
+                {selectedDate && (
+                  <Paper shadow="sm" p="lg" radius="md" withBorder>
+                    <Flex justify="space-between" align="center" mb="md">
+                      <Title order={3}>
+                        <Group>
+                          <IconCalendar size={24} />
+                          {t("overview.lessonsFor")}{" "}
+                          {formatSelectedDate(selectedDate)}
+                        </Group>
+                      </Title>
+                      <Badge color="purple" variant="filled">
+                        {selectedDateLessons.length}
+                      </Badge>
+                    </Flex>
 
-              {upcomingLessons.length > 0 ? (
-                <Stack gap="md">
-                  {showAllUpcoming
-                    ? upcomingLessons.map((lesson) =>
-                        renderLessonCard(lesson, true)
-                      )
-                    : upcomingLessons
-                        .slice(0, 3)
-                        .map((lesson) => renderLessonCard(lesson, true))}
-                  {upcomingLessons.length > 3 && (
-                    <Button
-                      variant="subtle"
-                      fullWidth
-                      onClick={() => setShowAllUpcoming(!showAllUpcoming)}
-                      leftSection={
-                        showAllUpcoming ? (
-                          <IconChevronUp size={16} />
-                        ) : (
-                          <IconChevronDown size={16} />
-                        )
-                      }
-                    >
-                      {showAllUpcoming
-                        ? t("overview.showLess")
-                        : t("overview.viewMoreUpcoming", {
-                            count: upcomingLessons.length - 3,
-                          })}
-                    </Button>
-                  )}
-                </Stack>
-              ) : (
-                <Stack gap="md">
-                  <Text c="dimmed" ta="center" py="xl">
-                    {t("overview.noUpcomingLessons")}
-                  </Text>
-                  {/* Debug info */}
-                  <Paper p="sm" bg="gray.1" radius="md">
-                    <Text size="xs" c="dimmed">
-                      Debug Info: Found {lessons.length} total lessons
-                      {lessons.length > 0 && (
-                        <>
-                          <br />
-                          Sample lesson: {lessons[0]?.title}
-                          <br />
-                          Sample runTimes:{" "}
-                          {lessons[0]?.runTimes?.join(", ") || "None"}
-                          <br />
-                          Sample initialRunTime:{" "}
-                          {new Date(
-                            lessons[0]?.initialRunTime
-                          ).toLocaleString()}
-                        </>
-                      )}
-                    </Text>
+                    {selectedDateLessons.length > 0 ? (
+                      <Stack gap="md">
+                        {selectedDateLessons.map((lesson) => {
+                          const isUpcoming = lesson.initialRunTime > Date.now();
+                          return renderLessonCard(lesson, isUpcoming);
+                        })}
+                      </Stack>
+                    ) : (
+                      renderNoLessonsCard()
+                    )}
                   </Paper>
-                </Stack>
-              )}
-            </Paper>
+                )}
 
-            {/* Recent/Past Lessons */}
-            <Paper shadow="sm" p="lg" radius="md" withBorder>
-              <Flex justify="space-between" align="center" mb="md">
-                <Title order={3}>
-                  <Group>
-                    <IconBook size={24} />
-                    {t("overview.recentLessons")}
-                  </Group>
-                </Title>
-                <Badge color="gray" variant="filled">
-                  {pastLessons.length}
-                </Badge>
-              </Flex>
+                {/* Upcoming Lessons */}
+                <Paper shadow="sm" p="lg" radius="md" withBorder>
+                  <Flex justify="space-between" align="center" mb="md">
+                    <Title order={3}>
+                      <Group>
+                        <IconClock size={24} />
+                        {t("overview.upcomingLessons")}
+                      </Group>
+                    </Title>
+                    <Badge color="blue" variant="filled">
+                      {upcomingLessons.length}
+                    </Badge>
+                  </Flex>
 
-              {pastLessons.length > 0 ? (
-                <Stack gap="md">
-                  {showAllPast
-                    ? pastLessons.map((lesson) =>
-                        renderLessonCard(lesson, false)
-                      )
-                    : pastLessons
-                        .slice(0, 3)
-                        .map((lesson) => renderLessonCard(lesson, false))}
-                  {pastLessons.length > 3 && (
-                    <Button
-                      variant="subtle"
-                      fullWidth
-                      onClick={() => setShowAllPast(!showAllPast)}
-                      leftSection={
-                        showAllPast ? (
-                          <IconChevronUp size={16} />
-                        ) : (
-                          <IconChevronDown size={16} />
-                        )
-                      }
-                    >
-                      {showAllPast
-                        ? t("overview.showLess")
-                        : t("overview.viewMoreCompleted", {
-                            count: pastLessons.length - 3,
-                          })}
-                    </Button>
+                  {upcomingLessons.length > 0 ? (
+                    <Stack gap="md">
+                      {showAllUpcoming
+                        ? upcomingLessons.map((lesson) =>
+                            renderLessonCard(lesson, true)
+                          )
+                        : upcomingLessons
+                            .slice(0, 3)
+                            .map((lesson) => renderLessonCard(lesson, true))}
+                      {upcomingLessons.length > 3 && (
+                        <Button
+                          variant="subtle"
+                          fullWidth
+                          onClick={() => setShowAllUpcoming(!showAllUpcoming)}
+                          leftSection={
+                            showAllUpcoming ? (
+                              <IconChevronUp size={16} />
+                            ) : (
+                              <IconChevronDown size={16} />
+                            )
+                          }
+                        >
+                          {showAllUpcoming
+                            ? t("overview.showLess")
+                            : t("overview.viewMoreUpcoming", {
+                                count: upcomingLessons.length - 3,
+                              })}
+                        </Button>
+                      )}
+                    </Stack>
+                  ) : (
+                    <Stack gap="md">
+                      <Text c="dimmed" ta="center" py="xl">
+                        {t("overview.noUpcomingLessons")}
+                      </Text>
+                      {/* Debug info */}
+                      <Paper p="sm" bg="gray.1" radius="md">
+                        <Text size="xs" c="dimmed">
+                          Debug Info: Found {lessons.length} total lessons
+                          {lessons.length > 0 && (
+                            <>
+                              <br />
+                              Sample lesson: {lessons[0]?.title}
+                              <br />
+                              Sample runTimes:{" "}
+                              {lessons[0]?.runTimes?.join(", ") || "None"}
+                              <br />
+                              Sample initialRunTime:{" "}
+                              {new Date(
+                                lessons[0]?.initialRunTime
+                              ).toLocaleString()}
+                            </>
+                          )}
+                        </Text>
+                      </Paper>
+                    </Stack>
                   )}
-                </Stack>
-              ) : (
-                <Text c="dimmed" ta="center" py="xl">
-                  {t("overview.noCompletedLessons")}
-                </Text>
-              )}
-            </Paper>
-          </Stack>
-        </Grid.Col>
-      </Grid>
-    </Container>
+                </Paper>
+
+                {/* Recent/Past Lessons */}
+                <Paper shadow="sm" p="lg" radius="md" withBorder>
+                  <Flex justify="space-between" align="center" mb="md">
+                    <Title order={3}>
+                      <Group>
+                        <IconBook size={24} />
+                        {t("overview.recentLessons")}
+                      </Group>
+                    </Title>
+                    <Badge color="gray" variant="filled">
+                      {pastLessons.length}
+                    </Badge>
+                  </Flex>
+
+                  {pastLessons.length > 0 ? (
+                    <Stack gap="md">
+                      {showAllPast
+                        ? pastLessons.map((lesson) =>
+                            renderLessonCard(lesson, false)
+                          )
+                        : pastLessons
+                            .slice(0, 3)
+                            .map((lesson) => renderLessonCard(lesson, false))}
+                      {pastLessons.length > 3 && (
+                        <Button
+                          variant="subtle"
+                          fullWidth
+                          onClick={() => setShowAllPast(!showAllPast)}
+                          leftSection={
+                            showAllPast ? (
+                              <IconChevronUp size={16} />
+                            ) : (
+                              <IconChevronDown size={16} />
+                            )
+                          }
+                        >
+                          {showAllPast
+                            ? t("overview.showLess")
+                            : t("overview.viewMoreCompleted", {
+                                count: pastLessons.length - 3,
+                              })}
+                        </Button>
+                      )}
+                    </Stack>
+                  ) : (
+                    <Text c="dimmed" ta="center" py="xl">
+                      {t("overview.noCompletedLessons")}
+                    </Text>
+                  )}
+                </Paper>
+              </Stack>
+            </Grid.Col>
+          </Grid>
+        </Container>
+      </div>
+    </>
   );
 };
 
