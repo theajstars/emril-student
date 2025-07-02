@@ -797,6 +797,46 @@ const Home3: React.FC = () => {
 
       {/* Courses Section */}
       <section id="courses" className="courses-s"></section>
+
+      {/* Footer */}
+      <footer className="footer-section">
+        <Container size="xl">
+          <Group justify="space-between" align="center" className="footer-main">
+            <Group gap="md" align="center">
+              <img
+                src={LogoSmall}
+                alt="Emril Academy Logo"
+                className="footer-logo"
+              />
+              <Text fw={700} size="xl" className="footer-title">
+                Emril Academy
+              </Text>
+            </Group>
+            <Group gap="xl" className="footer-links">
+              <Text component="a" href="#home" className="footer-link">
+                Home
+              </Text>
+              <Text component="a" href="#courses" className="footer-link">
+                Courses
+              </Text>
+              <Text component="a" href="#about" className="footer-link">
+                About
+              </Text>
+              <Text component="a" href="#testimonials" className="footer-link">
+                Testimonials
+              </Text>
+              <Text component="a" href="#contact" className="footer-link">
+                Contact
+              </Text>
+            </Group>
+          </Group>
+          <Group justify="center" mt="lg">
+            <Text size="sm" c="dimmed" className="footer-copyright">
+              © {new Date().getFullYear()} Emril Academy. All rights reserved.
+            </Text>
+          </Group>
+        </Container>
+      </footer>
     </div>
   );
 };
