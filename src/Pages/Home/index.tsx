@@ -268,16 +268,19 @@ const Home3: React.FC = () => {
                 <IconSearch size={20} />
               </ActionIcon>
               <Button
-                onClick={() => {
-                  navigate("/login");
-                }}
+                onClick={() => navigate("/login")}
                 variant="outline"
                 radius="xl"
                 size="md"
               >
                 {t("auth.signIn")}
               </Button>
-              <Button radius="xl" size="md" className="cta-button">
+              <Button
+                radius="xl"
+                size="md"
+                className="cta-button"
+                onClick={() => navigate("/d")}
+              >
                 {t("home.hero.getStarted")}
               </Button>
             </Group>
@@ -348,10 +351,28 @@ const Home3: React.FC = () => {
               {t("navigation.contact")}
             </Text>
             <Group gap="md" mt="xl">
-              <Button variant="outline" radius="xl" size="md" fullWidth>
+              <Button
+                variant="outline"
+                radius="xl"
+                size="md"
+                fullWidth
+                onClick={() => {
+                  setMobileMenuOpened(false);
+                  navigate("/login");
+                }}
+              >
                 {t("auth.signIn")}
               </Button>
-              <Button radius="xl" size="md" fullWidth className="cta-button">
+              <Button
+                radius="xl"
+                size="md"
+                fullWidth
+                className="cta-button"
+                onClick={() => {
+                  setMobileMenuOpened(false);
+                  navigate("/d");
+                }}
+              >
                 {t("home.hero.getStarted")}
               </Button>
             </Group>
