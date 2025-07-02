@@ -404,6 +404,13 @@ const Home3: React.FC = () => {
 
       {/* Hero Section */}
       <section id="home" className="hero-section">
+        <div className="bubbles-bg">
+          <div className="bubble bubble1" />
+          <div className="bubble bubble2" />
+          <div className="bubble bubble3" />
+          <div className="bubble bubble4" />
+          <div className="bubble bubble5" />
+        </div>
         <div className="hero-bg-blob" />
         <Container size="xl">
           <Grid gutter={60} align="center">
