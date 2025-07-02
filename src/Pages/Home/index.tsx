@@ -528,6 +528,91 @@ const Home3: React.FC = () => {
         </Container>
       </section>
 
+      {/* How it Works Section */}
+      <section className="how-it-works-section">
+        <Container size="xl">
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+            viewport={{ once: true }}
+            className="section-header"
+          >
+            <Text ta="center" size="2.5rem" fw={700} className="section-title">
+              {t("home.howItWorks.title", "How It Works")}
+            </Text>
+            <Text
+              ta="center"
+              size="lg"
+              c="dimmed"
+              mt="md"
+              className="section-subtitle"
+            >
+              {t(
+                "home.howItWorks.subtitle",
+                "A simple process to get you learning live, fast."
+              )}
+            </Text>
+          </motion.div>
+          <Grid gutter={40} mt={60} align="center" justify="center">
+            {[
+              {
+                icon: IconUser,
+                title: t("home.howItWorks.step1", "Sign Up & Purchase a Plan"),
+                description: t(
+                  "home.howItWorks.step1Desc",
+                  "Create your account and choose a plan that fits your goals."
+                ),
+              },
+              {
+                icon: IconBook,
+                title: t("home.howItWorks.step2", "Access Live Courses"),
+                description: t(
+                  "home.howItWorks.step2Desc",
+                  "Unlock a variety of live, interactive courses and join real-time lessons."
+                ),
+              },
+              {
+                icon: IconSchool,
+                title: t("home.howItWorks.step3", "Connect with Instructors"),
+                description: t(
+                  "home.howItWorks.step3Desc",
+                  "Get direct access to your instructors for questions, feedback, and mentorship."
+                ),
+              },
+            ].map((step, idx) => (
+              <Grid.Col key={step.title} span={{ base: 12, sm: 6, md: 4 }}>
+                <motion.div
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: idx * 0.1 }}
+                  viewport={{ once: true }}
+                >
+                  <Card
+                    className="how-it-works-card"
+                    radius="lg"
+                    shadow="md"
+                    withBorder
+                  >
+                    <Stack gap="md" align="center" ta="center">
+                      <div className="how-it-works-icon">
+                        <step.icon size={38} color={theme.colors.violet[5]} />
+                      </div>
+                      <Text size="lg" fw={700} c="white">
+                        {step.title}
+                      </Text>
+                      <Text size="sm" c="gray.2">
+                        {step.description}
+                      </Text>
+                    </Stack>
+                  </Card>
+                </motion.div>
+              </Grid.Col>
+            ))}
+          </Grid>
+        </Container>
+      </section>
+
       {/* Testimonials Section */}
       <section id="testimonials" className="testimonials-section">
         <Container size="xl">
