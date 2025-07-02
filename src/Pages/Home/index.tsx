@@ -46,6 +46,7 @@ const Home3: React.FC = () => {
   const [testimonialExpanded, setTestimonialExpanded] = useState<number | null>(
     null
   );
+  const [isSticky, setIsSticky] = useState(false);
 
   // Auto-rotate testimonials
   useEffect(() => {
@@ -53,6 +54,17 @@ const Home3: React.FC = () => {
       setActiveTestimonial((prev) => (prev + 1) % testimonials.length);
     }, 5000);
     return () => clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const hero = document.getElementById("home");
+      if (!hero) return;
+      const heroBottom = hero.getBoundingClientRect().bottom;
+      setIsSticky(heroBottom <= 0);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const testimonials = [
@@ -218,7 +230,7 @@ const Home3: React.FC = () => {
   return (
     <div className="home-container">
       {/* Header */}
-      <header className="header">
+      <header className={`header${isSticky ? " sticky-header" : ""}`}>
         <Container size="xl">
           <Group justify="space-between" align="center" h={80}>
             {/* Logo */}
@@ -282,6 +294,9 @@ const Home3: React.FC = () => {
           </Group>
         </Container>
       </header>
+
+      {/* Offset for sticky header (only when sticky) */}
+      {isSticky && <div className="header-offset" />}
 
       {/* Mobile Menu */}
       <Modal
