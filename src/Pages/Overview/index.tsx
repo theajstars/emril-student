@@ -285,7 +285,7 @@ const Overview: React.FC = () => {
 
       <Grid>
         {/* Calendar Section */}
-        <Grid.Col span={{ base: 12, md: 3.4 }}>
+        <Grid.Col span={{ base: 12, md: 4 }}>
           <Paper shadow="sm" p="lg" radius="md" withBorder>
             <div className="flex-col align-center width-100">
               <Title order={4} mb="md" c={Colors.PurplePrimary}>
@@ -297,7 +297,6 @@ const Overview: React.FC = () => {
               <Calendar
                 size="md"
                 renderDay={(date) => {
-                  console.log("Da date", date);
                   const dateObj = new Date(date);
                   const hasLesson = lessonDates.some(
                     (lessonDate) =>
