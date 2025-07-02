@@ -32,6 +32,7 @@ import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import "./styles.scss";
 import { useNavigate } from "react-router-dom";
+import { LogoSmall } from "../../Lib/data";
 
 const Home3: React.FC = () => {
   const navigate = useNavigate();
@@ -214,19 +215,14 @@ const Home3: React.FC = () => {
   ];
 
   return (
-    <div className="home3-container">
+    <div className="home-container">
       {/* Header */}
       <header className="header">
         <Container size="xl">
           <Group justify="space-between" align="center" h={80}>
             {/* Logo */}
             <Group gap="md">
-              <div className="logo">
-                <IconBook size={32} color={theme.colors.blue[6]} />
-                <Text size="xl" fw={700} c="blue.6">
-                  Emril Academy
-                </Text>
-              </div>
+              <img className="logo" src={LogoSmall} alt="" />
             </Group>
 
             {/* Desktop Navigation */}
@@ -373,12 +369,8 @@ const Home3: React.FC = () => {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.8 }}
               >
+                <br />
                 <Stack gap="xl">
-                  <div className="hero-badge">
-                    <Badge size="lg" variant="light" color="blue">
-                      #1 Online Learning Platform
-                    </Badge>
-                  </div>
                   <div className="hero-content">
                     <Text size="3rem" fw={800} lh={1.2} className="hero-title">
                       Transform Your Education with{" "}
@@ -399,15 +391,6 @@ const Home3: React.FC = () => {
                     <Button size="lg" radius="xl" className="primary-btn">
                       {t("home.hero.startLearningNow")}
                       <IconArrowRight size={20} />
-                    </Button>
-                    <Button
-                      variant="outline"
-                      size="lg"
-                      radius="xl"
-                      className="secondary-btn"
-                    >
-                      <IconVideo size={20} />
-                      Watch Demo
                     </Button>
                   </Group>
                   <Group gap="xl" className="hero-stats">
@@ -526,6 +509,8 @@ const Home3: React.FC = () => {
             ))}
           </Grid>
         </Container>
+        <br />
+        <br />
       </section>
 
       {/* How it Works Section */}

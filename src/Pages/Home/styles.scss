@@ -1,188 +1,197 @@
-.testimonials-section {
-  padding: 80px 0 60px 0;
-  background: var(--mantine-color-dark-8);
-  .section-header {
-    margin-bottom: 2.5rem;
-  }
-  .testimonial-card-dark {
-    background: var(--mantine-color-dark-6);
-    border: 1.5px solid var(--mantine-color-dark-4);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.18);
-    border-radius: 1.5rem;
-    color: #fff;
-    min-height: 320px;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    .testimonial-text {
-      font-size: 1.08rem;
-      color: var(--mantine-color-gray-3);
-      font-style: italic;
-      margin-top: 1.2rem;
-      font-family: "Inter", "Montserrat", "Segoe UI", Arial, sans-serif;
-      display: -webkit-box;
-      -webkit-line-clamp: 5;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      min-height: 5.5em;
-      max-height: 6.5em;
-      transition: max-height 0.2s;
-    }
-    &.expanded .testimonial-text {
-      -webkit-line-clamp: unset;
-      max-height: none;
-      min-height: 0;
-      overflow: visible;
-    }
-    svg {
-      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+.home-container {
+  .header {
+    .logo {
+      width: 50px;
+      height: 50px;
     }
   }
-}
+  .testimonials-section {
+    padding: 80px 0 60px 0;
+    background: var(--mantine-color-dark-8);
 
-.teachers-section {
-  padding: 80px 0 60px 0;
-  background: var(--mantine-color-dark-8);
-  .section-header {
-    margin-bottom: 2.5rem;
-  }
-  .teacher-card-dark {
-    background: var(--mantine-color-dark-6);
-    border: 1.5px solid var(--mantine-color-dark-4);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.18);
-    border-radius: 1.5rem;
-    color: #fff;
-    min-height: 370px;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    transition: box-shadow 0.2s, transform 0.2s;
-    .teacher-description {
-      color: var(--mantine-color-gray-3);
-      font-size: 1.01rem;
-      margin-top: 0.7rem;
-      font-family: "Inter", "Montserrat", "Segoe UI", Arial, sans-serif;
-      text-align: center;
-      display: -webkit-box;
-      -webkit-line-clamp: 5;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      min-height: 5.5em;
-      max-height: 6.5em;
+    .section-header {
+      margin-bottom: 2.5rem;
     }
-    &:hover {
-      box-shadow: 0 12px 40px 0 rgba(80, 0, 120, 0.18);
-      transform: translateY(-4px) scale(1.03);
-      border-color: var(--mantine-color-violet-7);
-    }
-  }
-}
-
-.teachers-section .mantine-Grid-col {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-
-.section-title {
-  font-family: "Inter", "Montserrat", "Segoe UI", Arial, sans-serif;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  color: #fff;
-  background: linear-gradient(
-    90deg,
-    var(--mantine-color-violet-5),
-    var(--mantine-color-violet-2) 80%
-  );
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-.section-subtitle {
-  color: var(--mantine-color-violet-3);
-  font-size: 1.1rem;
-  margin-top: 0.5rem;
-  font-family: "Inter", "Montserrat", "Segoe UI", Arial, sans-serif;
-}
-
-@media (max-width: 900px) {
-  .testimonials-section,
-  .teachers-section {
-    padding: 48px 0 32px 0;
-    .testimonial-card-dark,
-    .teacher-card-dark {
-      min-height: 220px;
+    .testimonial-card-dark {
+      background: var(--mantine-color-dark-6);
+      border: 1.5px solid var(--mantine-color-dark-4);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.18);
+      border-radius: 1.5rem;
+      color: #fff;
+      min-height: 320px;
       height: 100%;
-      padding: 1.2rem 0.5rem;
-    }
-  }
-  .section-title {
-    font-size: 2rem !important;
-  }
-}
-
-.how-it-works-section {
-  padding: 80px 0 60px 0;
-  background: var(--mantine-color-dark-8);
-  .section-header {
-    margin-bottom: 2.5rem;
-  }
-  .how-it-works-card {
-    background: var(--mantine-color-dark-6);
-    border: 1.5px solid var(--mantine-color-dark-4);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.18);
-    border-radius: 1.5rem;
-    color: #fff;
-    min-height: 280px;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    transition: box-shadow 0.2s, transform 0.2s;
-    .how-it-works-icon {
-      background: rgba(139, 92, 246, 0.1);
-      border-radius: 50%;
-      width: 80px;
-      height: 80px;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      margin-bottom: 1rem;
-      border: 2px solid rgba(139, 92, 246, 0.2);
-      transition: all 0.2s;
-    }
-    &:hover {
-      box-shadow: 0 12px 40px 0 rgba(139, 92, 246, 0.15);
-      transform: translateY(-4px) scale(1.02);
-      border-color: var(--mantine-color-violet-7);
-      .how-it-works-icon {
-        background: rgba(139, 92, 246, 0.15);
-        border-color: var(--mantine-color-violet-6);
-        transform: scale(1.1);
+      .testimonial-text {
+        font-size: 1.08rem;
+        color: var(--mantine-color-gray-3);
+        font-style: italic;
+        margin-top: 1.2rem;
+        font-family: "Inter", "Montserrat", "Segoe UI", Arial, sans-serif;
+        display: -webkit-box;
+        -webkit-line-clamp: 5;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        min-height: 5.5em;
+        max-height: 6.5em;
+        transition: max-height 0.2s;
+      }
+      &.expanded .testimonial-text {
+        -webkit-line-clamp: unset;
+        max-height: none;
+        min-height: 0;
+        overflow: visible;
+      }
+      svg {
+        filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
       }
     }
   }
-}
 
-.how-it-works-section .mantine-Grid-col {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-
-@media (max-width: 900px) {
-  .how-it-works-section {
-    padding: 48px 0 32px 0;
-    .how-it-works-card {
-      min-height: 220px;
+  .teachers-section {
+    padding: 80px 0 60px 0;
+    background: var(--mantine-color-dark-8);
+    .section-header {
+      margin-bottom: 2.5rem;
+    }
+    .teacher-card-dark {
+      background: var(--mantine-color-dark-6);
+      border: 1.5px solid var(--mantine-color-dark-4);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.18);
+      border-radius: 1.5rem;
+      color: #fff;
+      min-height: 370px;
       height: 100%;
-      padding: 1.2rem 0.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      transition: box-shadow 0.2s, transform 0.2s;
+      .teacher-description {
+        color: var(--mantine-color-gray-3);
+        font-size: 1.01rem;
+        margin-top: 0.7rem;
+        font-family: "Inter", "Montserrat", "Segoe UI", Arial, sans-serif;
+        text-align: center;
+        display: -webkit-box;
+        -webkit-line-clamp: 5;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        min-height: 5.5em;
+        max-height: 6.5em;
+      }
+      &:hover {
+        box-shadow: 0 12px 40px 0 rgba(80, 0, 120, 0.18);
+        transform: translateY(-4px) scale(1.03);
+        border-color: var(--mantine-color-violet-7);
+      }
+    }
+  }
+
+  .teachers-section .mantine-Grid-col {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .section-title {
+    font-family: "Inter", "Montserrat", "Segoe UI", Arial, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #fff;
+    background: linear-gradient(
+      90deg,
+      var(--mantine-color-violet-5),
+      var(--mantine-color-violet-2) 80%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .section-subtitle {
+    color: var(--mantine-color-violet-3);
+    font-size: 1.1rem;
+    margin-top: 0.5rem;
+    font-family: "Inter", "Montserrat", "Segoe UI", Arial, sans-serif;
+  }
+
+  @media (max-width: 900px) {
+    .testimonials-section,
+    .teachers-section {
+      padding: 48px 0 32px 0;
+      .testimonial-card-dark,
+      .teacher-card-dark {
+        min-height: 220px;
+        height: 100%;
+        padding: 1.2rem 0.5rem;
+      }
+    }
+    .section-title {
+      font-size: 2rem !important;
+    }
+  }
+
+  .how-it-works-section {
+    padding: 80px 0 60px 0;
+    background: var(--mantine-color-dark-8);
+    .section-header {
+      margin-bottom: 2.5rem;
+    }
+    .how-it-works-card {
+      background: var(--mantine-color-dark-6);
+      border: 1.5px solid var(--mantine-color-dark-4);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.18);
+      border-radius: 1.5rem;
+      color: #fff;
+      min-height: 280px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: box-shadow 0.2s, transform 0.2s;
+      .how-it-works-icon {
+        background: rgba(139, 92, 246, 0.1);
+        border-radius: 50%;
+        width: 80px;
+        height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1rem;
+        border: 2px solid rgba(139, 92, 246, 0.2);
+        transition: all 0.2s;
+      }
+      &:hover {
+        box-shadow: 0 12px 40px 0 rgba(139, 92, 246, 0.15);
+        transform: translateY(-4px) scale(1.02);
+        border-color: var(--mantine-color-violet-7);
+        .how-it-works-icon {
+          background: rgba(139, 92, 246, 0.15);
+          border-color: var(--mantine-color-violet-6);
+          transform: scale(1.1);
+        }
+      }
+    }
+  }
+
+  .how-it-works-section .mantine-Grid-col {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  @media (max-width: 900px) {
+    .how-it-works-section {
+      padding: 48px 0 32px 0;
+      .how-it-works-card {
+        min-height: 220px;
+        height: 100%;
+        padding: 1.2rem 0.5rem;
+      }
     }
   }
 }
