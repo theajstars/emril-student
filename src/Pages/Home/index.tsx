@@ -305,6 +305,7 @@ const Home3: React.FC = () => {
         fullScreen
         transitionProps={{ transition: "fade", duration: 200 }}
         className="mobile-menu-modal"
+        withCloseButton={false}
       >
         <Container size="xl" h="100%">
           <Group justify="space-between" align="center" h={80}>
