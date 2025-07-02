@@ -1,3 +1,5 @@
+import "@fontsource/inter/index.css";
+import "@fontsource/montserrat/index.css";
 import {
   ActionIcon,
   Avatar,
@@ -402,39 +404,92 @@ const Home3: React.FC = () => {
 
       {/* Hero Section */}
       <section id="home" className="hero-section">
+        <div className="hero-bg-blob" />
         <Container size="xl">
           <Grid gutter={60} align="center">
-            {/* <Grid gutter={60} align="center" h="100vh"> */}
             <Grid.Col span={{ base: 12, md: 6 }}>
               <motion.div
                 initial={{ opacity: 0, x: -50 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.8 }}
               >
-                <br />
                 <Stack gap="xl">
-                  <div className="hero-content">
-                    <Text size="3rem" fw={800} lh={1.2} className="hero-title">
-                      Transform Your Education with{" "}
-                      <span className="gradient-text">Live Learning</span>
-                    </Text>
-                    <Text
+                  <div className="hero-badge">
+                    <Badge
                       size="lg"
-                      c="dimmed"
-                      mt="md"
-                      className="hero-subtitle"
+                      variant="gradient"
+                      gradient={{ from: "violet", to: "blue", deg: 90 }}
+                      radius="xl"
+                      px={16}
+                      py={8}
+                      style={{
+                        fontWeight: 700,
+                        fontSize: "1.1rem",
+                        boxShadow: "0 2px 12px rgba(139,92,246,0.12)",
+                      }}
                     >
-                      Experience the future of education with interactive live
-                      sessions, expert instructors, and a community of
-                      passionate learners.
-                    </Text>
+                      <span role="img" aria-label="star">
+                        ⭐
+                      </span>{" "}
+                      Trusted by 50,000+ students
+                    </Badge>
                   </div>
-                  <Group gap="md" className="hero-actions">
-                    <Button size="lg" radius="xl" className="primary-btn">
-                      {t("home.hero.startLearningNow")}
-                      <IconArrowRight size={20} />
-                    </Button>
-                  </Group>
+                  <div className="hero-content">
+                    <motion.div
+                      initial={{ opacity: 0, y: 30 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.8, delay: 0.2 }}
+                    >
+                      <Text
+                        size="3.2rem"
+                        fw={900}
+                        lh={1.15}
+                        className="hero-title"
+                        style={{ letterSpacing: "-0.03em" }}
+                      >
+                        Transform Your Education with{" "}
+                        <span className="gradient-text">Live Learning</span>
+                      </Text>
+                    </motion.div>
+                    <motion.div
+                      initial={{ opacity: 0, y: 30 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.8, delay: 0.35 }}
+                    >
+                      <Text
+                        size="lg"
+                        c="dimmed"
+                        mt="md"
+                        className="hero-subtitle"
+                      >
+                        Experience the future of education with interactive live
+                        sessions, expert instructors, and a community of
+                        passionate learners.
+                      </Text>
+                    </motion.div>
+                  </div>
+                  <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.8, delay: 0.5 }}
+                  >
+                    <Group gap="md" className="hero-actions">
+                      <Button
+                        size="lg"
+                        radius="xl"
+                        className="primary-btn"
+                        onClick={() => navigate("/d")}
+                        style={{
+                          fontWeight: 700,
+                          fontSize: "1.15rem",
+                          boxShadow: "0 2px 12px rgba(139,92,246,0.12)",
+                        }}
+                      >
+                        {t("home.hero.startLearningNow")}
+                        <IconArrowRight size={20} />
+                      </Button>
+                    </Group>
+                  </motion.div>
                   <Group gap="xl" className="hero-stats">
                     {stats.map((stat, index) => (
                       <motion.div
@@ -474,7 +529,27 @@ const Home3: React.FC = () => {
                     alt="Diverse students studying together at a table"
                     radius="lg"
                     className="hero-image"
+                    style={{
+                      boxShadow: "0 8px 40px 0 rgba(80,0,120,0.18)",
+                      position: "relative",
+                      zIndex: 2,
+                    }}
                   />
+                  <div className="floating-card">
+                    <Group gap="sm">
+                      <Avatar size="md" radius="xl">
+                        <IconUser size={20} />
+                      </Avatar>
+                      <div>
+                        <Text size="sm" fw={600}>
+                          Live Session
+                        </Text>
+                        <Text size="xs" c="dimmed">
+                          2,847 students online
+                        </Text>
+                      </div>
+                    </Group>
+                  </div>
                 </div>
               </motion.div>
             </Grid.Col>
@@ -569,7 +644,7 @@ const Home3: React.FC = () => {
           <Grid gutter={40} mt={60} align="center" justify="center">
             {[
               {
-                icon: IconUser,
+                icon: <IconUser size={38} color={theme.colors.violet[5]} />,
                 title: t("home.howItWorks.step1", "Sign Up & Purchase a Plan"),
                 description: t(
                   "home.howItWorks.step1Desc",
@@ -577,7 +652,7 @@ const Home3: React.FC = () => {
                 ),
               },
               {
-                icon: IconBook,
+                icon: <IconBook size={38} color={theme.colors.violet[5]} />,
                 title: t("home.howItWorks.step2", "Access Live Courses"),
                 description: t(
                   "home.howItWorks.step2Desc",
@@ -585,7 +660,7 @@ const Home3: React.FC = () => {
                 ),
               },
               {
-                icon: IconSchool,
+                icon: <IconSchool size={38} color={theme.colors.violet[5]} />,
                 title: t("home.howItWorks.step3", "Connect with Instructors"),
                 description: t(
                   "home.howItWorks.step3Desc",
@@ -606,10 +681,9 @@ const Home3: React.FC = () => {
                     shadow="md"
                     withBorder
                   >
+                    <div className="how-it-works-step">{idx + 1}</div>
                     <Stack gap="md" align="center" ta="center">
-                      <div className="how-it-works-icon">
-                        <step.icon size={38} color={theme.colors.violet[5]} />
-                      </div>
+                      <div className="how-it-works-icon">{step.icon}</div>
                       <Text size="lg" fw={700} c="white">
                         {step.title}
                       </Text>
