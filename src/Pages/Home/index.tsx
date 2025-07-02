@@ -309,12 +309,16 @@ const Home3: React.FC = () => {
       >
         <Container size="xl" h="100%">
           <Group justify="space-between" align="center" h={80}>
-            <div className="logo">
-              <IconBook size={32} color={theme.colors.blue[6]} />
-              <Text size="xl" fw={700} c="blue.6">
-                Emril Academy
-              </Text>
-            </div>
+            <img
+              src={LogoSmall}
+              alt="Emril Academy Logo"
+              style={{
+                width: 50,
+                height: 50,
+                borderRadius: 12,
+                objectFit: "contain",
+              }}
+            />
             <ActionIcon
               variant="subtle"
               size="lg"
