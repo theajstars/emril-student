@@ -18,8 +18,10 @@
       box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.18);
       border-radius: 1.5rem;
       color: #fff;
-      min-height: 370px;
-      height: 100%;
+      min-height: 410px !important;
+      height: 410px !important;
+      max-height: 410px !important;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -68,8 +70,10 @@
       box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.18);
       border-radius: 1.5rem;
       color: #fff;
-      min-height: 370px;
-      height: 100%;
+      min-height: 410px !important;
+      height: 410px !important;
+      max-height: 410px !important;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -88,6 +92,12 @@
         text-overflow: ellipsis;
         min-height: 5.5em;
         max-height: 6.5em;
+      }
+      &.expanded .teacher-description {
+        -webkit-line-clamp: unset;
+        max-height: none;
+        min-height: 0;
+        overflow: visible;
       }
       &:hover {
         box-shadow: 0 12px 40px 0 rgba(80, 0, 120, 0.18);
