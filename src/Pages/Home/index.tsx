@@ -33,6 +33,7 @@ import { useTranslation } from "react-i18next";
 import "./styles.scss";
 import { useNavigate } from "react-router-dom";
 import { LogoSmall } from "../../Lib/data";
+import JumboStudents from "../../Assets/IMG/jumbo-students.jpg";
 
 const Home3: React.FC = () => {
   const navigate = useNavigate();
@@ -428,26 +429,11 @@ const Home3: React.FC = () => {
               >
                 <div className="hero-image-container">
                   <Image
-                    src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&h=400&fit=crop"
-                    alt="Students learning online"
+                    src={JumboStudents}
+                    alt="Diverse students studying together at a table"
                     radius="lg"
                     className="hero-image"
                   />
-                  <div className="floating-card">
-                    <Group gap="sm">
-                      <Avatar size="md" radius="xl">
-                        <IconUser size={20} />
-                      </Avatar>
-                      <div>
-                        <Text size="sm" fw={600}>
-                          Live Session
-                        </Text>
-                        <Text size="xs" c="dimmed">
-                          2,847 students online
-                        </Text>
-                      </div>
-                    </Group>
-                  </div>
                 </div>
               </motion.div>
             </Grid.Col>
