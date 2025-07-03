@@ -112,14 +112,12 @@
           transparent 100%
         );
 
-        h3 {
-          font-size: 1.75rem;
+        h3,
+        .mantine-Title-root {
+          color: #1a1a1a !important;
           font-weight: 800;
-          margin-bottom: 24px;
-          color: var(--mantine-color-text);
           letter-spacing: -0.5px;
         }
-
         .price {
           font-size: 3rem;
           font-weight: 900;
@@ -135,6 +133,11 @@
             color: var(--mantine-color-dimmed);
             margin-left: 4px;
           }
+        }
+        .mantine-Text-root,
+        .plan-description {
+          color: #444 !important;
+          font-weight: 500;
         }
       }
 

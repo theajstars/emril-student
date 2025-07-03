@@ -1,40 +1,34 @@
 import { Carousel } from "@mantine/carousel";
 import {
-  Badge,
   Button,
   Card,
   Container,
   Group,
   Image,
-  Overlay,
+  Stack,
   Text,
   Title,
-  Stack,
 } from "@mantine/core";
 import { Grid2Props as GridProps, Grid2 as MuiGrid } from "@mui/material";
 import {
+  IconCheck,
   IconChevronLeft,
   IconChevronRight,
-  IconLock,
-  IconCheck,
 } from "@tabler/icons-react";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import DisplayAlert from "../../Components/DisplayAlert";
+import { useNavigate } from "react-router-dom";
 import MegaLoader from "../../Components/MegaLoader";
-import PlanCard from "../../Components/PlanCard";
 import TopNav from "../../Components/TopNav";
 import { Colors } from "../../Lib/data";
 import { Endpoints } from "../../Lib/endpoints";
-import { getEllipsisFromString } from "../../Lib/methods";
 import { NonPaginatedResponse, PaginatedResponse } from "../../Lib/responses";
 import { CourseProps, PlanProps, StudentProps } from "../../Lib/types";
 import { usePerformRequest } from "../../Lib/usePerformRequest";
 
-import "./styles.scss";
 import { useViewportSize } from "@mantine/hooks";
+import "./styles.scss";
 
 const PlansNoAuth = () => {
   const { t } = useTranslation();
