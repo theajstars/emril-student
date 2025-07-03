@@ -177,3 +177,16 @@ export interface RoomProps {
   updatedAt: number;
   updatedBy: string;
 }
+
+export interface MaterialProps {
+  id: string;
+  title: string;
+  description: string;
+  files: string[];
+  lessonID: string;
+  courseID: string;
+  createdAt: number;
+  createdBy: string;
+  updatedAt: number;
+  updatedBy: string;
+}

@@ -126,6 +126,12 @@ export const Endpoints = {
     };
   },
 
+  GetLessonMaterials: (lessonID: string): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/materials/${lessonID}`,
+      method: "GET",
+    };
+  },
   GetConversations: (): EndpointReponseProps => {
     return {
       route: `${baseURL}/student/conversations`,

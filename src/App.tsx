@@ -38,6 +38,7 @@ import PurchasePlan from "./Pages/PurchasePlan";
 import SingleAssessment from "./Pages/SingleAssessment";
 import SingleLessonLiveKit from "./Pages/SingleLessonLiveKit";
 import "./styles/index.scss";
+import LessonMaterials from "./Pages/LessonMaterials";
 
 // Enhanced AllFatherContext with theme support
 export type EnhancedAllFatherContextProps = AllFatherContextProps & {
@@ -117,6 +118,11 @@ const router = createBrowserRouter([
         path: "/d/assessments/:lessonID",
         element: <CourseAssessments />,
       },
+      {
+        path: "/d/materials/:lessonID",
+        element: <LessonMaterials />,
+      },
+
       {
         path: "/d/assessment/:assessmentID",
         element: <SingleAssessment />,
