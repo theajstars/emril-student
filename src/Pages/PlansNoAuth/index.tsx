@@ -125,10 +125,7 @@ const PlansNoAuth = () => {
                       <Card className="plan-card">
                         <div className="plan-header">
                           <Title order={3}>{plan.name}</Title>
-                          <div className="price">
-                            ${plan.price}
-                            <span className="period">{t("plans.monthly")}</span>
-                          </div>
+                          <div className="price">${plan.price}</div>
                           <Text size="sm" c="dimmed" mt="md">
                             {plan.description}
                           </Text>

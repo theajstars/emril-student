@@ -49,9 +49,6 @@ export default function PlanCard({
             </div>
           </div>
 
-          <Text fw={400} mt={-5} c={Colors.PurplePrimary} fz="xs">
-            {duration === "monthly" ? " /month" : "billed annually"}
-          </Text>
           <Text fw={400} mt={-1} c={Colors.GraySecondary} fz="sm">
             {plan.description}
           </Text>
