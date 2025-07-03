@@ -216,7 +216,8 @@
     "finish": "Finalizar",
     "confirmSubmit": "Tem certeza que deseja enviar?",
     "submitting": "Enviando...",
-    "submitted": "Avaliação enviada com sucesso!"
+    "submitted": "Avaliação enviada com sucesso!",
+    "view": "Ver Avaliação"
   },
   "conversations": {
     "title": "Conversas",

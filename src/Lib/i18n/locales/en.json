@@ -216,7 +216,8 @@
     "finish": "Finish",
     "confirmSubmit": "Are you sure you want to submit?",
     "submitting": "Submitting...",
-    "submitted": "Assessment submitted successfully!"
+    "submitted": "Assessment submitted successfully!",
+    "view": "View Assessment"
   },
   "conversations": {
     "title": "Conversations",

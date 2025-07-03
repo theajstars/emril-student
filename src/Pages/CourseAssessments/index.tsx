@@ -141,7 +141,7 @@ const CourseAssessments: React.FC = () => {
                   leftSection={<IconEye size={16} />}
                   onClick={() => navigate(`/d/assessment/${assessment.id}`)}
                 >
-                  {t("courses.viewCourse")}
+                  {t("assessments.view")}
                 </Button>
               </Card>
             </Grid>
