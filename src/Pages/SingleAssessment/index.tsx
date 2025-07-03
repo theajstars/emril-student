@@ -192,6 +192,22 @@ const SingleAssessment: React.FC = () => {
     return "F";
   }
 
+  // GRADE GRADIENT FUNCTION
+  function getGradeGradient(score: number | null) {
+    const grade = getGrade(score);
+    if (grade === "A")
+      return "linear-gradient(135deg, var(--mantine-color-green-6) 0%, var(--mantine-color-teal-6) 100%)";
+    if (grade === "B")
+      return "linear-gradient(135deg, var(--mantine-color-blue-6) 0%, var(--mantine-color-cyan-6) 100%)";
+    if (grade === "C")
+      return "linear-gradient(135deg, var(--mantine-color-yellow-4) 0%, var(--mantine-color-yellow-6) 100%)";
+    if (grade === "D")
+      return "linear-gradient(135deg, var(--mantine-color-orange-5) 0%, var(--mantine-color-orange-7) 100%)";
+    if (grade === "F")
+      return "linear-gradient(135deg, var(--mantine-color-red-6) 0%, var(--mantine-color-pink-6) 100%)";
+    return "linear-gradient(135deg, var(--mantine-color-gray-5) 0%, var(--mantine-color-gray-7) 100%)";
+  }
+
   if (isLoading) {
     return <MegaLoader />;
   }
@@ -600,8 +616,7 @@ const SingleAssessment: React.FC = () => {
             p="xl"
             radius="md"
             style={{
-              background:
-                "linear-gradient(135deg, var(--mantine-color-green-6) 0%, var(--mantine-color-teal-6) 100%)",
+              background: getGradeGradient(score),
             }}
           >
             <Stack align="center" gap="xs">
