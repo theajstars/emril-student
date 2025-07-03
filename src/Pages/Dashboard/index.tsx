@@ -22,6 +22,7 @@ import CourseAssessments from "../CourseAssessments";
 import SingleAssessment from "../SingleAssessment";
 import Conversations from "../Conversations";
 import SingleLessonLiveKit from "../SingleLessonLiveKit";
+import LessonMaterials from "../LessonMaterials";
 
 export const AppContext = createContext<AppContextProps | undefined>(undefined);
 
@@ -77,6 +78,7 @@ const Dashboard: React.FC = () => {
           <Route path="/courses" element={<Courses />} />
           <Route path="/course/:courseID" element={<SingleCourse />} />
           <Route path="/lesson/:lessonID" element={<SingleLessonLiveKit />} />
+          <Route path="/materials/:lessonID" element={<LessonMaterials />} />
           {/* <Route path="/lesson/:lessonID" element={<SingleLesson />} /> */}
           <Route
             path="/assessments/:lessonID"
