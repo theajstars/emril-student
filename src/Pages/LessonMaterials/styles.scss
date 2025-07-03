@@ -33,7 +33,7 @@
     padding: 2rem 1.3rem 1.5rem 1.3rem;
     transition: box-shadow 0.2s, transform 0.2s;
     height: 340px;
-    min-height: unset;
+    min-height: 340px;
     max-height: 340px;
     overflow: hidden;
     display: flex;
@@ -54,10 +54,16 @@
     }
     .material-description-grid {
       color: var(--mantine-color-violet-2);
-      font-size: 1.01rem;
+      font-size: 0.89rem;
       margin-bottom: 0.7rem;
       font-family: "Inter", "Montserrat", Arial, sans-serif;
-      min-height: 36px;
+      min-height: 48px;
+      max-height: 48px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .material-files-grid {
       flex-wrap: wrap;
@@ -114,9 +120,13 @@
     }
     .material-card-grid {
       height: 200px;
-      min-height: unset;
+      min-height: 200px;
       max-height: 200px;
       padding: 1rem 0.5rem 0.8rem 0.5rem;
+    }
+    .material-description-grid {
+      min-height: 32px;
+      max-height: 32px;
     }
     .file-card-grid {
       min-width: 90px;
@@ -136,6 +146,12 @@
     }
     .material-description-grid {
       color: var(--mantine-color-violet-7);
+      font-size: 0.89rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .file-card-grid {
       background: #f8f9fa;
