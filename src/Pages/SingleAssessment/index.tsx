@@ -287,7 +287,7 @@ const SingleAssessment: React.FC = () => {
               </Group>
             </Group>
 
-            <Text fw={500} fz="md" mb="xl">
+            <Text fw={500} fz="md" mb="xl" maw={400}>
               {currentQuestion?.title}
             </Text>
 
