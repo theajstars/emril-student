@@ -182,6 +182,16 @@ const SingleAssessment: React.FC = () => {
       navigationView === "all" || bookmarkedQuestions.has(index)
   );
 
+  // GRADE CALCULATION FUNCTION
+  function getGrade(score: number | null) {
+    if (score === null) return "-";
+    if (score >= 75) return "A";
+    if (score >= 65) return "B";
+    if (score >= 55) return "C";
+    if (score >= 45) return "D";
+    return "F";
+  }
+
   if (isLoading) {
     return <MegaLoader />;
   }
@@ -623,7 +633,22 @@ const SingleAssessment: React.FC = () => {
                 }
               />
             </Group>
-
+            <Stack gap={0} align="center">
+              <Text fw={700} size="xl" c="teal.7" mt="sm">
+                Grade: {getGrade(score)}
+              </Text>
+              <Text size="sm" c="dimmed" ta="center">
+                {(() => {
+                  const g = getGrade(score);
+                  if (g === "A") return "Excellent work!";
+                  if (g === "B") return "Great job!";
+                  if (g === "C") return "Good effort.";
+                  if (g === "D") return "Needs improvement.";
+                  if (g === "F") return "Don't give up! Try again.";
+                  return null;
+                })()}
+              </Text>
+            </Stack>
             <Stack gap="xs" align="center">
               <Text fw={500} size="lg">
                 Your Score
