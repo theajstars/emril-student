@@ -318,7 +318,7 @@ const SingleCourse: React.FC = () => {
                           <Anchor
                             component="button"
                             onClick={() =>
-                              navigate(`/d/lessons/${lesson.id}/materials`)
+                              navigate(`/d/materials/${lesson.id}`)
                             }
                             className="action-button"
                           >
