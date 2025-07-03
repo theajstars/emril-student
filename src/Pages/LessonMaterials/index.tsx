@@ -6,8 +6,7 @@ import {
   Text,
   Card,
   Group,
-  Stack,
-  Button,
+  Grid,
   Loader,
   Center,
   Tooltip,
@@ -84,72 +83,91 @@ const LessonMaterials: React.FC = () => {
           </Text>
         </Center>
       ) : (
-        <Stack gap="xl" className="materials-list">
+        <Grid gutter={32} className="materials-grid">
           {materials.data.map((material) => (
-            <Card
+            <Grid.Col
               key={material.id}
-              shadow="md"
-              radius="lg"
-              withBorder
-              className="material-card"
+              span={{ base: 12, sm: 6, md: 4, lg: 3 }}
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                height: "100%",
+              }}
             >
-              <Group align="flex-start" justify="space-between" wrap="nowrap">
-                <Stack gap={4} className="material-info">
-                  <Title order={4} className="material-title">
-                    {material.title}
-                  </Title>
-                  <Text size="sm" c="dimmed" className="material-description">
-                    {material.description}
-                  </Text>
-                  <Group gap="xs" className="material-files">
-                    {material.files && material.files.length > 0 ? (
-                      material.files.map((file, idx) => (
-                        <Card
-                          key={file}
-                          p="md"
-                          radius="md"
-                          withBorder
-                          className="file-card"
-                        >
-                          <Group gap="sm" align="center">
-                            {getFileIcon(file)}
-                            <Text
-                              size="sm"
-                              className="file-name"
-                              lineClamp={1}
-                              style={{ maxWidth: 180 }}
+              <Card
+                shadow="md"
+                radius={12}
+                withBorder
+                className="material-card-grid"
+                style={{
+                  height: "100%",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between",
+                }}
+              >
+                <Group align="flex-start" justify="space-between" wrap="nowrap">
+                  <div className="material-info">
+                    <Title order={4} className="material-title-grid">
+                      {material.title}
+                    </Title>
+                    <Text
+                      size="sm"
+                      c="dimmed"
+                      className="material-description-grid"
+                    >
+                      {material.description}
+                    </Text>
+                  </div>
+                </Group>
+                <Group gap="xs" className="material-files-grid" mt="md">
+                  {material.files && material.files.length > 0 ? (
+                    material.files.map((file, idx) => (
+                      <Card
+                        key={file}
+                        p="sm"
+                        radius={8}
+                        withBorder
+                        className="file-card-grid"
+                      >
+                        <Group gap="sm" align="center">
+                          {getFileIcon(file)}
+                          <Text
+                            size="sm"
+                            className="file-name-grid"
+                            lineClamp={1}
+                            style={{ maxWidth: 120 }}
+                          >
+                            {file.split("/").pop()}
+                          </Text>
+                          <Tooltip label="Download" withArrow>
+                            <ActionIcon
+                              component="a"
+                              href={file}
+                              download
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              color="violet"
+                              size="md"
+                              variant="light"
+                              className="download-btn-grid"
                             >
-                              {file.split("/").pop()}
-                            </Text>
-                            <Tooltip label="Download" withArrow>
-                              <ActionIcon
-                                component="a"
-                                href={file}
-                                download
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                color="violet"
-                                size="lg"
-                                variant="light"
-                                className="download-btn"
-                              >
-                                <IconDownload size={20} />
-                              </ActionIcon>
-                            </Tooltip>
-                          </Group>
-                        </Card>
-                      ))
-                    ) : (
-                      <Text size="xs" c="dimmed">
-                        No files attached.
-                      </Text>
-                    )}
-                  </Group>
-                </Stack>
-              </Group>
-            </Card>
+                              <IconDownload size={18} />
+                            </ActionIcon>
+                          </Tooltip>
+                        </Group>
+                      </Card>
+                    ))
+                  ) : (
+                    <Text size="xs" c="dimmed">
+                      No files attached.
+                    </Text>
+                  )}
+                </Group>
+              </Card>
+            </Grid.Col>
           ))}
-        </Stack>
+        </Grid>
       )}
     </Container>
   );
