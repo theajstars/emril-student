@@ -26,8 +26,9 @@ import dayjs from "dayjs";
 import "./styles.scss";
 import { usePerformRequest } from "../../Lib/usePerformRequest";
 import { NonPaginatedResponse } from "../../Lib/responses";
-import { AttemptProps } from "../../Lib/types/assessment";
+import { AssessmentProps, AttemptProps } from "../../Lib/types/assessment";
 import { Endpoints } from "../../Lib/endpoints";
+import { LessonProps } from "../../Lib/types";
 
 const getGradeColor = (score: number, theme: any) => {
   if (score >= 90) return theme.colors.green[6];
@@ -44,14 +45,37 @@ const CoursePerformance = () => {
     data: performanceData,
     isLoading,
     error,
-  } = usePerformRequest<NonPaginatedResponse<AttemptProps[]>>({
+  } = usePerformRequest<
+    NonPaginatedResponse<{
+      attempts: AttemptProps[];
+      assessments: AssessmentProps[];
+      lessons: LessonProps[];
+    }>
+  >({
     method: Endpoints.GetStudentPerformanceInSingleCourse(courseID as string)
       .method,
     route: Endpoints.GetStudentPerformanceInSingleCourse(courseID as string)
       .route,
   });
 
-  const attempts = performanceData?.data || [];
+  const attempts = performanceData?.data?.attempts || [];
+  const assessments = performanceData?.data?.assessments || [];
+
+  // Helper to get assessment title by ID
+  const getAssessmentTitle = (assessmentID: string) => {
+    const assessment = assessments.find((a) => a.id === assessmentID);
+    return assessment ? assessment.title : "Assessment";
+  };
+  // Helper to get lesson title by assessmentID
+  const getLessonTitle = (assessmentID: string) => {
+    const assessment = assessments.find((a) => a.id === assessmentID);
+    // If you have lesson info, return it here. Otherwise fallback:
+    const lesson = performanceData?.data?.lessons?.find(
+      (l) => l.id === assessment?.lessonID
+    );
+    return lesson ? lesson.title : "Lesson";
+  };
+
   const average = useMemo(
     () =>
       attempts.length
@@ -199,15 +223,15 @@ const CoursePerformance = () => {
                       <Group gap={8}>
                         <IconFileText size={18} style={{ opacity: 0.7 }} />
                         <Text fw={600} fz={17}>
-                          {/* TODO: Lookup assessment title by attempt.assessmentID */}
-                          Assessment Title
+                          {/* Show assessment title */}
+                          {getAssessmentTitle(attempt.assessmentID)}
                         </Text>
                       </Group>
                       <Group gap={8}>
                         <IconBook2 size={16} style={{ opacity: 0.6 }} />
                         <Text fz={15} c="dimmed">
-                          {/* TODO: Lookup lesson title by assessment.lessonID */}
-                          Lesson Title
+                          {/* Show lesson title if available */}
+                          {getLessonTitle(attempt.assessmentID)}
                         </Text>
                       </Group>
                       <Text fz={13} c="dimmed" mt={2}>

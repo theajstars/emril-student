@@ -368,16 +368,14 @@ const SingleCourse: React.FC = () => {
                 course: course?.data?.name,
               })}
             </Text>
-            <Anchor
-              component="button"
-              className="performance-bar-btn"
-              onClick={() => navigate(`/d/performance/${courseID}`)}
-            >
-              <IconFileAnalytics size={20} style={{ marginRight: 8 }} />
-              <Text fw={700} fz={16}>
-                {t("courses.viewPerformance")}
-              </Text>
-            </Anchor>
+            <Link to={`/d/performance/${courseID}`}>
+              <Anchor component="button" className="performance-bar-btn">
+                <IconFileAnalytics size={20} style={{ marginRight: 8 }} />
+                <Text fw={700} fz={16}>
+                  {t("courses.viewPerformance")}
+                </Text>
+              </Anchor>
+            </Link>
           </Stack>
         </Paper>
       </div>
