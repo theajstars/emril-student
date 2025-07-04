@@ -1,0 +1,113 @@
+.certificate-page {
+  min-height: 100vh;
+  background: linear-gradient(120deg, #f8f9fa 60%, #e9e4ff 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 32px 0 64px 0;
+}
+
+.certificate-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 48px 56px;
+  background: rgba(255, 255, 255, 0.98);
+  border-radius: 18px;
+  box-shadow: 0 8px 48px rgba(120, 80, 255, 0.1);
+  border: 2.5px solid #a084ee;
+  font-family: "Montserrat", "Inter", Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.certificate-header {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.cert-logo {
+  width: 90px;
+  margin-bottom: 8px;
+}
+
+.cert-title {
+  font-size: 2.8rem;
+  font-weight: 900;
+  letter-spacing: -2px;
+  margin-bottom: 18px;
+  background: linear-gradient(90deg, #845ef7 0%, #a084ee 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-align: center;
+}
+
+.cert-name {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin: 18px 0 8px 0;
+  color: #4b2995;
+  text-align: center;
+}
+
+.cert-course {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #845ef7;
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.cert-date {
+  font-size: 1.1rem;
+  color: #888;
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.cert-signature {
+  margin-top: 48px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+}
+
+.cert-signature-line {
+  border-bottom: 2px solid #a084ee;
+  width: 180px;
+  height: 32px;
+}
+
+.cert-signature-label {
+  color: #a084ee;
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+}
+
+.cert-desc {
+  color: #888;
+  font-size: 18px;
+  font-weight: 500;
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  .certificate-container {
+    padding: 24px 8px;
+  }
+  .cert-title {
+    font-size: 2rem;
+  }
+  .cert-name {
+    font-size: 1.3rem;
+  }
+  .cert-course {
+    font-size: 1.1rem;
+  }
+}

@@ -40,7 +40,7 @@ import SingleLessonLiveKit from "./Pages/SingleLessonLiveKit";
 import "./styles/index.scss";
 import LessonMaterials from "./Pages/LessonMaterials";
 import CoursePerformance from "./Pages/CoursePerformance";
-
+import Certificate from "./Pages/Certificate";
 // Enhanced AllFatherContext with theme support
 export type EnhancedAllFatherContextProps = AllFatherContextProps & {
   theme: ThemeValueProps;
@@ -122,6 +122,10 @@ const router = createBrowserRouter([
       {
         path: "/d/performance/:courseID",
         element: <CoursePerformance />,
+      },
+      {
+        path: "/d/certificate/:courseID",
+        element: <Certificate />,
       },
       {
         path: "/d/materials/:lessonID",
