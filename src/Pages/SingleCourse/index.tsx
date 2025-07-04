@@ -12,6 +12,7 @@ import {
   Badge,
   Group,
   Divider,
+  Stack,
 } from "@mantine/core";
 import {
   IconChevronRight,
@@ -360,9 +361,9 @@ const SingleCourse: React.FC = () => {
       {/* Floating Action Bar */}
       <div className="floating-performance-bar">
         <Paper shadow="xl" radius="xl" p="md" className="performance-bar-inner">
-          <Group gap="sm" align="center">
-            <IconBook size={28} color={Colors.PurplePrimary} />
-            <Text fw={600} fz={18}>
+          <Stack gap={10} align="center">
+            <IconBook size={32} color={Colors.PurplePrimary} />
+            <Text fw={600} fz={18} ta="center">
               {t("courses.viewPerformanceCallout", {
                 course: course?.data?.name,
               })}
@@ -372,12 +373,12 @@ const SingleCourse: React.FC = () => {
               className="performance-bar-btn"
               onClick={() => navigate(`/d/performance/${courseID}`)}
             >
-              <IconFileAnalytics size={18} style={{ marginRight: 6 }} />
+              <IconFileAnalytics size={20} style={{ marginRight: 8 }} />
               <Text fw={700} fz={16}>
                 {t("courses.viewPerformance")}
               </Text>
             </Anchor>
-          </Group>
+          </Stack>
         </Paper>
       </div>
     </Container>
