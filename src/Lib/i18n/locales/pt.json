@@ -127,7 +127,12 @@
       "learnMore": "Saiba Mais",
       "unlockPotential": "Desbloqueie Seu Potencial com Cursos Liderados por Especialistas",
       "joinMillions": "Junte-se a milhões de estudantes em todo o mundo e transforme sua carreira com nossos cursos online premium. Aprenda no seu próprio ritmo, a qualquer hora, em qualquer lugar.",
-      "startLearningNow": "Comece a Aprender Agora"
+      "startLearningNow": "Comece a Aprender Agora",
+      "trustedBy": "Confiado por mais de 600 estudantes no mundo todo",
+      "liveSessions": "Sessões Interativas ao Vivo",
+      "liveLearning": "Aprendizagem ao Vivo",
+      "description": "Junte-se a milhões de estudantes no mundo todo e transforme sua carreira com nossos cursos online premium. Aprenda no seu próprio ritmo, a qualquer hora, em qualquer lugar.",
+      "imageAlt": "Estudantes felizes aprendendo juntos"
     },
     "features": {
       "title": "Por que Escolher o EmrilLearn",
@@ -144,7 +149,8 @@
       "communityLearning": "Aprendizado em Comunidade",
       "communityLearningDesc": "Conecte-se com outros estudantes e construa relacionamentos duradouros",
       "flexibleScheduling": "Agendamento Flexível",
-      "flexibleSchedulingDesc": "Aprenda no seu próprio ritmo com acesso 24/7 ao conteúdo do curso"
+      "flexibleSchedulingDesc": "Aprenda no seu próprio ritmo com acesso 24/7 ao conteúdo do curso",
+      "description": "Junte-se a milhões de estudantes no mundo todo e transforme sua carreira com nossos cursos online premium. Aprenda no seu próprio ritmo, a qualquer hora, em qualquer lugar."
     },
     "howItWorks": {
       "title": "Como Funciona",
@@ -163,7 +169,8 @@
       "student3": "Aprendi mais em 3 meses do que em 2 anos de educação tradicional.",
       "medicalStudent": "As aulas ao vivo aqui transformaram minha compreensão de conceitos médicos complexos. A abordagem interativa torna o aprendizado envolvente e eficaz.",
       "engineeringStudent": "Qualidade excepcional de instrução e a interação em tempo real com professores acelerou significativamente minha jornada de aprendizado.",
-      "lawStudent": "O design intuitivo da plataforma e as sessões lideradas por especialistas tornaram meus estudos mais produtivos do que nunca."
+      "lawStudent": "O design intuitivo da plataforma e as sessões lideradas por especialistas tornaram meus estudos mais produtivos do que nunca.",
+      "subtitle": "Histórias reais de estudantes reais."
     },
     "teachers": {
       "title": "Conheça Nossa Comunidade",
