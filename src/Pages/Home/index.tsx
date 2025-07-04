@@ -38,7 +38,7 @@ import { LogoSmall } from "../../Lib/data";
 import JumboStudents from "../../Assets/IMG/jumbo-students.jpg";
 import MegaLoader from "../../Components/MegaLoader";
 
-const Home3: React.FC = () => {
+const Home: React.FC = () => {
   const navigate = useNavigate();
   const theme = useMantineTheme();
   const { t } = useTranslation();
@@ -1038,4 +1038,4 @@ const Home3: React.FC = () => {
   );
 };
 
-export default Home3;
+export default Home;
