@@ -62,7 +62,9 @@
     "level": "Nível",
     "beginner": "Iniciante",
     "intermediate": "Intermediário",
-    "advanced": "Avançado"
+    "advanced": "Avançado",
+    "viewPerformanceCallout": "Veja como você está indo neste curso!",
+    "viewPerformance": "Ver Meu Desempenho"
   },
   "lessons": {
     "title": "Aula",

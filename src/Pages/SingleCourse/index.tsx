@@ -23,6 +23,7 @@ import {
   IconDownload,
   IconBook,
   IconMessageCircle,
+  IconFileAnalytics,
 } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 import MegaLoader from "../../Components/MegaLoader";
@@ -354,6 +355,30 @@ const SingleCourse: React.FC = () => {
             </Box>
           </>
         )}
+      </div>
+
+      {/* Floating Action Bar */}
+      <div className="floating-performance-bar">
+        <Paper shadow="xl" radius="xl" p="md" className="performance-bar-inner">
+          <Group gap="sm" align="center">
+            <IconBook size={28} color={Colors.PurplePrimary} />
+            <Text fw={600} fz={18}>
+              {t("courses.viewPerformanceCallout", {
+                course: course?.data?.name,
+              })}
+            </Text>
+            <Anchor
+              component="button"
+              className="performance-bar-btn"
+              onClick={() => navigate(`/d/performance/${courseID}`)}
+            >
+              <IconFileAnalytics size={18} style={{ marginRight: 6 }} />
+              <Text fw={700} fz={16}>
+                {t("courses.viewPerformance")}
+              </Text>
+            </Anchor>
+          </Group>
+        </Paper>
       </div>
     </Container>
   );

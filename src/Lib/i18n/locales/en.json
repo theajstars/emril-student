@@ -62,7 +62,9 @@
     "level": "Level",
     "beginner": "Beginner",
     "intermediate": "Intermediate",
-    "advanced": "Advanced"
+    "advanced": "Advanced",
+    "viewPerformanceCallout": "See how you're doing in this course!",
+    "viewPerformance": "View My Performance"
   },
   "lessons": {
     "title": "Lesson",
