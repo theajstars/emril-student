@@ -609,8 +609,11 @@ const Home3: React.FC = () => {
             >
               <Text
                 ta="center"
-                size="2.5rem"
+                size="2rem"
                 fw={700}
+                mt={30}
+                mb={10}
+                lh={2}
                 className="section-title"
               >
                 {t("home.features.title")}
@@ -619,7 +622,6 @@ const Home3: React.FC = () => {
                 ta="center"
                 size="lg"
                 c="dimmed"
-                mt="md"
                 className="section-subtitle"
               >
                 Discover the advantages that make us the preferred choice for
