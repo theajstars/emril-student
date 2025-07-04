@@ -39,6 +39,7 @@ import SingleAssessment from "./Pages/SingleAssessment";
 import SingleLessonLiveKit from "./Pages/SingleLessonLiveKit";
 import "./styles/index.scss";
 import LessonMaterials from "./Pages/LessonMaterials";
+import CoursePerformance from "./Pages/CoursePerformance";
 
 // Enhanced AllFatherContext with theme support
 export type EnhancedAllFatherContextProps = AllFatherContextProps & {
@@ -117,6 +118,10 @@ const router = createBrowserRouter([
       {
         path: "/d/assessments/:lessonID",
         element: <CourseAssessments />,
+      },
+      {
+        path: "/d/performance/:courseID",
+        element: <CoursePerformance />,
       },
       {
         path: "/d/materials/:lessonID",
