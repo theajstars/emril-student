@@ -273,6 +273,26 @@
         "title": "Embaixadora Estudantil",
         "description": "Bacharel em Ciência da Computação, Emril Academy. Lista do Reitor 2022-2024. Liderou o clube de programação estudantil e organizou vários hackathons. Apaixonada por mentoria entre pares e construção de comunidade. Habilidades: Python, JavaScript, Oratória, Organização de Eventos, Tutoria entre Pares."
       }
+    },
+    "careerPaths": {
+      "title": "Caminhos de Carreira que Você Pode Alcançar",
+      "subtitle": "Desbloqueie seu futuro com nossos cursos—veja onde seu aprendizado pode te levar.",
+      "doctor": {
+        "title": "Médico(a)",
+        "description": "Siga uma carreira gratificante em medicina, saúde e pesquisa com cursos médicos liderados por especialistas."
+      },
+      "engineer": {
+        "title": "Engenheiro(a)",
+        "description": "Construa o mundo do amanhã—domine fundamentos de engenharia e tecnologia de ponta."
+      },
+      "lawyer": {
+        "title": "Advogado(a)",
+        "description": "Transforme a justiça e a sociedade com uma base sólida em direito e prática jurídica."
+      },
+      "software": {
+        "title": "Desenvolvedor(a) de Software",
+        "description": "Crie o futuro—aprenda a programar, projetar e inovar no mundo digital."
+      }
     }
   },
   "assessments": {

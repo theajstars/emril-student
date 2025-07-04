@@ -273,6 +273,26 @@
         "title": "Student Ambassador",
         "description": "BSc in Computer Science, Emril Academy. Dean's List 2022-2024. Led the student coding club and organized multiple hackathons. Passionate about peer mentoring and community building. Skills: Python, JavaScript, Public Speaking, Event Organization, Peer Tutoring."
       }
+    },
+    "careerPaths": {
+      "title": "Career Paths You Can Achieve",
+      "subtitle": "Unlock your future with our courses—see where your learning can take you.",
+      "doctor": {
+        "title": "Doctor",
+        "description": "Pursue a rewarding career in medicine, healthcare, and research with expert-led medical courses."
+      },
+      "engineer": {
+        "title": "Engineer",
+        "description": "Build the world of tomorrow—master engineering fundamentals and cutting-edge technology."
+      },
+      "lawyer": {
+        "title": "Lawyer",
+        "description": "Shape justice and society with a strong foundation in law and legal practice."
+      },
+      "software": {
+        "title": "Software Developer",
+        "description": "Create the future—learn to code, design, and innovate in the digital world."
+      }
     }
   },
   "assessments": {

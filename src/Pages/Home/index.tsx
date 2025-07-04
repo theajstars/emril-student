@@ -296,6 +296,7 @@ const Home: React.FC = () => {
               {/* Header Actions */}
               <Group gap="md" className="header-actions">
                 <ActionIcon
+                  display="none"
                   variant="subtle"
                   size="lg"
                   onClick={() => setSearchModalOpened(true)}
@@ -967,6 +968,108 @@ const Home: React.FC = () => {
 
         {/* Courses Section */}
         <section id="courses" className="courses-s"></section>
+
+        {/* Career Paths Section */}
+        <section id="career-paths" className="career-paths-section">
+          <Container size="xl">
+            <motion.div
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7 }}
+              viewport={{ once: true }}
+              className="section-header"
+            >
+              <Text
+                ta="center"
+                size="2.5rem"
+                fw={700}
+                className="section-title"
+              >
+                {t("home.careerPaths.title")}
+              </Text>
+              <Text
+                ta="center"
+                size="lg"
+                c="dimmed"
+                mt="md"
+                className="section-subtitle"
+              >
+                {t("home.careerPaths.subtitle")}
+              </Text>
+            </motion.div>
+            <Grid gutter={32} mt={60}>
+              {[
+                {
+                  icon: <IconUser size={38} color="#7c3aed" />, // Replace with relevant icons
+                  title: t("home.careerPaths.doctor.title"),
+                  description: t("home.careerPaths.doctor.description"),
+                  gradient: "linear-gradient(135deg, #a78bfa 0%, #f472b6 100%)",
+                },
+                {
+                  icon: <IconBook size={38} color="#0ea5e9" />,
+                  title: t("home.careerPaths.engineer.title"),
+                  description: t("home.careerPaths.engineer.description"),
+                  gradient: "linear-gradient(135deg, #38bdf8 0%, #818cf8 100%)",
+                },
+                {
+                  icon: <IconSchool size={38} color="#f59e42" />,
+                  title: t("home.careerPaths.lawyer.title"),
+                  description: t("home.careerPaths.lawyer.description"),
+                  gradient: "linear-gradient(135deg, #fbbf24 0%, #f472b6 100%)",
+                },
+                {
+                  icon: <IconBook size={38} color="#10b981" />,
+                  title: t("home.careerPaths.software.title"),
+                  description: t("home.careerPaths.software.description"),
+                  gradient: "linear-gradient(135deg, #34d399 0%, #818cf8 100%)",
+                },
+              ].map((path, idx) => (
+                <Grid.Col key={path.title} span={{ base: 12, sm: 6, md: 3 }}>
+                  <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: idx * 0.1 }}
+                    viewport={{ once: true }}
+                  >
+                    <Card
+                      className="career-path-card"
+                      radius="xl"
+                      shadow="xl"
+                      withBorder
+                      style={{
+                        background: path.gradient,
+                        boxShadow: "0 8px 40px 0 rgba(80,0,120,0.18)",
+                        border: "none",
+                        color: "#fff",
+                        minHeight: 260,
+                        display: "flex",
+                        flexDirection: "column",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        position: "relative",
+                        overflow: "hidden",
+                        backdropFilter: "blur(12px)",
+                      }}
+                    >
+                      <div style={{ marginBottom: 24 }}>{path.icon}</div>
+                      <Text
+                        size="xl"
+                        fw={800}
+                        mb="xs"
+                        style={{ letterSpacing: "-0.01em" }}
+                      >
+                        {path.title}
+                      </Text>
+                      <Text size="sm" c="white" lh={1.6} ta="center">
+                        {path.description}
+                      </Text>
+                    </Card>
+                  </motion.div>
+                </Grid.Col>
+              ))}
+            </Grid>
+          </Container>
+        </section>
 
         {/* Footer */}
         <footer className="footer-section">
