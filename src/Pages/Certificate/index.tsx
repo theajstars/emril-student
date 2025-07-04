@@ -114,66 +114,6 @@ export default function Certificate() {
           </svg>
         </div>
         <div className="certificate-content">
-          {/* Elegant Badge */}
-          <div
-            className="cert-badge"
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              marginBottom: 8,
-            }}
-          >
-            <svg
-              width="180"
-              height="60"
-              viewBox="0 0 180 60"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <defs>
-                <linearGradient
-                  id="badgeGradient"
-                  x1="0"
-                  y1="0"
-                  x2="180"
-                  y2="60"
-                  gradientUnits="userSpaceOnUse"
-                >
-                  <stop stopColor="#845ef7" />
-                  <stop offset="1" stopColor="#a084ee" />
-                </linearGradient>
-              </defs>
-              <rect
-                x="10"
-                y="8"
-                width="160"
-                height="44"
-                rx="22"
-                fill="url(#badgeGradient)"
-              />
-              <circle cx="32" cy="30" r="14" fill="#fff" />
-              <path
-                d="M28 30l4 4 8-8"
-                stroke="#845ef7"
-                strokeWidth="3"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                fill="none"
-              />
-              <text
-                x="54"
-                y="38"
-                fontFamily="'Montserrat', 'Inter', Arial, sans-serif"
-                fontWeight="bold"
-                fontSize="22"
-                fill="#fff"
-                letterSpacing="1.5"
-              >
-                CERTIFICATE
-              </text>
-            </svg>
-          </div>
           {/* Logo */}
           <div className="certificate-header">
             <img src={LogoSmall} alt="logo" className="cert-logo" />
