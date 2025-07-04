@@ -146,6 +146,16 @@
       "flexibleScheduling": "Agendamento Flexível",
       "flexibleSchedulingDesc": "Aprenda no seu próprio ritmo com acesso 24/7 ao conteúdo do curso"
     },
+    "howItWorks": {
+      "title": "Como Funciona",
+      "subtitle": "Um processo simples para você aprender ao vivo, rapidamente.",
+      "step1": "Cadastre-se e Escolha um Plano",
+      "step1Desc": "Crie sua conta e escolha o plano que melhor se adapta aos seus objetivos.",
+      "step2": "Acesse Cursos ao Vivo",
+      "step2Desc": "Desbloqueie uma variedade de cursos interativos ao vivo e participe de aulas em tempo real.",
+      "step3": "Conecte-se com Instrutores",
+      "step3Desc": "Tenha acesso direto aos seus instrutores para dúvidas, feedbacks e mentoria."
+    },
     "testimonials": {
       "title": "O que Nossos Estudantes Dizem",
       "student1": "O EmrilLearn transformou minha carreira. Os cursos são práticos e envolventes.",

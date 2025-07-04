@@ -151,6 +151,16 @@
       "flexibleScheduling": "Flexible Scheduling",
       "flexibleSchedulingDesc": "Learn at your own pace with 24/7 access to course content"
     },
+    "howItWorks": {
+      "title": "How It Works",
+      "subtitle": "A simple process to get you learning live, fast.",
+      "step1": "Sign Up & Purchase a Plan",
+      "step1Desc": "Create your account and choose a plan that fits your goals.",
+      "step2": "Access Live Courses",
+      "step2Desc": "Unlock a variety of live, interactive courses and join real-time lessons.",
+      "step3": "Connect with Instructors",
+      "step3Desc": "Get direct access to your instructors for questions, feedback, and mentorship."
+    },
     "testimonials": {
       "title": "What Our Students Say",
       "student1": "EmrilLearn transformed my career. The courses are practical and engaging.",
