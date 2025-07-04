@@ -59,38 +59,94 @@ export default function Certificate() {
         </Button>
       </Group>
       <div className="certificate-container" ref={certRef}>
-        <div className="certificate-header">
-          <img src={LogoSmall} alt="logo" className="cert-logo" />
+        {/* Background Graphics */}
+        <div className="certificate-bg-graphics">
+          <svg
+            width="100%"
+            height="100%"
+            viewBox="0 0 1100 700"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            style={{ position: "absolute", inset: 0 }}
+          >
+            <defs>
+              <linearGradient
+                id="wave1"
+                x1="0"
+                y1="0"
+                x2="1100"
+                y2="700"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop stopColor="#e0c3fc" stopOpacity="0.32" />
+                <stop offset="1" stopColor="#8ec5fc" stopOpacity="0.18" />
+              </linearGradient>
+              <linearGradient
+                id="wave2"
+                x1="0"
+                y1="700"
+                x2="1100"
+                y2="0"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop stopColor="#a084ee" stopOpacity="0.13" />
+                <stop offset="1" stopColor="#fbc2eb" stopOpacity="0.10" />
+              </linearGradient>
+            </defs>
+            <ellipse cx="900" cy="-80" rx="320" ry="180" fill="url(#wave1)" />
+            <ellipse cx="200" cy="780" rx="320" ry="180" fill="url(#wave2)" />
+            <ellipse
+              cx="1050"
+              cy="650"
+              rx="90"
+              ry="60"
+              fill="#a084ee"
+              fillOpacity="0.08"
+            />
+            <ellipse
+              cx="50"
+              cy="50"
+              rx="90"
+              ry="60"
+              fill="#845ef7"
+              fillOpacity="0.07"
+            />
+          </svg>
         </div>
-        <div className="cert-title">Certificate of Completion</div>
-        <div
-          className="cert-desc"
-          style={{
-            marginBottom: 32,
-            color: "#888",
-            fontSize: 18,
-            fontWeight: 500,
-          }}
-        >
-          This is to certify that
-        </div>
-        <div className="cert-name">{data.name}</div>
-        <div
-          className="cert-desc"
-          style={{
-            marginBottom: 12,
-            color: "#888",
-            fontSize: 18,
-            fontWeight: 500,
-          }}
-        >
-          has successfully completed the course
-        </div>
-        <div className="cert-course">{data.course}</div>
-        <div className="cert-date">Awarded on {data.date}</div>
-        <div className="cert-signature">
-          <div className="cert-signature-line"></div>
-          <div className="cert-signature-label">{AppName} Director</div>
+        <div className="certificate-content">
+          <div className="certificate-header">
+            <img src={LogoSmall} alt="logo" className="cert-logo" />
+          </div>
+          <div className="cert-title">Certificate of Completion</div>
+          <div
+            className="cert-desc"
+            style={{
+              marginBottom: 32,
+              color: "#888",
+              fontSize: 18,
+              fontWeight: 500,
+            }}
+          >
+            This is to certify that
+          </div>
+          <div className="cert-name">{data.name}</div>
+          <div
+            className="cert-desc"
+            style={{
+              marginBottom: 12,
+              color: "#888",
+              fontSize: 18,
+              fontWeight: 500,
+            }}
+          >
+            has successfully completed the course
+          </div>
+          <div className="cert-course">{data.course}</div>
+          <div className="cert-date">Awarded on {data.date}</div>
+          <div className="cert-signature">
+            <div className="cert-signature-line"></div>
+            <div className="cert-signature-label">{AppName} Director</div>
+          </div>
         </div>
       </div>
     </div>
