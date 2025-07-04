@@ -9,6 +9,7 @@ export default function Certificate() {
     name: "John Doe",
     course: "React Course",
     date: "2021-01-01",
+    id: "1234567890",
   };
   const certRef = useRef<HTMLDivElement>(null);
 
@@ -59,7 +60,6 @@ export default function Certificate() {
         </Button>
       </Group>
       <div className="certificate-container" ref={certRef}>
-        {/* Background Graphics */}
         <div className="certificate-bg-graphics">
           <svg
             width="100%"
@@ -114,38 +114,184 @@ export default function Certificate() {
           </svg>
         </div>
         <div className="certificate-content">
+          {/* Elegant Badge */}
+          <div
+            className="cert-badge"
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              marginBottom: 8,
+            }}
+          >
+            <svg
+              width="180"
+              height="60"
+              viewBox="0 0 180 60"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <linearGradient
+                  id="badgeGradient"
+                  x1="0"
+                  y1="0"
+                  x2="180"
+                  y2="60"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop stopColor="#845ef7" />
+                  <stop offset="1" stopColor="#a084ee" />
+                </linearGradient>
+              </defs>
+              <rect
+                x="10"
+                y="8"
+                width="160"
+                height="44"
+                rx="22"
+                fill="url(#badgeGradient)"
+              />
+              <circle cx="32" cy="30" r="14" fill="#fff" />
+              <path
+                d="M28 30l4 4 8-8"
+                stroke="#845ef7"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                fill="none"
+              />
+              <text
+                x="54"
+                y="38"
+                fontFamily="'Montserrat', 'Inter', Arial, sans-serif"
+                fontWeight="bold"
+                fontSize="22"
+                fill="#fff"
+                letterSpacing="1.5"
+              >
+                CERTIFICATE
+              </text>
+            </svg>
+          </div>
+          {/* Logo */}
           <div className="certificate-header">
             <img src={LogoSmall} alt="logo" className="cert-logo" />
           </div>
-          <div className="cert-title">Certificate of Completion</div>
           <div
-            className="cert-desc"
+            className="cert-title"
             style={{
-              marginBottom: 32,
+              fontSize: "1.2rem",
+              letterSpacing: 2,
               color: "#888",
-              fontSize: 18,
-              fontWeight: 500,
+              fontWeight: 700,
+              marginBottom: 8,
             }}
           >
-            This is to certify that
+            PROFESSIONAL CERTIFICATION
           </div>
-          <div className="cert-name">{data.name}</div>
           <div
-            className="cert-desc"
+            className="cert-course"
             style={{
+              fontSize: "2.8rem",
+              fontWeight: 900,
+              margin: "0 0 18px 0",
+              color: "#18181b",
+              letterSpacing: "-2px",
+              textAlign: "center",
+            }}
+          >
+            {data.course}
+          </div>
+          <div
+            className="cert-title"
+            style={{
+              fontSize: "1.1rem",
+              color: "#888",
+              fontWeight: 600,
+              marginBottom: 18,
+              letterSpacing: 1,
+            }}
+          >
+            ISSUED TO
+          </div>
+          <div
+            className="cert-name"
+            style={{
+              fontSize: "2rem",
+              fontWeight: 800,
+              color: "#18181b",
               marginBottom: 12,
+              textAlign: "center",
+            }}
+          >
+            {data.name}
+          </div>
+          <div
+            className="cert-desc"
+            style={{
+              maxWidth: 600,
+              margin: "0 auto 32px auto",
               color: "#888",
               fontSize: 18,
               fontWeight: 500,
+              textAlign: "center",
             }}
           >
-            has successfully completed the course
+            The bearer of this professional certificate has demonstrated a
+            fundamental level of mastery and passed the core competencies for
+            this course.
           </div>
-          <div className="cert-course">{data.course}</div>
-          <div className="cert-date">Awarded on {data.date}</div>
-          <div className="cert-signature">
-            <div className="cert-signature-line"></div>
-            <div className="cert-signature-label">{AppName} Director</div>
+          <div
+            className="cert-footer-row"
+            style={{
+              display: "flex",
+              width: "100%",
+              alignItems: "flex-end",
+              justifyContent: "space-between",
+              marginTop: 40,
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "flex-start",
+                gap: 8,
+              }}
+            >
+              <div
+                className="cert-signature"
+                style={{ margin: 0, marginBottom: 8 }}
+              >
+                <img
+                  src="https://svgshare.com/i/12uA.svg"
+                  alt="signature"
+                  style={{ height: 36, marginRight: 8 }}
+                />
+                <span
+                  style={{ color: "#18181b", fontWeight: 600, fontSize: 15 }}
+                >
+                  Director
+                </span>
+              </div>
+              <span style={{ color: "#888", fontSize: 14, fontWeight: 500 }}>
+                {AppName}
+              </span>
+            </div>
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "flex-end",
+                gap: 6,
+              }}
+            >
+              <span style={{ color: "#888", fontSize: 14 }}>
+                Issued: {data.date}
+              </span>
+              <span style={{ color: "#888", fontSize: 14 }}>ID: {data.id}</span>
+            </div>
           </div>
         </div>
       </div>
