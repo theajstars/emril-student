@@ -126,6 +126,21 @@ export const Endpoints = {
     };
   },
 
+  GetStudentPerformanceInSingleCourse: (
+    courseID: string
+  ): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/performance/${courseID}`,
+      method: "GET",
+    };
+  },
+  GetStudentPerformanceInAllCourses: (): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/performance`,
+      method: "GET",
+    };
+  },
+
   GetLessonMaterials: (lessonID: string): EndpointReponseProps => {
     return {
       route: `${baseURL}/student/materials/${lessonID}`,
