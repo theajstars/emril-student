@@ -441,5 +441,11 @@
     "english": "English",
     "portuguese": "Português",
     "selectLanguage": "Selecionar Idioma"
+  },
+  "lessonMaterials": {
+    "title": "Materiais da Aula",
+    "noMaterials": "Nenhum material disponível para esta aula ainda.",
+    "download": "Baixar",
+    "noFilesAttached": "Nenhum arquivo anexado."
   }
 }

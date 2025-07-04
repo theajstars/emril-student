@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 
 import {
   Container,
@@ -60,6 +61,7 @@ function getFileIcon(filename: string) {
 
 const LessonMaterials: React.FC = () => {
   const { lessonID } = useParams();
+  const { t } = useTranslation();
   const { data: materials, isLoading } = usePerformRequest<
     NonPaginatedResponse<MaterialProps[]>
   >({
@@ -70,7 +72,7 @@ const LessonMaterials: React.FC = () => {
   return (
     <Container size="lg" className="lesson-materials-container">
       <Title order={2} className="materials-title" mb="xl" ta="center">
-        Lesson Materials
+        {t("lessonMaterials.title")}
       </Title>
       {isLoading ? (
         <Center h={300}>
@@ -79,7 +81,7 @@ const LessonMaterials: React.FC = () => {
       ) : !materials?.data || materials.data.length === 0 ? (
         <Center h={220}>
           <Text size="lg" c="dimmed">
-            No materials available for this lesson yet.
+            {t("lessonMaterials.noMaterials")}
           </Text>
         </Center>
       ) : (
@@ -140,7 +142,10 @@ const LessonMaterials: React.FC = () => {
                           >
                             {file.split("/").pop()}
                           </Text>
-                          <Tooltip label="Download" withArrow>
+                          <Tooltip
+                            label={t("lessonMaterials.download")}
+                            withArrow
+                          >
                             <ActionIcon
                               component="a"
                               href={file}
@@ -160,7 +165,7 @@ const LessonMaterials: React.FC = () => {
                     ))
                   ) : (
                     <Text size="xs" c="dimmed">
-                      No files attached.
+                      {t("lessonMaterials.noFilesAttached")}
                     </Text>
                   )}
                 </Group>
