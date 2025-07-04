@@ -165,6 +165,14 @@
       "engineeringStudent": "Qualidade excepcional de instrução e a interação em tempo real com professores acelerou significativamente minha jornada de aprendizado.",
       "lawStudent": "O design intuitivo da plataforma e as sessões lideradas por especialistas tornaram meus estudos mais produtivos do que nunca."
     },
+    "teachers": {
+      "title": "Conheça Nossa Comunidade",
+      "subtitle": "Aprenda com as melhores mentes—e junte-se aos nossos melhores alunos."
+    },
+    "coursesSection": {
+      "title": "Cursos em Destaque",
+      "subtitle": "Explore nossos cursos ao vivo mais populares, selecionados para o seu sucesso."
+    },
     "faq": {
       "title": "Perguntas Frequentes",
       "getStarted": {

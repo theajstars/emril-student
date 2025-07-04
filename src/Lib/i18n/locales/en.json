@@ -168,7 +168,16 @@
       "student3": "I've learned more in 3 months than I did in 2 years of traditional education.",
       "medicalStudent": "The live lessons here transformed my understanding of complex medical concepts. The interactive approach makes learning engaging and effective.",
       "engineeringStudent": "Outstanding quality of instruction and the real-time interaction with teachers has accelerated my learning journey significantly.",
-      "lawStudent": "The platform's intuitive design and expert-led sessions have made my studies more productive than ever before."
+      "lawStudent": "The platform's intuitive design and expert-led sessions have made my studies more productive than ever before.",
+      "subtitle": "Real stories from real students."
+    },
+    "teachers": {
+      "title": "Meet Our Community",
+      "subtitle": "Learn from the best minds—and join our top students."
+    },
+    "coursesSection": {
+      "title": "Featured Courses",
+      "subtitle": "Explore our most popular live courses, handpicked for your success."
     },
     "faq": {
       "title": "Frequently Asked Questions",
