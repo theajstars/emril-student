@@ -200,6 +200,54 @@
       "expertInstructors": "Instrutores Especialistas",
       "liveSessions": "Sessões ao Vivo",
       "successRate": "Taxa de Sucesso"
+    },
+    "courses": {
+      "1": {
+        "title": "Ciências Médicas Avançadas",
+        "instructor": "Dra. Sarah Johnson",
+        "duration": "12 semanas",
+        "category": "Medicina",
+        "level": "Avançado"
+      },
+      "2": {
+        "title": "Fundamentos de Engenharia",
+        "instructor": "Prof. Michael Chen",
+        "duration": "8 semanas",
+        "category": "Engenharia",
+        "level": "Intermediário"
+      },
+      "3": {
+        "title": "Estudos e Prática Jurídica",
+        "instructor": "Advogada Emily Rodriguez",
+        "duration": "10 semanas",
+        "category": "Direito",
+        "level": "Iniciante"
+      },
+      "4": {
+        "title": "Essenciais de Ciência da Computação",
+        "instructor": "Dr. Alex Thompson",
+        "duration": "6 semanas",
+        "category": "Tecnologia",
+        "level": "Iniciante"
+      }
+    },
+    "profiles": {
+      "1": {
+        "title": "Instrutora Líder de Ciências Médicas",
+        "description": "PhD em Ciências Biomédicas por Harvard. Mais de 15 anos de ensino e pesquisa em educação médica. Autora publicada em revistas de destaque. Especialista em fisiologia humana, pesquisa clínica e mentoria de estudantes. Ex-Residente Chefe no Boston General Hospital. Habilidades: Pesquisa Médica, Prática Clínica, Redação Acadêmica, Mentoria."
+      },
+      "2": {
+        "title": "Instrutor de Fundamentos de Engenharia",
+        "description": "Mestrado em Engenharia Mecânica pelo MIT. Mais de 10 anos na academia e indústria. Liderou equipes de engenharia na Tesla e SpaceX. Apaixonado por aprendizado prático e robótica. Habilidades: Projeto Mecânico, Robótica, CAD, Gestão de Projetos, Educação STEM."
+      },
+      "3": {
+        "title": "Instrutora de Direito e Estudos Jurídicos",
+        "description": "JD pela Yale Law School. Atuou nos principais escritórios de advocacia de Nova York. Mais de 8 anos ensinando direito e ética. Especialista em pesquisa jurídica, litígios e oratória. Habilidades: Pesquisa Jurídica, Litígios, Ética, Oratória, Liderança Acadêmica."
+      },
+      "4": {
+        "title": "Embaixadora Estudantil",
+        "description": "Bacharel em Ciência da Computação, Emril Academy. Lista do Reitor 2022-2024. Liderou o clube de programação estudantil e organizou vários hackathons. Apaixonada por mentoria entre pares e construção de comunidade. Habilidades: Python, JavaScript, Oratória, Organização de Eventos, Tutoria entre Pares."
+      }
     }
   },
   "assessments": {
@@ -271,7 +319,7 @@
     "instructors": "Instrutores",
     "teacherTraining": "Treinamento de Professores",
     "teacherHandbook": "Manual do Professor",
-    "copyright": "© {{year}} EmrilLearn. Todos os direitos reservados.",
+    "copyright": "© {{year}} Emril Academy. Todos os direitos reservados.",
     "tagline": "Transforme sua carreira com cursos liderados por especialistas. Aprenda no seu próprio ritmo, em qualquer lugar, a qualquer hora."
   },
   "common": {
@@ -433,7 +481,8 @@
     "aboutMonth": "cerca de um mês",
     "aboutMonths": "cerca de {{count}} meses",
     "aboutYear": "cerca de um ano",
-    "aboutYears": "cerca de {{count}} anos"
+    "aboutYears": "cerca de {{count}} anos",
+    "logoAlt": "Logo da Emril Academy"
   },
   "theme": {
     "lightMode": "Alternar para modo claro",

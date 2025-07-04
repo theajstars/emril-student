@@ -15,6 +15,7 @@ import {
   Text,
   TextInput,
   useMantineTheme,
+  Select,
 } from "@mantine/core";
 import {
   IconArrowRight,
@@ -41,7 +42,7 @@ import MegaLoader from "../../Components/MegaLoader";
 const Home: React.FC = () => {
   const navigate = useNavigate();
   const theme = useMantineTheme();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [mobileMenuOpened, setMobileMenuOpened] = useState(false);
   const [searchModalOpened, setSearchModalOpened] = useState(false);
   const [activeTestimonial, setActiveTestimonial] = useState(0);
@@ -106,59 +107,59 @@ const Home: React.FC = () => {
   const courses = [
     {
       id: 1,
-      title: "Advanced Medical Sciences",
-      instructor: "Dr. Sarah Johnson",
-      duration: "12 weeks",
+      title: t("home.courses.1.title"),
+      instructor: t("home.courses.1.instructor"),
+      duration: t("home.courses.1.duration"),
       students: 1247,
       rating: 4.9,
       price: "$299",
       originalPrice: "$399",
       image:
         "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=400&h=250&fit=crop",
-      category: "Medical",
-      level: "Advanced",
+      category: t("home.courses.1.category"),
+      level: t("home.courses.1.level"),
     },
     {
       id: 2,
-      title: "Engineering Fundamentals",
-      instructor: "Prof. Michael Chen",
-      duration: "8 weeks",
+      title: t("home.courses.2.title"),
+      instructor: t("home.courses.2.instructor"),
+      duration: t("home.courses.2.duration"),
       students: 892,
       rating: 4.8,
       price: "$199",
       originalPrice: "$249",
       image:
         "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=400&h=250&fit=crop",
-      category: "Engineering",
-      level: "Intermediate",
+      category: t("home.courses.2.category"),
+      level: t("home.courses.2.level"),
     },
     {
       id: 3,
-      title: "Legal Studies & Practice",
-      instructor: "Attorney Emily Rodriguez",
-      duration: "10 weeks",
+      title: t("home.courses.3.title"),
+      instructor: t("home.courses.3.instructor"),
+      duration: t("home.courses.3.duration"),
       students: 567,
       rating: 4.7,
       price: "$249",
       originalPrice: "$299",
       image:
         "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=400&h=250&fit=crop",
-      category: "Law",
-      level: "Beginner",
+      category: t("home.courses.3.category"),
+      level: t("home.courses.3.level"),
     },
     {
       id: 4,
-      title: "Computer Science Essentials",
-      instructor: "Dr. Alex Thompson",
-      duration: "6 weeks",
+      title: t("home.courses.4.title"),
+      instructor: t("home.courses.4.instructor"),
+      duration: t("home.courses.4.duration"),
       students: 2156,
       rating: 4.9,
       price: "$179",
       originalPrice: "$229",
       image:
         "https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?w=400&h=250&fit=crop",
-      category: "Technology",
-      level: "Beginner",
+      category: t("home.courses.4.category"),
+      level: t("home.courses.4.level"),
     },
   ];
 
@@ -206,33 +207,29 @@ const Home: React.FC = () => {
       name: "Dr. Sarah Johnson",
       avatar:
         "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&crop=face",
-      title: "Lead Medical Sciences Instructor",
-      description:
-        "PhD in Biomedical Sciences from Harvard. 15+ years teaching and research in medical education. Published author in top journals. Specializes in human physiology, clinical research, and student mentorship. Former Chief Resident at Boston General Hospital. Skills: Medical Research, Clinical Practice, Academic Writing, Mentorship.",
+      title: t("home.profiles.1.title"),
+      description: t("home.profiles.1.description"),
     },
     {
       name: "Prof. Michael Chen",
       avatar:
         "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face",
-      title: "Engineering Fundamentals Instructor",
-      description:
-        "MSc in Mechanical Engineering, MIT. 10+ years in academia and industry. Led engineering teams at Tesla and SpaceX. Passionate about hands-on learning and robotics. Skills: Mechanical Design, Robotics, CAD, Project Management, STEM Education.",
+      title: t("home.profiles.2.title"),
+      description: t("home.profiles.2.description"),
     },
     {
       name: "Attorney Emily Rodriguez",
       avatar:
         "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face",
-      title: "Law & Legal Studies Instructor",
-      description:
-        "JD from Yale Law School. Practiced at top law firms in New York. 8+ years teaching law and ethics. Expert in legal research, litigation, and public speaking. Skills: Legal Research, Litigation, Ethics, Public Speaking, Academic Leadership.",
+      title: t("home.profiles.3.title"),
+      description: t("home.profiles.3.description"),
     },
     {
       name: "Sarah Williams",
       avatar:
         "https://images.unsplash.com/photo-1511367461989-f85a21fda167?w=150&h=150&fit=crop&crop=face",
-      title: "Student Ambassador",
-      description:
-        "BSc in Computer Science, Emril Academy. Dean's List 2022-2024. Led the student coding club and organized multiple hackathons. Passionate about peer mentoring and community building. Skills: Python, JavaScript, Public Speaking, Event Organization, Peer Tutoring.",
+      title: t("home.profiles.4.title"),
+      description: t("home.profiles.4.description"),
     },
   ];
 
@@ -270,7 +267,11 @@ const Home: React.FC = () => {
             <Group justify="space-between" align="center" h={80}>
               {/* Logo */}
               <Group gap="md">
-                <img className="logo" src={LogoSmall} alt="" />
+                <img
+                  className="logo"
+                  src={LogoSmall}
+                  alt={t("common.logoAlt")}
+                />
               </Group>
 
               {/* Desktop Navigation */}
@@ -302,6 +303,24 @@ const Home: React.FC = () => {
                 >
                   <IconSearch size={20} />
                 </ActionIcon>
+                <Group
+                  gap="md"
+                  className="language-switcher"
+                  style={{ marginLeft: "auto" }}
+                >
+                  <Select
+                    data={[
+                      { value: "en", label: "English" },
+                      { value: "pt", label: "Português" },
+                    ]}
+                    value={i18n.language}
+                    onChange={(lang) => lang && i18n.changeLanguage(lang)}
+                    size="xs"
+                    radius="xl"
+                    styles={{ dropdown: { minWidth: 120 } }}
+                    aria-label={t("language.selectLanguage")}
+                  />
+                </Group>
                 <Button
                   onClick={() => navigate("/login")}
                   variant="outline"
@@ -471,7 +490,7 @@ const Home: React.FC = () => {
                         <span role="img" aria-label="star">
                           ⭐
                         </span>{" "}
-                        Trusted by 50,000+ students
+                        {t("home.hero.trustedBy")}
                       </Badge>
                     </div>
                     <div className="hero-content">
@@ -487,8 +506,10 @@ const Home: React.FC = () => {
                           className="hero-title"
                           style={{ letterSpacing: "-0.03em" }}
                         >
-                          Transform Your Education with{" "}
-                          <span className="gradient-text">Live Learning</span>
+                          {t("home.hero.title")}
+                          <span className="gradient-text">
+                            {t("home.hero.liveLearning")}
+                          </span>
                         </Text>
                       </motion.div>
                       <motion.div
@@ -502,9 +523,7 @@ const Home: React.FC = () => {
                           mt="md"
                           className="hero-subtitle"
                         >
-                          Experience the future of education with interactive
-                          live sessions, expert instructors, and a community of
-                          passionate learners.
+                          {t("home.hero.description")}
                         </Text>
                       </motion.div>
                     </div>
@@ -566,7 +585,7 @@ const Home: React.FC = () => {
                   <div className="hero-image-container">
                     <Image
                       src={JumboStudents}
-                      alt="Diverse students studying together at a table"
+                      alt={t("home.hero.imageAlt")}
                       radius="lg"
                       className="hero-image"
                       style={{
@@ -575,21 +594,6 @@ const Home: React.FC = () => {
                         zIndex: 2,
                       }}
                     />
-                    <div className="floating-card">
-                      <Group gap="sm">
-                        <Avatar size="md" radius="xl">
-                          <IconUser size={20} />
-                        </Avatar>
-                        <div>
-                          <Text size="sm" fw={600}>
-                            Live Session
-                          </Text>
-                          <Text size="xs" c="dimmed">
-                            2,847 students online
-                          </Text>
-                        </div>
-                      </Group>
-                    </div>
                   </div>
                 </motion.div>
               </Grid.Col>
@@ -624,8 +628,7 @@ const Home: React.FC = () => {
                 c="dimmed"
                 className="section-subtitle"
               >
-                Discover the advantages that make us the preferred choice for
-                online education
+                {t("home.features.description")}
               </Text>
             </motion.div>
 
@@ -681,7 +684,7 @@ const Home: React.FC = () => {
                 fw={700}
                 className="section-title"
               >
-                {t("home.howItWorks.title", "How It Works")}
+                {t("home.howItWorks.title")}
               </Text>
               <Text
                 ta="center"
@@ -690,40 +693,25 @@ const Home: React.FC = () => {
                 mt="md"
                 className="section-subtitle"
               >
-                {t(
-                  "home.howItWorks.subtitle",
-                  "A simple process to get you learning live, fast."
-                )}
+                {t("home.howItWorks.subtitle")}
               </Text>
             </motion.div>
             <Grid gutter={40} mt={60} align="center" justify="center">
               {[
                 {
                   icon: <IconUser size={38} color={theme.colors.violet[5]} />,
-                  title: t(
-                    "home.howItWorks.step1",
-                    "Sign Up & Purchase a Plan"
-                  ),
-                  description: t(
-                    "home.howItWorks.step1Desc",
-                    "Create your account and choose a plan that fits your goals."
-                  ),
+                  title: t("home.howItWorks.step1"),
+                  description: t("home.howItWorks.step1Desc"),
                 },
                 {
                   icon: <IconBook size={38} color={theme.colors.violet[5]} />,
-                  title: t("home.howItWorks.step2", "Access Live Courses"),
-                  description: t(
-                    "home.howItWorks.step2Desc",
-                    "Unlock a variety of live, interactive courses and join real-time lessons."
-                  ),
+                  title: t("home.howItWorks.step2"),
+                  description: t("home.howItWorks.step2Desc"),
                 },
                 {
                   icon: <IconSchool size={38} color={theme.colors.violet[5]} />,
-                  title: t("home.howItWorks.step3", "Connect with Instructors"),
-                  description: t(
-                    "home.howItWorks.step3Desc",
-                    "Get direct access to your instructors for questions, feedback, and mentorship."
-                  ),
+                  title: t("home.howItWorks.step3"),
+                  description: t("home.howItWorks.step3Desc"),
                 },
               ].map((step, idx) => (
                 <Grid.Col key={step.title} span={{ base: 12, sm: 6, md: 4 }}>
@@ -773,7 +761,7 @@ const Home: React.FC = () => {
                 fw={700}
                 className="section-title"
               >
-                {t("home.testimonials.title", "What Our Students Say")}
+                {t("home.testimonials.title")}
               </Text>
               <Text
                 ta="center"
@@ -782,10 +770,7 @@ const Home: React.FC = () => {
                 mt="md"
                 className="section-subtitle"
               >
-                {t(
-                  "home.testimonials.subtitle",
-                  "Real stories from real students."
-                )}
+                {t("home.testimonials.subtitle")}
               </Text>
             </motion.div>
             <Grid gutter={32} mt={60}>
@@ -866,8 +851,8 @@ const Home: React.FC = () => {
                               style={{ color: "#a78bfa" }}
                             >
                               {isExpanded
-                                ? t("common.showLess", "Show Less")
-                                : t("common.readMore", "Read More")}
+                                ? t("common.showLess")
+                                : t("common.readMore")}
                             </Button>
                           )}
                         </Stack>
@@ -896,7 +881,7 @@ const Home: React.FC = () => {
                 fw={700}
                 className="section-title"
               >
-                {t("home.teachers.title", "Meet Our Community")}
+                {t("home.teachers.title")}
               </Text>
               <Text
                 ta="center"
@@ -905,10 +890,7 @@ const Home: React.FC = () => {
                 mt="md"
                 className="section-subtitle"
               >
-                {t(
-                  "home.teachers.subtitle",
-                  "Learn from the best minds—and join our top students."
-                )}
+                {t("home.teachers.subtitle")}
               </Text>
             </motion.div>
             <Grid gutter={32} mt={60}>
@@ -969,8 +951,8 @@ const Home: React.FC = () => {
                               style={{ color: "#a78bfa" }}
                             >
                               {isExpanded
-                                ? t("common.showLess", "Show Less")
-                                : t("common.readMore", "Read More")}
+                                ? t("common.showLess")
+                                : t("common.readMore")}
                             </Button>
                           )}
                         </Stack>
@@ -1006,29 +988,29 @@ const Home: React.FC = () => {
               </Group>
               <Group gap="xl" className="footer-links">
                 <Text component="a" href="#home" className="footer-link">
-                  Home
+                  {t("navigation.home")}
                 </Text>
                 <Text component="a" href="#courses" className="footer-link">
-                  Courses
+                  {t("navigation.courses")}
                 </Text>
                 <Text component="a" href="#about" className="footer-link">
-                  About
+                  {t("navigation.about")}
                 </Text>
                 <Text
                   component="a"
                   href="#testimonials"
                   className="footer-link"
                 >
-                  Testimonials
+                  {t("navigation.testimonials")}
                 </Text>
                 <Text component="a" href="#contact" className="footer-link">
-                  Contact
+                  {t("navigation.contact")}
                 </Text>
               </Group>
             </Group>
             <Group justify="center" mt="lg">
               <Text size="sm" c="dimmed" className="footer-copyright">
-                © {new Date().getFullYear()} Emril Academy. All rights reserved.
+                {t("footer.copyright", { year: new Date().getFullYear() })}
               </Text>
             </Group>
           </Container>

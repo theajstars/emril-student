@@ -124,6 +124,10 @@
       "title": "Transform Your Learning Journey",
       "subtitle": "Master new skills with expert-led courses designed for your success",
       "getStarted": "Get Started",
+      "trustedBy": "Trusted by 600+ students worldwide",
+      "liveSessions": "Live Interactive Sessions",
+      "liveLearning": "Live Learning",
+      "description": "Join millions of learners worldwide and transform your career with our premium online courses. Learn at your own pace, anytime, anywhere.",
       "learnMore": "Learn More",
       "unlockPotential": "Unlock Your Potential with Expert-Led Courses",
       "joinMillions": "Join millions of learners worldwide and transform your career with our premium online courses. Learn at your own pace, anytime, anywhere.",
@@ -131,6 +135,7 @@
     },
     "features": {
       "title": "Why Choose EmrilLearn",
+      "description": "Join millions of learners worldwide and transform your career with our premium online courses. Learn at your own pace, anytime, anywhere.",
       "expertInstructors": "Expert Instructors",
       "expertInstructorsDesc": "Learn from industry professionals with years of experience",
       "flexibleLearning": "Flexible Learning",
@@ -200,6 +205,54 @@
       "expertInstructors": "Expert Instructors",
       "liveSessions": "Live Sessions",
       "successRate": "Success Rate"
+    },
+    "courses": {
+      "1": {
+        "title": "Advanced Medical Sciences",
+        "instructor": "Dr. Sarah Johnson",
+        "duration": "12 weeks",
+        "category": "Medical",
+        "level": "Advanced"
+      },
+      "2": {
+        "title": "Engineering Fundamentals",
+        "instructor": "Prof. Michael Chen",
+        "duration": "8 weeks",
+        "category": "Engineering",
+        "level": "Intermediate"
+      },
+      "3": {
+        "title": "Legal Studies & Practice",
+        "instructor": "Attorney Emily Rodriguez",
+        "duration": "10 weeks",
+        "category": "Law",
+        "level": "Beginner"
+      },
+      "4": {
+        "title": "Computer Science Essentials",
+        "instructor": "Dr. Alex Thompson",
+        "duration": "6 weeks",
+        "category": "Technology",
+        "level": "Beginner"
+      }
+    },
+    "profiles": {
+      "1": {
+        "title": "Lead Medical Sciences Instructor",
+        "description": "PhD in Biomedical Sciences from Harvard. 15+ years teaching and research in medical education. Published author in top journals. Specializes in human physiology, clinical research, and student mentorship. Former Chief Resident at Boston General Hospital. Skills: Medical Research, Clinical Practice, Academic Writing, Mentorship."
+      },
+      "2": {
+        "title": "Engineering Fundamentals Instructor",
+        "description": "MSc in Mechanical Engineering, MIT. 10+ years in academia and industry. Led engineering teams at Tesla and SpaceX. Passionate about hands-on learning and robotics. Skills: Mechanical Design, Robotics, CAD, Project Management, STEM Education."
+      },
+      "3": {
+        "title": "Law & Legal Studies Instructor",
+        "description": "JD from Yale Law School. Practiced at top law firms in New York. 8+ years teaching law and ethics. Expert in legal research, litigation, and public speaking. Skills: Legal Research, Litigation, Ethics, Public Speaking, Academic Leadership."
+      },
+      "4": {
+        "title": "Student Ambassador",
+        "description": "BSc in Computer Science, Emril Academy. Dean's List 2022-2024. Led the student coding club and organized multiple hackathons. Passionate about peer mentoring and community building. Skills: Python, JavaScript, Public Speaking, Event Organization, Peer Tutoring."
+      }
     }
   },
   "assessments": {
@@ -271,7 +324,7 @@
     "instructors": "Instructors",
     "teacherTraining": "Teacher Training",
     "teacherHandbook": "Teacher Handbook",
-    "copyright": "© {{year}} EmrilLearn. All rights reserved.",
+    "copyright": "© {{year}} Emril Academy. All rights reserved.",
     "tagline": "Transform your career with expert-led courses. Learn at your own pace, anywhere, anytime."
   },
   "common": {
@@ -433,7 +486,8 @@
     "aboutMonth": "about a month",
     "aboutMonths": "about {{count}} months",
     "aboutYear": "about a year",
-    "aboutYears": "about {{count}} years"
+    "aboutYears": "about {{count}} years",
+    "logoAlt": "Emril Academy Logo"
   },
   "theme": {
     "lightMode": "Switch to light mode",
