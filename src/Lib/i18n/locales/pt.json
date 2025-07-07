@@ -293,6 +293,18 @@
         "title": "Desenvolvedor(a) de Software",
         "description": "Crie o futuro—aprenda a programar, projetar e inovar no mundo digital."
       }
+    },
+    "about": {
+      "title": "Sobre a Emril Academy",
+      "subtitle": "Um legado de excelência, um futuro de aprendizado sem limites.",
+      "visionTitle": "Nossa Visão",
+      "vision": "Capacitar cada estudante a alcançar a grandeza por meio de uma educação transformadora e de classe mundial—em qualquer lugar, a qualquer momento.",
+      "missionTitle": "Nossa Missão",
+      "mission": "Despertar paixão, liberar potencial e elevar vidas oferecendo experiências de aprendizado premium, inovadoras e profundamente humanas que inspiram crescimento contínuo.",
+      "historyTitle": "Nossa História",
+      "history": "Fundada por visionários e educadores, a Emril Academy nasceu de um sonho ousado: romper barreiras e tornar a educação de elite acessível a todos. De nossos começos humildes, crescemos para uma comunidade global, unida por uma busca incansável pela excelência e pela crença de que aprender deve ser tão belo quanto poderoso.",
+      "valuesTitle": "Nossos Valores",
+      "values": "Excelência. Inovação. Integridade. Comunidade. Acreditamos no poder da curiosidade, na força da diversidade e na magia que acontece quando pessoas apaixonadas se unem para aprender e crescer."
     }
   },
   "assessments": {
@@ -527,7 +539,9 @@
     "aboutMonths": "cerca de {{count}} meses",
     "aboutYear": "cerca de um ano",
     "aboutYears": "cerca de {{count}} anos",
-    "logoAlt": "Logo da Emril Academy"
+    "logoAlt": "Logo da Emril Academy",
+    "readMore": "Ler mais",
+    "showLess": "Mostrar menos"
   },
   "theme": {
     "lightMode": "Alternar para modo claro",
