@@ -484,7 +484,6 @@ const Home: React.FC = () => {
                         py={8}
                         style={{
                           fontWeight: 700,
-                          fontSize: "1.1rem",
                           boxShadow: "0 2px 12px rgba(139,92,246,0.12)",
                         }}
                       >
@@ -501,16 +500,15 @@ const Home: React.FC = () => {
                         transition={{ duration: 0.8, delay: 0.2 }}
                       >
                         <Text
-                          size="3.2rem"
                           fw={900}
                           lh={1.15}
                           className="hero-title"
                           style={{ letterSpacing: "-0.03em" }}
                         >
                           {t("home.hero.title")}
-                          <span className="gradient-text">
+                          <div className="gradient-text">
                             {t("home.hero.liveLearning")}
-                          </span>
+                          </div>
                         </Text>
                       </motion.div>
                       <motion.div
