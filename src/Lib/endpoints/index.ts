@@ -20,6 +20,12 @@ export const Endpoints = {
       method: "GET",
     };
   },
+  GetRequestResetPassword: (): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/auth/request-reset`,
+      method: "POST",
+    };
+  },
   GetPlans: (page: number, limit: number): EndpointReponseProps => {
     return {
       route: `${baseURL}/student/plans/filter?page=${page}&limit=${limit}`,
