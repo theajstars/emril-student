@@ -990,104 +990,110 @@ const Home: React.FC = () => {
         </section>
 
         {/* Teacher Profiles Section */}
-        <section id="teachers" className="teachers-section">
-          <Container size="xl">
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7 }}
-              viewport={{ once: true }}
-              className="section-header"
-            >
-              <Text
-                ta="center"
-                size="2.5rem"
-                fw={700}
-                className="section-title"
+        <div className="display-none">
+          <section id="teachers" className="teachers-section">
+            <Container size="xl">
+              <motion.div
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7 }}
+                viewport={{ once: true }}
+                className="section-header"
               >
-                {t("home.teachers.title")}
-              </Text>
-              <Text
-                ta="center"
-                size="lg"
-                c="dimmed"
-                mt="md"
-                className="section-subtitle"
-              >
-                {t("home.teachers.subtitle")}
-              </Text>
-            </motion.div>
-            <Grid gutter={32} mt={60}>
-              {profiles.map((profile, idx) => {
-                const isLong = profile.description.length > 180;
-                const isExpanded = expanded === idx;
-                return (
-                  <Grid.Col
-                    key={profile.name}
-                    span={{ base: 12, sm: 6, lg: 3 }}
-                  >
-                    <motion.div
-                      initial={{ opacity: 0, y: 30 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.5, delay: idx * 0.1 }}
-                      viewport={{ once: true }}
+                <Text
+                  ta="center"
+                  size="2.5rem"
+                  fw={700}
+                  className="section-title"
+                >
+                  {t("home.teachers.title")}
+                </Text>
+                <Text
+                  ta="center"
+                  size="lg"
+                  c="dimmed"
+                  mt="md"
+                  className="section-subtitle"
+                >
+                  {t("home.teachers.subtitle")}
+                </Text>
+              </motion.div>
+              <Grid gutter={32} mt={60}>
+                {profiles.map((profile, idx) => {
+                  const isLong = profile.description.length > 180;
+                  const isExpanded = expanded === idx;
+                  return (
+                    <Grid.Col
+                      key={profile.name}
+                      span={{ base: 12, sm: 6, lg: 3 }}
                     >
-                      <Card
-                        className={`teacher-card-dark${
-                          isExpanded ? " expanded" : ""
-                        }`}
-                        radius="lg"
-                        shadow="md"
-                        withBorder
+                      <motion.div
+                        initial={{ opacity: 0, y: 30 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.5, delay: idx * 0.1 }}
+                        viewport={{ once: true }}
                       >
-                        <Stack gap="md" align="center" ta="center">
-                          <Avatar src={profile.avatar} size={80} radius="xl" />
-                          <Text size="lg" fw={700} mt="sm" c="white">
-                            {profile.name}
-                          </Text>
-                          <Text size="sm" c="dimmed" fw={600}>
-                            {profile.title}
-                          </Text>
-                          <Text
-                            size="sm"
-                            c="gray.2"
-                            className="teacher-description"
-                            style={
-                              isExpanded
-                                ? {
-                                    WebkitLineClamp: "unset",
-                                    maxHeight: "none",
-                                    minHeight: 0,
-                                  }
-                                : {}
-                            }
-                          >
-                            {profile.description}
-                          </Text>
-                          {isLong && (
-                            <Button
-                              variant="subtle"
-                              size="xs"
-                              mt={-8}
-                              onClick={() =>
-                                setExpanded(isExpanded ? null : idx)
+                        <Card
+                          className={`teacher-card-dark${
+                            isExpanded ? " expanded" : ""
+                          }`}
+                          radius="lg"
+                          shadow="md"
+                          withBorder
+                        >
+                          <Stack gap="md" align="center" ta="center">
+                            <Avatar
+                              src={profile.avatar}
+                              size={80}
+                              radius="xl"
+                            />
+                            <Text size="lg" fw={700} mt="sm" c="white">
+                              {profile.name}
+                            </Text>
+                            <Text size="sm" c="dimmed" fw={600}>
+                              {profile.title}
+                            </Text>
+                            <Text
+                              size="sm"
+                              c="gray.2"
+                              className="teacher-description"
+                              style={
+                                isExpanded
+                                  ? {
+                                      WebkitLineClamp: "unset",
+                                      maxHeight: "none",
+                                      minHeight: 0,
+                                    }
+                                  : {}
                               }
-                              style={{ color: "#a78bfa" }}
                             >
-                              {isExpanded
-                                ? t("common.showLess")
-                                : t("common.readMore")}
-                            </Button>
-                          )}
-                        </Stack>
-                      </Card>
-                    </motion.div>
-                  </Grid.Col>
-                );
-              })}
-            </Grid>
-          </Container>
-        </section>
+                              {profile.description}
+                            </Text>
+                            {isLong && (
+                              <Button
+                                variant="subtle"
+                                size="xs"
+                                mt={-8}
+                                onClick={() =>
+                                  setExpanded(isExpanded ? null : idx)
+                                }
+                                style={{ color: "#a78bfa" }}
+                              >
+                                {isExpanded
+                                  ? t("common.showLess")
+                                  : t("common.readMore")}
+                              </Button>
+                            )}
+                          </Stack>
+                        </Card>
+                      </motion.div>
+                    </Grid.Col>
+                  );
+                })}
+              </Grid>
+            </Container>
+          </section>
+        </div>
 
         {/* Courses Section */}
         <section id="courses" className="courses-s"></section>
