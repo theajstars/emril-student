@@ -406,6 +406,18 @@ const Home: React.FC = () => {
                 {t("navigation.contact")}
               </Text>
               <Group gap="md" mt="xl">
+                <Select
+                  data={[
+                    { value: "en", label: "English" },
+                    { value: "pt", label: "Português" },
+                  ]}
+                  value={i18n.language}
+                  onChange={(lang) => lang && i18n.changeLanguage(lang)}
+                  size="md"
+                  radius="xl"
+                  styles={{ dropdown: { minWidth: 120 } }}
+                  aria-label={t("language.selectLanguage")}
+                />
                 <Button
                   variant="outline"
                   radius="xl"
