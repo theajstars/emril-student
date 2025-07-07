@@ -276,9 +276,6 @@ const Home: React.FC = () => {
 
               {/* Desktop Navigation */}
               <Group gap="xl" className="nav-desktop">
-                <Text component="a" href="#home" className="nav-link">
-                  {t("navigation.home")}
-                </Text>
                 <Text component="a" href="#courses" className="nav-link">
                   {t("navigation.courses")}
                 </Text>
@@ -386,9 +383,6 @@ const Home: React.FC = () => {
               </ActionIcon>
             </Group>
             <Stack gap="xl" mt={60} className="mobile-nav">
-              <Text component="a" href="#home" className="mobile-nav-link">
-                {t("navigation.home")}
-              </Text>
               <Text component="a" href="#courses" className="mobile-nav-link">
                 {t("navigation.courses")}
               </Text>
@@ -1219,9 +1213,6 @@ const Home: React.FC = () => {
                 </Text>
               </Group>
               <Group gap="xl" className="footer-links">
-                <Text component="a" href="#home" className="footer-link">
-                  {t("navigation.home")}
-                </Text>
                 <Text component="a" href="#courses" className="footer-link">
                   {t("navigation.courses")}
                 </Text>
