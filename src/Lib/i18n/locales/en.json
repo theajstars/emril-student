@@ -293,6 +293,18 @@
         "title": "Software Developer",
         "description": "Create the future—learn to code, design, and innovate in the digital world."
       }
+    },
+    "about": {
+      "title": "About Emril Academy",
+      "subtitle": "A legacy of excellence, a future of limitless learning.",
+      "visionTitle": "Our Vision",
+      "vision": "To empower every learner to achieve greatness through transformative, world-class education—anywhere, anytime.",
+      "missionTitle": "Our Mission",
+      "mission": "To ignite passion, unlock potential, and elevate lives by delivering premium, innovative, and deeply human learning experiences that inspire lifelong growth.",
+      "historyTitle": "Our Story",
+      "history": "Founded by visionaries and educators, Emril Academy began as a bold dream: to break down barriers and make elite education accessible to all. From our humble beginnings, we've grown into a global community, united by a relentless pursuit of excellence and a belief that learning should be as beautiful as it is powerful.",
+      "valuesTitle": "Our Values",
+      "values": "Excellence. Innovation. Integrity. Community. We believe in the power of curiosity, the strength of diversity, and the magic that happens when passionate people come together to learn and grow."
     }
   },
   "assessments": {

@@ -669,6 +669,119 @@ const Home: React.FC = () => {
           <br />
         </section>
 
+        {/* About Us Section */}
+        <section id="about" className="about-section">
+          <Container size="xl">
+            <motion.div
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7 }}
+              viewport={{ once: true }}
+              className="section-header"
+            >
+              <Text
+                ta="center"
+                size="2.5rem"
+                fw={700}
+                className="section-title"
+              >
+                {t("home.about.title")}
+              </Text>
+              <Text
+                ta="center"
+                size="lg"
+                c="dimmed"
+                mt="md"
+                className="section-subtitle"
+              >
+                {t("home.about.subtitle")}
+              </Text>
+            </motion.div>
+            <Grid gutter={40} mt={60} align="center" justify="center">
+              <Grid.Col span={{ base: 12, md: 6 }}>
+                <motion.div
+                  initial={{ opacity: 0, x: -30 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.7, delay: 0.1 }}
+                  viewport={{ once: true }}
+                >
+                  <Card
+                    className="about-card"
+                    radius="xl"
+                    shadow="xl"
+                    withBorder
+                  >
+                    <Stack gap="md">
+                      <Text size="xl" fw={800} className="about-card-title">
+                        {t("home.about.visionTitle")}
+                      </Text>
+                      <Text size="md" c="white" lh={1.7}>
+                        {t("home.about.vision")}
+                      </Text>
+                    </Stack>
+                  </Card>
+                  <Card
+                    className="about-card"
+                    radius="xl"
+                    shadow="xl"
+                    withBorder
+                    mt="xl"
+                  >
+                    <Stack gap="md">
+                      <Text size="xl" fw={800} className="about-card-title">
+                        {t("home.about.missionTitle")}
+                      </Text>
+                      <Text size="md" c="white" lh={1.7}>
+                        {t("home.about.mission")}
+                      </Text>
+                    </Stack>
+                  </Card>
+                </motion.div>
+              </Grid.Col>
+              <Grid.Col span={{ base: 12, md: 6 }}>
+                <motion.div
+                  initial={{ opacity: 0, x: 30 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.7, delay: 0.2 }}
+                  viewport={{ once: true }}
+                >
+                  <Card
+                    className="about-card"
+                    radius="xl"
+                    shadow="xl"
+                    withBorder
+                  >
+                    <Stack gap="md">
+                      <Text size="xl" fw={800} className="about-card-title">
+                        {t("home.about.historyTitle")}
+                      </Text>
+                      <Text size="md" c="white" lh={1.7}>
+                        {t("home.about.history")}
+                      </Text>
+                    </Stack>
+                  </Card>
+                  <Card
+                    className="about-card"
+                    radius="xl"
+                    shadow="xl"
+                    withBorder
+                    mt="xl"
+                  >
+                    <Stack gap="md">
+                      <Text size="xl" fw={800} className="about-card-title">
+                        {t("home.about.valuesTitle")}
+                      </Text>
+                      <Text size="md" c="white" lh={1.7}>
+                        {t("home.about.values")}
+                      </Text>
+                    </Stack>
+                  </Card>
+                </motion.div>
+              </Grid.Col>
+            </Grid>
+          </Container>
+        </section>
+
         {/* How it Works Section */}
         <section className="how-it-works-section">
           <Container size="xl">
