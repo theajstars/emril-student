@@ -76,29 +76,31 @@ export default function SingleLessonLiveKit() {
 
   return (
     <>
-
-{isLoadingLessonRoom ? (
- // SHOW LESSON LOADER
-  <MegaLoader />
-) ? (
-  <>
-{isLessonLive ? (
-  <RoomContext.Provider value={room}>
-  <div data-lk-theme="default" style={{ height: "100vh" }}>
-    {/* Your custom component with basic video conferencing functionality. */}
-    <MyVideoConference />
-    {/* The RoomAudioRenderer takes care of room-wide audio for you. */}
-    <RoomAudioRenderer />
-    {/* Controls for the user to start/stop audio, video, and screen share tracks */}
-    <ControlBar />
-  </div>
-</RoomContext.Provider>
-) : (
-  <></>
-)} 
-</>
-</>
-)}
+      {isLoadingLessonRoom ? (
+        // SHOW LESSON LOADER
+        <MegaLoader />
+      ) : (
+        <>
+          {isLessonLive ? (
+            <RoomContext.Provider value={room}>
+              <div data-lk-theme="default" style={{ height: "100vh" }}>
+                {/* Your custom component with basic video conferencing functionality. */}
+                <MyVideoConference />
+                {/* The RoomAudioRenderer takes care of room-wide audio for you. */}
+                <RoomAudioRenderer />
+                {/* Controls for the user to start/stop audio, video, and screen share tracks */}
+                <ControlBar />
+              </div>
+            </RoomContext.Provider>
+          ) : (
+            // SHOW LESSON NOT LIVE
+            <></>
+          )}
+        </>
+      )}
+    </>
+  );
+}
 
 function MyVideoConference() {
   // `useTracks` returns all camera and screen share tracks. If a user
