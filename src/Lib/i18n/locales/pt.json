@@ -124,6 +124,7 @@
       "title": "Redefinir Sua Senha",
       "subtitle": "Digite seu email e enviaremos um link para redefinir sua senha.",
       "newPasswordSubtitle": "Digite sua nova senha para sua conta.",
+      "completeSubtitle": "Digite sua nova senha para sua conta.",
       "emailLabel": "Endereço de Email",
       "submit": "Enviar Link de Redefinição",
       "successTitle": "Confira Seu Email!",
