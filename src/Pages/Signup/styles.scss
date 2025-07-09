@@ -185,6 +185,7 @@
     background: var(--signup-input-bg) !important;
     border: 1px solid var(--signup-input-border) !important;
     transition: all 0.3s ease !important;
+    color: #222 !important;
 
     &:focus {
       border-color: var(--signup-input-focus) !important;

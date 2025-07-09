@@ -117,7 +117,14 @@
     "welcomeBack": "Bem-vindo de Volta",
     "createAccount": "Criar Conta",
     "termsOfService": "Concordo com os",
-    "privacyPolicy": "Política de Privacidade"
+    "privacyPolicy": "Política de Privacidade",
+    "resetPassword": {
+      "title": "Redefinir Sua Senha",
+      "subtitle": "Digite seu email e enviaremos um link para redefinir sua senha.",
+      "emailLabel": "Endereço de Email",
+      "emailLabelError": "Digite um endereço de email válido!",
+      "submit": "Enviar Link de Redefinição"
+    }
   },
   "home": {
     "hero": {

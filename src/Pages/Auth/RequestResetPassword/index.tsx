@@ -31,7 +31,7 @@ const RequestResetPassword: React.FC = () => {
     },
     validate: {
       email: (value) =>
-        validateEmail(value) ? null : t("auth.resetPassword.emailLabel"),
+        validateEmail(value) ? null : t("auth.resetPassword.emailLabelError"),
     },
   });
 

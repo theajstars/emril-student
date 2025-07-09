@@ -122,6 +122,7 @@
       "title": "Reset Your Password",
       "subtitle": "Enter your email and we'll send you a reset link.",
       "emailLabel": "Email Address",
+      "emailLabelError": "Enter a valid email address!",
       "submit": "Send Reset Link",
       "successTitle": "Check Your Email!",
       "successMessage": "If an account exists for this email, a password reset link has been sent.",
