@@ -55,6 +55,7 @@ const Home: React.FC = () => {
   const [isSticky, setIsSticky] = useState(false);
   const [loading, setLoading] = useState(true);
   const context = useContext(AllFatherContext);
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 1200);
 
   // Enforce dark mode for homepage
   useEffect(() => {
@@ -87,6 +88,14 @@ const Home: React.FC = () => {
   useEffect(() => {
     const timer = setTimeout(() => setLoading(false), 1200);
     return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 1200);
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
 
   const testimonials = [
@@ -287,20 +296,22 @@ const Home: React.FC = () => {
               </Group>
 
               {/* Desktop Navigation */}
-              <Group gap="xl" className="nav-desktop">
-                <Text component="a" href="#courses" className="nav-link">
-                  {t("navigation.courses")}
-                </Text>
-                <Text component="a" href="#about" className="nav-link">
-                  {t("navigation.about")}
-                </Text>
-                <Text component="a" href="#testimonials" className="nav-link">
-                  {t("navigation.testimonials")}
-                </Text>
-                <Text component="a" href="#contact" className="nav-link">
-                  {t("navigation.contact")}
-                </Text>
-              </Group>
+              {!isMobile && (
+                <Group gap="xl" className="nav-desktop">
+                  <Text component="a" href="#courses" className="nav-link">
+                    {t("navigation.courses")}
+                  </Text>
+                  <Text component="a" href="#about" className="nav-link">
+                    {t("navigation.about")}
+                  </Text>
+                  <Text component="a" href="#testimonials" className="nav-link">
+                    {t("navigation.testimonials")}
+                  </Text>
+                  <Text component="a" href="#contact" className="nav-link">
+                    {t("navigation.contact")}
+                  </Text>
+                </Group>
+              )}
 
               {/* Header Actions */}
               <Group gap="md" className="header-actions">
@@ -339,14 +350,16 @@ const Home: React.FC = () => {
               </Group>
 
               {/* Mobile Menu Button */}
-              <ActionIcon
-                variant="subtle"
-                size="lg"
-                className="mobile-menu-btn"
-                onClick={() => setMobileMenuOpened(true)}
-              >
-                <IconMenu2 size={24} />
-              </ActionIcon>
+              {isMobile && (
+                <ActionIcon
+                  variant="subtle"
+                  size="lg"
+                  className="mobile-menu-btn"
+                  onClick={() => setMobileMenuOpened(true)}
+                >
+                  <IconMenu2 size={24} />
+                </ActionIcon>
+              )}
             </Group>
           </Container>
         </header>
