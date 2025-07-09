@@ -108,6 +108,8 @@
     "firstName": "Nome",
     "lastName": "Sobrenome",
     "forgotPassword": "Esqueceu a Senha?",
+    "userNotFound": "Usuário não encontrado!",
+    "invalidPassword": "Senha inválida!",
     "rememberMe": "Lembrar de Mim",
     "dontHaveAccount": "Não tem uma conta?",
     "alreadyHaveAccount": "Já tem uma conta?",

@@ -115,6 +115,8 @@
     "signUp": "Sign Up",
     "logout": "Logout",
     "welcomeBack": "Welcome Back",
+    "userNotFound": "User not found!",
+    "invalidPassword": "Invalid password!",
     "createAccount": "Create Account",
     "termsOfService": "I agree to the ",
     "privacyPolicy": "Privacy Policy",

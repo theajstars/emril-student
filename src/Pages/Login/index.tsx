@@ -89,9 +89,9 @@ const Login: React.FC = () => {
           localStorage.setItem("t", r.data.data.token);
           navigate("/d/courses");
         } else if (r.status === HttpErrorCodesObj.NotFound) {
-          DefaultErrorNotification(t("auth.login"));
+          DefaultErrorNotification(t("auth.userNotFound"));
         } else if (r.status === HttpErrorCodesObj.Unauthorized) {
-          DefaultErrorNotification(t("auth.login"));
+          DefaultErrorNotification(t("auth.invalidPassword"));
         }
       }
     }
