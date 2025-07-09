@@ -6,6 +6,9 @@ import { useDisclosure, useWindowScroll } from "@mantine/hooks";
 import { IconSun, IconMoon } from "@tabler/icons-react";
 import { IconSearch } from "@tabler/icons-react";
 import { Modal, TextInput, Stack } from "@mantine/core";
+import { Card, Text, Title } from "@mantine/core";
+import { AnimatePresence, motion as framerMotion } from "framer-motion";
+import { IconX } from "@tabler/icons-react";
 
 import { motion } from "framer-motion";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -283,6 +286,116 @@ const TopNav: React.FC = () => {
           </Stack>
         </form>
       </Modal>
+
+      {/* Search Results Modal - slides in from the left */}
+      <AnimatePresence>
+        {isSearchResultsOpen && (
+          <framerMotion.div
+            initial={{ x: "-100%", opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            exit={{ x: "-100%", opacity: 0 }}
+            transition={{ type: "spring", stiffness: 300, damping: 30 }}
+            style={{
+              position: "fixed",
+              top: 0,
+              left: 0,
+              width: "100vw",
+              height: "100vh",
+              zIndex: 99999,
+              background: "rgba(24,18,43,0.92)",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              overflowY: "auto",
+            }}
+          >
+            <div
+              style={{
+                maxWidth: 540,
+                width: "100%",
+                margin: "0 auto",
+                padding: "40px 24px 32px 24px",
+                background: "#fff",
+                borderRadius: 18,
+                boxShadow: "0 8px 40px 0 rgba(80,0,120,0.18)",
+                position: "relative",
+              }}
+            >
+              <Group justify="space-between" align="center" mb={24}>
+                <Title
+                  order={3}
+                  style={{ fontWeight: 800, fontSize: 28, color: "#2d225a" }}
+                >
+                  {t("common.search")}
+                </Title>
+                <ActionIcon
+                  variant="subtle"
+                  size="lg"
+                  onClick={CloseSearchResults}
+                  style={{ color: "#7c3aed" }}
+                  aria-label={t("common.close")}
+                >
+                  <IconX size={22} />
+                </ActionIcon>
+              </Group>
+              <Stack gap="md">
+                {searchResults.map((course) => (
+                  <Card
+                    key={course.id}
+                    shadow="sm"
+                    padding="lg"
+                    radius={10}
+                    withBorder
+                    style={{
+                      marginBottom: 8,
+                      border: "1.5px solid #ede9fe",
+                      background: "#fafaff",
+                      boxShadow: "0 2px 12px rgba(139,92,246,0.07)",
+                      transition: "box-shadow 0.2s cubic-bezier(.4,0,.2,1)",
+                      cursor: "pointer",
+                    }}
+                    onClick={() => {
+                      CloseSearchResults();
+                      navigate(`/d/course/${course.id}`);
+                    }}
+                  >
+                    <Group justify="space-between" align="center">
+                      <div>
+                        <Text
+                          fw={700}
+                          fz={18}
+                          mb={2}
+                          style={{ color: "#2d225a" }}
+                        >
+                          {course.name}
+                        </Text>
+                        <Text fz={14} c="dimmed" mb={2}>
+                          {course.teacherID || course.createdBy || ""}
+                        </Text>
+                      </div>
+                      <Button
+                        size="sm"
+                        radius={8}
+                        variant="gradient"
+                        gradient={{ from: "violet", to: "blue", deg: 90 }}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          CloseSearchResults();
+                          navigate(`/d/course/${course.id}`);
+                        }}
+                        style={{ fontWeight: 600 }}
+                      >
+                        {t("courses.viewCourse")}
+                      </Button>
+                    </Group>
+                  </Card>
+                ))}
+              </Stack>
+            </div>
+          </framerMotion.div>
+        )}
+      </AnimatePresence>
     </motion.div>
   );
 };
