@@ -68,6 +68,7 @@ const TopNav: React.FC = () => {
       if (r?.data?.data.length > 0) {
         setSearchModalOpened(false);
         OpenSearchResults();
+        setSearchResults(r.data.data);
       } else {
         DefaultWarningNotification(t("courses.noCourses"));
       }
