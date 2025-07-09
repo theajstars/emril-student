@@ -73,7 +73,14 @@
     "durationNA": "Duração N/A",
     "lessonContent": "Conteúdo da Aula",
     "students": "Estudantes",
-    "studentCount": "Estudantes ({{count}})"
+    "studentCount": "Estudantes ({{count}})",
+    "waiting": "Aguardando",
+    "instructor": "Instrutor",
+    "refresh": "Atualizar",
+    "notStarted": {
+      "title": "Aula Ainda Não Iniciada",
+      "description": "O instrutor ainda não iniciou esta aula. Por favor, aguarde o professor começar a sessão. Você será conectado automaticamente assim que a aula ficar ao vivo."
+    }
   },
   "plans": {
     "title": "Planos de Aprendizado",
