@@ -302,96 +302,158 @@ const TopNav: React.FC = () => {
               width: "100vw",
               height: "100vh",
               zIndex: 99999,
-              background: "rgba(24,18,43,0.92)",
+              background: "rgba(24,18,43,0.97)",
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
-              justifyContent: "center",
+              justifyContent: "flex-start",
               overflowY: "auto",
+              padding: 0,
             }}
           >
             <div
               style={{
-                maxWidth: 540,
                 width: "100%",
-                margin: "0 auto",
-                padding: "40px 24px 32px 24px",
-                background: "#fff",
-                borderRadius: 18,
-                boxShadow: "0 8px 40px 0 rgba(80,0,120,0.18)",
+                maxWidth: "100vw",
+                minHeight: "100vh",
+                margin: 0,
+                padding: "0 0 48px 0",
+                background: "transparent",
+                borderRadius: 0,
+                boxShadow: "none",
                 position: "relative",
               }}
             >
-              <Group justify="space-between" align="center" mb={24}>
+              <Group
+                justify="space-between"
+                align="center"
+                mb={24}
+                style={{
+                  position: "sticky",
+                  top: 0,
+                  background: "rgba(24,18,43,0.97)",
+                  zIndex: 100,
+                  padding: "32px 40px 16px 40px",
+                }}
+              >
                 <Title
-                  order={3}
-                  style={{ fontWeight: 800, fontSize: 28, color: "#2d225a" }}
+                  order={2}
+                  style={{
+                    fontWeight: 900,
+                    fontSize: 36,
+                    color: "#fff",
+                    letterSpacing: -1,
+                  }}
                 >
                   {t("common.search")}
                 </Title>
                 <ActionIcon
                   variant="subtle"
-                  size="lg"
+                  size="xl"
                   onClick={CloseSearchResults}
-                  style={{ color: "#7c3aed" }}
+                  style={{ color: "#fff", background: "rgba(124,60,237,0.08)" }}
                   aria-label={t("common.close")}
                 >
-                  <IconX size={22} />
+                  <IconX size={32} />
                 </ActionIcon>
               </Group>
-              <Stack gap="md">
+              <div
+                style={{
+                  width: "100%",
+                  maxWidth: 900,
+                  margin: "0 auto",
+                  padding: "0 24px",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 24,
+                }}
+              >
                 {searchResults.map((course) => (
                   <Card
                     key={course.id}
                     shadow="sm"
-                    padding="lg"
-                    radius={10}
+                    padding="xl"
+                    radius={12}
                     withBorder
                     style={{
-                      marginBottom: 8,
+                      marginBottom: 16,
                       border: "1.5px solid #ede9fe",
-                      background: "#fafaff",
+                      background: "#fff",
                       boxShadow: "0 2px 12px rgba(139,92,246,0.07)",
                       transition: "box-shadow 0.2s cubic-bezier(.4,0,.2,1)",
                       cursor: "pointer",
+                      minHeight: 120,
+                      display: "flex",
+                      flexDirection: "row",
+                      alignItems: "flex-start",
+                      gap: 24,
                     }}
                     onClick={() => {
                       CloseSearchResults();
                       navigate(`/d/course/${course.id}`);
                     }}
                   >
-                    <Group justify="space-between" align="center">
-                      <div>
-                        <Text
-                          fw={700}
-                          fz={18}
-                          mb={2}
-                          style={{ color: "#2d225a" }}
-                        >
-                          {course.name}
-                        </Text>
-                        <Text fz={14} c="dimmed" mb={2}>
-                          {course.teacherID || course.createdBy || ""}
-                        </Text>
-                      </div>
-                      <Button
-                        size="sm"
-                        radius={8}
-                        variant="gradient"
-                        gradient={{ from: "violet", to: "blue", deg: 90 }}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          CloseSearchResults();
-                          navigate(`/d/course/${course.id}`);
-                        }}
-                        style={{ fontWeight: 600 }}
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <Text
+                        fw={800}
+                        fz={22}
+                        mb={4}
+                        style={{ color: "#2d225a" }}
                       >
-                        {t("courses.viewCourse")}
-                      </Button>
-                    </Group>
+                        {course.name}
+                      </Text>
+                      <Text fz={15} c="dimmed" mb={6}>
+                        {course.teacherID || course.createdBy || ""}
+                      </Text>
+                      {course.description && (
+                        <Text
+                          fz={14}
+                          c="gray.7"
+                          mb={8}
+                          lineClamp={3}
+                          style={{ minHeight: 44 }}
+                        >
+                          {course.description}
+                        </Text>
+                      )}
+                      <Group gap={16} mt={8}>
+                        {typeof (course as any).price !== "undefined" &&
+                          (course as any).price !== null && (
+                            <Text fz={15} fw={700} style={{ color: "#7c3aed" }}>
+                              {(course as any).price}
+                            </Text>
+                          )}
+                        {typeof (course as any).rating !== "undefined" &&
+                          (course as any).rating !== null && (
+                            <Text fz={15} fw={600} style={{ color: "#facc15" }}>
+                              ★ {(course as any).rating}
+                            </Text>
+                          )}
+                        {typeof (course as any).students !== "undefined" &&
+                          (course as any).students !== null && (
+                            <Text fz={15} c="gray.6">
+                              {(course as any).students} {t("courses.students")}
+                            </Text>
+                          )}
+                      </Group>
+                    </div>
+                    <Button
+                      size="md"
+                      radius={10}
+                      variant="gradient"
+                      gradient={{ from: "violet", to: "blue", deg: 90 }}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        CloseSearchResults();
+                        navigate(`/d/course/${course.id}`);
+                      }}
+                      style={{ fontWeight: 700, minWidth: 120 }}
+                    >
+                      {t("courses.viewCourse")}
+                    </Button>
                   </Card>
                 ))}
-              </Stack>
+              </div>
             </div>
           </framerMotion.div>
         )}
