@@ -34,10 +34,12 @@ const LanguageSelector: React.FC<LanguageSelectorProps> = ({
       <Select
         value={currentLanguage}
         onChange={(value) => value && changeLanguage(value)}
-        data={availableLanguages.map((lang) => ({
-          value: lang.code,
-          label: lang.nativeName,
-        }))}
+        data={availableLanguages
+          .map((lang) => ({
+            value: lang.code,
+            label: lang.nativeName,
+          }))
+          .concat([{ value: "de", label: "Deutsch" }])}
         size="sm"
         styles={{
           root: {
