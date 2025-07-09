@@ -10,7 +10,7 @@ import { AllFatherContext } from "../../App";
 import { AppContextProps } from "../../Context/AppContext";
 import { Endpoints } from "../../Lib/endpoints";
 import { NonPaginatedResponse } from "../../Lib/responses";
-import { TeacherProfileProps } from "../../Lib/types";
+import { StudentProps, TeacherProfileProps } from "../../Lib/types";
 import { usePerformRequest } from "../../Lib/usePerformRequest";
 
 import TopNav from "../../Components/TopNav";
@@ -35,7 +35,7 @@ const Dashboard: React.FC = () => {
     response: studentProfileResponse,
     reloadData: reloadStudentProfile,
     isLoading: isLoadingProfile,
-  } = usePerformRequest<NonPaginatedResponse<TeacherProfileProps>>({
+  } = usePerformRequest<NonPaginatedResponse<StudentProps>>({
     method: Endpoints.GetStudentProfile().method,
     route: Endpoints.GetStudentProfile().route,
   });

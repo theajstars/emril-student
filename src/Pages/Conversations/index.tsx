@@ -223,6 +223,8 @@ const Conversations: React.FC = () => {
       message: newMessage.trim(),
       senderID: context?.profile?.conversationID as string,
       createdAt: Date.now(),
+      isTeacher: false,
+      name: context?.profile?.name as string,
     };
     await sendMessage(selectedConversation, message);
     setNewMessage("");

@@ -142,6 +142,8 @@ export default function SingleLessonLiveKit() {
       message: newMessage.trim(),
       senderID: context.profile.id,
       createdAt: Date.now(),
+      isTeacher: false,
+      name: context.profile.name || "Student",
     };
 
     await sendLiveChatMessage(lessonID, message);
