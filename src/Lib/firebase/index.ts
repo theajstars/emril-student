@@ -17,7 +17,7 @@ export const firebaseConfig = {
 };
 
 // Initialize Firebase
-export const firebaseApp = initializeApp(firebaseConfig);
+const app = initializeApp(firebaseConfig);
 export const firebaseDatabase = getDatabase();
 
 /**
@@ -33,6 +33,18 @@ export async function sendMessage(
 }
 
 /**
+ * Send a message to live chat in Firebase Realtime Database
+ */
+export async function sendLiveChatMessage(
+  lessonID: string,
+  message: MessageProps
+) {
+  const messagesRef = ref(firebaseDatabase, `messages/live-chats/${lessonID}`);
+  const newMessageRef = push(messagesRef);
+  await set(newMessageRef, message);
+}
+
+/**
  * Subscribe to messages in a conversation. Returns an unsubscribe function.
  */
 export function subscribeToMessages(
@@ -40,6 +52,22 @@ export function subscribeToMessages(
   callback: (messages: MessageProps[]) => void
 ) {
   const messagesRef = ref(firebaseDatabase, `messages/${conversationID}`);
+  const listener = onValue(messagesRef, (snapshot) => {
+    const data = snapshot.val();
+    const messages: MessageProps[] = data ? Object.values(data) : [];
+    callback(messages);
+  });
+  return () => off(messagesRef, "value", listener);
+}
+
+/**
+ * Subscribe to live chat messages for a specific lesson. Returns an unsubscribe function.
+ */
+export function subscribeToLiveChatMessages(
+  lessonID: string,
+  callback: (messages: MessageProps[]) => void
+) {
+  const messagesRef = ref(firebaseDatabase, `messages/live-chats/${lessonID}`);
   const listener = onValue(messagesRef, (snapshot) => {
     const data = snapshot.val();
     const messages: MessageProps[] = data ? Object.values(data) : [];

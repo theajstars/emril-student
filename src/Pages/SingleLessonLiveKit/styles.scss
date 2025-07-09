@@ -24,3 +24,127 @@
   right: 10px;
   z-index: 1000;
 }
+
+// Live Chat Styles
+.live-chat-button {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 12px 35px rgba(139, 92, 246, 0.4);
+  }
+
+  &:active {
+    transform: translateY(0) scale(1.02);
+  }
+}
+
+.live-chat-panel {
+  animation: slideInUp 0.3s ease-out;
+
+  .chat-header {
+    background: linear-gradient(
+      135deg,
+      rgba(139, 92, 246, 0.1) 0%,
+      rgba(99, 102, 241, 0.1) 100%
+    );
+    backdrop-filter: blur(10px);
+  }
+
+  .messages-area {
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 3px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: rgba(139, 92, 246, 0.3);
+      border-radius: 3px;
+
+      &:hover {
+        background: rgba(139, 92, 246, 0.5);
+      }
+    }
+  }
+
+  .message-input-area {
+    background: linear-gradient(
+      135deg,
+      rgba(26, 26, 46, 0.95) 0%,
+      rgba(30, 27, 75, 0.95) 100%
+    );
+    backdrop-filter: blur(20px);
+  }
+}
+
+.message-bubble {
+  transition: all 0.2s ease-out;
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+
+  &.own-message {
+    background: linear-gradient(135deg, #a78bfa 0%, #6366f1 100%);
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+  }
+
+  &.other-message {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+  }
+}
+
+// Animations
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideOutDown {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+// Responsive design for mobile
+@media (max-width: 768px) {
+  .live-chat-panel {
+    width: calc(100vw - 40px) !important;
+    height: 400px !important;
+    bottom: 80px !important;
+    right: 20px !important;
+    left: 20px !important;
+  }
+
+  .live-chat-button {
+    bottom: 20px !important;
+    right: 20px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .live-chat-panel {
+    width: calc(100vw - 20px) !important;
+    height: 350px !important;
+    bottom: 70px !important;
+    right: 10px !important;
+    left: 10px !important;
+  }
+}

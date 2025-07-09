@@ -145,6 +145,8 @@ export interface MessageProps {
   message: string;
   senderID: string;
   createdAt: DateTimestampProps;
+  isTeacher: boolean;
+  name: string;
 }
 export interface ConversationProps {
   id: string;
