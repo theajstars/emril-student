@@ -39,7 +39,10 @@ const LanguageSelector: React.FC<LanguageSelectorProps> = ({
             value: lang.code,
             label: lang.nativeName,
           }))
-          .concat([{ value: "de", label: "Deutsch" }])}
+          .concat([
+            { value: "de", label: "Deutsch" },
+            { value: "fr", label: "Français" },
+          ])}
         size="sm"
         styles={{
           root: {
