@@ -4,6 +4,8 @@ import React, { useEffect, useState, useContext } from "react";
 import { Burger, Button, Group, ActionIcon, Tooltip } from "@mantine/core";
 import { useDisclosure, useWindowScroll } from "@mantine/hooks";
 import { IconSun, IconMoon } from "@tabler/icons-react";
+import { IconSearch } from "@tabler/icons-react";
+import { Modal, TextInput, Stack } from "@mantine/core";
 
 import { motion } from "framer-motion";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -44,18 +46,25 @@ const TopNav: React.FC = () => {
     },
   });
   const [isLoading, setLoading] = useState(false);
+  const [searchModalOpened, setSearchModalOpened] = useState(false);
+
   const SearchForCourses = async (search: string) => {
-    setLoading(false);
+    setLoading(true);
     const r = await PerformRequest<NonPaginatedResponse<CourseProps[]>>({
       method: Endpoints.GetSearchCourses().method,
       route: Endpoints.GetSearchCourses().route,
-      data: {
-        search,
-      },
+      data: { search },
       callback: () => {
         setLoading(false);
       },
     });
+    setLoading(false);
+    if (r && Array.isArray(r.data) && r.data.length > 0) {
+      setSearchModalOpened(false);
+      navigate("/results", { state: { courses: r.data } });
+    } else {
+      DefaultWarningNotification(t("courses.noCourses"));
+    }
   };
 
   const handleLogout = () => {
@@ -117,9 +126,20 @@ const TopNav: React.FC = () => {
     >
       <Container maxWidth="lg" className="content">
         <header className={"header flex-row align-center justify-between"}>
-          <Link to="/">
-            <img src={LogoSmall} alt="logo" className="logo" />
-          </Link>
+          <div style={{ display: "flex", alignItems: "center" }}>
+            <Link to="/">
+              <img src={LogoSmall} alt="logo" className="logo" />
+            </Link>
+            <ActionIcon
+              variant="subtle"
+              size="lg"
+              style={{ marginLeft: 8 }}
+              onClick={() => setSearchModalOpened(true)}
+              aria-label={t("common.search")}
+            >
+              <IconSearch size={22} />
+            </ActionIcon>
+          </div>
           <div className="flex-row align-center justify-between">
             <Group gap={5} visibleFrom="xs">
               {items}
@@ -218,6 +238,43 @@ const TopNav: React.FC = () => {
           </div>
         </header>
       </Container>
+      <Modal
+        opened={searchModalOpened}
+        onClose={() => setSearchModalOpened(false)}
+        size="lg"
+        centered
+        title={t("common.search")}
+        overlayProps={{ blur: 3, opacity: 0.15 }}
+        radius="lg"
+        padding="xl"
+      >
+        <form
+          onSubmit={searchForm.onSubmit(({ search }) =>
+            SearchForCourses(search)
+          )}
+        >
+          <Stack gap="md">
+            <TextInput
+              placeholder={t("common.search")}
+              size="lg"
+              leftSection={<IconSearch size={20} />}
+              {...searchForm.getInputProps("search")}
+              autoFocus
+              disabled={isLoading}
+            />
+            <Button
+              type="submit"
+              fullWidth
+              size="lg"
+              radius="xl"
+              loading={isLoading}
+              disabled={isLoading}
+            >
+              {t("common.search")}
+            </Button>
+          </Stack>
+        </form>
+      </Modal>
     </motion.div>
   );
 };
