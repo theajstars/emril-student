@@ -30,19 +30,19 @@ import PlansNoAuth from "./Pages/PlansNoAuth";
 import Signup from "./Pages/Signup";
 import SingleCourse from "./Pages/SingleCourse";
 
+import CompleteResetPassword from "./Pages/Auth/CompleteResetPassword";
+import RequestResetPassword from "./Pages/Auth/RequestResetPassword";
+import Certificate from "./Pages/Certificate";
 import Conversations from "./Pages/Conversations";
 import CourseAssessments from "./Pages/CourseAssessments";
+import CoursePerformance from "./Pages/CoursePerformance";
 import Error404 from "./Pages/Error404";
 import Home from "./Pages/Home";
+import LessonMaterials from "./Pages/LessonMaterials";
 import PurchasePlan from "./Pages/PurchasePlan";
 import SingleAssessment from "./Pages/SingleAssessment";
 import SingleLessonLiveKit from "./Pages/SingleLessonLiveKit";
 import "./styles/index.scss";
-import LessonMaterials from "./Pages/LessonMaterials";
-import CoursePerformance from "./Pages/CoursePerformance";
-import Certificate from "./Pages/Certificate";
-import RequestResetPassword from "./Pages/Auth/RequestResetPassword";
-import CompleteResetPassword from "./Pages/Auth/CompleteResetPassword";
 // Enhanced AllFatherContext with theme support
 export type EnhancedAllFatherContextProps = AllFatherContextProps & {
   theme: ThemeValueProps;
