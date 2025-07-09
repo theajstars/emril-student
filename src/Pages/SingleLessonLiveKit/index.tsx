@@ -199,48 +199,118 @@ export default function SingleLessonLiveKit() {
                     className="live-chat-panel"
                     style={{
                       position: "fixed",
-                      bottom: 100,
-                      right: 30,
-                      width: 350,
-                      height: 500,
+                      top: 0,
+                      right: 0,
+                      width: "500px",
+                      height: "100vh",
                       zIndex: 999,
                       display: "flex",
                       flexDirection: "column",
-                      background: "rgba(26, 26, 46, 0.95)",
+                      background:
+                        "linear-gradient(135deg, #0f0f23 0%, #1e1b4b 50%, #312e81 100%)",
                       backdropFilter: "blur(20px)",
-                      border: "1px solid rgba(139, 92, 246, 0.2)",
+                      border: "none",
+                      borderRadius: 0,
                     }}
-                    radius="lg"
                   >
                     {/* Chat Header */}
                     <Group
-                      p="md"
+                      p="xl"
                       className="chat-header"
                       style={{
-                        borderBottom: "1px solid rgba(255, 255, 255, 0.1)",
+                        borderBottom: "2px solid rgba(139, 92, 246, 0.3)",
+                        background:
+                          "linear-gradient(135deg, rgba(139, 92, 246, 0.15) 0%, rgba(99, 102, 241, 0.15) 100%)",
+                        backdropFilter: "blur(20px)",
                       }}
                     >
-                      <IconMessageCircle size={20} color="#a78bfa" />
-                      <Text fw={600} c="white">
-                        Live Chat
-                      </Text>
-                      <ActionIcon
-                        variant="subtle"
-                        size="sm"
-                        onClick={() => setIsChatOpen(false)}
-                        style={{ marginLeft: "auto", color: "#a78bfa" }}
+                      <div
+                        style={{
+                          background:
+                            "linear-gradient(135deg, #a78bfa 0%, #6366f1 100%)",
+                          borderRadius: "8px",
+                          width: "48px",
+                          height: "48px",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          boxShadow: "0 8px 25px rgba(139, 92, 246, 0.4)",
+                        }}
                       >
-                        <IconArrowLeft size={16} />
+                        <IconMessageCircle size={24} color="white" />
+                      </div>
+                      <div>
+                        <Text
+                          fw={700}
+                          size="xl"
+                          c="white"
+                          style={{
+                            background:
+                              "linear-gradient(135deg, #a78bfa 0%, #6366f1 100%)",
+                            WebkitBackgroundClip: "text",
+                            WebkitTextFillColor: "transparent",
+                            backgroundClip: "text",
+                          }}
+                        >
+                          Live Chat
+                        </Text>
+                        <Text size="sm" c="gray.3">
+                          Real-time conversation with your class
+                        </Text>
+                      </div>
+                      <ActionIcon
+                        variant="gradient"
+                        gradient={{ from: "red", to: "pink", deg: 45 }}
+                        size="lg"
+                        radius="md"
+                        onClick={() => setIsChatOpen(false)}
+                        style={{ marginLeft: "auto" }}
+                      >
+                        <IconArrowLeft size={20} />
                       </ActionIcon>
                     </Group>
 
                     {/* Messages Area */}
-                    <ScrollArea flex={1} p="md" className="messages-area">
-                      <Stack gap="md">
+                    <ScrollArea
+                      flex={1}
+                      p="xl"
+                      className="messages-area"
+                      style={{
+                        background:
+                          "linear-gradient(135deg, rgba(15, 15, 35, 0.8) 0%, rgba(30, 27, 75, 0.8) 100%)",
+                      }}
+                    >
+                      <Stack gap="lg">
                         {messages.length === 0 ? (
-                          <Text c="dimmed" ta="center" size="sm">
-                            No messages yet. Start the conversation!
-                          </Text>
+                          <div
+                            style={{
+                              textAlign: "center",
+                              padding: "60px 20px",
+                            }}
+                          >
+                            <div
+                              style={{
+                                background:
+                                  "linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(99, 102, 241, 0.1) 100%)",
+                                borderRadius: "8px",
+                                width: "120px",
+                                height: "120px",
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                margin: "0 auto 20px",
+                                border: "2px solid rgba(139, 92, 246, 0.2)",
+                              }}
+                            >
+                              <IconMessageCircle size={48} color="#a78bfa" />
+                            </div>
+                            <Text size="lg" c="gray.3" fw={600}>
+                              No messages yet
+                            </Text>
+                            <Text size="sm" c="gray.5" mt={8}>
+                              Start the conversation with your classmates!
+                            </Text>
+                          </div>
                         ) : (
                           messages.map((msg) => (
                             <Group
@@ -253,7 +323,7 @@ export default function SingleLessonLiveKit() {
                               }
                             >
                               <Stack
-                                gap={4}
+                                gap={6}
                                 align={
                                   msg.senderID === context?.profile?.id
                                     ? "flex-end"
@@ -261,26 +331,44 @@ export default function SingleLessonLiveKit() {
                                 }
                               >
                                 {/* Sender Name */}
-                                <Text
-                                  size="xs"
-                                  c="dimmed"
-                                  style={{ marginBottom: 2 }}
-                                >
-                                  {msg.name ||
-                                    (msg.isTeacher ? "Teacher" : "Student")}
-                                </Text>
+                                <Group gap={8} align="center">
+                                  <div
+                                    className="sender-indicator"
+                                    style={{
+                                      width: "8px",
+                                      height: "8px",
+                                      borderRadius: "50%",
+                                      background: msg.isTeacher
+                                        ? "linear-gradient(135deg, #f59e0b 0%, #d97706 100%)"
+                                        : "linear-gradient(135deg, #10b981 0%, #059669 100%)",
+                                    }}
+                                  />
+                                  <Text
+                                    size="xs"
+                                    c="gray.4"
+                                    fw={600}
+                                    style={{
+                                      textTransform: "uppercase",
+                                      letterSpacing: "0.5px",
+                                    }}
+                                  >
+                                    {msg.name ||
+                                      (msg.isTeacher ? "Teacher" : "Student")}
+                                  </Text>
+                                </Group>
 
                                 {/* Message Bubble */}
                                 <Paper
                                   radius="md"
-                                  p="sm"
+                                  p="md"
                                   className={`message-bubble ${
                                     msg.senderID === context?.profile?.id
                                       ? "own-message"
                                       : "other-message"
                                   }`}
                                   style={{
-                                    maxWidth: 250,
+                                    maxWidth: 400,
+                                    minWidth: 200,
                                   }}
                                 >
                                   <Text
@@ -288,8 +376,9 @@ export default function SingleLessonLiveKit() {
                                     c={
                                       msg.senderID === context?.profile?.id
                                         ? "white"
-                                        : "gray.3"
+                                        : "gray.2"
                                     }
+                                    lh={1.5}
                                   >
                                     {msg.message}
                                   </Text>
@@ -300,7 +389,8 @@ export default function SingleLessonLiveKit() {
                                         ? "rgba(255,255,255,0.7)"
                                         : "gray.5"
                                     }
-                                    mt={4}
+                                    mt={6}
+                                    ta="right"
                                   >
                                     {formatTime(msg.createdAt)}
                                   </Text>
@@ -314,15 +404,18 @@ export default function SingleLessonLiveKit() {
 
                     {/* Message Input */}
                     <Group
-                      p="md"
-                      gap="sm"
+                      p="xl"
+                      gap="md"
                       className="message-input-area"
                       style={{
-                        borderTop: "1px solid rgba(255, 255, 255, 0.1)",
+                        borderTop: "2px solid rgba(139, 92, 246, 0.3)",
+                        background:
+                          "linear-gradient(135deg, rgba(26, 26, 46, 0.95) 0%, rgba(30, 27, 75, 0.95) 100%)",
+                        backdropFilter: "blur(20px)",
                       }}
                     >
                       <Textarea
-                        placeholder="Type your message..."
+                        placeholder="Type your message here..."
                         value={newMessage}
                         onChange={(e) => setNewMessage(e.target.value)}
                         onKeyDown={(e) => {
@@ -333,29 +426,40 @@ export default function SingleLessonLiveKit() {
                         }}
                         autosize
                         minRows={1}
-                        maxRows={3}
+                        maxRows={4}
                         radius="md"
                         flex={1}
                         styles={{
                           input: {
-                            background: "rgba(255, 255, 255, 0.1)",
-                            border: "1px solid rgba(255, 255, 255, 0.2)",
+                            background: "rgba(255, 255, 255, 0.08)",
+                            border: "2px solid rgba(139, 92, 246, 0.2)",
                             color: "white",
+                            fontSize: "16px",
+                            padding: "16px 20px",
                             "&::placeholder": {
-                              color: "rgba(255, 255, 255, 0.5)",
+                              color: "rgba(255, 255, 255, 0.4)",
+                            },
+                            "&:focus": {
+                              borderColor: "rgba(139, 92, 246, 0.5)",
+                              background: "rgba(255, 255, 255, 0.12)",
                             },
                           },
                         }}
                       />
                       <ActionIcon
-                        size="lg"
+                        size="xl"
                         radius="md"
                         variant="gradient"
                         gradient={{ from: "violet", to: "blue", deg: 90 }}
                         onClick={handleSendMessage}
                         disabled={!newMessage.trim()}
+                        style={{
+                          width: "56px",
+                          height: "56px",
+                          boxShadow: "0 8px 25px rgba(139, 92, 246, 0.4)",
+                        }}
                       >
-                        <IconSend size={16} />
+                        <IconSend size={20} />
                       </ActionIcon>
                     </Group>
                   </Paper>
