@@ -123,9 +123,16 @@
     "resetPassword": {
       "title": "Redefinir Sua Senha",
       "subtitle": "Digite seu email e enviaremos um link para redefinir sua senha.",
+      "newPasswordSubtitle": "Digite sua nova senha para sua conta.",
       "emailLabel": "Endereço de Email",
-      "emailLabelError": "Digite um endereço de email válido!",
-      "submit": "Enviar Link de Redefinição"
+      "submit": "Enviar Link de Redefinição",
+      "successTitle": "Confira Seu Email!",
+      "successMessage": "Se existir uma conta para este email, um link de redefinição de senha foi enviado.",
+      "notFoundTitle": "Conta Não Encontrada",
+      "notFoundMessage": "Nenhuma conta existe para este endereço de email.",
+      "errorTitle": "Algo Deu Errado",
+      "errorMessage": "Ocorreu um erro inesperado. Por favor, tente novamente mais tarde.",
+      "backToLogin": "Voltar para o Login"
     }
   },
   "home": {

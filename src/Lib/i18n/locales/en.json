@@ -132,7 +132,8 @@
       "notFoundMessage": "No account exists for this email address.",
       "errorTitle": "Something Went Wrong",
       "errorMessage": "An unexpected error occurred. Please try again later.",
-      "backToLogin": "Back to Login"
+      "backToLogin": "Back to Login",
+      "completeSubtitle": "Enter your new password for your account."
     }
   },
   "home": {

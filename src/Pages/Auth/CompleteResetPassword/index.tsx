@@ -136,7 +136,7 @@ const CompleteResetPassword: React.FC = () => {
               >
                 <Stack gap="lg">
                   <Text ta="center" c="dimmed" mb="sm">
-                    {t("auth.resetPassword.subtitle")}
+                    {t("auth.resetPassword.completeSubtitle")}
                   </Text>
                   <PasswordInput
                     leftSection={<IconLock size={16} />}
