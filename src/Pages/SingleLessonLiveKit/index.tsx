@@ -15,6 +15,8 @@ import { NonPaginatedResponse } from "../../Lib/responses";
 import { RoomProps } from "../../Lib/types";
 import { Endpoints } from "../../Lib/endpoints";
 import { useParams } from "react-router-dom";
+import { DefaultErrorNotification } from "../../Lib/methods";
+import MegaLoader from "../../Components/MegaLoader";
 
 const serverUrl = process.env.REACT_APP_LIVEKIT_SERVER_URL as string;
 
@@ -23,6 +25,7 @@ export default function SingleLessonLiveKit() {
   const {
     isLoading: isLoadingLessonRoom,
     data: lessonRoom,
+    response: lessonRoomResponse,
     reloadData: reloadLessonRomo,
   } = usePerformRequest<
     NonPaginatedResponse<{ room: RoomProps; token: string }>
@@ -30,6 +33,16 @@ export default function SingleLessonLiveKit() {
     method: Endpoints.GetLessonRoomDetails(lessonID as string).method,
     route: Endpoints.GetLessonRoomDetails(lessonID as string).route,
   });
+
+  const [isLessonLive, setLessonLive] = useState<boolean>(true);
+  useEffect(() => {
+    if (lessonRoomResponse && lessonRoomResponse.status) {
+      if (lessonRoomResponse.status === 404) {
+        DefaultErrorNotification("This Lesson is not live");
+        setLessonLive(false);
+      }
+    }
+  }, [lessonRoomResponse]);
   const [room] = useState(
     () =>
       new Room({
@@ -62,18 +75,30 @@ export default function SingleLessonLiveKit() {
   }, [lessonRoom, isLoadingLessonRoom]);
 
   return (
-    <RoomContext.Provider value={room}>
-      <div data-lk-theme="default" style={{ height: "100vh" }}>
-        {/* Your custom component with basic video conferencing functionality. */}
-        <MyVideoConference />
-        {/* The RoomAudioRenderer takes care of room-wide audio for you. */}
-        <RoomAudioRenderer />
-        {/* Controls for the user to start/stop audio, video, and screen share tracks */}
-        <ControlBar />
-      </div>
-    </RoomContext.Provider>
-  );
-}
+    <>
+
+{isLoadingLessonRoom ? (
+ // SHOW LESSON LOADER
+  <MegaLoader />
+) ? (
+  <>
+{isLessonLive ? (
+  <RoomContext.Provider value={room}>
+  <div data-lk-theme="default" style={{ height: "100vh" }}>
+    {/* Your custom component with basic video conferencing functionality. */}
+    <MyVideoConference />
+    {/* The RoomAudioRenderer takes care of room-wide audio for you. */}
+    <RoomAudioRenderer />
+    {/* Controls for the user to start/stop audio, video, and screen share tracks */}
+    <ControlBar />
+  </div>
+</RoomContext.Provider>
+) : (
+  <></>
+)} 
+</>
+</>
+)}
 
 function MyVideoConference() {
   // `useTracks` returns all camera and screen share tracks. If a user
