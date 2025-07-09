@@ -18,6 +18,7 @@ import { NonPaginatedResponse } from "../../Lib/responses";
 import { CourseProps } from "../../Lib/types";
 import { Endpoints } from "../../Lib/endpoints";
 import { useForm } from "@mantine/form";
+import { DefaultWarningNotification } from "../../Lib/methods";
 
 const TopNav: React.FC = () => {
   const navigate = useNavigate();
