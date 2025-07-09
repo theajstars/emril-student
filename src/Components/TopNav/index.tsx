@@ -45,9 +45,14 @@ const TopNav: React.FC = () => {
         value && value.length > 0 ? null : t("error.required"),
     },
   });
+  const [
+    isSearchResultsOpen,
+    { open: OpenSearchResults, close: CloseSearchResults },
+  ] = useDisclosure(false);
   const [isLoading, setLoading] = useState(false);
   const [searchModalOpened, setSearchModalOpened] = useState(false);
 
+  const [searchResults, setSearchResults] = useState<CourseProps[]>([]);
   const SearchForCourses = async (search: string) => {
     setLoading(true);
     const r = await PerformRequest<NonPaginatedResponse<CourseProps[]>>({
@@ -59,11 +64,13 @@ const TopNav: React.FC = () => {
       },
     });
     setLoading(false);
-    if (r && Array.isArray(r.data) && r.data.length > 0) {
-      setSearchModalOpened(false);
-      navigate("/results", { state: { courses: r.data } });
-    } else {
-      DefaultWarningNotification(t("courses.noCourses"));
+    if (r) {
+      if (r?.data?.data.length > 0) {
+        setSearchModalOpened(false);
+        OpenSearchResults();
+      } else {
+        DefaultWarningNotification(t("courses.noCourses"));
+      }
     }
   };
 
