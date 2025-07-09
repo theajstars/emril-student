@@ -54,7 +54,7 @@ const Signup: React.FC = () => {
     initialValues: {
       name: "",
       email: "",
-      phone: "",
+
       password: "",
       confirmPassword: "",
       agreeToTerms: false,
@@ -62,7 +62,7 @@ const Signup: React.FC = () => {
     validate: {
       name: (value) => (value.length < 3 ? t("auth.firstName") : null),
       email: (value) => (validateEmail(value) ? null : t("auth.email")),
-      phone: (value) => (value.length < 10 ? t("common.phone") : null),
+
       password: (value) =>
         value.length < ValidPasswordLength ? t("auth.password") : null,
       confirmPassword: (value, values) =>
@@ -71,7 +71,7 @@ const Signup: React.FC = () => {
           : value !== values.password
           ? t("auth.password")
           : null,
-      agreeToTerms: (value) => (!value ? t("auth.termsOfService") : null),
+      agreeToTerms: (value) => (!value ? t("auth.termsOfServiceError") : null),
     },
   });
 
@@ -191,21 +191,6 @@ const Signup: React.FC = () => {
                     }}
                   />
 
-                  {/* Phone Input */}
-                  <TextInput
-                    leftSection={<IconPhone size={16} />}
-                    label={t("common.phone")}
-                    placeholder={t("common.phone")}
-                    size="md"
-                    radius="md"
-                    variant="filled"
-                    {...signupForm.getInputProps("phone")}
-                    classNames={{
-                      input: "form-input",
-                      label: "form-label",
-                    }}
-                  />
-
                   {/* Password Inputs */}
                   <div className="flex-row passwords align-center width-100 justify-between">
                     <PasswordInput
@@ -250,6 +235,7 @@ const Signup: React.FC = () => {
                     onChange={(e) =>
                       signupForm.setFieldValue("agreeToTerms", e.target.checked)
                     }
+                    error={signupForm.errors.agreeToTerms}
                     label={
                       <Text size="sm" c="dimmed">
                         {t("auth.termsOfService")}{" "}

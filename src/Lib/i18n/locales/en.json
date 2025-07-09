@@ -8,7 +8,9 @@
     "courses": "Courses",
     "about": "About",
     "testimonials": "Testimonials",
-    "contact": "Contact"
+    "contact": "Contact",
+    "careers": "Careers",
+    "events": "Events"
   },
   "overview": {
     "title": "My Learning Overview",
@@ -126,6 +128,7 @@
     "invalidPassword": "Invalid password!",
     "createAccount": "Create Account",
     "termsOfService": "I agree to the ",
+    "termsOfServiceError": "You must agree to the terms of service!",
     "privacyPolicy": "Privacy Policy",
     "resetPassword": {
       "title": "Reset Your Password",

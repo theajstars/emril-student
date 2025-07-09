@@ -310,6 +310,12 @@ const Home: React.FC = () => {
                   <Text component="a" href="#contact" className="nav-link">
                     {t("navigation.contact")}
                   </Text>
+                  <Text component="a" href="/careers" className="nav-link">
+                    {t("navigation.careers")}
+                  </Text>
+                  <Text component="a" href="/events" className="nav-link">
+                    {t("navigation.events")}
+                  </Text>
                 </Group>
               )}
 
@@ -412,6 +418,12 @@ const Home: React.FC = () => {
               </Text>
               <Text component="a" href="#contact" className="mobile-nav-link">
                 {t("navigation.contact")}
+              </Text>
+              <Text component="a" href="/careers" className="mobile-nav-link">
+                {t("navigation.careers")}
+              </Text>
+              <Text component="a" href="/events" className="mobile-nav-link">
+                {t("navigation.events")}
               </Text>
               <Group gap="md" mt="xl">
                 <LanguageSelector />

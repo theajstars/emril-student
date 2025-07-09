@@ -1,12 +1,21 @@
 import { Container } from "@mui/material";
 import React, { useEffect, useState, useContext } from "react";
 
-import { Burger, Button, Group, ActionIcon, Tooltip } from "@mantine/core";
+import {
+  Burger,
+  Button,
+  Group,
+  ActionIcon,
+  Tooltip,
+  Drawer,
+  Stack,
+  Text,
+} from "@mantine/core";
 import { useDisclosure, useWindowScroll } from "@mantine/hooks";
 import { IconSun, IconMoon } from "@tabler/icons-react";
 import { IconSearch } from "@tabler/icons-react";
-import { Modal, TextInput, Stack } from "@mantine/core";
-import { Card, Text, Title } from "@mantine/core";
+import { Modal, TextInput } from "@mantine/core";
+import { Card, Title } from "@mantine/core";
 import { AnimatePresence, motion as framerMotion } from "framer-motion";
 import { IconX } from "@tabler/icons-react";
 
@@ -116,6 +125,44 @@ const TopNav: React.FC = () => {
     </Link>
   ));
 
+  // Additional navigation items for Careers and Events
+  const additionalItems = [
+    {
+      link: "/careers",
+      label: "careers",
+    },
+    {
+      link: "/events",
+      label: "events",
+    },
+  ];
+
+  const additionalNavItems = additionalItems.map((link) => (
+    <Link to={link.link} key={link.label}>
+      <Button
+        className={"link"}
+        size="xs"
+        fz={14}
+        c={
+          scroll.y > 40
+            ? active === link.link
+              ? Colors.PurplePrimary
+              : Colors.White
+            : active !== link.link
+            ? Colors.PurplePrimary
+            : Colors.White
+        }
+        color={scroll.y > 40 ? Colors.White : Colors.PurplePrimary}
+        variant={active === link.link ? "filled" : "subtle"}
+        onClick={() => {
+          setActive(link.link);
+        }}
+      >
+        {t(`navigation.${link.label}`)}
+      </Button>
+    </Link>
+  ));
+
   const { colorScheme } = useMantineColorScheme();
 
   return (
@@ -157,6 +204,7 @@ const TopNav: React.FC = () => {
           <div className="flex-row align-center justify-between">
             <Group gap={5} visibleFrom="xs">
               {items}
+              {additionalNavItems}
 
               {/* Dark Mode Toggle */}
               <Tooltip
@@ -289,6 +337,107 @@ const TopNav: React.FC = () => {
           </Stack>
         </form>
       </Modal>
+
+      {/* Mobile Navigation Drawer */}
+      <Drawer
+        opened={opened}
+        onClose={toggle}
+        size="100%"
+        padding="xl"
+        title={
+          <Group justify="space-between" align="center" w="100%">
+            <img src={LogoSmall} alt="logo" style={{ width: 40, height: 40 }} />
+            <ActionIcon variant="subtle" size="lg" onClick={toggle}>
+              <IconX size={24} />
+            </ActionIcon>
+          </Group>
+        }
+        styles={{
+          header: {
+            borderBottom: "1px solid var(--mantine-color-gray-3)",
+            paddingBottom: "1rem",
+          },
+        }}
+      >
+        <Stack gap="lg" mt="xl">
+          {/* Main Navigation Links */}
+          {RouteList.map((link) => (
+            <Link to={link.link} key={link.label} onClick={toggle}>
+              <Button
+                fullWidth
+                variant={active === link.link ? "filled" : "subtle"}
+                size="lg"
+                justify="flex-start"
+                leftSection={<link.icon size={20} />}
+                styles={{
+                  root: {
+                    textAlign: "left",
+                    padding: "1rem",
+                    borderRadius: "12px",
+                  },
+                }}
+              >
+                {t(`navigation.${link.label}`)}
+              </Button>
+            </Link>
+          ))}
+
+          {/* Additional Navigation Links */}
+          {additionalItems.map((link) => (
+            <Link to={link.link} key={link.label} onClick={toggle}>
+              <Button
+                fullWidth
+                variant={active === link.link ? "filled" : "subtle"}
+                size="lg"
+                justify="flex-start"
+                styles={{
+                  root: {
+                    textAlign: "left",
+                    padding: "1rem",
+                    borderRadius: "12px",
+                  },
+                }}
+              >
+                {t(`navigation.${link.label}`)}
+              </Button>
+            </Link>
+          ))}
+
+          {/* Divider */}
+          <div
+            style={{
+              height: "1px",
+              background: "var(--mantine-color-gray-3)",
+              margin: "1rem 0",
+            }}
+          />
+
+          {/* Language Selector */}
+          <Group justify="center">
+            <LanguageSelector scrollY={scroll.y} theme={theme} />
+          </Group>
+
+          {/* Logout Button */}
+          <Button
+            fullWidth
+            variant="subtle"
+            color="red"
+            size="lg"
+            onClick={() => {
+              toggle();
+              handleLogout();
+            }}
+            styles={{
+              root: {
+                border: "1px solid var(--mantine-color-red-3)",
+                borderRadius: "12px",
+              },
+            }}
+          >
+            {t("navigation.logout")}
+          </Button>
+        </Stack>
+      </Drawer>
 
       {/* Search Results Modal - slides in from the left */}
       <AnimatePresence>
