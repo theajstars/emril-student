@@ -17,11 +17,36 @@ import { Endpoints } from "../../Lib/endpoints";
 import { useParams } from "react-router-dom";
 import { DefaultErrorNotification } from "../../Lib/methods";
 import MegaLoader from "../../Components/MegaLoader";
+import {
+  Container,
+  Stack,
+  Text,
+  Button,
+  ActionIcon,
+  Group,
+  Card,
+  Badge,
+  Title,
+  Center,
+} from "@mantine/core";
+import {
+  IconClock,
+  IconRefresh,
+  IconVideo,
+  IconUsers,
+  IconSchool,
+  IconArrowLeft,
+} from "@tabler/icons-react";
+import { motion } from "framer-motion";
+import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 
 const serverUrl = process.env.REACT_APP_LIVEKIT_SERVER_URL as string;
 
 export default function SingleLessonLiveKit() {
   const { lessonID } = useParams();
+  const { t } = useTranslation();
+  const navigate = useNavigate();
   const {
     isLoading: isLoadingLessonRoom,
     data: lessonRoom,
@@ -35,6 +60,7 @@ export default function SingleLessonLiveKit() {
   });
 
   const [isLessonLive, setLessonLive] = useState<boolean>(true);
+
   useEffect(() => {
     if (lessonRoomResponse && lessonRoomResponse.status) {
       if (lessonRoomResponse.status === 404) {
@@ -43,6 +69,7 @@ export default function SingleLessonLiveKit() {
       }
     }
   }, [lessonRoomResponse]);
+
   const [room] = useState(
     () =>
       new Room({
@@ -74,6 +101,14 @@ export default function SingleLessonLiveKit() {
     }
   }, [lessonRoom, isLoadingLessonRoom]);
 
+  const handleRefresh = () => {
+    reloadLessonRomo();
+  };
+
+  const handleGoBack = () => {
+    navigate(-1);
+  };
+
   return (
     <>
       {isLoadingLessonRoom ? (
@@ -93,8 +128,205 @@ export default function SingleLessonLiveKit() {
               </div>
             </RoomContext.Provider>
           ) : (
-            // SHOW LESSON NOT LIVE
-            <></>
+            // BEAUTIFUL LESSON NOT LIVE UI
+            <div
+              style={{
+                minHeight: "100vh",
+                background:
+                  "linear-gradient(135deg, #0f0f23 0%, #1e1b4b 50%, #312e81 100%)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                padding: "2rem",
+                position: "relative",
+                overflow: "hidden",
+              }}
+            >
+              {/* Animated background elements */}
+              <div
+                style={{
+                  position: "absolute",
+                  top: "10%",
+                  left: "10%",
+                  width: "200px",
+                  height: "200px",
+                  background:
+                    "radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, transparent 70%)",
+                  borderRadius: "50%",
+                  animation: "float 6s ease-in-out infinite",
+                }}
+              />
+              <div
+                style={{
+                  position: "absolute",
+                  bottom: "20%",
+                  right: "15%",
+                  width: "150px",
+                  height: "150px",
+                  background:
+                    "radial-gradient(circle, rgba(99, 102, 241, 0.08) 0%, transparent 70%)",
+                  borderRadius: "50%",
+                  animation: "float 8s ease-in-out infinite reverse",
+                }}
+              />
+
+              <Container size="sm">
+                <motion.div
+                  initial={{ opacity: 0, y: 50 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.8 }}
+                >
+                  <Card
+                    radius="xl"
+                    padding="xl"
+                    style={{
+                      background: "rgba(26, 26, 46, 0.8)",
+                      backdropFilter: "blur(20px)",
+                      border: "1px solid rgba(139, 92, 246, 0.2)",
+                      boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.5)",
+                    }}
+                  >
+                    <Stack align="center" spacing="xl">
+                      {/* Header with back button */}
+                      <Group position="apart" w="100%">
+                        <ActionIcon
+                          size="lg"
+                          variant="subtle"
+                          onClick={handleGoBack}
+                          style={{
+                            color: "#a78bfa",
+                            background: "rgba(139, 92, 246, 0.1)",
+                            border: "1px solid rgba(139, 92, 246, 0.2)",
+                          }}
+                        >
+                          <IconArrowLeft size={20} />
+                        </ActionIcon>
+                        <Badge
+                          size="lg"
+                          variant="gradient"
+                          gradient={{ from: "violet", to: "blue", deg: 90 }}
+                          radius="xl"
+                          px={16}
+                          py={8}
+                        >
+                          {t("lessons.waiting")}
+                        </Badge>
+                      </Group>
+
+                      {/* Main icon */}
+                      <motion.div
+                        animate={{
+                          scale: [1, 1.05, 1],
+                          rotate: [0, 5, -5, 0],
+                        }}
+                        transition={{
+                          duration: 4,
+                          repeat: Infinity,
+                          ease: "easeInOut",
+                        }}
+                        style={{
+                          width: "120px",
+                          height: "120px",
+                          background:
+                            "linear-gradient(135deg, #a78bfa 0%, #6366f1 100%)",
+                          borderRadius: "50%",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          boxShadow: "0 20px 40px rgba(139, 92, 246, 0.3)",
+                        }}
+                      >
+                        <IconVideo size={48} color="white" />
+                      </motion.div>
+
+                      {/* Title */}
+                      <Title
+                        order={1}
+                        size="2.5rem"
+                        ta="center"
+                        style={{
+                          background:
+                            "linear-gradient(135deg, #a78bfa 0%, #6366f1 100%)",
+                          WebkitBackgroundClip: "text",
+                          WebkitTextFillColor: "transparent",
+                          backgroundClip: "text",
+                          fontWeight: 900,
+                          letterSpacing: "-0.02em",
+                        }}
+                      >
+                        {t("lessons.notStarted.title")}
+                      </Title>
+
+                      {/* Description */}
+                      <Text size="lg" ta="center" c="gray.3" maw={500} lh={1.6}>
+                        {t("lessons.notStarted.description")}
+                      </Text>
+
+                      {/* Info cards */}
+                      <Group spacing="md" w="100%">
+                        <Card
+                          radius="md"
+                          padding="md"
+                          style={{
+                            background: "rgba(255, 255, 255, 0.05)",
+                            border: "1px solid rgba(255, 255, 255, 0.1)",
+                            flex: 1,
+                          }}
+                        >
+                          <Stack align="center" spacing="xs">
+                            <IconUsers size={24} color="#a78bfa" />
+                            <Text size="sm" c="gray.4" ta="center">
+                              {t("lessons.students")}
+                            </Text>
+                            <Text size="lg" fw={700} c="white">
+                              12
+                            </Text>
+                          </Stack>
+                        </Card>
+                        <Card
+                          radius="md"
+                          padding="md"
+                          style={{
+                            background: "rgba(255, 255, 255, 0.05)",
+                            border: "1px solid rgba(255, 255, 255, 0.1)",
+                            flex: 1,
+                          }}
+                        >
+                          <Stack align="center" spacing="xs">
+                            <IconSchool size={24} color="#a78bfa" />
+                            <Text size="sm" c="gray.4" ta="center">
+                              {t("lessons.instructor")}
+                            </Text>
+                            <Text size="lg" fw={700} c="white">
+                              Dr. Sarah
+                            </Text>
+                          </Stack>
+                        </Card>
+                      </Group>
+
+                      {/* Action buttons */}
+                      <Group spacing="md" w="100%">
+                        <Button
+                          variant="gradient"
+                          gradient={{ from: "violet", to: "blue", deg: 90 }}
+                          size="lg"
+                          radius="xl"
+                          leftIcon={<IconRefresh size={20} />}
+                          onClick={handleRefresh}
+                          fullWidth
+                          style={{
+                            fontWeight: 700,
+                            boxShadow: "0 8px 25px rgba(139, 92, 246, 0.3)",
+                          }}
+                        >
+                          {t("lessons.refresh")}
+                        </Button>
+                      </Group>
+                    </Stack>
+                  </Card>
+                </motion.div>
+              </Container>
+            </div>
           )}
         </>
       )}
@@ -123,3 +355,13 @@ function MyVideoConference() {
     </GridLayout>
   );
 }
+
+// Add CSS for floating animation
+const style = document.createElement("style");
+style.textContent = `
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(180deg); }
+  }
+`;
+document.head.appendChild(style);

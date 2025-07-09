@@ -69,11 +69,18 @@
   "lessons": {
     "title": "Lektion",
     "duration": "Dauer",
-    "minutes": "Minuten",
-    "durationNA": "Dauer N/A",
+    "minutes": "Min.",
+    "durationNA": "Dauer N/V",
     "lessonContent": "Lektionsinhalt",
-    "students": "Studierende",
-    "studentCount": "Studierende ({{count}})"
+    "students": "Teilnehmer",
+    "studentCount": "Teilnehmer ({{count}})",
+    "waiting": "Warten",
+    "instructor": "Lehrkraft",
+    "refresh": "Aktualisieren",
+    "notStarted": {
+      "title": "Lektion noch nicht gestartet",
+      "description": "Die Lehrkraft hat diese Lektion noch nicht gestartet. Bitte warten Sie, bis der Unterricht beginnt. Sie werden automatisch verbunden, sobald die Lektion live ist."
+    }
   },
   "plans": {
     "title": "Lernpläne",

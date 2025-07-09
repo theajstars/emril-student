@@ -70,10 +70,17 @@
     "title": "Leçon",
     "duration": "Durée",
     "minutes": "min",
-    "durationNA": "Durée N/A",
+    "durationNA": "Durée N/D",
     "lessonContent": "Contenu de la leçon",
     "students": "Étudiants",
-    "studentCount": "Étudiants ({{count}})"
+    "studentCount": "Étudiants ({{count}})",
+    "waiting": "En attente",
+    "instructor": "Enseignant",
+    "refresh": "Rafraîchir",
+    "notStarted": {
+      "title": "Leçon non commencée",
+      "description": "L'enseignant n'a pas encore commencé cette leçon. Veuillez patienter jusqu'à ce que la session commence. Vous serez automatiquement connecté dès que la leçon sera en direct."
+    }
   },
   "plans": {
     "title": "Plans d'apprentissage",

@@ -73,7 +73,14 @@
     "durationNA": "Duration N/A",
     "lessonContent": "Lesson Content",
     "students": "Students",
-    "studentCount": "Students ({{count}})"
+    "studentCount": "Students ({{count}})",
+    "waiting": "Waiting",
+    "instructor": "Instructor",
+    "refresh": "Refresh",
+    "notStarted": {
+      "title": "Lesson Not Started Yet",
+      "description": "The instructor hasn't started this lesson yet. Please wait for the teacher to begin the session. You'll be automatically connected once the lesson goes live."
+    }
   },
   "plans": {
     "title": "Learning Plans",
