@@ -1,4 +1,3 @@
-// @ts-nocheck
 import {
   ControlBar,
   GridLayout,
@@ -28,14 +27,17 @@ import {
 } from "@tabler/icons-react";
 import { motion } from "framer-motion";
 import { Room, Track } from "livekit-client";
-import { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useParams } from "react-router-dom";
 import MegaLoader from "../../Components/MegaLoader";
 import { Endpoints } from "../../Lib/endpoints";
 import { NonPaginatedResponse } from "../../Lib/responses";
-import { RoomProps } from "../../Lib/types";
+import { RoomProps, TeacherProfileProps } from "../../Lib/types";
 import { usePerformRequest } from "../../Lib/usePerformRequest";
+import { AppContext } from "../Dashboard";
+
+import "./styles.scss";
 
 const serverUrl = process.env.REACT_APP_LIVEKIT_SERVER_URL as string;
 
@@ -49,7 +51,11 @@ export default function SingleLessonLiveKit() {
     response: lessonRoomResponse,
     reloadData: reloadLessonRoom,
   } = usePerformRequest<
-    NonPaginatedResponse<{ room: RoomProps; token: string }>
+    NonPaginatedResponse<{
+      room: RoomProps;
+      token: string;
+      teacher: TeacherProfileProps;
+    }>
   >({
     method: Endpoints.GetLessonRoomDetails(lessonID as string).method,
     route: Endpoints.GetLessonRoomDetails(lessonID as string).route,
@@ -107,11 +113,11 @@ export default function SingleLessonLiveKit() {
         <MegaLoader />
       ) : (
         <>
-          {isLessonLive ? (
+          {isLessonLive && lessonRoom && lessonRoom?.data ? (
             <RoomContext.Provider value={room}>
               <div data-lk-theme="default" style={{ height: "100vh" }}>
                 {/* Your custom component with basic video conferencing functionality. */}
-                <MyVideoConference />
+                <MyVideoConference {...lessonRoom?.data} />
                 {/* The RoomAudioRenderer takes care of room-wide audio for you. */}
                 <RoomAudioRenderer />
                 {/* Controls for the user to start/stop audio, video, and screen share tracks */}
@@ -177,9 +183,9 @@ export default function SingleLessonLiveKit() {
                       boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.5)",
                     }}
                   >
-                    <Stack align="center" spacing="xl">
+                    <Stack align="center">
                       {/* Header with back button */}
-                      <Group position="apart" w="100%">
+                      <Group w="100%">
                         <ActionIcon
                           size="lg"
                           variant="subtle"
@@ -254,7 +260,7 @@ export default function SingleLessonLiveKit() {
                       </Text>
 
                       {/* Info cards */}
-                      <Group spacing="md" w="100%">
+                      <Group w="100%">
                         <Card
                           radius="md"
                           padding="md"
@@ -264,7 +270,7 @@ export default function SingleLessonLiveKit() {
                             flex: 1,
                           }}
                         >
-                          <Stack align="center" spacing="xs">
+                          <Stack align="center">
                             <IconUsers size={24} color="#a78bfa" />
                             <Text size="sm" c="gray.4" ta="center">
                               {t("lessons.students")}
@@ -283,7 +289,7 @@ export default function SingleLessonLiveKit() {
                             flex: 1,
                           }}
                         >
-                          <Stack align="center" spacing="xs">
+                          <Stack align="center">
                             <IconSchool size={24} color="#a78bfa" />
                             <Text size="sm" c="gray.4" ta="center">
                               {t("lessons.instructor")}
@@ -296,13 +302,13 @@ export default function SingleLessonLiveKit() {
                       </Group>
 
                       {/* Action buttons */}
-                      <Group spacing="md" w="100%">
+                      <Group w="100%">
                         <Button
                           variant="gradient"
                           gradient={{ from: "violet", to: "blue", deg: 90 }}
                           size="lg"
                           radius="xl"
-                          leftIcon={<IconRefresh size={20} />}
+                          leftSection={<IconRefresh size={20} />}
                           onClick={reloadLessonRoom}
                           fullWidth
                           style={{
@@ -325,7 +331,12 @@ export default function SingleLessonLiveKit() {
   );
 }
 
-function MyVideoConference() {
+const MyVideoConference: React.FC<{
+  room: RoomProps;
+  token: string;
+  teacher: TeacherProfileProps;
+}> = (data) => {
+  const context = useContext(AppContext);
   // `useTracks` returns all camera and screen share tracks. If a user
   // joins without a published camera track, a placeholder track is returned.
   const tracks = useTracks(
@@ -335,17 +346,45 @@ function MyVideoConference() {
     ],
     { onlySubscribed: false }
   );
-  return (
-    <GridLayout
-      tracks={tracks}
-      style={{ height: "calc(100vh - var(--lk-control-bar-height))" }}
-    >
-      {/* The GridLayout accepts zero or one child. The child is used
-        as a template to render all passed in tracks. */}
-      <ParticipantTile />
-    </GridLayout>
+  const teacherScreenShare = tracks.find(
+    (t) =>
+      t.publication &&
+      t.publication.source === Track.Source.ScreenShare &&
+      t.participant.identity === data.teacher.name
   );
-}
+  const teacherCamera = tracks.find(
+    (t) =>
+      t.publication &&
+      t.publication.source === Track.Source.Camera &&
+      t.participant.identity === "teacher"
+  );
+  return (
+    <>
+      {teacherScreenShare && (
+        <>
+          <div className="screen-sharer-placeholder"></div>
+          <div className="screen-sharer">
+            <div className="screen-sharer-inside">
+              <ParticipantTile
+                style={{ width: "100%", height: "100%" }}
+                trackRef={teacherScreenShare}
+              />
+            </div>
+          </div>
+        </>
+      )}
+      <GridLayout
+        tracks={tracks.filter(
+          (t) => t.publication?.source !== Track.Source.ScreenShare
+        )}
+        // tracks={tracks}
+      >
+        {/* @ts-ignore */}
+        <ParticipantTile style={{ width: "300px", height: "300px" }} />
+      </GridLayout>
+    </>
+  );
+};
 
 // Add CSS for floating animation
 const style = document.createElement("style");
