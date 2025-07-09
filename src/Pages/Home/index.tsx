@@ -31,7 +31,7 @@ import {
   IconX,
 } from "@tabler/icons-react";
 import { motion } from "framer-motion";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useContext } from "react";
 import { useTranslation } from "react-i18next";
 import "./styles.scss";
 import { useNavigate } from "react-router-dom";
@@ -39,6 +39,7 @@ import { LogoSmall } from "../../Lib/data";
 import JumboStudents from "../../Assets/IMG/jumbo-students.jpg";
 import MegaLoader from "../../Components/MegaLoader";
 import LanguageSelector from "../../Lib/i18n/LanguageSelector";
+import { AllFatherContext } from "../../App";
 
 const Home: React.FC = () => {
   const navigate = useNavigate();
@@ -53,6 +54,16 @@ const Home: React.FC = () => {
   );
   const [isSticky, setIsSticky] = useState(false);
   const [loading, setLoading] = useState(true);
+  const context = useContext(AllFatherContext);
+
+  // Enforce dark mode for homepage
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", "dark");
+    if (context && context.setTheme) {
+      context.setTheme("dark");
+    }
+    localStorage.setItem("app-theme", "dark");
+  }, []);
 
   // Auto-rotate testimonials
   useEffect(() => {
