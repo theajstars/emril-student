@@ -4,42 +4,38 @@ import {
   GridLayout,
   ParticipantTile,
   RoomAudioRenderer,
-  useTracks,
   RoomContext,
+  useTracks,
 } from "@livekit/components-react";
-import { Room, Track } from "livekit-client";
 import "@livekit/components-styles";
-import { useEffect, useState } from "react";
-import { usePerformRequest } from "../../Lib/usePerformRequest";
-import { NonPaginatedResponse } from "../../Lib/responses";
-import { RoomProps } from "../../Lib/types";
-import { Endpoints } from "../../Lib/endpoints";
-import { useParams } from "react-router-dom";
-import { DefaultErrorNotification } from "../../Lib/methods";
-import MegaLoader from "../../Components/MegaLoader";
 import {
+  ActionIcon,
+  Badge,
+  Button,
+  Card,
   Container,
+  Group,
   Stack,
   Text,
-  Button,
-  ActionIcon,
-  Group,
-  Card,
-  Badge,
   Title,
-  Center,
 } from "@mantine/core";
 import {
-  IconClock,
-  IconRefresh,
-  IconVideo,
-  IconUsers,
-  IconSchool,
   IconArrowLeft,
+  IconRefresh,
+  IconSchool,
+  IconUsers,
+  IconVideo,
 } from "@tabler/icons-react";
 import { motion } from "framer-motion";
+import { Room, Track } from "livekit-client";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
+import MegaLoader from "../../Components/MegaLoader";
+import { Endpoints } from "../../Lib/endpoints";
+import { NonPaginatedResponse } from "../../Lib/responses";
+import { RoomProps } from "../../Lib/types";
+import { usePerformRequest } from "../../Lib/usePerformRequest";
 
 const serverUrl = process.env.REACT_APP_LIVEKIT_SERVER_URL as string;
 
@@ -51,7 +47,7 @@ export default function SingleLessonLiveKit() {
     isLoading: isLoadingLessonRoom,
     data: lessonRoom,
     response: lessonRoomResponse,
-    reloadData: reloadLessonRomo,
+    reloadData: reloadLessonRoom,
   } = usePerformRequest<
     NonPaginatedResponse<{ room: RoomProps; token: string }>
   >({
@@ -64,7 +60,6 @@ export default function SingleLessonLiveKit() {
   useEffect(() => {
     if (lessonRoomResponse && lessonRoomResponse.status) {
       if (lessonRoomResponse.status === 404) {
-        DefaultErrorNotification("This Lesson is not live");
         setLessonLive(false);
       }
     }
@@ -100,10 +95,6 @@ export default function SingleLessonLiveKit() {
       //   };
     }
   }, [lessonRoom, isLoadingLessonRoom]);
-
-  const handleRefresh = () => {
-    reloadLessonRomo();
-  };
 
   const handleGoBack = () => {
     navigate(-1);
@@ -312,7 +303,7 @@ export default function SingleLessonLiveKit() {
                           size="lg"
                           radius="xl"
                           leftIcon={<IconRefresh size={20} />}
-                          onClick={handleRefresh}
+                          onClick={reloadLessonRoom}
                           fullWidth
                           style={{
                             fontWeight: 700,
