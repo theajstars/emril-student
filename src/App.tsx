@@ -42,6 +42,7 @@ import LessonMaterials from "./Pages/LessonMaterials";
 import CoursePerformance from "./Pages/CoursePerformance";
 import Certificate from "./Pages/Certificate";
 import RequestResetPassword from "./Pages/Auth/RequestResetPassword";
+import CompleteResetPassword from "./Pages/Auth/CompleteResetPassword";
 // Enhanced AllFatherContext with theme support
 export type EnhancedAllFatherContextProps = AllFatherContextProps & {
   theme: ThemeValueProps;
@@ -90,6 +91,10 @@ const router = createBrowserRouter([
   {
     path: "/forgot-password",
     element: <RequestResetPassword />,
+  },
+  {
+    path: "/reset-password",
+    element: <CompleteResetPassword />,
   },
   {
     path: "/sign-up",
