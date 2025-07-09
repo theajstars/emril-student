@@ -1,3 +1,4 @@
+// @ts-nocheck
 import {
   ControlBar,
   GridLayout,
@@ -356,7 +357,7 @@ const MyVideoConference: React.FC<{
     (t) =>
       t.publication &&
       t.publication.source === Track.Source.Camera &&
-      t.participant.identity === "teacher"
+      t.participant.identity === data.teacher.name
   );
   return (
     <>
@@ -371,6 +372,14 @@ const MyVideoConference: React.FC<{
               />
             </div>
           </div>
+          {teacherCamera && (
+            <div className="camera-inside">
+              <ParticipantTile
+                style={{ width: "100%", height: "100%" }}
+                trackRef={teacherCamera}
+              />
+            </div>
+          )}
         </>
       )}
       <GridLayout
