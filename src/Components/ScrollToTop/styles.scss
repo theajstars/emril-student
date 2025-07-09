@@ -1,0 +1,106 @@
+.scroll-to-top-container {
+  position: fixed;
+  bottom: 30px;
+  left: 30px;
+  z-index: 1000;
+  pointer-events: auto;
+
+  .scroll-to-top-button {
+    width: 56px;
+    height: 56px;
+    box-shadow: 0 8px 25px rgba(139, 92, 246, 0.3);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    background: linear-gradient(135deg, #a78bfa 0%, #6366f1 100%);
+
+    &:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 12px 35px rgba(139, 92, 246, 0.4);
+      background: linear-gradient(135deg, #c084fc 0%, #8b5cf6 100%);
+    }
+
+    &:active {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 6px 20px rgba(139, 92, 246, 0.3);
+    }
+
+    // Dark theme specific styles
+    [data-theme="dark"] & {
+      background: linear-gradient(135deg, #a78bfa 0%, #6366f1 100%);
+      border-color: rgba(255, 255, 255, 0.15);
+
+      &:hover {
+        background: linear-gradient(135deg, #c084fc 0%, #8b5cf6 100%);
+        border-color: rgba(255, 255, 255, 0.25);
+      }
+    }
+
+    // Light theme specific styles
+    [data-theme="light"] & {
+      background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+      border-color: rgba(255, 255, 255, 0.2);
+
+      &:hover {
+        background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 100%);
+        border-color: rgba(255, 255, 255, 0.3);
+      }
+    }
+
+    // Icon styling
+    svg {
+      color: white;
+      transition: transform 0.3s ease;
+    }
+
+    &:hover svg {
+      transform: translateY(-2px);
+    }
+  }
+
+  // Responsive design
+  @media (max-width: 768px) {
+    bottom: 20px;
+    right: 20px;
+
+    .scroll-to-top-button {
+      width: 48px;
+      height: 48px;
+
+      svg {
+        width: 18px;
+        height: 18px;
+      }
+    }
+  }
+
+  @media (max-width: 480px) {
+    bottom: 16px;
+    right: 16px;
+
+    .scroll-to-top-button {
+      width: 44px;
+      height: 44px;
+
+      svg {
+        width: 16px;
+        height: 16px;
+      }
+    }
+  }
+}
+
+// Animation keyframes for additional effects
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.scroll-to-top-container:hover .scroll-to-top-button {
+  animation: pulse 2s infinite;
+}

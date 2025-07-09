@@ -29,6 +29,7 @@ import Overview from "./Pages/Overview";
 import PlansNoAuth from "./Pages/PlansNoAuth";
 import Signup from "./Pages/Signup";
 import SingleCourse from "./Pages/SingleCourse";
+import ScrollToTop from "./Components/ScrollToTop";
 
 import CompleteResetPassword from "./Pages/Auth/CompleteResetPassword";
 import RequestResetPassword from "./Pages/Auth/RequestResetPassword";
@@ -216,6 +217,7 @@ export default function App() {
             }}
             position="bottom-right"
           />
+          <ScrollToTop />
           <RouterProvider router={router} />
         </AllFatherContext.Provider>
       </LanguageProvider>

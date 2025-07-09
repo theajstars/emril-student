@@ -563,7 +563,8 @@
     "aboutMonths": "environ {{count}} mois",
     "aboutYear": "environ un an",
     "aboutYears": "environ {{count}} ans",
-    "logoAlt": "Logo Emril Academy"
+    "logoAlt": "Logo Emril Academy",
+    "scrollToTop": "Remonter en haut"
   },
   "theme": {
     "lightMode": "Passer en mode clair",
