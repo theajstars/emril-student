@@ -38,15 +38,15 @@ const LanguageSelector: React.FC<LanguageSelectorProps> = ({
           value: lang.code,
           label: lang.nativeName,
         }))}
-        size="md"
+        size="sm"
         styles={{
           root: {
-            minWidth: "140px",
+            minWidth: "110px",
             background: "#fff",
-            borderRadius: "16px",
-            boxShadow: "0 4px 24px 0 rgba(80,0,120,0.12)",
-            border: "1.5px solid #e2e8f0",
-            padding: "2px 8px",
+            borderRadius: "7px",
+            boxShadow: "0 2px 8px 0 rgba(80,0,120,0.08)",
+            border: "1px solid #d1d5db",
+            padding: "0 4px",
             display: "flex",
             alignItems: "center",
           },
@@ -54,14 +54,14 @@ const LanguageSelector: React.FC<LanguageSelectorProps> = ({
             backgroundColor: "#fff",
             border: "none",
             color: "#2d225a",
-            fontWeight: 600,
-            fontSize: "1.1rem",
-            padding: "12px 16px 12px 40px",
-            borderRadius: "16px",
+            fontWeight: 500,
+            fontSize: "0.98rem",
+            padding: "7px 12px 7px 32px",
+            borderRadius: "7px",
             boxShadow: "none",
             cursor: "pointer",
             transition: "all 0.3s cubic-bezier(.4,0,.2,1)",
-            minHeight: "48px",
+            minHeight: "32px",
             "&:hover": {
               backgroundColor: "#f3f4f6",
               transform: "scale(1.03)",
@@ -69,19 +69,19 @@ const LanguageSelector: React.FC<LanguageSelectorProps> = ({
           },
           dropdown: {
             backgroundColor: "#fff",
-            border: "1.5px solid #e2e8f0",
-            borderRadius: "16px",
-            boxShadow: "0 8px 32px 0 rgba(80,0,120,0.18)",
-            marginTop: 8,
+            border: "1px solid #d1d5db",
+            borderRadius: "7px",
+            boxShadow: "0 4px 16px 0 rgba(80,0,120,0.10)",
+            marginTop: 6,
           },
           option: {
             color: "#2d225a",
             backgroundColor: "transparent",
             fontWeight: 500,
-            fontSize: "1.05rem",
-            borderRadius: "12px",
-            margin: "2px 0",
-            padding: "10px 18px",
+            fontSize: "0.97rem",
+            borderRadius: "5px",
+            margin: "1px 0",
+            padding: "7px 14px",
             transition: "all 0.2s cubic-bezier(.4,0,.2,1)",
             "&:hover": {
               backgroundColor: "#ede9fe",
@@ -95,13 +95,13 @@ const LanguageSelector: React.FC<LanguageSelectorProps> = ({
         }}
         rightSection={
           <IconLanguage
-            size={22}
+            size={16}
             style={{
               color: "#7c3aed",
-              marginRight: 8,
-              marginLeft: -28,
+              marginRight: 6,
+              marginLeft: -20,
               position: "absolute",
-              left: 8,
+              left: 6,
               top: "50%",
               transform: "translateY(-50%)",
             }}
