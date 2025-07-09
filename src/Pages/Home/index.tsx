@@ -38,6 +38,7 @@ import { useNavigate } from "react-router-dom";
 import { LogoSmall } from "../../Lib/data";
 import JumboStudents from "../../Assets/IMG/jumbo-students.jpg";
 import MegaLoader from "../../Components/MegaLoader";
+import LanguageSelector from "../../Lib/i18n/LanguageSelector";
 
 const Home: React.FC = () => {
   const navigate = useNavigate();
@@ -306,18 +307,7 @@ const Home: React.FC = () => {
                   className="language-switcher"
                   style={{ marginLeft: "auto" }}
                 >
-                  <Select
-                    data={[
-                      { value: "en", label: "English" },
-                      { value: "pt", label: "Português" },
-                    ]}
-                    value={i18n.language}
-                    onChange={(lang) => lang && i18n.changeLanguage(lang)}
-                    size="xs"
-                    radius="xl"
-                    styles={{ dropdown: { minWidth: 120 } }}
-                    aria-label={t("language.selectLanguage")}
-                  />
+                  <LanguageSelector />
                 </Group>
                 <Button
                   onClick={() => navigate("/login")}
@@ -400,18 +390,7 @@ const Home: React.FC = () => {
                 {t("navigation.contact")}
               </Text>
               <Group gap="md" mt="xl">
-                <Select
-                  data={[
-                    { value: "en", label: "English" },
-                    { value: "pt", label: "Português" },
-                  ]}
-                  value={i18n.language}
-                  onChange={(lang) => lang && i18n.changeLanguage(lang)}
-                  size="md"
-                  radius="xl"
-                  styles={{ dropdown: { minWidth: 120 } }}
-                  aria-label={t("language.selectLanguage")}
-                />
+                <LanguageSelector />
                 <Button
                   variant="outline"
                   radius="xl"

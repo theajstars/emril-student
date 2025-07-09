@@ -5,14 +5,14 @@ import LanguageDetector from "i18next-browser-languagedetector";
 // Import translation files
 import enTranslations from "./locales/en.json";
 import ptTranslations from "./locales/pt.json";
+import deuTranslations from "./locales/deu.json";
+import frTranslations from "./locales/fr.json";
 
 const resources = {
-  en: {
-    translation: enTranslations,
-  },
-  pt: {
-    translation: ptTranslations,
-  },
+  en: { translation: enTranslations },
+  pt: { translation: ptTranslations },
+  de: { translation: deuTranslations },
+  fr: { translation: frTranslations },
 };
 
 i18n
