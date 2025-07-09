@@ -176,23 +176,25 @@ export default function SingleLessonLiveKit() {
                 <ControlBar />
 
                 {/* Live Chat Button */}
-                <ActionIcon
-                  size="lg"
-                  radius="xl"
-                  variant="gradient"
-                  gradient={{ from: "violet", to: "blue", deg: 90 }}
-                  onClick={() => setIsChatOpen(!isChatOpen)}
-                  className="live-chat-button"
-                  style={{
-                    position: "fixed",
-                    bottom: 30,
-                    right: 30,
-                    zIndex: 1000,
-                    boxShadow: "0 8px 25px rgba(139, 92, 246, 0.3)",
-                  }}
-                >
-                  <IconMessageCircle size={20} />
-                </ActionIcon>
+                {!isChatOpen && (
+                  <ActionIcon
+                    size="xl"
+                    radius="xl"
+                    variant="gradient"
+                    gradient={{ from: "violet", to: "blue", deg: 90 }}
+                    onClick={() => setIsChatOpen(!isChatOpen)}
+                    className="live-chat-button"
+                    style={{
+                      position: "fixed",
+                      bottom: 30,
+                      right: 30,
+                      zIndex: 1000,
+                      boxShadow: "0 8px 25px rgba(139, 92, 246, 0.3)",
+                    }}
+                  >
+                    <IconMessageCircle size={23} />
+                  </ActionIcon>
+                )}
 
                 {/* Live Chat Panel */}
                 {isChatOpen && (
