@@ -38,58 +38,72 @@ const LanguageSelector: React.FC<LanguageSelectorProps> = ({
           value: lang.code,
           label: lang.nativeName,
         }))}
-        size="xs"
+        size="md"
         styles={{
           root: {
-            minWidth: "100px",
+            minWidth: "140px",
+            background: "#fff",
+            borderRadius: "16px",
+            boxShadow: "0 4px 24px 0 rgba(80,0,120,0.12)",
+            border: "1.5px solid #e2e8f0",
+            padding: "2px 8px",
+            display: "flex",
+            alignItems: "center",
           },
           input: {
-            backgroundColor: "transparent",
+            backgroundColor: "#fff",
             border: "none",
-            color: getTextColor(),
-            fontWeight: 500,
-            fontSize: "14px",
-            padding: "8px 12px",
+            color: "#2d225a",
+            fontWeight: 600,
+            fontSize: "1.1rem",
+            padding: "12px 16px 12px 40px",
+            borderRadius: "16px",
+            boxShadow: "none",
             cursor: "pointer",
-            transition: "all 0.3s ease",
+            transition: "all 0.3s cubic-bezier(.4,0,.2,1)",
+            minHeight: "48px",
             "&:hover": {
-              backgroundColor: getHoverColor(),
-              transform: "scale(1.05)",
+              backgroundColor: "#f3f4f6",
+              transform: "scale(1.03)",
             },
           },
           dropdown: {
-            backgroundColor: theme === "dark" ? "var(--bg-modal)" : "white",
-            border: `1px solid ${
-              theme === "dark" ? "var(--border-color)" : "#e2e8f0"
-            }`,
-            borderRadius: "8px",
-            boxShadow:
-              theme === "dark"
-                ? "0 4px 12px rgba(0, 0, 0, 0.3)"
-                : "0 4px 12px rgba(0, 0, 0, 0.1)",
+            backgroundColor: "#fff",
+            border: "1.5px solid #e2e8f0",
+            borderRadius: "16px",
+            boxShadow: "0 8px 32px 0 rgba(80,0,120,0.18)",
+            marginTop: 8,
           },
           option: {
-            color: theme === "dark" ? "var(--text-primary)" : "#374151",
+            color: "#2d225a",
             backgroundColor: "transparent",
-            transition: "all 0.2s ease",
+            fontWeight: 500,
+            fontSize: "1.05rem",
+            borderRadius: "12px",
+            margin: "2px 0",
+            padding: "10px 18px",
+            transition: "all 0.2s cubic-bezier(.4,0,.2,1)",
             "&:hover": {
-              backgroundColor:
-                theme === "dark"
-                  ? "rgba(255, 255, 255, 0.1)"
-                  : "rgba(99, 102, 241, 0.1)",
+              backgroundColor: "#ede9fe",
+              color: "#7c3aed",
             },
             "&[data-selected]": {
-              backgroundColor: Colors.PurplePrimary,
-              color: "white",
+              backgroundColor: "#7c3aed",
+              color: "#fff",
             },
           },
         }}
         rightSection={
           <IconLanguage
-            size={16}
+            size={22}
             style={{
-              color: getTextColor(),
-              transition: "all 0.3s ease",
+              color: "#7c3aed",
+              marginRight: 8,
+              marginLeft: -28,
+              position: "absolute",
+              left: 8,
+              top: "50%",
+              transform: "translateY(-50%)",
             }}
           />
         }

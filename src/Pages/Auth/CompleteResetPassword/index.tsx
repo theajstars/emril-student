@@ -21,6 +21,7 @@ import { LogoSmall, AppName } from "../../../Lib/data";
 import { validatePassword } from "../../../Lib/methods";
 import { PerformRequest } from "../../../Lib/usePerformRequest";
 import "./styles.scss";
+import LanguageSelector from "../../../Lib/i18n/LanguageSelector";
 
 const CompleteResetPassword: React.FC = () => {
   const { token } = useParams();
@@ -103,6 +104,9 @@ const CompleteResetPassword: React.FC = () => {
 
   return (
     <div className="login-page">
+      <div style={{ position: "fixed", top: 24, right: 24, zIndex: 2000 }}>
+        <LanguageSelector />
+      </div>
       <div className="background-shapes">
         <div className="shape shape-1"></div>
         <div className="shape shape-2"></div>

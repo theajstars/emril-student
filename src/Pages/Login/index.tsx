@@ -39,6 +39,7 @@ import { NonPaginatedResponse } from "../../Lib/responses";
 import { LoginResponse } from "../../Lib/types";
 import { PerformRequest } from "../../Lib/usePerformRequest";
 import "./styles.scss";
+import LanguageSelector from "../../Lib/i18n/LanguageSelector";
 
 const Login: React.FC = () => {
   const { t } = useTranslation();
@@ -99,6 +100,9 @@ const Login: React.FC = () => {
 
   return (
     <div className="login-page">
+      <div style={{ position: "fixed", top: 24, right: 24, zIndex: 2000 }}>
+        <LanguageSelector />
+      </div>
       {/* Background Elements */}
       <div className="background-shapes">
         <div className="shape shape-1"></div>
