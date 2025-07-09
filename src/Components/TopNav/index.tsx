@@ -13,6 +13,11 @@ import "./styles.scss";
 import { RouteList } from "../../Lib/routes";
 import { useTranslation } from "react-i18next";
 import LanguageSelector from "../../Lib/i18n/LanguageSelector";
+import { PerformRequest } from "../../Lib/usePerformRequest";
+import { NonPaginatedResponse } from "../../Lib/responses";
+import { CourseProps } from "../../Lib/types";
+import { Endpoints } from "../../Lib/endpoints";
+import { useForm } from "@mantine/form";
 
 const TopNav: React.FC = () => {
   const navigate = useNavigate();
@@ -26,6 +31,30 @@ const TopNav: React.FC = () => {
   const { theme, toggleTheme } = context || {
     theme: "light",
     toggleTheme: () => {},
+  };
+
+  const searchForm = useForm({
+    initialValues: {
+      search: "",
+    },
+    validate: {
+      search: (value) =>
+        value && value.length > 0 ? null : t("error.required"),
+    },
+  });
+  const [isLoading, setLoading] = useState(false);
+  const SearchForCourses = async (search: string) => {
+    setLoading(false);
+    const r = await PerformRequest<NonPaginatedResponse<CourseProps[]>>({
+      method: Endpoints.GetSearchCourses().method,
+      route: Endpoints.GetSearchCourses().route,
+      data: {
+        search,
+      },
+      callback: () => {
+        setLoading(false);
+      },
+    });
   };
 
   const handleLogout = () => {

@@ -182,6 +182,12 @@ export const Endpoints = {
     };
   },
 
+  GetSearchCourses: (): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/search/courses`,
+      method: "POST",
+    };
+  },
   GetUploadFile: (): EndpointReponseProps => {
     return {
       route: `${baseURL}/file/upload`,
