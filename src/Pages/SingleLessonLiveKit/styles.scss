@@ -102,51 +102,27 @@
 }
 
 .message-bubble {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.2s ease-out;
   position: relative;
+  height: fit-content;
 
   &:hover {
-    transform: translateY(-2px);
+    transform: translateY(-1px);
   }
 
   &.own-message {
-    background: linear-gradient(135deg, #a78bfa 0%, #6366f1 100%);
-    box-shadow: 0 8px 25px rgba(139, 92, 246, 0.3);
+    background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+    box-shadow: 0 2px 8px rgba(139, 92, 246, 0.2);
     border: 1px solid rgba(255, 255, 255, 0.1);
-
-    &::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.1) 0%,
-        transparent 100%
-      );
-      border-radius: inherit;
-      pointer-events: none;
-    }
   }
 
   &.other-message {
-    background: linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.1) 0%,
-      rgba(248, 250, 252, 0.08) 100%
-    );
-    border: 1px solid rgba(139, 92, 246, 0.2);
-    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
 
     &:hover {
-      border-color: rgba(139, 92, 246, 0.3);
-      background: linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.15) 0%,
-        rgba(248, 250, 252, 0.12) 100%
-      );
+      background: rgba(255, 255, 255, 0.12);
     }
   }
 }

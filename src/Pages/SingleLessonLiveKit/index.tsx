@@ -24,13 +24,15 @@ import {
 } from "@mantine/core";
 import {
   IconArrowLeft,
+  IconArrowRight,
+  IconMessageCircle,
   IconRefresh,
   IconSchool,
+  IconSend,
   IconUsers,
   IconVideo,
-  IconMessageCircle,
-  IconSend,
 } from "@tabler/icons-react";
+import dayjs from "dayjs";
 import { motion } from "framer-motion";
 import { Room, Track } from "livekit-client";
 import React, { useContext, useEffect, useState } from "react";
@@ -38,16 +40,15 @@ import { useTranslation } from "react-i18next";
 import { useNavigate, useParams } from "react-router-dom";
 import MegaLoader from "../../Components/MegaLoader";
 import { Endpoints } from "../../Lib/endpoints";
-import { NonPaginatedResponse } from "../../Lib/responses";
-import { RoomProps, TeacherProfileProps, MessageProps } from "../../Lib/types";
-import { usePerformRequest } from "../../Lib/usePerformRequest";
-import { AppContext } from "../Dashboard";
 import {
   sendLiveChatMessage,
   subscribeToLiveChatMessages,
 } from "../../Lib/firebase";
 import { generateRandomString } from "../../Lib/methods";
-import dayjs from "dayjs";
+import { NonPaginatedResponse } from "../../Lib/responses";
+import { MessageProps, RoomProps, TeacherProfileProps } from "../../Lib/types";
+import { usePerformRequest } from "../../Lib/usePerformRequest";
+import { AppContext } from "../Dashboard";
 
 import "./styles.scss";
 
@@ -266,7 +267,7 @@ export default function SingleLessonLiveKit() {
                         onClick={() => setIsChatOpen(false)}
                         style={{ marginLeft: "auto" }}
                       >
-                        <IconArrowLeft size={20} />
+                        <IconArrowRight size={20} />
                       </ActionIcon>
                     </Group>
 
@@ -359,16 +360,16 @@ export default function SingleLessonLiveKit() {
 
                                 {/* Message Bubble */}
                                 <Paper
-                                  radius="md"
-                                  p="md"
+                                  radius="sm"
+                                  p="sm"
                                   className={`message-bubble ${
                                     msg.senderID === context?.profile?.id
                                       ? "own-message"
                                       : "other-message"
                                   }`}
                                   style={{
-                                    maxWidth: 400,
-                                    minWidth: 200,
+                                    maxWidth: 280,
+                                    minWidth: 120,
                                   }}
                                 >
                                   <Text
@@ -378,7 +379,7 @@ export default function SingleLessonLiveKit() {
                                         ? "white"
                                         : "gray.2"
                                     }
-                                    lh={1.5}
+                                    lh={1.4}
                                   >
                                     {msg.message}
                                   </Text>
@@ -386,10 +387,10 @@ export default function SingleLessonLiveKit() {
                                     size="xs"
                                     c={
                                       msg.senderID === context?.profile?.id
-                                        ? "rgba(255,255,255,0.7)"
+                                        ? "rgba(255,255,255,0.6)"
                                         : "gray.5"
                                     }
-                                    mt={6}
+                                    mt={4}
                                     ta="right"
                                   >
                                     {formatTime(msg.createdAt)}
