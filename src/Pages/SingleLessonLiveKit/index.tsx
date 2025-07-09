@@ -252,40 +252,60 @@ export default function SingleLessonLiveKit() {
                                   : "flex-start"
                               }
                             >
-                              <Paper
-                                radius="md"
-                                p="sm"
-                                className={`message-bubble ${
+                              <Stack
+                                gap={4}
+                                align={
                                   msg.senderID === context?.profile?.id
-                                    ? "own-message"
-                                    : "other-message"
-                                }`}
-                                style={{
-                                  maxWidth: 250,
-                                }}
+                                    ? "flex-end"
+                                    : "flex-start"
+                                }
                               >
-                                <Text
-                                  size="sm"
-                                  c={
-                                    msg.senderID === context?.profile?.id
-                                      ? "white"
-                                      : "gray.3"
-                                  }
-                                >
-                                  {msg.message}
-                                </Text>
+                                {/* Sender Name */}
                                 <Text
                                   size="xs"
-                                  c={
-                                    msg.senderID === context?.profile?.id
-                                      ? "rgba(255,255,255,0.7)"
-                                      : "gray.5"
-                                  }
-                                  mt={4}
+                                  c="dimmed"
+                                  style={{ marginBottom: 2 }}
                                 >
-                                  {formatTime(msg.createdAt)}
+                                  {msg.name ||
+                                    (msg.isTeacher ? "Teacher" : "Student")}
                                 </Text>
-                              </Paper>
+
+                                {/* Message Bubble */}
+                                <Paper
+                                  radius="md"
+                                  p="sm"
+                                  className={`message-bubble ${
+                                    msg.senderID === context?.profile?.id
+                                      ? "own-message"
+                                      : "other-message"
+                                  }`}
+                                  style={{
+                                    maxWidth: 250,
+                                  }}
+                                >
+                                  <Text
+                                    size="sm"
+                                    c={
+                                      msg.senderID === context?.profile?.id
+                                        ? "white"
+                                        : "gray.3"
+                                    }
+                                  >
+                                    {msg.message}
+                                  </Text>
+                                  <Text
+                                    size="xs"
+                                    c={
+                                      msg.senderID === context?.profile?.id
+                                        ? "rgba(255,255,255,0.7)"
+                                        : "gray.5"
+                                    }
+                                    mt={4}
+                                  >
+                                    {formatTime(msg.createdAt)}
+                                  </Text>
+                                </Paper>
+                              </Stack>
                             </Group>
                           ))
                         )}
