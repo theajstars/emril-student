@@ -24,6 +24,7 @@ import { CourseProps } from "../../Lib/types";
 import { Endpoints } from "../../Lib/endpoints";
 import { useForm } from "@mantine/form";
 import { DefaultWarningNotification } from "../../Lib/methods";
+import { useMantineColorScheme } from "@mantine/core";
 
 const TopNav: React.FC = () => {
   const navigate = useNavigate();
@@ -114,6 +115,8 @@ const TopNav: React.FC = () => {
       </Button>
     </Link>
   ));
+
+  const { colorScheme } = useMantineColorScheme();
 
   return (
     <motion.div
@@ -368,7 +371,7 @@ const TopNav: React.FC = () => {
                   gap: 24,
                 }}
               >
-                {searchResults.map((course) => (
+                {searchResults.map((course: any) => (
                   <Card
                     key={course.id}
                     shadow="sm"
@@ -377,9 +380,15 @@ const TopNav: React.FC = () => {
                     withBorder
                     style={{
                       marginBottom: 16,
-                      border: "1.5px solid #ede9fe",
-                      background: "#fff",
-                      boxShadow: "0 2px 12px rgba(139,92,246,0.07)",
+                      border:
+                        colorScheme === "dark"
+                          ? "1.5px solid #a78bfa"
+                          : "1.5px solid #ede9fe",
+                      background: colorScheme === "dark" ? "#18122b" : "#fff",
+                      boxShadow:
+                        colorScheme === "dark"
+                          ? "0 2px 16px rgba(80,0,120,0.13)"
+                          : "0 2px 12px rgba(139,92,246,0.07)",
                       transition: "box-shadow 0.2s cubic-bezier(.4,0,.2,1)",
                       cursor: "pointer",
                       minHeight: 120,
@@ -395,44 +404,76 @@ const TopNav: React.FC = () => {
                   >
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <Text
-                        fw={800}
+                        fw={900}
                         fz={22}
                         mb={4}
-                        style={{ color: "#2d225a" }}
+                        style={{
+                          color: colorScheme === "dark" ? "#fff" : "#2d225a",
+                          letterSpacing: -0.5,
+                        }}
                       >
                         {course.name}
                       </Text>
-                      <Text fz={15} c="dimmed" mb={6}>
-                        {course.teacherID || course.createdBy || ""}
-                      </Text>
+
                       {course.description && (
                         <Text
-                          fz={14}
-                          c="gray.7"
+                          fz={15}
                           mb={8}
                           lineClamp={3}
-                          style={{ minHeight: 44 }}
+                          style={{
+                            minHeight: 44,
+                            fontWeight: 500,
+                            color:
+                              colorScheme === "dark" ? "#c7bfff" : "#4b5563",
+                          }}
                         >
                           {course.description}
                         </Text>
                       )}
                       <Group gap={16} mt={8}>
-                        {typeof (course as any).price !== "undefined" &&
-                          (course as any).price !== null && (
-                            <Text fz={15} fw={700} style={{ color: "#7c3aed" }}>
-                              {(course as any).price}
+                        {typeof course.price !== "undefined" &&
+                          course.price !== null && (
+                            <Text
+                              fz={15}
+                              fw={700}
+                              style={{
+                                color:
+                                  colorScheme === "dark"
+                                    ? "#b794f4"
+                                    : "#7c3aed",
+                              }}
+                            >
+                              {course.price}
                             </Text>
                           )}
-                        {typeof (course as any).rating !== "undefined" &&
-                          (course as any).rating !== null && (
-                            <Text fz={15} fw={600} style={{ color: "#facc15" }}>
-                              ★ {(course as any).rating}
+                        {typeof course.rating !== "undefined" &&
+                          course.rating !== null && (
+                            <Text
+                              fz={15}
+                              fw={700}
+                              style={{
+                                color:
+                                  colorScheme === "dark"
+                                    ? "#fde68a"
+                                    : "#facc15",
+                              }}
+                            >
+                              ★ {course.rating}
                             </Text>
                           )}
-                        {typeof (course as any).students !== "undefined" &&
-                          (course as any).students !== null && (
-                            <Text fz={15} c="gray.6">
-                              {(course as any).students} {t("courses.students")}
+                        {typeof course.students !== "undefined" &&
+                          course.students !== null && (
+                            <Text
+                              fz={15}
+                              fw={600}
+                              style={{
+                                color:
+                                  colorScheme === "dark"
+                                    ? "#bdb4e6"
+                                    : "#6b7280",
+                              }}
+                            >
+                              {course.students} {t("courses.students")}
                             </Text>
                           )}
                       </Group>
