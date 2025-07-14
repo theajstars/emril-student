@@ -27,7 +27,7 @@ export const Colors = {
   OrangeSecondary: "var(--orange-secondary)",
   Transparent: "var(--transparent)",
 };
-
+export const ValidIDLength = 32;
 export { LogoSmall };
 
 export const HttpSuccessCodes: number[] = [200, 201];

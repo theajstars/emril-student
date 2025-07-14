@@ -15,12 +15,13 @@ import {
 } from "@mantine/core";
 import { IconArrowRight } from "@tabler/icons-react";
 import "./styles.scss";
-import { LogoSmall } from "../../Lib/data";
+import { LogoSmall, ValidIDLength } from "../../Lib/data";
+import { generateRandomString } from "../../Lib/methods";
 
 // Dummy blog data for demo (replace with real fetch in production)
 const blogs: BlogProps[] = [
   {
-    id: "1",
+    id: generateRandomString(ValidIDLength),
     title: "How to Learn Faster: 7 Science-Backed Tips",
     description: "Unlock your learning potential with these proven strategies.",
     thumbnail:
@@ -31,7 +32,7 @@ const blogs: BlogProps[] = [
     createdBy: "Jane Doe",
   },
   {
-    id: "2",
+    id: generateRandomString(ValidIDLength),
     title: "The Power of Community in Online Education",
     description: "Why learning together leads to better outcomes.",
     thumbnail:
@@ -42,7 +43,7 @@ const blogs: BlogProps[] = [
     createdBy: "John Smith",
   },
   {
-    id: "3",
+    id: generateRandomString(ValidIDLength),
     title: "Mastering Focus in a Distracted World",
     description: "Practical tips to help you stay focused and productive.",
     thumbnail:
@@ -53,7 +54,7 @@ const blogs: BlogProps[] = [
     createdBy: "Alex Lee",
   },
   {
-    id: "4",
+    id: generateRandomString(ValidIDLength),
     title: "Design Thinking for Everyday Life",
     description:
       "How to use design thinking to solve daily challenges creatively.",
@@ -65,7 +66,7 @@ const blogs: BlogProps[] = [
     createdBy: "Maria Gomez",
   },
   {
-    id: "5",
+    id: generateRandomString(ValidIDLength),
     title: "Building Resilience: Bouncing Back from Setbacks",
     description:
       "Strategies to help you recover and grow from life's challenges.",
@@ -77,7 +78,7 @@ const blogs: BlogProps[] = [
     createdBy: "Samuel Osei",
   },
   {
-    id: "6",
+    id: generateRandomString(ValidIDLength),
     title: "The Science of Better Sleep",
     description: "Unlock your brain's full potential by improving your sleep.",
     thumbnail:
@@ -88,7 +89,7 @@ const blogs: BlogProps[] = [
     createdBy: "Dr. Emily Carter",
   },
   {
-    id: "7",
+    id: generateRandomString(ValidIDLength),
     title: "Why You Should Learn to Code",
     description:
       "Coding is the new literacy. Here's why you should start today.",
@@ -100,7 +101,7 @@ const blogs: BlogProps[] = [
     createdBy: "Liam Chen",
   },
   {
-    id: "8",
+    id: generateRandomString(ValidIDLength),
     title: "Mindfulness for Students",
     description:
       "Reduce stress and improve focus with simple mindfulness techniques.",
@@ -112,7 +113,7 @@ const blogs: BlogProps[] = [
     createdBy: "Priya Patel",
   },
   {
-    id: "9",
+    id: generateRandomString(ValidIDLength),
     title: "How to Build a Reading Habit",
     description: "Transform your life by reading more books, more often.",
     thumbnail:
@@ -123,7 +124,7 @@ const blogs: BlogProps[] = [
     createdBy: "Olivia Smith",
   },
   {
-    id: "10",
+    id: generateRandomString(ValidIDLength),
     title: "The Art of Asking Questions",
     description:
       "Great questions lead to great answers. Learn how to ask better.",
@@ -135,7 +136,7 @@ const blogs: BlogProps[] = [
     createdBy: "Noah Williams",
   },
   {
-    id: "11",
+    id: generateRandomString(ValidIDLength),
     title: "How to Stay Motivated All Semester",
     description: "Keep your energy and enthusiasm high from start to finish.",
     thumbnail:
@@ -146,7 +147,7 @@ const blogs: BlogProps[] = [
     createdBy: "Sophia Kim",
   },
   {
-    id: "12",
+    id: generateRandomString(ValidIDLength),
     title: "Balancing School and Life: A Student's Guide",
     description: "Find harmony between your studies and your personal life.",
     thumbnail:
@@ -157,7 +158,7 @@ const blogs: BlogProps[] = [
     createdBy: "David Brown",
   },
   {
-    id: "13",
+    id: generateRandomString(ValidIDLength),
     title: "The Benefits of Learning a New Language",
     description:
       "Open new doors and expand your mind by learning another language.",
@@ -170,6 +171,7 @@ const blogs: BlogProps[] = [
   },
 ];
 
+console.log(blogs);
 const Blog: React.FC = () => {
   const navigate = useNavigate();
   return (
