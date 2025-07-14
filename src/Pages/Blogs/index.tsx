@@ -11,9 +11,11 @@ import {
   Stack,
   Button,
   Title,
+  ActionIcon,
 } from "@mantine/core";
 import { IconArrowRight } from "@tabler/icons-react";
 import "./styles.scss";
+import { LogoSmall } from "../../Lib/data";
 
 // Dummy blog data for demo (replace with real fetch in production)
 const blogs: BlogProps[] = [
@@ -172,6 +174,46 @@ const Blog: React.FC = () => {
   const navigate = useNavigate();
   return (
     <div className="blogs-bg">
+      {/* Navbar */}
+      <nav className="blogs-navbar">
+        <Container size="lg" className="blogs-navbar-content">
+          <Group justify="space-between" align="center" h={64}>
+            <ActionIcon
+              variant="subtle"
+              size="xl"
+              className="blogs-navbar-logo"
+              onClick={() => navigate("/")}
+              style={{ borderRadius: 16, overflow: "hidden" }}
+              aria-label="Home"
+            >
+              <img
+                src={LogoSmall}
+                alt="Logo"
+                style={{ height: 44, width: 44, objectFit: "contain" }}
+              />
+            </ActionIcon>
+            <Group gap="md" className="blogs-navbar-links">
+              <Button
+                variant="outline"
+                radius="xl"
+                size="md"
+                onClick={() => navigate("/login")}
+                className="blogs-navbar-btn"
+              >
+                Login
+              </Button>
+              <Button
+                radius="xl"
+                size="md"
+                className="blogs-navbar-btn blogs-navbar-cta"
+                onClick={() => navigate("/sign-up")}
+              >
+                Sign Up
+              </Button>
+            </Group>
+          </Group>
+        </Container>
+      </nav>
       <div className="blogs-bg-dots">
         <div className="blogs-bg-dot blogs-bg-dot1" />
         <div className="blogs-bg-dot blogs-bg-dot2" />
