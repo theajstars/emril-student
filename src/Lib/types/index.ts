@@ -192,3 +192,15 @@ export interface MaterialProps {
   updatedAt: number;
   updatedBy: string;
 }
+
+export interface BlogProps {
+  id: string;
+  title: string;
+  description: string;
+  thumbnail: string;
+  content: string;
+  tags: string[];
+
+  createdAt: DateTimestampProps;
+  createdBy: string;
+}
