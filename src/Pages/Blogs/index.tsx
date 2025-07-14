@@ -62,6 +62,13 @@ const Blog: React.FC = () => {
   const navigate = useNavigate();
   return (
     <div className="blogs-bg">
+      <div className="blogs-bg-dots">
+        <div className="blogs-bg-dot blogs-bg-dot1" />
+        <div className="blogs-bg-dot blogs-bg-dot2" />
+        <div className="blogs-bg-dot blogs-bg-dot3" />
+        <div className="blogs-bg-dot blogs-bg-dot4" />
+        <div className="blogs-bg-dot blogs-bg-dot5" />
+      </div>
       <Container size="lg" className="blogs-container">
         <Title order={1} className="blogs-title" ta="center" mb={40}>
           Our Blog

@@ -64,6 +64,13 @@ const BlogDetail: React.FC = () => {
 
   return (
     <div className="blog-detail-bg">
+      <div className="blogs-bg-dots">
+        <div className="blogs-bg-dot blogs-bg-dot1" />
+        <div className="blogs-bg-dot blogs-bg-dot2" />
+        <div className="blogs-bg-dot blogs-bg-dot3" />
+        <div className="blogs-bg-dot blogs-bg-dot4" />
+        <div className="blogs-bg-dot blogs-bg-dot5" />
+      </div>
       <Container size="md" className="blog-detail-container">
         <Button
           variant="subtle"
