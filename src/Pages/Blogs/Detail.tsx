@@ -76,7 +76,7 @@ const BlogDetail: React.FC = () => {
           variant="subtle"
           leftSection={<IconArrowLeft size={18} />}
           onClick={() => navigate(-1)}
-          mb="md"
+          mb="xl"
         >
           Back to Blogs
         </Button>
@@ -85,9 +85,10 @@ const BlogDetail: React.FC = () => {
           alt={blog.title}
           radius="lg"
           className="blog-detail-image"
+          style={{ marginBottom: 40 }}
         />
-        <Stack gap="xs" mt="md">
-          <Group gap="xs">
+        <Stack gap={32} mt="md">
+          <Group gap={12} mb={8}>
             {blog.tags.map((tag) => (
               <Badge key={tag} color="violet" variant="light" radius="sm">
                 {tag}
@@ -100,20 +101,21 @@ const BlogDetail: React.FC = () => {
             lh={1.1}
             mt="sm"
             className="blog-detail-title"
+            mb={8}
           >
             {blog.title}
           </Text>
-          <Text size="lg" c="dimmed" mb="md">
+          <Text size="lg" c="dimmed" mb={24}>
             {blog.description}
           </Text>
-          <Text size="sm" c="gray.5" mb="xs">
+          <Text size="sm" c="gray.5" mb={32}>
             By {blog.createdBy} •{" "}
             {new Date(blog.createdAt).toLocaleDateString()}
           </Text>
           <Text
             size="lg"
             className="blog-detail-content"
-            style={{ whiteSpace: "pre-line" }}
+            style={{ whiteSpace: "pre-line", marginTop: 24, marginBottom: 8 }}
           >
             {blog.content}
           </Text>
