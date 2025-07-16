@@ -4,7 +4,6 @@ import { useParams } from "react-router-dom";
 
 import { Container } from "@mui/material";
 
-import "./styles.scss";
 import { usePerformRequest } from "../../Lib/usePerformRequest";
 import { NonPaginatedResponse } from "../../Lib/responses";
 import { BlogProps } from "../../Lib/types";
@@ -20,7 +19,14 @@ const SingleBlog: React.FC = () => {
   console.log(data);
   return (
     <Container>
-      <div className="single-blog-container"></div>
+      <div className="single-blog-container">
+        {data?.data && (
+          <div
+            className="blog-content"
+            dangerouslySetInnerHTML={{ __html: data.data.content }}
+          />
+        )}
+      </div>
     </Container>
   );
 };
