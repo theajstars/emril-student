@@ -7,9 +7,11 @@ import { Container } from "@mui/material";
 import { usePerformRequest } from "../../Lib/usePerformRequest";
 import { NonPaginatedResponse } from "../../Lib/responses";
 import { BlogProps } from "../../Lib/types";
+
 import { Endpoints } from "../../Lib/endpoints";
 
 import "./styles.scss";
+import { LogoSmall } from "../../Lib/data";
 
 const SingleBlog: React.FC = () => {
   const { blogID } = useParams();
