@@ -188,6 +188,18 @@ export const Endpoints = {
       method: "POST",
     };
   },
+  GetBlogs: (page: number, limit: number): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/blogs/get?page=${page}&limit=${limit}`,
+      method: "GET",
+    };
+  },
+  GetSingleBlog: (blogID: string): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/blog/${blogID}`,
+      method: "GET",
+    };
+  },
   GetUploadFile: (): EndpointReponseProps => {
     return {
       route: `${baseURL}/file/upload`,
