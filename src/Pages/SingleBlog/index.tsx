@@ -8,6 +8,9 @@ import { usePerformRequest } from "../../Lib/usePerformRequest";
 import { NonPaginatedResponse } from "../../Lib/responses";
 import { BlogProps } from "../../Lib/types";
 import { Endpoints } from "../../Lib/endpoints";
+
+import "./styles.scss";
+
 const SingleBlog: React.FC = () => {
   const { blogID } = useParams();
   const { data, response, isLoading, error } = usePerformRequest<
