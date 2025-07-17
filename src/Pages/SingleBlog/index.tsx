@@ -12,6 +12,7 @@ import { Endpoints } from "../../Lib/endpoints";
 
 import "./styles.scss";
 import { LogoSmall } from "../../Lib/data";
+import { Text } from "@mantine/core";
 
 const SingleBlog: React.FC = () => {
   const { blogID } = useParams();
@@ -70,10 +71,16 @@ const SingleBlog: React.FC = () => {
       <Container maxWidth="xl">
         <div className="single-blog-container">
           {data?.data && (
-            <div
-              className="blog-content"
-              dangerouslySetInnerHTML={{ __html: data.data.content }}
-            />
+            <>
+              <Text ml={20} mb={10} fw={500} fz={24} className="blog-title">
+                {data.data.title}
+              </Text>
+
+              <div
+                className="blog-content"
+                dangerouslySetInnerHTML={{ __html: data.data.content }}
+              />
+            </>
           )}
         </div>
       </Container>
