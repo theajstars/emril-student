@@ -30,19 +30,22 @@ import {
 
 import { PerformRequest, usePerformRequest } from "../../Lib/usePerformRequest";
 import { NonPaginatedResponse } from "../../Lib/responses";
-import { BlogProps, StudentProps } from "../../Lib/types";
+import { BlogProps, StudentProps, BlogCommentProps } from "../../Lib/types";
 
 import { Endpoints } from "../../Lib/endpoints";
 
 import "./styles.scss";
 import { HttpSuccessCodesObj, LogoSmall } from "../../Lib/data";
 import { AppContext } from "../Dashboard";
+import { useForm } from "@mantine/form";
+import { DefaultSuccessNotification } from "../../Lib/methods";
 
 const SingleBlog: React.FC = () => {
   const { blogID } = useParams();
   const navigate = useNavigate();
   const [isLiked, setIsLiked] = useState(false);
   const [likesCount, setLikesCount] = useState(0);
+  const [comments, setComments] = useState<BlogCommentProps[]>([]);
 
   const { data, response, isLoading, error } = usePerformRequest<
     NonPaginatedResponse<BlogProps>
@@ -72,27 +75,9 @@ const SingleBlog: React.FC = () => {
           ? true
           : false
       );
+      setComments(data.data.comments);
     }
   }, [data]);
-
-  const handleLike = async () => {
-    try {
-      // Toggle like state optimistically
-      setIsLiked(!isLiked);
-      setLikesCount((prev) => (isLiked ? prev - 1 : prev + 1));
-
-      // Here you would make API call to like/unlike the blog
-      // const response = await fetch(Endpoints.LikeBlog(blogID).route, {
-      //   method: Endpoints.LikeBlog(blogID).method,
-      //   headers: { 'Authorization': `Bearer ${token}` }
-      // });
-    } catch (error) {
-      // Revert on error
-      setIsLiked(isLiked);
-      setLikesCount((prev) => (isLiked ? prev + 1 : prev - 1));
-      console.error("Error toggling like:", error);
-    }
-  };
 
   console.log(data);
 
@@ -115,6 +100,40 @@ const SingleBlog: React.FC = () => {
     }
 
     console.log(r);
+  };
+
+  const commentForm = useForm({
+    initialValues: {
+      comment: "",
+    },
+    validate: {
+      comment: (value) => (value.length < 1 ? "Comment is required" : null),
+    },
+  });
+  const [isAddingComment, setAddingComment] = useState(false);
+  const AddComment = async () => {
+    const { hasErrors } = commentForm.validate();
+    if (!hasErrors) {
+      setAddingComment(true);
+      const r = await PerformRequest<NonPaginatedResponse<BlogCommentProps>>({
+        route: Endpoints.GetAddCommentToBlog(blogID as string).route,
+        method: Endpoints.GetAddCommentToBlog(blogID as string).method,
+        data: {
+          content: commentForm.values.comment,
+        },
+        callback: () => {
+          setAddingComment(false);
+        },
+      });
+      setAddingComment(false);
+      if (r) {
+        if (r.status === HttpSuccessCodesObj.Success) {
+          commentForm.reset();
+          DefaultSuccessNotification("Comment added successfully");
+          setComments([...comments, r.data.data]);
+        }
+      }
+    }
   };
   return (
     <div className="single-blog-bg">
@@ -338,6 +357,7 @@ const SingleBlog: React.FC = () => {
                       </Avatar>
                       <Stack style={{ flex: 1 }} gap="md">
                         <Textarea
+                          {...commentForm.getInputProps("comment")}
                           placeholder="Share your thoughts about this article..."
                           minRows={3}
                           styles={{
@@ -345,6 +365,7 @@ const SingleBlog: React.FC = () => {
                               paddingTop: 13,
                             },
                           }}
+                          disabled={isAddingComment}
                           radius="md"
                           className="comment-textarea"
                           autosize
@@ -357,6 +378,8 @@ const SingleBlog: React.FC = () => {
                             radius="xl"
                             leftSection={<IconSend size={16} />}
                             className="post-comment-btn"
+                            onClick={AddComment}
+                            loading={isAddingComment}
                           >
                             Post Comment
                           </Button>
@@ -385,8 +408,8 @@ const SingleBlog: React.FC = () => {
 
                 {/* Comments List */}
                 <Stack gap="lg">
-                  {data.data.comments.length > 0 ? (
-                    data.data.comments.map((comment, index) => (
+                  {comments.length > 0 ? (
+                    comments.map((comment, index) => (
                       <Paper
                         key={comment.id || index}
                         className="comment-item"

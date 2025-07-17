@@ -209,7 +209,7 @@ export const Endpoints = {
   GetAddCommentToBlog: (blogID: string): EndpointReponseProps => {
     return {
       route: `${baseURL}/student/blog/${blogID}`,
-      method: "POST",
+      method: "PUT",
     };
   },
   GetDeleteCommentFromBlog: (

@@ -193,7 +193,7 @@ export interface MaterialProps {
   updatedBy: string;
 }
 
-interface BlogCommentProps {
+export interface BlogCommentProps {
   studentID: string;
   content: string;
   id: string;
