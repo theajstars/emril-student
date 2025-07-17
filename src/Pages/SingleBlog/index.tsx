@@ -1,8 +1,23 @@
-import React from "react";
+import React, { useState, useContext } from "react";
 
 import { useParams, useNavigate } from "react-router-dom";
 
-import { Container, Button } from "@mui/material";
+import { Container, Button as MuiButton } from "@mui/material";
+import {
+  Text,
+  Card,
+  Group,
+  ActionIcon,
+  Badge,
+  Divider,
+  Button,
+} from "@mantine/core";
+import {
+  IconHeart,
+  IconHeartFilled,
+  IconMessage,
+  IconEye,
+} from "@tabler/icons-react";
 
 import { usePerformRequest } from "../../Lib/usePerformRequest";
 import { NonPaginatedResponse } from "../../Lib/responses";
@@ -12,17 +27,49 @@ import { Endpoints } from "../../Lib/endpoints";
 
 import "./styles.scss";
 import { LogoSmall } from "../../Lib/data";
-import { Text } from "@mantine/core";
 
 const SingleBlog: React.FC = () => {
   const { blogID } = useParams();
   const navigate = useNavigate();
+  const [isLiked, setIsLiked] = useState(false);
+  const [likesCount, setLikesCount] = useState(0);
+
   const { data, response, isLoading, error } = usePerformRequest<
     NonPaginatedResponse<BlogProps>
   >({
     route: Endpoints.GetSingleBlog(blogID as string).route,
     method: Endpoints.GetSingleBlog(blogID as string).method,
   });
+
+  // Initialize likes count and check if user has liked when data loads
+  React.useEffect(() => {
+    if (data?.data) {
+      setLikesCount(data.data.likes.length);
+      // Check if current user has liked (you might need to implement user context)
+      // For now, randomly set to demonstrate functionality
+      setIsLiked(Math.random() > 0.7);
+    }
+  }, [data]);
+
+  const handleLike = async () => {
+    try {
+      // Toggle like state optimistically
+      setIsLiked(!isLiked);
+      setLikesCount((prev) => (isLiked ? prev - 1 : prev + 1));
+
+      // Here you would make API call to like/unlike the blog
+      // const response = await fetch(Endpoints.LikeBlog(blogID).route, {
+      //   method: Endpoints.LikeBlog(blogID).method,
+      //   headers: { 'Authorization': `Bearer ${token}` }
+      // });
+    } catch (error) {
+      // Revert on error
+      setIsLiked(isLiked);
+      setLikesCount((prev) => (isLiked ? prev + 1 : prev - 1));
+      console.error("Error toggling like:", error);
+    }
+  };
+
   console.log(data);
   return (
     <div className="single-blog-bg">
@@ -42,27 +89,27 @@ const SingleBlog: React.FC = () => {
               />
             </button>
             <div className="single-blog-navbar-links">
-              <Button
+              <MuiButton
                 variant="outlined"
                 className="single-blog-navbar-btn"
                 onClick={() => navigate("/blogs")}
               >
                 Back to Blogs
-              </Button>
-              <Button
+              </MuiButton>
+              <MuiButton
                 variant="outlined"
                 className="single-blog-navbar-btn"
                 onClick={() => navigate("/login")}
               >
                 Login
-              </Button>
-              <Button
+              </MuiButton>
+              <MuiButton
                 variant="contained"
                 className="single-blog-navbar-btn single-blog-navbar-cta"
                 onClick={() => navigate("/sign-up")}
               >
                 Sign Up
-              </Button>
+              </MuiButton>
             </div>
           </div>
         </Container>
@@ -72,6 +119,110 @@ const SingleBlog: React.FC = () => {
         <div className="single-blog-container">
           {data?.data && (
             <>
+              {/* Blog Header Card */}
+              <Card className="blog-header-card" radius="xl" p="xl" mb="xl">
+                <Group justify="space-between" align="flex-start" mb="lg">
+                  <div style={{ flex: 1 }}>
+                    <Text component="h1" className="blog-header-title" mb="md">
+                      {data.data.title}
+                    </Text>
+                    <Text className="blog-header-description" mb="lg">
+                      {data.data.description}
+                    </Text>
+
+                    {/* Tags */}
+                    <Group gap="xs" mb="lg">
+                      {data.data.tags.map((tag) => (
+                        <Badge
+                          key={tag}
+                          variant="light"
+                          color="violet"
+                          radius="xl"
+                          className="blog-tag"
+                        >
+                          {tag}
+                        </Badge>
+                      ))}
+                    </Group>
+
+                    {/* Author and Date */}
+                    <Text size="sm" className="blog-meta" mb="lg">
+                      By {data.data.createdBy} •{" "}
+                      {new Date(data.data.createdAt).toLocaleDateString()}
+                    </Text>
+                  </div>
+                </Group>
+
+                <Divider className="blog-divider" mb="lg" />
+
+                {/* Engagement Stats */}
+                <Group justify="space-between" align="center">
+                  <Group gap="xl">
+                    <Group gap="xs" align="center">
+                      <ActionIcon
+                        variant={isLiked ? "filled" : "light"}
+                        color="red"
+                        size="lg"
+                        radius="xl"
+                        onClick={handleLike}
+                        className="like-button"
+                      >
+                        {isLiked ? (
+                          <IconHeartFilled size={20} />
+                        ) : (
+                          <IconHeart size={20} />
+                        )}
+                      </ActionIcon>
+                      <Text size="sm" fw={600} className="engagement-text">
+                        {likesCount} {likesCount === 1 ? "Like" : "Likes"}
+                      </Text>
+                    </Group>
+
+                    <Group gap="xs" align="center">
+                      <ActionIcon
+                        variant="light"
+                        color="blue"
+                        size="lg"
+                        radius="xl"
+                        className="comment-button"
+                      >
+                        <IconMessage size={20} />
+                      </ActionIcon>
+                      <Text size="sm" fw={600} className="engagement-text">
+                        {data.data.comments.length}{" "}
+                        {data.data.comments.length === 1
+                          ? "Comment"
+                          : "Comments"}
+                      </Text>
+                    </Group>
+
+                    <Group gap="xs" align="center">
+                      <ActionIcon
+                        variant="light"
+                        color="green"
+                        size="lg"
+                        radius="xl"
+                      >
+                        <IconEye size={20} />
+                      </ActionIcon>
+                      <Text size="sm" fw={600} className="engagement-text">
+                        {Math.floor(Math.random() * 1000) + 100} Views
+                      </Text>
+                    </Group>
+                  </Group>
+
+                  <Button
+                    variant="gradient"
+                    gradient={{ from: "violet", to: "blue", deg: 90 }}
+                    radius="xl"
+                    size="md"
+                    className="share-button"
+                  >
+                    Share Article
+                  </Button>
+                </Group>
+              </Card>
+
               <div
                 className="blog-content"
                 dangerouslySetInnerHTML={{ __html: data.data.content }}

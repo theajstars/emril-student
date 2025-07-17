@@ -109,6 +109,118 @@
   margin-right: auto;
 }
 
+/* Blog Header Card */
+.blog-header-card {
+  background: rgba(36, 20, 60, 0.95) !important;
+  backdrop-filter: blur(20px) !important;
+  border-radius: 24px !important;
+  border: 1px solid rgba(139, 92, 246, 0.2) !important;
+  box-shadow: 0 8px 32px rgba(80, 0, 120, 0.15) !important;
+  margin-bottom: 2rem !important;
+  width: 100% !important;
+  max-width: none !important;
+  transition: all 0.3s ease !important;
+
+  &:hover {
+    border-color: rgba(139, 92, 246, 0.3) !important;
+    box-shadow: 0 12px 40px rgba(139, 92, 246, 0.2) !important;
+  }
+}
+
+.blog-header-title {
+  font-size: 3rem !important;
+  font-weight: 900 !important;
+  background: linear-gradient(90deg, #a78bfa 0%, #6366f1 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  line-height: 1.1 !important;
+  margin-bottom: 1rem !important;
+}
+
+.blog-header-description {
+  font-size: 1.25rem !important;
+  color: #d1d5db !important;
+  line-height: 1.6 !important;
+  opacity: 0.9 !important;
+}
+
+.blog-tag {
+  background: rgba(139, 92, 246, 0.15) !important;
+  color: #a78bfa !important;
+  border: 1px solid rgba(139, 92, 246, 0.3) !important;
+  font-weight: 600 !important;
+  font-size: 0.85rem !important;
+  padding: 8px 16px !important;
+
+  &:hover {
+    background: rgba(139, 92, 246, 0.25) !important;
+    transform: translateY(-1px) !important;
+  }
+}
+
+.blog-meta {
+  color: #9ca3af !important;
+  font-weight: 500 !important;
+  opacity: 0.8 !important;
+}
+
+.blog-divider {
+  border-color: rgba(139, 92, 246, 0.2) !important;
+  opacity: 0.6 !important;
+}
+
+.engagement-text {
+  color: #e5e7eb !important;
+  font-weight: 600 !important;
+}
+
+.like-button {
+  background: rgba(239, 68, 68, 0.1) !important;
+  border: 1px solid rgba(239, 68, 68, 0.2) !important;
+  transition: all 0.2s ease !important;
+
+  &:hover {
+    background: rgba(239, 68, 68, 0.2) !important;
+    transform: scale(1.1) !important;
+  }
+
+  &[data-variant="filled"] {
+    background: linear-gradient(90deg, #ef4444, #dc2626) !important;
+    border-color: #ef4444 !important;
+
+    &:hover {
+      background: linear-gradient(90deg, #dc2626, #b91c1c) !important;
+    }
+  }
+}
+
+.comment-button {
+  background: rgba(59, 130, 246, 0.1) !important;
+  border: 1px solid rgba(59, 130, 246, 0.2) !important;
+  transition: all 0.2s ease !important;
+
+  &:hover {
+    background: rgba(59, 130, 246, 0.2) !important;
+    transform: scale(1.1) !important;
+  }
+}
+
+.share-button {
+  background: linear-gradient(90deg, #a78bfa, #6366f1 80%) !important;
+  border: none !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em !important;
+  padding: 12px 24px !important;
+  transition: all 0.2s ease !important;
+
+  &:hover {
+    background: linear-gradient(90deg, #6366f1, #a78bfa 80%) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 20px rgba(139, 92, 246, 0.4) !important;
+  }
+}
+
 .blog-content {
   background: rgba(36, 20, 60, 0.92);
   backdrop-filter: blur(16px);
@@ -219,6 +331,65 @@
 
   .single-blog-container {
     padding: 20px 0;
+  }
+
+  /* Mobile Blog Header Card */
+  .blog-header-card {
+    border-radius: 20px !important;
+    padding: 1.5rem !important;
+    margin: 0 1rem 1.5rem 1rem !important;
+  }
+
+  .blog-header-title {
+    font-size: 2rem !important;
+    line-height: 1.2 !important;
+  }
+
+  .blog-header-description {
+    font-size: 1.1rem !important;
+  }
+
+  .blog-tag {
+    font-size: 0.8rem !important;
+    padding: 6px 12px !important;
+  }
+
+  .engagement-text {
+    font-size: 0.85rem !important;
+  }
+
+  .like-button,
+  .comment-button {
+    width: 40px !important;
+    height: 40px !important;
+  }
+
+  .share-button {
+    font-size: 0.9rem !important;
+    padding: 10px 18px !important;
+  }
+
+  /* Stack engagement items vertically on very small screens */
+  @media (max-width: 480px) {
+    .blog-header-card {
+      padding: 1rem !important;
+      margin: 0 0.5rem 1.5rem 0.5rem !important;
+    }
+
+    .blog-header-title {
+      font-size: 1.75rem !important;
+    }
+
+    .engagement-stats-group {
+      flex-direction: column !important;
+      gap: 1rem !important;
+      align-items: stretch !important;
+    }
+
+    .share-button {
+      width: 100% !important;
+      justify-self: stretch !important;
+    }
   }
 
   .blog-content {
