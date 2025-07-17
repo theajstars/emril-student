@@ -89,6 +89,7 @@ const SingleBlog: React.FC = () => {
   React.useEffect(() => {
     if (data?.data) {
       setLikesCount(data.data.likes.length);
+      document.title = data.data.title;
       // Check if current user has liked (you might need to implement user context)
       // For now, randomly set to demonstrate functionality
       console.log("Liketh", studentProfile?.data?.id, data.data.likes);
