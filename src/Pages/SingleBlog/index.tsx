@@ -89,11 +89,9 @@ const SingleBlog: React.FC = () => {
       setLikesCount(data.data.likes.length);
       // Check if current user has liked (you might need to implement user context)
       // For now, randomly set to demonstrate functionality
-      setIsLiked(
-        data.data.likes.filter((l) => l.studentID === studentProfile?.data?.id)
-          ? true
-          : false
-      );
+      console.log("Liketh", studentProfile?.data?.id, data.data.likes);
+      const likes = data.data.likes.map((l) => l.studentID);
+      setIsLiked(likes.includes(studentProfile?.data?.id as string));
       setComments(data.data.comments);
     }
   }, [data]);
