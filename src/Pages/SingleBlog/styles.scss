@@ -221,6 +221,46 @@
   }
 }
 
+/* User Menu Styles */
+.user-menu-btn {
+  background: rgba(139, 92, 246, 0.1) !important;
+  border: 1px solid rgba(139, 92, 246, 0.3) !important;
+  color: #a78bfa !important;
+  font-weight: 600 !important;
+  transition: all 0.2s ease !important;
+
+  &:hover {
+    background: rgba(139, 92, 246, 0.2) !important;
+    border-color: #6366f1 !important;
+    color: #6366f1 !important;
+    transform: translateY(-1px) !important;
+  }
+}
+
+.user-menu-dropdown {
+  background: rgba(24, 18, 43, 0.95) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(139, 92, 246, 0.3) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 32px rgba(80, 0, 120, 0.2) !important;
+}
+
+.user-menu-item {
+  color: #e5e7eb !important;
+  font-weight: 500 !important;
+  transition: all 0.15s ease !important;
+
+  &:hover {
+    background: rgba(139, 92, 246, 0.15) !important;
+    color: #a78bfa !important;
+  }
+
+  &.logout-item:hover {
+    background: rgba(239, 68, 68, 0.15) !important;
+    color: #ef4444 !important;
+  }
+}
+
 .blog-content {
   background: rgba(36, 20, 60, 0.92);
   backdrop-filter: blur(16px);

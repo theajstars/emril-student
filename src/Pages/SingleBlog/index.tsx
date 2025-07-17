@@ -11,8 +11,18 @@ import {
   Badge,
   Divider,
   Button,
+  Menu,
+  Avatar,
 } from "@mantine/core";
-import { IconHeart, IconHeartFilled, IconMessage } from "@tabler/icons-react";
+import {
+  IconHeart,
+  IconHeartFilled,
+  IconMessage,
+  IconUser,
+  IconDashboard,
+  IconLogout,
+  IconChevronDown,
+} from "@tabler/icons-react";
 
 import { PerformRequest, usePerformRequest } from "../../Lib/usePerformRequest";
 import { NonPaginatedResponse } from "../../Lib/responses";
@@ -120,27 +130,85 @@ const SingleBlog: React.FC = () => {
               />
             </button>
             <div className="single-blog-navbar-links">
-              <MuiButton
-                variant="outlined"
-                className="single-blog-navbar-btn"
-                onClick={() => navigate("/blogs")}
-              >
-                Back to Blogs
-              </MuiButton>
-              <MuiButton
-                variant="outlined"
-                className="single-blog-navbar-btn"
-                onClick={() => navigate("/login")}
-              >
-                Login
-              </MuiButton>
-              <MuiButton
-                variant="contained"
-                className="single-blog-navbar-btn single-blog-navbar-cta"
-                onClick={() => navigate("/sign-up")}
-              >
-                Sign Up
-              </MuiButton>
+              {studentProfile?.data ? (
+                // User is logged in - show back to blogs + menu
+                <>
+                  <MuiButton
+                    variant="outlined"
+                    className="single-blog-navbar-btn"
+                    onClick={() => navigate("/blogs")}
+                  >
+                    Back to Blogs
+                  </MuiButton>
+                  <Menu shadow="md" width={200} position="bottom-end">
+                    <Menu.Target>
+                      <Button
+                        variant="light"
+                        color="violet"
+                        radius="xl"
+                        rightSection={<IconChevronDown size={14} />}
+                        className="single-blog-navbar-btn user-menu-btn"
+                      >
+                        <Group gap="xs" align="center">
+                          <Avatar size="sm" color="violet">
+                            <IconUser size={16} />
+                          </Avatar>
+                          <Text size="sm" fw={600}>
+                            {studentProfile.data.name || "Student"}
+                          </Text>
+                        </Group>
+                      </Button>
+                    </Menu.Target>
+
+                    <Menu.Dropdown className="user-menu-dropdown">
+                      <Menu.Item
+                        leftSection={<IconDashboard size={16} />}
+                        onClick={() => navigate("/d")}
+                        className="user-menu-item"
+                      >
+                        Dashboard
+                      </Menu.Item>
+                      <Menu.Divider />
+                      <Menu.Item
+                        leftSection={<IconLogout size={16} />}
+                        onClick={() => {
+                          localStorage.clear();
+                          window.location.href = "/";
+                        }}
+                        className="user-menu-item logout-item"
+                        color="red"
+                      >
+                        Logout
+                      </Menu.Item>
+                    </Menu.Dropdown>
+                  </Menu>
+                </>
+              ) : (
+                // User is not logged in - show login/signup buttons
+                <>
+                  <MuiButton
+                    variant="outlined"
+                    className="single-blog-navbar-btn"
+                    onClick={() => navigate("/blogs")}
+                  >
+                    Back to Blogs
+                  </MuiButton>
+                  <MuiButton
+                    variant="outlined"
+                    className="single-blog-navbar-btn"
+                    onClick={() => navigate("/login")}
+                  >
+                    Login
+                  </MuiButton>
+                  <MuiButton
+                    variant="contained"
+                    className="single-blog-navbar-btn single-blog-navbar-cta"
+                    onClick={() => navigate("/sign-up")}
+                  >
+                    Sign Up
+                  </MuiButton>
+                </>
+              )}
             </div>
           </div>
         </Container>
