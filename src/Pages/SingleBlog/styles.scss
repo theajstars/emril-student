@@ -173,6 +173,13 @@
 .engagement-text {
   color: #e5e7eb !important;
   font-weight: 600 !important;
+  transition: color 0.2s ease !important;
+
+  &[style*="cursor: pointer"] {
+    &:hover {
+      color: #3b82f6 !important;
+    }
+  }
 }
 
 .like-button {
@@ -199,6 +206,7 @@
   background: rgba(59, 130, 246, 0.1) !important;
   border: 1px solid rgba(59, 130, 246, 0.2) !important;
   transition: all 0.2s ease !important;
+  cursor: pointer !important;
 
   &:hover {
     background: rgba(59, 130, 246, 0.2) !important;

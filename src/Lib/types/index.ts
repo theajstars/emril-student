@@ -197,6 +197,7 @@ export interface BlogCommentProps {
   studentID: string;
   content: string;
   id: string;
+  name: string;
   createdAt: DateTimestampProps;
 }
 

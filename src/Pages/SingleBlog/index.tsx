@@ -47,6 +47,19 @@ const SingleBlog: React.FC = () => {
   const [likesCount, setLikesCount] = useState(0);
   const [comments, setComments] = useState<BlogCommentProps[]>([]);
 
+  // Create a ref for the comments section
+  const commentsRef = React.useRef<HTMLDivElement>(null);
+
+  // Function to scroll to comments
+  const scrollToComments = () => {
+    if (commentsRef.current) {
+      commentsRef.current.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }
+  };
+
   const { data, response, isLoading, error } = usePerformRequest<
     NonPaginatedResponse<BlogProps>
   >({
@@ -308,14 +321,19 @@ const SingleBlog: React.FC = () => {
                         size="lg"
                         radius="xl"
                         className="comment-button"
+                        onClick={scrollToComments}
                       >
                         <IconMessage size={20} />
                       </ActionIcon>
-                      <Text size="sm" fw={600} className="engagement-text">
-                        {data.data.comments.length}{" "}
-                        {data.data.comments.length === 1
-                          ? "Comment"
-                          : "Comments"}
+                      <Text
+                        size="sm"
+                        fw={600}
+                        className="engagement-text"
+                        style={{ cursor: "pointer" }}
+                        onClick={scrollToComments}
+                      >
+                        {comments.length}{" "}
+                        {comments.length === 1 ? "Comment" : "Comments"}
                       </Text>
                     </Group>
                   </Group>
@@ -338,9 +356,15 @@ const SingleBlog: React.FC = () => {
               />
 
               {/* Comments Section */}
-              <Card className="comments-section" radius="xl" p="xl" mt="xl">
+              <Card
+                ref={commentsRef}
+                className="comments-section"
+                radius="xl"
+                p="xl"
+                mt="xl"
+              >
                 <Text size="xl" fw={700} className="comments-title" mb="lg">
-                  Comments ({data.data.comments.length})
+                  Comments ({comments.length})
                 </Text>
 
                 {/* Add Comment Form */}
@@ -423,7 +447,7 @@ const SingleBlog: React.FC = () => {
                           <Stack style={{ flex: 1 }} gap="xs">
                             <Group justify="space-between" align="center">
                               <Text fw={600} className="comment-author">
-                                Student #{comment.studentID.slice(-4)}
+                                {comment.name}
                               </Text>
                               <Text size="sm" className="comment-date">
                                 {new Date(
