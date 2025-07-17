@@ -29,6 +29,7 @@ const Blog: React.FC = () => {
     route: Endpoints.GetBlogs(1, 10).route,
     method: Endpoints.GetBlogs(1, 10).method,
   });
+
   const navigate = useNavigate();
   return (
     <div className="blogs-bg">

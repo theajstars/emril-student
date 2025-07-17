@@ -14,14 +14,15 @@ import {
 } from "@mantine/core";
 import { IconHeart, IconHeartFilled, IconMessage } from "@tabler/icons-react";
 
-import { usePerformRequest } from "../../Lib/usePerformRequest";
+import { PerformRequest, usePerformRequest } from "../../Lib/usePerformRequest";
 import { NonPaginatedResponse } from "../../Lib/responses";
-import { BlogProps } from "../../Lib/types";
+import { BlogProps, StudentProps } from "../../Lib/types";
 
 import { Endpoints } from "../../Lib/endpoints";
 
 import "./styles.scss";
-import { LogoSmall } from "../../Lib/data";
+import { HttpSuccessCodesObj, LogoSmall } from "../../Lib/data";
+import { AppContext } from "../Dashboard";
 
 const SingleBlog: React.FC = () => {
   const { blogID } = useParams();
@@ -36,13 +37,27 @@ const SingleBlog: React.FC = () => {
     method: Endpoints.GetSingleBlog(blogID as string).method,
   });
 
+  const {
+    data: studentProfile,
+    response: studentProfileResponse,
+    reloadData: reloadStudentProfile,
+    isLoading: isLoadingProfile,
+  } = usePerformRequest<NonPaginatedResponse<StudentProps>>({
+    method: Endpoints.GetStudentProfile().method,
+    route: Endpoints.GetStudentProfile().route,
+  });
+
   // Initialize likes count and check if user has liked when data loads
   React.useEffect(() => {
     if (data?.data) {
       setLikesCount(data.data.likes.length);
       // Check if current user has liked (you might need to implement user context)
       // For now, randomly set to demonstrate functionality
-      setIsLiked(Math.random() > 0.7);
+      setIsLiked(
+        data.data.likes.filter((l) => l.studentID === studentProfile?.data?.id)
+          ? true
+          : false
+      );
     }
   }, [data]);
 
@@ -66,6 +81,27 @@ const SingleBlog: React.FC = () => {
   };
 
   console.log(data);
+
+  const [isTogglingLike, setIsTogglingLike] = useState(false);
+  const ToggleLikeBlog = async () => {
+    setIsTogglingLike(true);
+    const r = await PerformRequest({
+      route: Endpoints.GetToggleLikeBlog(blogID as string).route,
+      method: Endpoints.GetToggleLikeBlog(blogID as string).method,
+      callback: () => {
+        setIsTogglingLike(false);
+      },
+    });
+    setIsTogglingLike(false);
+    if (r) {
+      if (r.status === HttpSuccessCodesObj.Success) {
+        setIsLiked(!isLiked);
+        setLikesCount((prev) => (isLiked ? prev - 1 : prev + 1));
+      }
+    }
+
+    console.log(r);
+  };
   return (
     <div className="single-blog-bg">
       {/* Navbar */}
@@ -159,7 +195,8 @@ const SingleBlog: React.FC = () => {
                         color="red"
                         size="lg"
                         radius="xl"
-                        onClick={handleLike}
+                        onClick={ToggleLikeBlog}
+                        loading={isTogglingLike}
                         className="like-button"
                       >
                         {isLiked ? (
