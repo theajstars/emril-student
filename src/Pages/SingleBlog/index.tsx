@@ -90,14 +90,129 @@ const SingleBlog: React.FC = () => {
     if (data?.data) {
       setLikesCount(data.data.likes.length);
       document.title = data.data.title;
-      // Check if current user has liked (you might need to implement user context)
-      // For now, randomly set to demonstrate functionality
+
+      // Set meta tags for SEO and social sharing
+      setMetaTags(data.data);
+
+      // Check if current user has liked
       console.log("Liketh", studentProfile?.data?.id, data.data.likes);
       const likes = data.data.likes.map((l) => l.studentID);
       setIsLiked(likes.includes(studentProfile?.data?.id as string));
       setComments(data.data.comments);
     }
   }, [data]);
+
+  const setMetaTags = (blog: BlogProps) => {
+    // Set basic meta tags
+    updateMetaTag("description", blog.description);
+    updateMetaTag("keywords", blog.tags.join(", "));
+    updateMetaTag("author", blog.createdBy);
+
+    // Open Graph tags for social media
+    updateMetaTag("og:title", blog.title, "property");
+    updateMetaTag("og:description", blog.description, "property");
+    updateMetaTag("og:image", blog.thumbnail, "property");
+    updateMetaTag("og:url", window.location.href, "property");
+    updateMetaTag("og:type", "article", "property");
+    updateMetaTag("og:site_name", "Emril Student Blog", "property");
+
+    // Twitter Card tags
+    updateMetaTag("twitter:card", "summary_large_image", "name");
+    updateMetaTag("twitter:title", blog.title, "name");
+    updateMetaTag("twitter:description", blog.description, "name");
+    updateMetaTag("twitter:image", blog.thumbnail, "name");
+
+    // Article specific tags
+    updateMetaTag("article:author", blog.createdBy, "property");
+    updateMetaTag(
+      "article:published_time",
+      new Date(blog.createdAt).toISOString(),
+      "property"
+    );
+    if (blog.updatedAt) {
+      updateMetaTag(
+        "article:modified_time",
+        new Date(blog.updatedAt).toISOString(),
+        "property"
+      );
+    }
+    blog.tags.forEach((tag) => {
+      addMetaTag("article:tag", tag, "property");
+    });
+  };
+
+  const updateMetaTag = (
+    name: string,
+    content: string,
+    attribute: string = "name"
+  ) => {
+    let element = document.querySelector(
+      `meta[${attribute}="${name}"]`
+    ) as HTMLMetaElement;
+
+    if (element) {
+      element.content = content;
+    } else {
+      element = document.createElement("meta");
+      element.setAttribute(attribute, name);
+      element.content = content;
+      document.head.appendChild(element);
+    }
+  };
+
+  const addMetaTag = (
+    name: string,
+    content: string,
+    attribute: string = "name"
+  ) => {
+    const element = document.createElement("meta");
+    element.setAttribute(attribute, name);
+    element.content = content;
+    document.head.appendChild(element);
+  };
+
+  // Cleanup meta tags on unmount
+  React.useEffect(() => {
+    return () => {
+      // Reset title to default
+      document.title = "Emril Student Blog";
+
+      // Remove custom meta tags
+      const metaTagsToRemove = [
+        "description",
+        "keywords",
+        "author",
+        "og:title",
+        "og:description",
+        "og:image",
+        "og:url",
+        "og:type",
+        "og:site_name",
+        "twitter:card",
+        "twitter:title",
+        "twitter:description",
+        "twitter:image",
+        "article:author",
+        "article:published_time",
+        "article:modified_time",
+      ];
+
+      metaTagsToRemove.forEach((name) => {
+        const element = document.querySelector(
+          `meta[name="${name}"], meta[property="${name}"]`
+        );
+        if (element) {
+          document.head.removeChild(element);
+        }
+      });
+
+      // Remove article tags
+      const articleTags = document.querySelectorAll(
+        'meta[property="article:tag"]'
+      );
+      articleTags.forEach((tag) => document.head.removeChild(tag));
+    };
+  }, []);
 
   console.log(data);
 
