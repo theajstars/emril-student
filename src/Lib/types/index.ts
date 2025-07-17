@@ -193,6 +193,17 @@ export interface MaterialProps {
   updatedBy: string;
 }
 
+interface BlogCommentProps {
+  studentID: string;
+  content: string;
+  createdAt: DateTimestampProps;
+}
+
+interface BlogLikeProps {
+  studentID: string;
+  createdAt: DateTimestampProps;
+}
+
 export interface BlogProps {
   id: string;
   title: string;
@@ -200,7 +211,9 @@ export interface BlogProps {
   thumbnail: string;
   content: string;
   tags: string[];
-
   createdAt: DateTimestampProps;
   createdBy: string;
+  updatedAt?: DateTimestampProps;
+  likes: BlogLikeProps[];
+  comments: BlogCommentProps[];
 }

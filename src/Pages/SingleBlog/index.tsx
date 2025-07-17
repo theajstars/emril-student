@@ -72,10 +72,6 @@ const SingleBlog: React.FC = () => {
         <div className="single-blog-container">
           {data?.data && (
             <>
-              <Text ml={20} mb={10} fw={500} fz={24} className="blog-title">
-                {data.data.title}
-              </Text>
-
               <div
                 className="blog-content"
                 dangerouslySetInnerHTML={{ __html: data.data.content }}
