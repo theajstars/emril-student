@@ -28,6 +28,7 @@ import {
   IconSend,
   IconUser,
   IconTrash,
+  IconShare,
 } from "@tabler/icons-react";
 
 import { NonPaginatedResponse } from "../../Lib/responses";
@@ -55,6 +56,7 @@ const SingleBlog: React.FC = () => {
   // Delete modal state
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
   const [commentToDelete, setCommentToDelete] = useState<string | null>(null);
+  const [isSharing, setIsSharing] = useState(false);
 
   // Function to scroll to comments
   const scrollToComments = () => {
@@ -190,6 +192,52 @@ const SingleBlog: React.FC = () => {
   const handleDeleteCancel = () => {
     setDeleteModalOpen(false);
     setCommentToDelete(null);
+  };
+
+  const handleShareArticle = async () => {
+    setIsSharing(true);
+    try {
+      const currentUrl = window.location.href;
+
+      // Check if the Web Share API is available (mobile browsers)
+      if (navigator.share) {
+        await navigator.share({
+          title: data?.data?.title || "Check out this article",
+          text: data?.data?.description || "An interesting article",
+          url: currentUrl,
+        });
+        DefaultSuccessNotification("Article shared successfully!");
+      } else {
+        // Fallback to clipboard copy
+        await navigator.clipboard.writeText(currentUrl);
+        DefaultSuccessNotification("Article link copied to clipboard!");
+      }
+    } catch (error) {
+      if ((error as Error).name === "AbortError") {
+        // User cancelled the share dialog
+        return;
+      }
+
+      // Final fallback for browsers that don't support clipboard API
+      try {
+        const textArea = document.createElement("textarea");
+        textArea.value = window.location.href;
+        textArea.style.position = "fixed";
+        textArea.style.left = "-999999px";
+        textArea.style.top = "-999999px";
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textArea);
+        DefaultSuccessNotification("Article link copied to clipboard!");
+      } catch (fallbackError) {
+        console.error("All copy methods failed:", fallbackError);
+        console.error("Sorry, sharing is not supported on this device");
+      }
+    } finally {
+      setIsSharing(false);
+    }
   };
   return (
     <div className="single-blog-bg">
@@ -389,8 +437,12 @@ const SingleBlog: React.FC = () => {
                     radius="xl"
                     size="md"
                     className="share-button"
+                    onClick={handleShareArticle}
+                    leftSection={<IconShare size={16} />}
+                    loading={isSharing}
+                    disabled={isSharing}
                   >
-                    Share Article
+                    {isSharing ? "Sharing..." : "Share Article"}
                   </Button>
                 </Group>
               </Card>
