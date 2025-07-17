@@ -326,7 +326,9 @@ const SingleBlog: React.FC = () => {
                     {/* Author and Date */}
                     <Text size="sm" className="blog-meta" mb="lg">
                       By {data.data.createdBy} •{" "}
-                      {new Date(data.data.createdAt).toLocaleDateString()}
+                      {dayjs(data.data.updatedAt).format(
+                        "MMMM D, YYYY • h:mm A"
+                      )}
                     </Text>
                   </div>
                 </Group>
