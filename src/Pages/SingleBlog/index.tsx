@@ -1,45 +1,44 @@
-import React, { useState, useContext } from "react";
+import React, { useState } from "react";
 
-import { useParams, useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 
+import {
+  ActionIcon,
+  Avatar,
+  Badge,
+  Button,
+  Card,
+  Divider,
+  Group,
+  Menu,
+  Paper,
+  Stack,
+  Text,
+  Textarea,
+} from "@mantine/core";
 import { Container, Button as MuiButton } from "@mui/material";
 import {
-  Text,
-  Card,
-  Group,
-  ActionIcon,
-  Badge,
-  Divider,
-  Button,
-  Menu,
-  Avatar,
-  Textarea,
-  Stack,
-  Paper,
-} from "@mantine/core";
-import {
+  IconChevronDown,
+  IconDashboard,
   IconHeart,
   IconHeartFilled,
-  IconMessage,
-  IconUser,
-  IconDashboard,
   IconLogout,
-  IconChevronDown,
+  IconMessage,
   IconSend,
+  IconUser,
 } from "@tabler/icons-react";
 
-import { PerformRequest, usePerformRequest } from "../../Lib/usePerformRequest";
 import { NonPaginatedResponse } from "../../Lib/responses";
-import { BlogProps, StudentProps, BlogCommentProps } from "../../Lib/types";
+import { BlogCommentProps, BlogProps, StudentProps } from "../../Lib/types";
+import { PerformRequest, usePerformRequest } from "../../Lib/usePerformRequest";
 
 import { Endpoints } from "../../Lib/endpoints";
 
-import "./styles.scss";
-import { HttpSuccessCodesObj, LogoSmall } from "../../Lib/data";
-import { AppContext } from "../Dashboard";
 import { useForm } from "@mantine/form";
-import { DefaultSuccessNotification } from "../../Lib/methods";
 import dayjs from "dayjs";
+import { HttpSuccessCodesObj, LogoSmall } from "../../Lib/data";
+import { DefaultSuccessNotification } from "../../Lib/methods";
+import "./styles.scss";
 
 const SingleBlog: React.FC = () => {
   const { blogID } = useParams();
@@ -146,6 +145,27 @@ const SingleBlog: React.FC = () => {
           DefaultSuccessNotification("Comment added successfully");
           setComments([...comments, r.data.data]);
         }
+      }
+    }
+  };
+
+  const [isDeletingComment, setDeletingComment] = useState(false);
+  const DeleteComment = async (commentID: string) => {
+    setDeletingComment(true);
+    const r = await PerformRequest<NonPaginatedResponse<BlogCommentProps>>({
+      route: Endpoints.GetDeleteCommentFromBlog(blogID as string, commentID)
+        .route,
+      method: Endpoints.GetDeleteCommentFromBlog(blogID as string, commentID)
+        .method,
+      callback: () => {
+        setDeletingComment(false);
+      },
+    });
+    setDeletingComment(false);
+    if (r) {
+      if (r.status === HttpSuccessCodesObj.Success) {
+        DefaultSuccessNotification("Comment deleted successfully");
+        setComments(comments.filter((c) => c.id !== commentID));
       }
     }
   };
