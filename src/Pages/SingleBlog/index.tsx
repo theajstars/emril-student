@@ -12,12 +12,7 @@ import {
   Divider,
   Button,
 } from "@mantine/core";
-import {
-  IconHeart,
-  IconHeartFilled,
-  IconMessage,
-  IconEye,
-} from "@tabler/icons-react";
+import { IconHeart, IconHeartFilled, IconMessage } from "@tabler/icons-react";
 
 import { usePerformRequest } from "../../Lib/usePerformRequest";
 import { NonPaginatedResponse } from "../../Lib/responses";
@@ -193,20 +188,6 @@ const SingleBlog: React.FC = () => {
                         {data.data.comments.length === 1
                           ? "Comment"
                           : "Comments"}
-                      </Text>
-                    </Group>
-
-                    <Group gap="xs" align="center">
-                      <ActionIcon
-                        variant="light"
-                        color="green"
-                        size="lg"
-                        radius="xl"
-                      >
-                        <IconEye size={20} />
-                      </ActionIcon>
-                      <Text size="sm" fw={600} className="engagement-text">
-                        {Math.floor(Math.random() * 1000) + 100} Views
                       </Text>
                     </Group>
                   </Group>

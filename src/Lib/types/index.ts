@@ -196,6 +196,7 @@ export interface MaterialProps {
 interface BlogCommentProps {
   studentID: string;
   content: string;
+  id: string;
   createdAt: DateTimestampProps;
 }
 
