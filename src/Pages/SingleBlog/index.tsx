@@ -13,6 +13,9 @@ import {
   Button,
   Menu,
   Avatar,
+  Textarea,
+  Stack,
+  Paper,
 } from "@mantine/core";
 import {
   IconHeart,
@@ -22,6 +25,7 @@ import {
   IconDashboard,
   IconLogout,
   IconChevronDown,
+  IconSend,
 } from "@tabler/icons-react";
 
 import { PerformRequest, usePerformRequest } from "../../Lib/usePerformRequest";
@@ -313,6 +317,115 @@ const SingleBlog: React.FC = () => {
                 className="blog-content"
                 dangerouslySetInnerHTML={{ __html: data.data.content }}
               />
+
+              {/* Comments Section */}
+              <Card className="comments-section" radius="xl" p="xl" mt="xl">
+                <Text size="xl" fw={700} className="comments-title" mb="lg">
+                  Comments ({data.data.comments.length})
+                </Text>
+
+                {/* Add Comment Form */}
+                {studentProfile?.data ? (
+                  <Paper
+                    className="add-comment-form"
+                    p="lg"
+                    radius="lg"
+                    mb="xl"
+                  >
+                    <Group align="flex-start" gap="md">
+                      <Avatar size="md" color="violet">
+                        <IconUser size={20} />
+                      </Avatar>
+                      <Stack style={{ flex: 1 }} gap="md">
+                        <Textarea
+                          placeholder="Share your thoughts about this article..."
+                          minRows={3}
+                          radius="md"
+                          className="comment-textarea"
+                          autosize
+                          maxRows={6}
+                        />
+                        <Group justify="flex-end">
+                          <Button
+                            variant="gradient"
+                            gradient={{ from: "violet", to: "blue", deg: 90 }}
+                            radius="xl"
+                            leftSection={<IconSend size={16} />}
+                            className="post-comment-btn"
+                          >
+                            Post Comment
+                          </Button>
+                        </Group>
+                      </Stack>
+                    </Group>
+                  </Paper>
+                ) : (
+                  <Paper className="login-prompt" p="lg" radius="lg" mb="xl">
+                    <Group justify="center" align="center" gap="md">
+                      <Text className="login-prompt-text">
+                        Please log in to leave a comment
+                      </Text>
+                      <Button
+                        variant="outline"
+                        color="violet"
+                        radius="xl"
+                        onClick={() => navigate("/login")}
+                        className="login-prompt-btn"
+                      >
+                        Login
+                      </Button>
+                    </Group>
+                  </Paper>
+                )}
+
+                {/* Comments List */}
+                <Stack gap="lg">
+                  {data.data.comments.length > 0 ? (
+                    data.data.comments.map((comment, index) => (
+                      <Paper
+                        key={comment.id || index}
+                        className="comment-item"
+                        p="lg"
+                        radius="lg"
+                      >
+                        <Group align="flex-start" gap="md">
+                          <Avatar size="md" color="violet">
+                            <IconUser size={20} />
+                          </Avatar>
+                          <Stack style={{ flex: 1 }} gap="xs">
+                            <Group justify="space-between" align="center">
+                              <Text fw={600} className="comment-author">
+                                Student #{comment.studentID.slice(-4)}
+                              </Text>
+                              <Text size="sm" className="comment-date">
+                                {new Date(
+                                  comment.createdAt
+                                ).toLocaleDateString()}
+                              </Text>
+                            </Group>
+                            <Text className="comment-content">
+                              {comment.content}
+                            </Text>
+                          </Stack>
+                        </Group>
+                      </Paper>
+                    ))
+                  ) : (
+                    <Paper className="no-comments" p="xl" radius="lg">
+                      <Stack justify="center" align="center" gap="md">
+                        <IconMessage size={48} className="no-comments-icon" />
+                        <Text size="lg" fw={600} className="no-comments-title">
+                          No comments yet
+                        </Text>
+                        <Text className="no-comments-subtitle">
+                          Be the first to share your thoughts about this
+                          article!
+                        </Text>
+                      </Stack>
+                    </Paper>
+                  )}
+                </Stack>
+              </Card>
             </>
           )}
         </div>
