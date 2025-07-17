@@ -11,6 +11,7 @@ import {
   Divider,
   Group,
   Menu,
+  Modal,
   Paper,
   Stack,
   Text,
@@ -26,6 +27,7 @@ import {
   IconMessage,
   IconSend,
   IconUser,
+  IconTrash,
 } from "@tabler/icons-react";
 
 import { NonPaginatedResponse } from "../../Lib/responses";
@@ -49,6 +51,10 @@ const SingleBlog: React.FC = () => {
 
   // Create a ref for the comments section
   const commentsRef = React.useRef<HTMLDivElement>(null);
+
+  // Delete modal state
+  const [deleteModalOpen, setDeleteModalOpen] = useState(false);
+  const [commentToDelete, setCommentToDelete] = useState<string | null>(null);
 
   // Function to scroll to comments
   const scrollToComments = () => {
@@ -166,8 +172,26 @@ const SingleBlog: React.FC = () => {
       if (r.status === HttpSuccessCodesObj.Success) {
         DefaultSuccessNotification("Comment deleted successfully");
         setComments(comments.filter((c) => c.id !== commentID));
+        setDeleteModalOpen(false);
+        setCommentToDelete(null);
       }
     }
+  };
+
+  const handleDeleteClick = (commentID: string) => {
+    setCommentToDelete(commentID);
+    setDeleteModalOpen(true);
+  };
+
+  const handleDeleteConfirm = () => {
+    if (commentToDelete) {
+      DeleteComment(commentToDelete);
+    }
+  };
+
+  const handleDeleteCancel = () => {
+    setDeleteModalOpen(false);
+    setCommentToDelete(null);
   };
   return (
     <div className="single-blog-bg">
@@ -470,11 +494,30 @@ const SingleBlog: React.FC = () => {
                               <Text fw={600} className="comment-author">
                                 {comment.name}
                               </Text>
-                              <Text size="sm" className="comment-date">
-                                {dayjs(comment.createdAt).format(
-                                  "MMMM D, YYYY • h:mm A"
+                              <Group gap="xs" align="center">
+                                <Text size="sm" className="comment-date">
+                                  {dayjs(comment.createdAt).format(
+                                    "MMMM D, YYYY • h:mm A"
+                                  )}
+                                </Text>
+                                {/* Only show delete button if user owns the comment */}
+                                {studentProfile?.data?.id ===
+                                  comment.studentID && (
+                                  <ActionIcon
+                                    variant="subtle"
+                                    color="red"
+                                    size="sm"
+                                    radius="xl"
+                                    className="delete-comment-btn"
+                                    onClick={() =>
+                                      handleDeleteClick(comment.id)
+                                    }
+                                    disabled={isDeletingComment}
+                                  >
+                                    <IconTrash size={14} />
+                                  </ActionIcon>
                                 )}
-                              </Text>
+                              </Group>
                             </Group>
                             <Text className="comment-content">
                               {comment.content}
@@ -499,6 +542,64 @@ const SingleBlog: React.FC = () => {
                   )}
                 </Stack>
               </Card>
+
+              {/* Delete Confirmation Modal */}
+              <Modal
+                opened={deleteModalOpen}
+                onClose={handleDeleteCancel}
+                title=""
+                centered
+                size="md"
+                radius="xl"
+                className="delete-modal"
+                overlayProps={{
+                  backgroundOpacity: 0.55,
+                  blur: 3,
+                }}
+              >
+                <Stack gap="lg" align="center" p="md">
+                  <div className="delete-modal-icon">
+                    <IconTrash size={48} />
+                  </div>
+                  <Stack gap="sm" align="center">
+                    <Text size="xl" fw={700} className="delete-modal-title">
+                      Delete Comment?
+                    </Text>
+                    <Text
+                      size="md"
+                      className="delete-modal-subtitle"
+                      ta="center"
+                    >
+                      Are you sure you want to delete this comment? This action
+                      cannot be undone.
+                    </Text>
+                  </Stack>
+                  <Group gap="md" mt="md">
+                    <Button
+                      variant="outline"
+                      color="gray"
+                      radius="xl"
+                      size="md"
+                      className="delete-modal-cancel"
+                      onClick={handleDeleteCancel}
+                      disabled={isDeletingComment}
+                    >
+                      Cancel
+                    </Button>
+                    <Button
+                      variant="filled"
+                      color="red"
+                      radius="xl"
+                      size="md"
+                      className="delete-modal-confirm"
+                      onClick={handleDeleteConfirm}
+                      loading={isDeletingComment}
+                    >
+                      Delete Comment
+                    </Button>
+                  </Group>
+                </Stack>
+              </Modal>
             </>
           )}
         </div>
