@@ -39,6 +39,7 @@ import { HttpSuccessCodesObj, LogoSmall } from "../../Lib/data";
 import { AppContext } from "../Dashboard";
 import { useForm } from "@mantine/form";
 import { DefaultSuccessNotification } from "../../Lib/methods";
+import dayjs from "dayjs";
 
 const SingleBlog: React.FC = () => {
   const { blogID } = useParams();
@@ -450,9 +451,9 @@ const SingleBlog: React.FC = () => {
                                 {comment.name}
                               </Text>
                               <Text size="sm" className="comment-date">
-                                {new Date(
-                                  comment.createdAt
-                                ).toLocaleDateString()}
+                                {dayjs(comment.createdAt).format(
+                                  "MMMM D, YYYY • h:mm A"
+                                )}
                               </Text>
                             </Group>
                             <Text className="comment-content">
