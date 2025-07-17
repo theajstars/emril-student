@@ -105,7 +105,7 @@ const router = createBrowserRouter([
     element: <Signup />,
   },
   {
-    path: "/blog",
+    path: "/blogs",
     element: <Blog />,
   },
   {
