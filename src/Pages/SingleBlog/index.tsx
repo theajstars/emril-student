@@ -340,6 +340,11 @@ const SingleBlog: React.FC = () => {
                         <Textarea
                           placeholder="Share your thoughts about this article..."
                           minRows={3}
+                          styles={{
+                            input: {
+                              paddingTop: 13,
+                            },
+                          }}
                           radius="md"
                           className="comment-textarea"
                           autosize
