@@ -200,6 +200,28 @@ export const Endpoints = {
       method: "GET",
     };
   },
+  GetToggleLikeBlog: (blogID: string): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/blog/${blogID}`,
+      method: "PATCH",
+    };
+  },
+  GetAddCommentToBlog: (blogID: string): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/blog/${blogID}`,
+      method: "POST",
+    };
+  },
+  GetDeleteCommentFromBlog: (
+    blogID: string,
+    commentID: string
+  ): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/blog/${blogID}/${commentID}`,
+      method: "DELETE",
+    };
+  },
+
   GetUploadFile: (): EndpointReponseProps => {
     return {
       route: `${baseURL}/file/upload`,
