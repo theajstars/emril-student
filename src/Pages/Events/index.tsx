@@ -397,7 +397,7 @@ const Events: React.FC = () => {
                 }))}
                 className="language-selector"
                 size="xs"
-                w={50}
+                w={160}
                 rightSection={<IconChevronDown size={12} />}
                 styles={{
                   input: {
