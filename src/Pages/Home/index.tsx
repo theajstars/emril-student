@@ -341,13 +341,13 @@ const Home: React.FC = () => {
                   onClick={() => navigate("/login")}
                   variant="outline"
                   radius="xl"
-                  size="md"
+                  size="sm"
                 >
                   {t("auth.signIn")}
                 </Button>
                 <Button
                   radius="xl"
-                  size="md"
+                  size="sm"
                   className="cta-button"
                   onClick={() => navigate("/sign-up")}
                 >
@@ -430,7 +430,7 @@ const Home: React.FC = () => {
                 <Button
                   variant="outline"
                   radius="xl"
-                  size="md"
+                  size="sm"
                   fullWidth
                   onClick={() => {
                     setMobileMenuOpened(false);
@@ -441,7 +441,7 @@ const Home: React.FC = () => {
                 </Button>
                 <Button
                   radius="xl"
-                  size="md"
+                  size="sm"
                   fullWidth
                   className="cta-button"
                   onClick={() => {
