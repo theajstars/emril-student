@@ -46,7 +46,7 @@ const Blog: React.FC = () => {
   const getCurrentLanguage = () => {
     switch (i18n.language) {
       case "en":
-        return { code: "en", name: "English", flag: "🇺🇸" };
+        return { code: "en", name: "English", flag: "🇬🇧" };
       case "fr":
         return { code: "fr", name: "Français", flag: "🇫🇷" };
       case "pt":
@@ -54,7 +54,7 @@ const Blog: React.FC = () => {
       case "deu":
         return { code: "deu", name: "Deutsch", flag: "🇩🇪" };
       default:
-        return { code: "en", name: "English", flag: "🇺🇸" };
+        return { code: "en", name: "English", flag: "🇬🇧" };
     }
   };
 
