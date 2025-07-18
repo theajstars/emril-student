@@ -581,8 +581,8 @@
     "selectLanguage": "Choisir la langue"
   },
   "lessonMaterials": {
-    "title": "Matériel de leçon",
-    "noMaterials": "Aucun matériel disponible pour cette leçon pour l'instant.",
+    "title": "Matériel de cours",
+    "noMaterials": "Aucun matériel disponible pour cette leçon pour le moment.",
     "download": "Télécharger",
     "noFilesAttached": "Aucun fichier joint."
   },
@@ -610,5 +610,80 @@
     "deleteComment": "Supprimer le Commentaire ?",
     "deleteConfirmation": "Êtes-vous sûr de vouloir supprimer ce commentaire ? Cette action ne peut pas être annulée.",
     "readMore": "Lire Plus"
+  },
+  "events": {
+    "title": "Découvrez des Événements Extraordinaires",
+    "subtitle": "Rejoignez des milliers d'apprenants et de professionnels lors de nos événements technologiques premium, ateliers et conférences conçus pour accélérer votre croissance de carrière.",
+    "backToHome": "Retour à l'accueil",
+    "upcomingEvents": "Événements à venir",
+    "attendees": "Participants",
+    "satisfaction": "Satisfaction",
+    "browseEvents": "Parcourir les Événements à Venir",
+    "browseSubtitle": "Trouvez l'opportunité d'apprentissage parfaite qui correspond à vos intérêts et objectifs de carrière",
+    "featured": "En vedette",
+    "free": "Gratuit",
+    "viewDetails": "Voir les détails",
+    "registerNow": "S'inscrire maintenant",
+    "registered": "inscrits",
+    "spotsLeft": "places restantes",
+    "certification": "Certificat",
+    "date": "Date",
+    "time": "Heure",
+    "location": "Lieu",
+    "price": "Prix",
+    "organizer": "Organisateur",
+    "tags": "Étiquettes",
+    "registration": "Progression des inscriptions",
+    "filters": {
+      "all": "Tous les événements",
+      "webinar": "Webinaires",
+      "workshop": "Ateliers",
+      "conference": "Conférences",
+      "masterclass": "Masterclasses",
+      "bootcamp": "Bootcamps",
+      "seminar": "Séminaires",
+      "featured": "En vedette",
+      "free": "Événements gratuits"
+    },
+    "types": {
+      "webinar": "Webinaire",
+      "workshop": "Atelier",
+      "conference": "Conférence",
+      "masterclass": "Masterclass",
+      "bootcamp": "Bootcamp",
+      "seminar": "Séminaire"
+    },
+    "difficulty": {
+      "beginner": "Débutant",
+      "intermediate": "Intermédiaire",
+      "advanced": "Avancé"
+    }
+  },
+  "careers": {
+    "title": "Rejoignez Notre Équipe Extraordinaire",
+    "subtitle": "Construisez l'avenir de l'éducation avec des individus passionnés et talentueux qui s'engagent à rendre l'apprentissage accessible et engageant pour tous.",
+    "backToHome": "Retour à l'accueil",
+    "whyWorkHere": "Pourquoi vous aimerez travailler ici",
+    "meetTeam": "Rencontrez notre équipe",
+    "openPositions": "Postes ouverts",
+    "browseSubtitle": "Trouvez votre rôle parfait et rejoignez notre mission de transformer l'éducation",
+    "featured": "En vedette",
+    "viewDetails": "Voir les détails",
+    "applyNow": "Postuler pour ce poste",
+    "requirements": "Exigences",
+    "benefits": "Avantages",
+    "skills": "Compétences requises",
+    "salary": "Salaire",
+    "type": "Type",
+    "location": "Lieu",
+    "postedDate": "Date de publication",
+    "filters": {
+      "all": "Tous les emplois",
+      "engineering": "Ingénierie",
+      "design": "Design",
+      "marketing": "Marketing",
+      "data": "Données",
+      "remote": "À distance"
+    }
   }
 }

@@ -582,7 +582,7 @@
   },
   "lessonMaterials": {
     "title": "Lernmaterialien",
-    "noMaterials": "Für diese Lektion sind noch keine Materialien verfügbar.",
+    "noMaterials": "Noch keine Materialien für diese Lektion verfügbar.",
     "download": "Herunterladen",
     "noFilesAttached": "Keine Dateien angehängt."
   },
@@ -610,5 +610,80 @@
     "deleteComment": "Kommentar löschen?",
     "deleteConfirmation": "Sind Sie sicher, dass Sie diesen Kommentar löschen möchten? Diese Aktion kann nicht rückgängig gemacht werden.",
     "readMore": "Mehr lesen"
+  },
+  "events": {
+    "title": "Entdecke Erstaunliche Events",
+    "subtitle": "Schließe dich Tausenden von Lernenden und Fachleuten bei unseren Premium-Tech-Events, Workshops und Konferenzen an, die darauf ausgelegt sind, dein Karrierewachstum zu beschleunigen.",
+    "backToHome": "Zurück zur Startseite",
+    "upcomingEvents": "Kommende Events",
+    "attendees": "Teilnehmer",
+    "satisfaction": "Zufriedenheit",
+    "browseEvents": "Kommende Events durchsuchen",
+    "browseSubtitle": "Finde die perfekte Lernmöglichkeit, die zu deinen Interessen und Karrierezielen passt",
+    "featured": "Empfohlen",
+    "free": "Kostenlos",
+    "viewDetails": "Details anzeigen",
+    "registerNow": "Jetzt registrieren",
+    "registered": "registriert",
+    "spotsLeft": "Plätze übrig",
+    "certification": "Zertifikat",
+    "date": "Datum",
+    "time": "Zeit",
+    "location": "Ort",
+    "price": "Preis",
+    "organizer": "Veranstalter",
+    "tags": "Tags",
+    "registration": "Registrierungsfortschritt",
+    "filters": {
+      "all": "Alle Events",
+      "webinar": "Webinare",
+      "workshop": "Workshops",
+      "conference": "Konferenzen",
+      "masterclass": "Masterclasses",
+      "bootcamp": "Bootcamps",
+      "seminar": "Seminare",
+      "featured": "Empfohlen",
+      "free": "Kostenlose Events"
+    },
+    "types": {
+      "webinar": "Webinar",
+      "workshop": "Workshop",
+      "conference": "Konferenz",
+      "masterclass": "Masterclass",
+      "bootcamp": "Bootcamp",
+      "seminar": "Seminar"
+    },
+    "difficulty": {
+      "beginner": "Anfänger",
+      "intermediate": "Fortgeschritten",
+      "advanced": "Experte"
+    }
+  },
+  "careers": {
+    "title": "Werde Teil Unseres Fantastischen Teams",
+    "subtitle": "Gestalte die Zukunft der Bildung mit leidenschaftlichen, talentierten Menschen, die sich dafür einsetzen, das Lernen für alle zugänglich und ansprechend zu machen.",
+    "backToHome": "Zurück zur Startseite",
+    "whyWorkHere": "Warum du es lieben wirst, hier zu arbeiten",
+    "meetTeam": "Lerne unser Team kennen",
+    "openPositions": "Offene Stellen",
+    "browseSubtitle": "Finde deine perfekte Rolle und schließe dich unserer Mission an, die Bildung zu transformieren",
+    "featured": "Empfohlen",
+    "viewDetails": "Details anzeigen",
+    "applyNow": "Auf diese Position bewerben",
+    "requirements": "Anforderungen",
+    "benefits": "Vorteile",
+    "skills": "Erforderliche Fähigkeiten",
+    "salary": "Gehalt",
+    "type": "Typ",
+    "location": "Ort",
+    "postedDate": "Veröffentlichungsdatum",
+    "filters": {
+      "all": "Alle Jobs",
+      "engineering": "Entwicklung",
+      "design": "Design",
+      "marketing": "Marketing",
+      "data": "Daten",
+      "remote": "Remote"
+    }
   }
 }

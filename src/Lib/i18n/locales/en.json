@@ -612,5 +612,80 @@
     "noMaterials": "No materials available for this lesson yet.",
     "download": "Download",
     "noFilesAttached": "No files attached."
+  },
+  "events": {
+    "title": "Discover Amazing Events",
+    "subtitle": "Join thousands of learners and professionals at our premium tech events, workshops, and conferences designed to accelerate your career growth.",
+    "backToHome": "Back to Home",
+    "upcomingEvents": "Upcoming Events",
+    "attendees": "Attendees",
+    "satisfaction": "Satisfaction",
+    "browseEvents": "Browse Upcoming Events",
+    "browseSubtitle": "Find the perfect learning opportunity that matches your interests and career goals",
+    "featured": "Featured",
+    "free": "Free",
+    "viewDetails": "View Details",
+    "registerNow": "Register Now",
+    "registered": "registered",
+    "spotsLeft": "spots left",
+    "certification": "Certificate",
+    "date": "Date",
+    "time": "Time",
+    "location": "Location",
+    "price": "Price",
+    "organizer": "Organizer",
+    "tags": "Tags",
+    "registration": "Registration Progress",
+    "filters": {
+      "all": "All Events",
+      "webinar": "Webinars",
+      "workshop": "Workshops",
+      "conference": "Conferences",
+      "masterclass": "Masterclasses",
+      "bootcamp": "Bootcamps",
+      "seminar": "Seminars",
+      "featured": "Featured",
+      "free": "Free Events"
+    },
+    "types": {
+      "webinar": "Webinar",
+      "workshop": "Workshop",
+      "conference": "Conference",
+      "masterclass": "Masterclass",
+      "bootcamp": "Bootcamp",
+      "seminar": "Seminar"
+    },
+    "difficulty": {
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced"
+    }
+  },
+  "careers": {
+    "title": "Join Our Amazing Team",
+    "subtitle": "Build the future of education with passionate, talented individuals who are committed to making learning accessible and engaging for everyone.",
+    "backToHome": "Back to Home",
+    "whyWorkHere": "Why You'll Love Working Here",
+    "meetTeam": "Meet Our Team",
+    "openPositions": "Open Positions",
+    "browseSubtitle": "Find your perfect role and join our mission to transform education",
+    "featured": "Featured",
+    "viewDetails": "View Details",
+    "applyNow": "Apply for this Position",
+    "requirements": "Requirements",
+    "benefits": "Benefits",
+    "skills": "Required Skills",
+    "salary": "Salary",
+    "type": "Type",
+    "location": "Location",
+    "postedDate": "Posted Date",
+    "filters": {
+      "all": "All Jobs",
+      "engineering": "Engineering",
+      "design": "Design",
+      "marketing": "Marketing",
+      "data": "Data",
+      "remote": "Remote"
+    }
   }
 }

@@ -18,6 +18,7 @@ import {
   Progress,
   Timeline,
   ThemeIcon,
+  Select,
 } from "@mantine/core";
 import {
   IconMapPin,
@@ -41,6 +42,7 @@ import {
   IconRocket,
   IconStar,
   IconCheck,
+  IconChevronDown,
 } from "@tabler/icons-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate } from "react-router-dom";
@@ -85,7 +87,7 @@ interface TeamMember {
 
 const Careers: React.FC = () => {
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [selectedJob, setSelectedJob] = useState<Job | null>(null);
   const [filter, setFilter] = useState<string>("all");
   const [likedJobs, setLikedJobs] = useState<Set<string>>(new Set());
@@ -408,6 +410,17 @@ const Careers: React.FC = () => {
     }
   };
 
+  const languages = [
+    { value: "en", label: "English", flag: "🇬🇧" },
+    { value: "fr", label: "Français", flag: "🇫🇷" },
+    { value: "pt", label: "Português", flag: "🇵🇹" },
+    { value: "de", label: "Deutsch", flag: "🇩🇪" },
+  ];
+
+  const changeLanguage = (langCode: string) => {
+    i18n.changeLanguage(langCode);
+  };
+
   return (
     <div className="careers-page">
       {/* Hero Section */}
@@ -424,22 +437,51 @@ const Careers: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <Button
-              variant="subtle"
-              leftSection={<IconArrowLeft size={16} />}
-              onClick={() => navigate("/")}
-              className="back-button"
-              mb="xl"
-            >
-              Back to Home
-            </Button>
+            <Group justify="space-between" align="center" mb="xl">
+              <Button
+                variant="subtle"
+                leftSection={<IconArrowLeft size={16} />}
+                onClick={() => navigate("/")}
+                className="back-button"
+              >
+                {t("careers.backToHome")}
+              </Button>
+
+              {/* Language Switcher */}
+              <Select
+                value={i18n.language}
+                onChange={(value) => value && changeLanguage(value)}
+                data={languages.map((lang) => ({
+                  value: lang.value,
+                  label: `${lang.flag} ${lang.label}`,
+                }))}
+                className="language-selector"
+                size="xs"
+                w={50}
+                rightSection={<IconChevronDown size={12} />}
+                styles={{
+                  input: {
+                    padding: "0 8px",
+                    fontSize: "0.8rem",
+                    height: "26px",
+                    borderRadius: "8px",
+                  },
+                  dropdown: {
+                    padding: "4px",
+                  },
+                  option: {
+                    fontSize: "0.8rem",
+                    padding: "4px 8px",
+                  },
+                }}
+              />
+            </Group>
+
             <Text className="careers-hero-title" mb="md">
-              Join Our Amazing Team
+              {t("careers.title")}
             </Text>
             <Text className="careers-hero-subtitle" mb="xl">
-              Build the future of education with passionate, talented
-              individuals who are committed to making learning accessible and
-              engaging for everyone.
+              {t("careers.subtitle")}
             </Text>
             <Group gap="md" className="hero-stats">
               <div className="stat-item">
@@ -480,7 +522,7 @@ const Careers: React.FC = () => {
           viewport={{ once: true }}
         >
           <Text className="section-title" ta="center" mb="xl">
-            Why You'll Love Working Here
+            {t("careers.whyWorkHere")}
           </Text>
           <Grid gutter="xl">
             {benefits.map((benefit, index) => (

@@ -583,7 +583,8 @@
     "title": "Materiais da Aula",
     "noMaterials": "Nenhum material disponível para esta aula ainda.",
     "download": "Baixar",
-    "noFilesAttached": "Nenhum arquivo anexado."},
+    "noFilesAttached": "Nenhum arquivo anexado."
+  },
   "blog": {
     "ourBlog": "Nosso Blog",
     "backToBlogs": "Voltar aos Blogs",
@@ -608,5 +609,80 @@
     "deleteComment": "Excluir Comentário?",
     "deleteConfirmation": "Tem certeza de que deseja excluir este comentário? Esta ação não pode ser desfeita.",
     "readMore": "Ler Mais"
+  },
+  "events": {
+    "title": "Descubra Eventos Incríveis",
+    "subtitle": "Junte-se a milhares de estudantes e profissionais em nossos eventos tecnológicos premium, workshops e conferências projetados para acelerar seu crescimento profissional.",
+    "backToHome": "Voltar ao Início",
+    "upcomingEvents": "Próximos Eventos",
+    "attendees": "Participantes",
+    "satisfaction": "Satisfação",
+    "browseEvents": "Navegar Próximos Eventos",
+    "browseSubtitle": "Encontre a oportunidade de aprendizado perfeita que combina com seus interesses e objetivos de carreira",
+    "featured": "Destaque",
+    "free": "Gratuito",
+    "viewDetails": "Ver Detalhes",
+    "registerNow": "Registrar Agora",
+    "registered": "registrados",
+    "spotsLeft": "vagas restantes",
+    "certification": "Certificado",
+    "date": "Data",
+    "time": "Hora",
+    "location": "Local",
+    "price": "Preço",
+    "organizer": "Organizador",
+    "tags": "Tags",
+    "registration": "Progresso de Registro",
+    "filters": {
+      "all": "Todos os Eventos",
+      "webinar": "Webinars",
+      "workshop": "Workshops",
+      "conference": "Conferências",
+      "masterclass": "Masterclasses",
+      "bootcamp": "Bootcamps",
+      "seminar": "Seminários",
+      "featured": "Destaque",
+      "free": "Eventos Gratuitos"
+    },
+    "types": {
+      "webinar": "Webinar",
+      "workshop": "Workshop",
+      "conference": "Conferência",
+      "masterclass": "Masterclass",
+      "bootcamp": "Bootcamp",
+      "seminar": "Seminário"
+    },
+    "difficulty": {
+      "beginner": "Iniciante",
+      "intermediate": "Intermediário",
+      "advanced": "Avançado"
+    }
+  },
+  "careers": {
+    "title": "Junte-se à Nossa Equipe Incrível",
+    "subtitle": "Construa o futuro da educação com indivíduos apaixonados e talentosos que estão comprometidos em tornar o aprendizado acessível e envolvente para todos.",
+    "backToHome": "Voltar ao Início",
+    "whyWorkHere": "Por que você vai amar trabalhar aqui",
+    "meetTeam": "Conheça nossa equipe",
+    "openPositions": "Vagas Abertas",
+    "browseSubtitle": "Encontre seu papel perfeito e junte-se à nossa missão de transformar a educação",
+    "featured": "Destaque",
+    "viewDetails": "Ver Detalhes",
+    "applyNow": "Candidatar-se a esta Posição",
+    "requirements": "Requisitos",
+    "benefits": "Benefícios",
+    "skills": "Habilidades Necessárias",
+    "salary": "Salário",
+    "type": "Tipo",
+    "location": "Local",
+    "postedDate": "Data de Publicação",
+    "filters": {
+      "all": "Todos os Empregos",
+      "engineering": "Engenharia",
+      "design": "Design",
+      "marketing": "Marketing",
+      "data": "Dados",
+      "remote": "Remoto"
+    }
   }
 }
