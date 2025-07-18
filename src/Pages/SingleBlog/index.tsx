@@ -13,6 +13,7 @@ import {
   Menu,
   Modal,
   Paper,
+  Popover,
   Stack,
   Text,
   Textarea,
@@ -57,6 +58,7 @@ const SingleBlog: React.FC = () => {
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
   const [commentToDelete, setCommentToDelete] = useState<string | null>(null);
   const [isSharing, setIsSharing] = useState(false);
+  const [loginPopoverOpen, setLoginPopoverOpen] = useState(false);
 
   // Function to scroll to comments
   const scrollToComments = () => {
@@ -218,6 +220,12 @@ const SingleBlog: React.FC = () => {
 
   const [isTogglingLike, setIsTogglingLike] = useState(false);
   const ToggleLikeBlog = async () => {
+    // Check if user is logged in
+    if (!studentProfile?.data) {
+      setLoginPopoverOpen(true);
+      return;
+    }
+
     setIsTogglingLike(true);
     const r = await PerformRequest({
       route: Endpoints.GetToggleLikeBlog(blogID as string).route,
@@ -503,21 +511,86 @@ const SingleBlog: React.FC = () => {
                 <Group justify="space-between" align="center">
                   <Group gap="xl">
                     <Group gap="xs" align="center">
-                      <ActionIcon
-                        variant={isLiked ? "filled" : "light"}
-                        color="red"
-                        size="lg"
-                        radius="xl"
-                        onClick={ToggleLikeBlog}
-                        loading={isTogglingLike}
-                        className="like-button"
+                      <Popover
+                        opened={loginPopoverOpen}
+                        onClose={() => setLoginPopoverOpen(false)}
+                        position="top"
+                        width={280}
+                        radius="lg"
+                        shadow="xl"
+                        offset={8}
+                        withArrow
+                        arrowSize={12}
                       >
-                        {isLiked ? (
-                          <IconHeartFilled size={20} />
-                        ) : (
-                          <IconHeart size={20} />
-                        )}
-                      </ActionIcon>
+                        <Popover.Target>
+                          <ActionIcon
+                            variant={isLiked ? "filled" : "light"}
+                            color="red"
+                            size="lg"
+                            radius="xl"
+                            onClick={ToggleLikeBlog}
+                            loading={isTogglingLike}
+                            className="like-button"
+                          >
+                            {isLiked ? (
+                              <IconHeartFilled size={20} />
+                            ) : (
+                              <IconHeart size={20} />
+                            )}
+                          </ActionIcon>
+                        </Popover.Target>
+                        <Popover.Dropdown className="login-popover">
+                          <Stack gap="md" align="center" p="sm">
+                            <Text
+                              size="sm"
+                              fw={600}
+                              className="login-popover-title"
+                              ta="center"
+                            >
+                              Login to Like Articles
+                            </Text>
+                            <Text
+                              size="xs"
+                              className="login-popover-subtitle"
+                              ta="center"
+                            >
+                              Create an account or sign in to like and save your
+                              favorite articles
+                            </Text>
+                            <Group gap="xs" mt="xs">
+                              <Button
+                                variant="outline"
+                                size="xs"
+                                radius="xl"
+                                onClick={() => {
+                                  setLoginPopoverOpen(false);
+                                  navigate("/login");
+                                }}
+                                className="login-popover-btn"
+                              >
+                                Login
+                              </Button>
+                              <Button
+                                variant="gradient"
+                                gradient={{
+                                  from: "violet",
+                                  to: "blue",
+                                  deg: 90,
+                                }}
+                                size="xs"
+                                radius="xl"
+                                onClick={() => {
+                                  setLoginPopoverOpen(false);
+                                  navigate("/sign-up");
+                                }}
+                                className="signup-popover-btn"
+                              >
+                                Sign Up
+                              </Button>
+                            </Group>
+                          </Stack>
+                        </Popover.Dropdown>
+                      </Popover>
                       <Text size="sm" fw={600} className="engagement-text">
                         {likesCount} {likesCount === 1 ? "Like" : "Likes"}
                       </Text>
