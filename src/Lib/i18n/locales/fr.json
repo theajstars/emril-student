@@ -10,7 +10,8 @@
     "testimonials": "Témoignages",
     "contact": "Contact",
     "careers": "Carrières",
-    "events": "Événements"
+    "events": "Événements",
+    "blog": "Blog"
   },
   "overview": {
     "title": "Aperçu de mon apprentissage",
@@ -584,5 +585,30 @@
     "noMaterials": "Aucun matériel disponible pour cette leçon pour l'instant.",
     "download": "Télécharger",
     "noFilesAttached": "Aucun fichier joint."
+  },
+  "blog": {
+    "ourBlog": "Notre Blog",
+    "backToBlogs": "Retour aux Blogs",
+    "student": "Étudiant",
+    "dashboard": "Tableau de bord",
+    "logout": "Déconnexion",
+    "by": "Par",
+    "like": "J'aime",
+    "likes": "J'aime",
+    "comment": "Commentaire",
+    "comments": "Commentaires",
+    "commentsCount": "Commentaires ({{count}})",
+    "loginToLike": "Connectez-vous pour Aimer les Articles",
+    "loginSubtitle": "Créez un compte ou connectez-vous pour aimer et sauvegarder vos articles préférés",
+    "sharing": "Partage en cours...",
+    "shareArticle": "Partager l'Article",
+    "commentPlaceholder": "Partagez vos pensées sur cet article...",
+    "postComment": "Publier le Commentaire",
+    "loginToComment": "Veuillez vous connecter pour laisser un commentaire",
+    "noComments": "Aucun commentaire pour l'instant",
+    "firstComment": "Soyez le premier à partager vos pensées sur cet article !",
+    "deleteComment": "Supprimer le Commentaire ?",
+    "deleteConfirmation": "Êtes-vous sûr de vouloir supprimer ce commentaire ? Cette action ne peut pas être annulée.",
+    "readMore": "Lire Plus"
   }
 }

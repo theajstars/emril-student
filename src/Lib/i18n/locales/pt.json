@@ -10,7 +10,8 @@
     "testimonials": "Depoimentos",
     "contact": "Contato",
     "careers": "Carreiras",
-    "events": "Eventos"
+    "events": "Eventos",
+    "blog": "Blog"
   },
   "overview": {
     "title": "Visão Geral do Meu Aprendizado",
@@ -582,6 +583,30 @@
     "title": "Materiais da Aula",
     "noMaterials": "Nenhum material disponível para esta aula ainda.",
     "download": "Baixar",
-    "noFilesAttached": "Nenhum arquivo anexado."
+    "noFilesAttached": "Nenhum arquivo anexado."},
+  "blog": {
+    "ourBlog": "Nosso Blog",
+    "backToBlogs": "Voltar aos Blogs",
+    "student": "Estudante",
+    "dashboard": "Painel",
+    "logout": "Sair",
+    "by": "Por",
+    "like": "Curtir",
+    "likes": "Curtidas",
+    "comment": "Comentário",
+    "comments": "Comentários",
+    "commentsCount": "Comentários ({{count}})",
+    "loginToLike": "Faça Login para Curtir Artigos",
+    "loginSubtitle": "Crie uma conta ou faça login para curtir e salvar seus artigos favoritos",
+    "sharing": "Compartilhando...",
+    "shareArticle": "Compartilhar Artigo",
+    "commentPlaceholder": "Compartilhe seus pensamentos sobre este artigo...",
+    "postComment": "Publicar Comentário",
+    "loginToComment": "Por favor, faça login para deixar um comentário",
+    "noComments": "Nenhum comentário ainda",
+    "firstComment": "Seja o primeiro a compartilhar seus pensamentos sobre este artigo!",
+    "deleteComment": "Excluir Comentário?",
+    "deleteConfirmation": "Tem certeza de que deseja excluir este comentário? Esta ação não pode ser desfeita.",
+    "readMore": "Ler Mais"
   }
 }

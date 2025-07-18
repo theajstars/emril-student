@@ -1,5 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { BlogProps } from "../../Lib/types";
 import {
   Card,
@@ -23,6 +24,7 @@ import { NonPaginatedResponse } from "../../Lib/responses";
 import MegaLoader from "../../Components/MegaLoader";
 
 const Blog: React.FC = () => {
+  const { t } = useTranslation();
   const { data, response, isLoading, error } = usePerformRequest<
     NonPaginatedResponse<BlogProps[]>
   >({
@@ -59,7 +61,7 @@ const Blog: React.FC = () => {
                 onClick={() => navigate("/login")}
                 className="blogs-navbar-btn"
               >
-                Login
+                {t("auth.login")}
               </Button>
               <Button
                 radius="xl"
@@ -67,7 +69,7 @@ const Blog: React.FC = () => {
                 className="blogs-navbar-btn blogs-navbar-cta"
                 onClick={() => navigate("/sign-up")}
               >
-                Sign Up
+                {t("auth.signUp")}
               </Button>
             </Group>
           </Group>
@@ -82,7 +84,7 @@ const Blog: React.FC = () => {
       </div>
       <Container size="lg" className="blogs-container">
         <Text className="blogs-title" ta="center" mb={40} mt={20}>
-          Our Blog
+          {t("blog.ourBlog")}
         </Text>
         <Group gap={32} align="stretch" justify="center" wrap="wrap">
           {isLoading ? (
@@ -148,7 +150,7 @@ const Blog: React.FC = () => {
                         {blog.description}
                       </Text>
                       <Text size="xs" c="gray.5" mb="xs">
-                        By {blog.createdBy} •{" "}
+                        {t("blog.by")} {blog.createdBy} •{" "}
                         {new Date(blog.createdAt).toLocaleDateString()}
                       </Text>
                     </Stack>
@@ -165,7 +167,7 @@ const Blog: React.FC = () => {
                       size="md"
                       style={{ fontWeight: 700, marginTop: "auto" }}
                     >
-                      Read More
+                      {t("blog.readMore")}
                     </Button>
                   </div>
                 </Card>

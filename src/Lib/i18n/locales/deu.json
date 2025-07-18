@@ -10,7 +10,8 @@
     "testimonials": "Erfahrungsberichte",
     "contact": "Kontakt",
     "careers": "Karriere",
-    "events": "Veranstaltungen"
+    "events": "Veranstaltungen",
+    "blog": "Blog"
   },
   "overview": {
     "title": "Mein Lernüberblick",
@@ -584,5 +585,30 @@
     "noMaterials": "Für diese Lektion sind noch keine Materialien verfügbar.",
     "download": "Herunterladen",
     "noFilesAttached": "Keine Dateien angehängt."
+  },
+  "blog": {
+    "ourBlog": "Unser Blog",
+    "backToBlogs": "Zurück zu Blogs",
+    "student": "Student",
+    "dashboard": "Dashboard",
+    "logout": "Abmelden",
+    "by": "Von",
+    "like": "Gefällt mir",
+    "likes": "Gefällt mir",
+    "comment": "Kommentar",
+    "comments": "Kommentare",
+    "commentsCount": "Kommentare ({{count}})",
+    "loginToLike": "Anmelden um Artikel zu mögen",
+    "loginSubtitle": "Erstellen Sie ein Konto oder melden Sie sich an, um Ihre Lieblingsartikel zu mögen und zu speichern",
+    "sharing": "Wird geteilt...",
+    "shareArticle": "Artikel teilen",
+    "commentPlaceholder": "Teilen Sie Ihre Gedanken zu diesem Artikel...",
+    "postComment": "Kommentar veröffentlichen",
+    "loginToComment": "Bitte melden Sie sich an, um einen Kommentar zu hinterlassen",
+    "noComments": "Noch keine Kommentare",
+    "firstComment": "Seien Sie der Erste, der seine Gedanken zu diesem Artikel teilt!",
+    "deleteComment": "Kommentar löschen?",
+    "deleteConfirmation": "Sind Sie sicher, dass Sie diesen Kommentar löschen möchten? Diese Aktion kann nicht rückgängig gemacht werden.",
+    "readMore": "Mehr lesen"
   }
 }

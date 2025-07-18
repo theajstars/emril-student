@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 
 import { useNavigate, useParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 import {
   ActionIcon,
@@ -47,6 +48,7 @@ import "./styles.scss";
 const SingleBlog: React.FC = () => {
   const { blogID } = useParams();
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const [isLiked, setIsLiked] = useState(false);
   const [likesCount, setLikesCount] = useState(0);
   const [comments, setComments] = useState<BlogCommentProps[]>([]);
@@ -389,7 +391,7 @@ const SingleBlog: React.FC = () => {
                     className="single-blog-navbar-btn"
                     onClick={() => navigate("/blogs")}
                   >
-                    Back to Blogs
+                    {t("blog.backToBlogs")}
                   </MuiButton>
                   <Menu shadow="md" width={200} position="bottom-end">
                     <Menu.Target>
@@ -405,7 +407,7 @@ const SingleBlog: React.FC = () => {
                             <IconUser size={16} />
                           </Avatar>
                           <Text size="sm" fw={600}>
-                            {studentProfile.data.name || "Student"}
+                            {studentProfile.data.name || t("blog.student")}
                           </Text>
                         </Group>
                       </Button>
@@ -417,7 +419,7 @@ const SingleBlog: React.FC = () => {
                         onClick={() => navigate("/d")}
                         className="user-menu-item"
                       >
-                        Dashboard
+                        {t("blog.dashboard")}
                       </Menu.Item>
                       <Menu.Divider />
                       <Menu.Item
@@ -429,7 +431,7 @@ const SingleBlog: React.FC = () => {
                         className="user-menu-item logout-item"
                         color="red"
                       >
-                        Logout
+                        {t("blog.logout")}
                       </Menu.Item>
                     </Menu.Dropdown>
                   </Menu>
@@ -442,21 +444,21 @@ const SingleBlog: React.FC = () => {
                     className="single-blog-navbar-btn"
                     onClick={() => navigate("/blogs")}
                   >
-                    Back to Blogs
+                    {t("blog.backToBlogs")}
                   </MuiButton>
                   <MuiButton
                     variant="outlined"
                     className="single-blog-navbar-btn"
                     onClick={() => navigate("/login")}
                   >
-                    Login
+                    {t("auth.login")}
                   </MuiButton>
                   <MuiButton
                     variant="contained"
                     className="single-blog-navbar-btn single-blog-navbar-cta"
                     onClick={() => navigate("/sign-up")}
                   >
-                    Sign Up
+                    {t("auth.signUp")}
                   </MuiButton>
                 </>
               )}
@@ -497,7 +499,7 @@ const SingleBlog: React.FC = () => {
 
                     {/* Author and Date */}
                     <Text size="sm" className="blog-meta" mb="lg">
-                      By {data.data.createdBy} •{" "}
+                      {t("blog.by")} {data.data.createdBy} •{" "}
                       {dayjs(data.data.updatedAt).format(
                         "MMMM D, YYYY • h:mm A"
                       )}
@@ -547,15 +549,14 @@ const SingleBlog: React.FC = () => {
                               className="login-popover-title"
                               ta="center"
                             >
-                              Login to Like Articles
+                              {t("blog.loginToLike")}
                             </Text>
                             <Text
                               size="xs"
                               className="login-popover-subtitle"
                               ta="center"
                             >
-                              Create an account or sign in to like and save your
-                              favorite articles
+                              {t("blog.loginSubtitle")}
                             </Text>
                             <Group gap="xs" mt="xs">
                               <Button
@@ -568,7 +569,7 @@ const SingleBlog: React.FC = () => {
                                 }}
                                 className="login-popover-btn"
                               >
-                                Login
+                                {t("auth.login")}
                               </Button>
                               <Button
                                 variant="gradient"
@@ -585,14 +586,15 @@ const SingleBlog: React.FC = () => {
                                 }}
                                 className="signup-popover-btn"
                               >
-                                Sign Up
+                                {t("auth.signUp")}
                               </Button>
                             </Group>
                           </Stack>
                         </Popover.Dropdown>
                       </Popover>
                       <Text size="sm" fw={600} className="engagement-text">
-                        {likesCount} {likesCount === 1 ? "Like" : "Likes"}
+                        {likesCount}{" "}
+                        {likesCount === 1 ? t("blog.like") : t("blog.likes")}
                       </Text>
                     </Group>
 
@@ -615,7 +617,9 @@ const SingleBlog: React.FC = () => {
                         onClick={scrollToComments}
                       >
                         {comments.length}{" "}
-                        {comments.length === 1 ? "Comment" : "Comments"}
+                        {comments.length === 1
+                          ? t("blog.comment")
+                          : t("blog.comments")}
                       </Text>
                     </Group>
                   </Group>
@@ -631,7 +635,7 @@ const SingleBlog: React.FC = () => {
                     loading={isSharing}
                     disabled={isSharing}
                   >
-                    {isSharing ? "Sharing..." : "Share Article"}
+                    {isSharing ? t("blog.sharing") : t("blog.shareArticle")}
                   </Button>
                 </Group>
               </Card>
@@ -650,7 +654,7 @@ const SingleBlog: React.FC = () => {
                 mt="xl"
               >
                 <Text size="xl" fw={700} className="comments-title" mb="lg">
-                  Comments ({comments.length})
+                  {t("blog.commentsCount", { count: comments.length })}
                 </Text>
 
                 {/* Add Comment Form */}
@@ -668,7 +672,7 @@ const SingleBlog: React.FC = () => {
                       <Stack style={{ flex: 1 }} gap="md">
                         <Textarea
                           {...commentForm.getInputProps("comment")}
-                          placeholder="Share your thoughts about this article..."
+                          placeholder={t("blog.commentPlaceholder")}
                           minRows={3}
                           styles={{
                             input: {
@@ -691,7 +695,7 @@ const SingleBlog: React.FC = () => {
                             onClick={AddComment}
                             loading={isAddingComment}
                           >
-                            Post Comment
+                            {t("blog.postComment")}
                           </Button>
                         </Group>
                       </Stack>
@@ -701,7 +705,7 @@ const SingleBlog: React.FC = () => {
                   <Paper className="login-prompt" p="lg" radius="lg" mb="xl">
                     <Group justify="center" align="center" gap="md">
                       <Text className="login-prompt-text">
-                        Please log in to leave a comment
+                        {t("blog.loginToComment")}
                       </Text>
                       <Button
                         variant="outline"
@@ -710,7 +714,7 @@ const SingleBlog: React.FC = () => {
                         onClick={() => navigate("/login")}
                         className="login-prompt-btn"
                       >
-                        Login
+                        {t("auth.login")}
                       </Button>
                     </Group>
                   </Paper>
@@ -772,11 +776,10 @@ const SingleBlog: React.FC = () => {
                       <Stack justify="center" align="center" gap="md">
                         <IconMessage size={48} className="no-comments-icon" />
                         <Text size="lg" fw={600} className="no-comments-title">
-                          No comments yet
+                          {t("blog.noComments")}
                         </Text>
                         <Text className="no-comments-subtitle">
-                          Be the first to share your thoughts about this
-                          article!
+                          {t("blog.firstComment")}
                         </Text>
                       </Stack>
                     </Paper>
@@ -804,15 +807,14 @@ const SingleBlog: React.FC = () => {
                   </div>
                   <Stack gap="sm" align="center">
                     <Text size="xl" fw={700} className="delete-modal-title">
-                      Delete Comment?
+                      {t("blog.deleteComment")}
                     </Text>
                     <Text
                       size="md"
                       className="delete-modal-subtitle"
                       ta="center"
                     >
-                      Are you sure you want to delete this comment? This action
-                      cannot be undone.
+                      {t("blog.deleteConfirmation")}
                     </Text>
                   </Stack>
                   <Group gap="md" mt="md">
@@ -825,7 +827,7 @@ const SingleBlog: React.FC = () => {
                       onClick={handleDeleteCancel}
                       disabled={isDeletingComment}
                     >
-                      Cancel
+                      {t("common.cancel")}
                     </Button>
                     <Button
                       variant="filled"
@@ -836,7 +838,7 @@ const SingleBlog: React.FC = () => {
                       onClick={handleDeleteConfirm}
                       loading={isDeletingComment}
                     >
-                      Delete Comment
+                      {t("blog.deleteComment")}
                     </Button>
                   </Group>
                 </Stack>
