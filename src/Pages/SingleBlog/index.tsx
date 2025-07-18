@@ -374,23 +374,23 @@ const SingleBlog: React.FC = () => {
   const getCurrentLanguage = () => {
     switch (i18n.language) {
       case "en":
-        return { code: "en", name: "English", flag: "🇺🇸" };
+        return { code: "en", name: "English", flag: "🇬🇧" };
       case "fr":
         return { code: "fr", name: "Français", flag: "🇫🇷" };
       case "pt":
         return { code: "pt", name: "Português", flag: "🇵🇹" };
-      case "deu":
-        return { code: "deu", name: "Deutsch", flag: "🇩🇪" };
+      case "de":
+        return { code: "de", name: "Deutsch", flag: "🇩🇪" };
       default:
-        return { code: "en", name: "English", flag: "🇺🇸" };
+        return { code: "en", name: "English", flag: "🇬🇧" };
     }
   };
 
   const languages = [
-    { code: "en", name: "English", flag: "🇺🇸" },
+    { code: "en", name: "English", flag: "🇬🇧" },
     { code: "fr", name: "Français", flag: "🇫🇷" },
     { code: "pt", name: "Português", flag: "🇵🇹" },
-    { code: "deu", name: "Deutsch", flag: "🇩🇪" },
+    { code: "de", name: "Deutsch", flag: "🇩🇪" },
   ];
 
   return (
