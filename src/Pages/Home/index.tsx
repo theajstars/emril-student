@@ -349,7 +349,7 @@ const Home: React.FC = () => {
                   radius="xl"
                   size="md"
                   className="cta-button"
-                  onClick={() => navigate("/d")}
+                  onClick={() => navigate("/sign-up")}
                 >
                   {t("home.hero.getStarted")}
                 </Button>
@@ -446,7 +446,7 @@ const Home: React.FC = () => {
                   className="cta-button"
                   onClick={() => {
                     setMobileMenuOpened(false);
-                    navigate("/d");
+                    navigate("/sign-up");
                   }}
                 >
                   {t("home.hero.getStarted")}
