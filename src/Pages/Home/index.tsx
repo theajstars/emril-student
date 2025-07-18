@@ -304,9 +304,6 @@ const Home: React.FC = () => {
                   <Text component="a" href="#about" className="nav-link">
                     {t("navigation.about")}
                   </Text>
-                  <Text component="a" href="#testimonials" className="nav-link">
-                    {t("navigation.testimonials")}
-                  </Text>
                   <Text component="a" href="/blogs" className="nav-link">
                     {t("navigation.blog")}
                   </Text>
@@ -408,13 +405,6 @@ const Home: React.FC = () => {
               </Text>
               <Text component="a" href="#about" className="mobile-nav-link">
                 {t("navigation.about")}
-              </Text>
-              <Text
-                component="a"
-                href="#testimonials"
-                className="mobile-nav-link"
-              >
-                {t("navigation.testimonials")}
               </Text>
               <Text component="a" href="/blogs" className="mobile-nav-link">
                 {t("navigation.blog")}
@@ -1233,13 +1223,6 @@ const Home: React.FC = () => {
                 </Text>
                 <Text component="a" href="#about" className="footer-link">
                   {t("navigation.about")}
-                </Text>
-                <Text
-                  component="a"
-                  href="#testimonials"
-                  className="footer-link"
-                >
-                  {t("navigation.testimonials")}
                 </Text>
                 <Text component="a" href="/blogs" className="footer-link">
                   {t("navigation.blog")}
