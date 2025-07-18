@@ -46,6 +46,8 @@ import SingleLessonLiveKit from "./Pages/SingleLessonLiveKit";
 import "./styles/index.scss";
 import Blog from "./Pages/Blogs";
 import SingleBlog from "./Pages/SingleBlog";
+import Careers from "./Pages/Careers";
+import Events from "./Pages/Events";
 
 // Enhanced AllFatherContext with theme support
 export type EnhancedAllFatherContextProps = AllFatherContextProps & {
@@ -112,7 +114,14 @@ const router = createBrowserRouter([
     path: "/blog/:blogID",
     element: <SingleBlog />,
   },
-
+  {
+    path: "/careers",
+    element: <Careers />,
+  },
+  {
+    path: "/events",
+    element: <Events />,
+  },
   {
     path: "/d",
     element: <Dashboard />,
