@@ -45,17 +45,17 @@ const LanguageSelector: React.FC<LanguageSelectorProps> = ({
             { value: "de", label: "Deutsch" },
             { value: "fr", label: "Français" },
           ])}
-        size="sm"
+        size="xs"
         styles={{
           root: {
-            minWidth: "110px",
+            minWidth: "50px",
             background:
               theme === "dark"
                 ? themeObj.colors.dark[7]
                 : scrollY > 40
                 ? "#ede9fe"
                 : "#f6f6fa",
-            borderRadius: "7px",
+            borderRadius: "6px",
             boxShadow:
               theme === "dark"
                 ? "0 2px 8px 0 rgba(80,0,120,0.13)"
@@ -66,7 +66,7 @@ const LanguageSelector: React.FC<LanguageSelectorProps> = ({
                 : scrollY > 40
                 ? "1.5px solid #c7bfff"
                 : "1px solid #d1d5db",
-            padding: "0 4px",
+            padding: "0 2px",
             display: "flex",
             alignItems: "center",
             transition: "all 0.2s cubic-bezier(.4,0,.2,1)",
@@ -81,13 +81,13 @@ const LanguageSelector: React.FC<LanguageSelectorProps> = ({
             border: "none",
             color: theme === "dark" ? "#fff" : "#2d225a",
             fontWeight: 500,
-            fontSize: "0.98rem",
-            padding: "7px 12px 7px 32px",
-            borderRadius: "7px",
+            fontSize: "0.8rem",
+            padding: "4px 6px 4px 22px",
+            borderRadius: "6px",
             boxShadow: "none",
             cursor: "pointer",
             transition: "all 0.3s cubic-bezier(.4,0,.2,1)",
-            minHeight: "32px",
+            minHeight: "26px",
             "&:hover": {
               backgroundColor:
                 theme === "dark" ? themeObj.colors.dark[6] : "#ece7fa",
@@ -99,7 +99,7 @@ const LanguageSelector: React.FC<LanguageSelectorProps> = ({
               theme === "dark" ? themeObj.colors.dark[7] : "#fff",
             border:
               theme === "dark" ? "1px solid #3b2f5a" : "1px solid #d1d5db",
-            borderRadius: "7px",
+            borderRadius: "6px",
             boxShadow:
               theme === "dark"
                 ? "0 4px 16px 0 rgba(80,0,120,0.18)"
@@ -110,10 +110,10 @@ const LanguageSelector: React.FC<LanguageSelectorProps> = ({
             color: theme === "dark" ? "#e0e0ff" : "#2d225a",
             backgroundColor: "transparent",
             fontWeight: 500,
-            fontSize: "0.97rem",
-            borderRadius: "5px",
+            fontSize: "0.85rem",
+            borderRadius: "4px",
             margin: "1px 0",
-            padding: "7px 14px",
+            padding: "5px 10px",
             transition: "all 0.2s cubic-bezier(.4,0,.2,1)",
             "&:hover": {
               backgroundColor: theme === "dark" ? "#2d225a" : "#ede9fe",
@@ -127,13 +127,13 @@ const LanguageSelector: React.FC<LanguageSelectorProps> = ({
         }}
         rightSection={
           <IconLanguage
-            size={16}
+            size={12}
             style={{
               color: theme === "dark" ? "#b794f4" : "#7c3aed",
-              marginRight: 6,
-              marginLeft: -20,
+              marginRight: 3,
+              marginLeft: -16,
               position: "absolute",
-              left: 6,
+              left: 4,
               top: "50%",
               transform: "translateY(-50%)",
             }}
