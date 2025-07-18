@@ -189,6 +189,22 @@ const PlansNoAuth = () => {
                               {t("plans.viewCourses")}
                             </Text>
                           )}
+                          {plan.id === selectedPlan &&
+                            studentProfile?.data &&
+                            studentProfileResponse?.status === 200 && (
+                              <Button
+                                fullWidth
+                                size="md"
+                                color={Colors.GreenPrimary}
+                                variant="light"
+                                mt="md"
+                                onClick={() =>
+                                  navigate(`/d/purchase-plan/${plan.id}`)
+                                }
+                              >
+                                {t("plans.purchase")}
+                              </Button>
+                            )}
                         </div>
                       </Card>
                     </MuiGrid>
