@@ -50,7 +50,7 @@ const Blog: React.FC = () => {
       case "fr":
         return { code: "fr", name: "Français", flag: "🇫🇷" };
       case "pt":
-        return { code: "pt", name: "Português", flag: "🇵��" };
+        return { code: "pt", name: "Português", flag: "🇵🇹" };
       case "de":
         return { code: "de", name: "Deutsch", flag: "🇩🇪" };
       default:
