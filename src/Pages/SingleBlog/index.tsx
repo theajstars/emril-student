@@ -31,6 +31,7 @@ import {
   IconUser,
   IconTrash,
   IconShare,
+  IconLanguage,
 } from "@tabler/icons-react";
 
 import { NonPaginatedResponse } from "../../Lib/responses";
@@ -48,7 +49,7 @@ import "./styles.scss";
 const SingleBlog: React.FC = () => {
   const { blogID } = useParams();
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [isLiked, setIsLiked] = useState(false);
   const [likesCount, setLikesCount] = useState(0);
   const [comments, setComments] = useState<BlogCommentProps[]>([]);
@@ -365,6 +366,33 @@ const SingleBlog: React.FC = () => {
       setIsSharing(false);
     }
   };
+
+  const changeLanguage = (language: string) => {
+    i18n.changeLanguage(language);
+  };
+
+  const getCurrentLanguage = () => {
+    switch (i18n.language) {
+      case "en":
+        return { code: "en", name: "English", flag: "🇺🇸" };
+      case "fr":
+        return { code: "fr", name: "Français", flag: "🇫🇷" };
+      case "pt":
+        return { code: "pt", name: "Português", flag: "🇵🇹" };
+      case "deu":
+        return { code: "deu", name: "Deutsch", flag: "🇩🇪" };
+      default:
+        return { code: "en", name: "English", flag: "🇺🇸" };
+    }
+  };
+
+  const languages = [
+    { code: "en", name: "English", flag: "🇺🇸" },
+    { code: "fr", name: "Français", flag: "🇫🇷" },
+    { code: "pt", name: "Português", flag: "🇵🇹" },
+    { code: "deu", name: "Deutsch", flag: "🇩🇪" },
+  ];
+
   return (
     <div className="single-blog-bg">
       {/* Navbar */}
@@ -384,7 +412,7 @@ const SingleBlog: React.FC = () => {
             </button>
             <div className="single-blog-navbar-links">
               {studentProfile?.data ? (
-                // User is logged in - show back to blogs + menu
+                // User is logged in - show back to blogs + menu + language
                 <>
                   <MuiButton
                     variant="outlined"
@@ -393,6 +421,49 @@ const SingleBlog: React.FC = () => {
                   >
                     {t("blog.backToBlogs")}
                   </MuiButton>
+
+                  {/* Language Switcher */}
+                  <Menu shadow="md" width={180} position="bottom-end">
+                    <Menu.Target>
+                      <Button
+                        variant="light"
+                        color="violet"
+                        radius="xl"
+                        size="sm"
+                        rightSection={<IconChevronDown size={12} />}
+                        className="language-switcher-btn"
+                      >
+                        <Group gap="xs" align="center">
+                          <IconLanguage size={16} />
+                          <Text size="sm" fw={600}>
+                            {getCurrentLanguage().flag}
+                          </Text>
+                        </Group>
+                      </Button>
+                    </Menu.Target>
+                    <Menu.Dropdown className="language-dropdown">
+                      {languages.map((lang) => (
+                        <Menu.Item
+                          key={lang.code}
+                          onClick={() => changeLanguage(lang.code)}
+                          className={`language-item ${
+                            i18n.language === lang.code ? "active" : ""
+                          }`}
+                        >
+                          <Group gap="sm" align="center">
+                            <Text>{lang.flag}</Text>
+                            <Text
+                              size="sm"
+                              fw={i18n.language === lang.code ? 700 : 500}
+                            >
+                              {lang.name}
+                            </Text>
+                          </Group>
+                        </Menu.Item>
+                      ))}
+                    </Menu.Dropdown>
+                  </Menu>
+
                   <Menu shadow="md" width={200} position="bottom-end">
                     <Menu.Target>
                       <Button
@@ -437,7 +508,7 @@ const SingleBlog: React.FC = () => {
                   </Menu>
                 </>
               ) : (
-                // User is not logged in - show login/signup buttons
+                // User is not logged in - show login/signup buttons + language
                 <>
                   <MuiButton
                     variant="outlined"
@@ -446,6 +517,49 @@ const SingleBlog: React.FC = () => {
                   >
                     {t("blog.backToBlogs")}
                   </MuiButton>
+
+                  {/* Language Switcher */}
+                  <Menu shadow="md" width={180} position="bottom-end">
+                    <Menu.Target>
+                      <Button
+                        variant="light"
+                        color="violet"
+                        radius="xl"
+                        size="sm"
+                        rightSection={<IconChevronDown size={12} />}
+                        className="language-switcher-btn"
+                      >
+                        <Group gap="xs" align="center">
+                          <IconLanguage size={16} />
+                          <Text size="sm" fw={600}>
+                            {getCurrentLanguage().flag}
+                          </Text>
+                        </Group>
+                      </Button>
+                    </Menu.Target>
+                    <Menu.Dropdown className="language-dropdown">
+                      {languages.map((lang) => (
+                        <Menu.Item
+                          key={lang.code}
+                          onClick={() => changeLanguage(lang.code)}
+                          className={`language-item ${
+                            i18n.language === lang.code ? "active" : ""
+                          }`}
+                        >
+                          <Group gap="sm" align="center">
+                            <Text>{lang.flag}</Text>
+                            <Text
+                              size="sm"
+                              fw={i18n.language === lang.code ? 700 : 500}
+                            >
+                              {lang.name}
+                            </Text>
+                          </Group>
+                        </Menu.Item>
+                      ))}
+                    </Menu.Dropdown>
+                  </Menu>
+
                   <MuiButton
                     variant="outlined"
                     className="single-blog-navbar-btn"
