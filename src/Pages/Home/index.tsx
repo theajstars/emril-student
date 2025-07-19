@@ -16,6 +16,7 @@ import {
   TextInput,
   useMantineTheme,
   Select,
+  Divider,
 } from "@mantine/core";
 import {
   IconArrowRight,
@@ -29,6 +30,14 @@ import {
   IconUsers,
   IconVideo,
   IconX,
+  IconBrandFacebook,
+  IconBrandTwitter,
+  IconBrandInstagram,
+  IconBrandLinkedin,
+  IconBrandYoutube,
+  IconPhone,
+  IconMail,
+  IconMapPin,
 } from "@tabler/icons-react";
 import { motion } from "framer-motion";
 import React, { useEffect, useState, useContext } from "react";
@@ -1202,38 +1211,258 @@ const Home: React.FC = () => {
         {/* Footer */}
         <footer className="footer-section">
           <Container size="xl">
-            <Group
-              justify="space-between"
-              align="center"
-              className="footer-main"
-            >
-              <Group gap="md" align="center">
-                <img
-                  src={LogoSmall}
-                  alt="Emril Academy Logo"
-                  className="footer-logo"
-                />
-                <Text fw={700} size="xl" className="footer-title">
-                  Emril Academy
+            {/* Main Footer Content */}
+            <div className="footer-main">
+              <Grid gutter="xl">
+                {/* Company Info */}
+                <Grid.Col span={{ base: 12, md: 4 }}>
+                  <Group gap="md" align="center" mb="lg">
+                    <img
+                      src={LogoSmall}
+                      alt="Emril Academy Logo"
+                      className="footer-logo"
+                    />
+                    <Text fw={700} size="xl" className="footer-title">
+                      Emril Academy
+                    </Text>
+                  </Group>
+                  <Text
+                    size="sm"
+                    c="dimmed"
+                    mb="lg"
+                    className="footer-description"
+                  >
+                    {t("footer.tagline")}
+                  </Text>
+
+                  {/* Contact Info */}
+                  <Stack gap="sm">
+                    <Group gap="sm">
+                      <IconPhone
+                        size={16}
+                        color="var(--mantine-color-violet-6)"
+                      />
+                      <Text size="sm" c="dimmed">
+                        +44 7849 389090
+                      </Text>
+                    </Group>
+                    <Group gap="sm">
+                      <IconMail
+                        size={16}
+                        color="var(--mantine-color-violet-6)"
+                      />
+                      <Text size="sm" c="dimmed">
+                        hello@emrilacademy.com
+                      </Text>
+                    </Group>
+                    <Group gap="sm">
+                      <IconMapPin
+                        size={16}
+                        color="var(--mantine-color-violet-6)"
+                      />
+                      <Text size="sm" c="dimmed">
+                        London, United Kingdom
+                      </Text>
+                    </Group>
+                  </Stack>
+                </Grid.Col>
+
+                {/* Quick Links */}
+                <Grid.Col span={{ base: 12, sm: 6, md: 2 }}>
+                  <Text fw={600} mb="md" className="footer-section-title">
+                    {t("footer.company")}
+                  </Text>
+                  <Stack gap="xs">
+                    <Text component="a" href="#about" className="footer-link">
+                      {t("footer.aboutUs")}
+                    </Text>
+                    <Text component="a" href="/careers" className="footer-link">
+                      {t("footer.careers")}
+                    </Text>
+                    <Text component="a" href="/events" className="footer-link">
+                      {t("navigation.events")}
+                    </Text>
+                    <Text component="a" href="/blogs" className="footer-link">
+                      {t("navigation.blog")}
+                    </Text>
+                  </Stack>
+                </Grid.Col>
+
+                {/* Learning */}
+                <Grid.Col span={{ base: 12, sm: 6, md: 2 }}>
+                  <Text fw={600} mb="md" className="footer-section-title">
+                    Learning
+                  </Text>
+                  <Stack gap="xs">
+                    <Text component="a" href="#courses" className="footer-link">
+                      {t("navigation.courses")}
+                    </Text>
+                    <Text component="a" href="/plans" className="footer-link">
+                      {t("navigation.plans")}
+                    </Text>
+                    <Text component="a" href="/login" className="footer-link">
+                      Student Portal
+                    </Text>
+                    <Text
+                      component="a"
+                      href="#testimonials"
+                      className="footer-link"
+                    >
+                      {t("navigation.testimonials")}
+                    </Text>
+                  </Stack>
+                </Grid.Col>
+
+                {/* Support */}
+                <Grid.Col span={{ base: 12, sm: 6, md: 2 }}>
+                  <Text fw={600} mb="md" className="footer-section-title">
+                    Support
+                  </Text>
+                  <Stack gap="xs">
+                    <Text component="a" href="#contact" className="footer-link">
+                      {t("navigation.contact")}
+                    </Text>
+                    <Text component="a" href="/terms" className="footer-link">
+                      {t("footer.termsOfService")}
+                    </Text>
+                    <Text component="a" href="/privacy" className="footer-link">
+                      {t("footer.privacyPolicy")}
+                    </Text>
+                    <Text component="a" href="#help" className="footer-link">
+                      Help Center
+                    </Text>
+                  </Stack>
+                </Grid.Col>
+
+                {/* Social Media */}
+                <Grid.Col span={{ base: 12, md: 2 }}>
+                  <Text fw={600} mb="md" className="footer-section-title">
+                    Follow Us
+                  </Text>
+                  <Group gap="sm">
+                    <ActionIcon
+                      variant="gradient"
+                      gradient={{ from: "violet", to: "blue" }}
+                      size="lg"
+                      radius="md"
+                      component="a"
+                      href="https://facebook.com/emrilacademy"
+                      target="_blank"
+                      className="social-icon"
+                    >
+                      <IconBrandFacebook size={18} />
+                    </ActionIcon>
+                    <ActionIcon
+                      variant="gradient"
+                      gradient={{ from: "blue", to: "cyan" }}
+                      size="lg"
+                      radius="md"
+                      component="a"
+                      href="https://twitter.com/emrilacademy"
+                      target="_blank"
+                      className="social-icon"
+                    >
+                      <IconBrandTwitter size={18} />
+                    </ActionIcon>
+                    <ActionIcon
+                      variant="gradient"
+                      gradient={{ from: "pink", to: "purple" }}
+                      size="lg"
+                      radius="md"
+                      component="a"
+                      href="https://instagram.com/emrilacademy"
+                      target="_blank"
+                      className="social-icon"
+                    >
+                      <IconBrandInstagram size={18} />
+                    </ActionIcon>
+                    <ActionIcon
+                      variant="gradient"
+                      gradient={{ from: "blue", to: "indigo" }}
+                      size="lg"
+                      radius="md"
+                      component="a"
+                      href="https://linkedin.com/company/emrilacademy"
+                      target="_blank"
+                      className="social-icon"
+                    >
+                      <IconBrandLinkedin size={18} />
+                    </ActionIcon>
+                    <ActionIcon
+                      variant="gradient"
+                      gradient={{ from: "red", to: "orange" }}
+                      size="lg"
+                      radius="md"
+                      component="a"
+                      href="https://youtube.com/@emrilacademy"
+                      target="_blank"
+                      className="social-icon"
+                    >
+                      <IconBrandYoutube size={18} />
+                    </ActionIcon>
+                  </Group>
+
+                  {/* Newsletter Signup */}
+                  <div
+                    className="newsletter-signup"
+                    style={{ marginTop: "1.5rem" }}
+                  >
+                    <Text size="sm" fw={500} mb="xs">
+                      Stay Updated
+                    </Text>
+                    <Group gap="xs">
+                      <TextInput
+                        placeholder="Enter email"
+                        size="xs"
+                        style={{ flex: 1 }}
+                        radius="md"
+                      />
+                      <ActionIcon
+                        variant="gradient"
+                        gradient={{ from: "violet", to: "blue" }}
+                        size="lg"
+                        radius="md"
+                      >
+                        <IconMail size={16} />
+                      </ActionIcon>
+                    </Group>
+                  </div>
+                </Grid.Col>
+              </Grid>
+            </div>
+
+            {/* Footer Bottom */}
+            <div className="footer-bottom">
+              <Divider mb="lg" color="dark.4" />
+              <Group justify="space-between" align="center">
+                <Text size="sm" c="dimmed" className="footer-copyright">
+                  {t("footer.copyright", { year: new Date().getFullYear() })}
                 </Text>
+                <Group gap="lg">
+                  <Text
+                    component="a"
+                    href="/terms"
+                    size="xs"
+                    c="dimmed"
+                    className="footer-bottom-link"
+                  >
+                    Terms & Conditions
+                  </Text>
+                  <Text
+                    component="a"
+                    href="/privacy"
+                    size="xs"
+                    c="dimmed"
+                    className="footer-bottom-link"
+                  >
+                    Privacy Policy
+                  </Text>
+                  <Text size="xs" c="dimmed">
+                    Made with ❤️ in London
+                  </Text>
+                </Group>
               </Group>
-              <Group gap="xl" className="footer-links">
-                <Text component="a" href="#courses" className="footer-link">
-                  {t("navigation.courses")}
-                </Text>
-                <Text component="a" href="#about" className="footer-link">
-                  {t("navigation.about")}
-                </Text>
-                <Text component="a" href="/blogs" className="footer-link">
-                  {t("navigation.blog")}
-                </Text>
-              </Group>
-            </Group>
-            <Group justify="center" mt="lg">
-              <Text size="sm" c="dimmed" className="footer-copyright">
-                {t("footer.copyright", { year: new Date().getFullYear() })}
-              </Text>
-            </Group>
+            </div>
           </Container>
         </footer>
       </div>
