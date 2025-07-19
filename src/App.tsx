@@ -49,6 +49,7 @@ import SingleBlog from "./Pages/SingleBlog";
 import Careers from "./Pages/Careers";
 import Events from "./Pages/Events";
 import Transactions from "./Pages/Transactions";
+import TermsAndConditions from "./Pages/TermsAndConditions";
 
 // Enhanced AllFatherContext with theme support
 export type EnhancedAllFatherContextProps = AllFatherContextProps & {
@@ -122,6 +123,10 @@ const router = createBrowserRouter([
   {
     path: "/events",
     element: <Events />,
+  },
+  {
+    path: "/terms",
+    element: <TermsAndConditions />,
   },
   {
     path: "/d",
