@@ -470,11 +470,11 @@ const Transactions: React.FC = () => {
           <Grid gutter="lg">
             <Grid.Col span={{ base: 12, sm: 6, md: 3 }}>
               <Paper withBorder p="md" radius="md" className="stat-card">
-                <Group gap="sm">
-                  <ThemeIcon variant="light" color="blue" size="lg">
-                    <IconReceipt size={20} />
+                <Stack align="center" gap="sm">
+                  <ThemeIcon variant="light" color="blue" size="xl">
+                    <IconReceipt size={24} />
                   </ThemeIcon>
-                  <div>
+                  <div style={{ textAlign: "center" }}>
                     <Text size="sm" c="dimmed" fw={500}>
                       {t("transactions.totalTransactions")}
                     </Text>
@@ -482,17 +482,17 @@ const Transactions: React.FC = () => {
                       {transactions?.data?.length || 0}
                     </Text>
                   </div>
-                </Group>
+                </Stack>
               </Paper>
             </Grid.Col>
 
             <Grid.Col span={{ base: 12, sm: 6, md: 3 }}>
               <Paper withBorder p="md" radius="md" className="stat-card">
-                <Group gap="sm">
-                  <ThemeIcon variant="light" color="green" size="lg">
-                    <IconTrendingUp size={20} />
+                <Stack align="center" gap="sm">
+                  <ThemeIcon variant="light" color="green" size="xl">
+                    <IconTrendingUp size={24} />
                   </ThemeIcon>
-                  <div>
+                  <div style={{ textAlign: "center" }}>
                     <Text size="sm" c="dimmed" fw={500}>
                       {t("transactions.totalSpent")}
                     </Text>
@@ -505,17 +505,17 @@ const Transactions: React.FC = () => {
                       )}
                     </Text>
                   </div>
-                </Group>
+                </Stack>
               </Paper>
             </Grid.Col>
 
             <Grid.Col span={{ base: 12, sm: 6, md: 3 }}>
               <Paper withBorder p="md" radius="md" className="stat-card">
-                <Group gap="sm">
-                  <ThemeIcon variant="light" color="orange" size="lg">
-                    <IconRefresh size={20} />
+                <Stack align="center" gap="sm">
+                  <ThemeIcon variant="light" color="orange" size="xl">
+                    <IconRefresh size={24} />
                   </ThemeIcon>
-                  <div>
+                  <div style={{ textAlign: "center" }}>
                     <Text size="sm" c="dimmed" fw={500}>
                       {t("transactions.renewals")}
                     </Text>
@@ -526,17 +526,17 @@ const Transactions: React.FC = () => {
                       }
                     </Text>
                   </div>
-                </Group>
+                </Stack>
               </Paper>
             </Grid.Col>
 
             <Grid.Col span={{ base: 12, sm: 6, md: 3 }}>
               <Paper withBorder p="md" radius="md" className="stat-card">
-                <Group gap="sm">
-                  <ThemeIcon variant="light" color="violet" size="lg">
-                    <IconCreditCard size={20} />
+                <Stack align="center" gap="sm">
+                  <ThemeIcon variant="light" color="violet" size="xl">
+                    <IconCreditCard size={24} />
                   </ThemeIcon>
-                  <div>
+                  <div style={{ textAlign: "center" }}>
                     <Text size="sm" c="dimmed" fw={500}>
                       {t("transactions.newPurchases")}
                     </Text>
@@ -547,7 +547,7 @@ const Transactions: React.FC = () => {
                       }
                     </Text>
                   </div>
-                </Group>
+                </Stack>
               </Paper>
             </Grid.Col>
           </Grid>
