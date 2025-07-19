@@ -75,6 +75,12 @@ export const Endpoints = {
       method: "POST",
     };
   },
+  GetTransactions: (page: number, limit: number): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/p/transactions?page=${page}&limit=${limit}`,
+      method: "GET",
+    };
+  },
   GetSingleTeacherProfile: (teacherID: string): EndpointReponseProps => {
     return {
       route: `${baseURL}/student/teacher/${teacherID}`,

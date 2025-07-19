@@ -24,6 +24,7 @@ import PurchasePlan from "../PurchasePlan";
 import SingleAssessment from "../SingleAssessment";
 import SingleLessonLiveKit from "../SingleLessonLiveKit";
 import "./styles.scss";
+import Transactions from "../Transactions";
 export const AppContext = createContext<AppContextProps | undefined>(undefined);
 
 const Dashboard: React.FC = () => {
@@ -95,6 +96,7 @@ const Dashboard: React.FC = () => {
           />
           <Route path="/purchase-plan/:planID" element={<PurchasePlan />} />
           <Route path="/conversations" element={<Conversations />} />
+          <Route path="/transactions" element={<Transactions />} />
         </Routes>
       </div>
     </AppContext.Provider>
