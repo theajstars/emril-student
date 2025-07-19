@@ -137,32 +137,6 @@ const TopNav: React.FC = () => {
     },
   ];
 
-  const additionalNavItems = additionalItems.map((link) => (
-    <Link to={link.link} key={link.label}>
-      <Button
-        className={"link"}
-        size="xs"
-        fz={14}
-        c={
-          scroll.y > 40
-            ? active === link.link
-              ? Colors.PurplePrimary
-              : Colors.White
-            : active !== link.link
-            ? Colors.PurplePrimary
-            : Colors.White
-        }
-        color={scroll.y > 40 ? Colors.White : Colors.PurplePrimary}
-        variant={active === link.link ? "filled" : "subtle"}
-        onClick={() => {
-          setActive(link.link);
-        }}
-      >
-        {t(`navigation.${link.label}`)}
-      </Button>
-    </Link>
-  ));
-
   const { colorScheme } = useMantineColorScheme();
 
   return (
@@ -204,7 +178,6 @@ const TopNav: React.FC = () => {
           <div className="flex-row align-center justify-between">
             <Group gap={5} visibleFrom="xs">
               {items}
-              {additionalNavItems}
 
               {/* Dark Mode Toggle */}
               <Tooltip
