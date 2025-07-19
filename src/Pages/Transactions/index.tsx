@@ -408,14 +408,6 @@ const Transactions: React.FC = () => {
             >
               {t("transactions.downloadReceipt")}
             </Button>
-            <Button
-              variant="outline"
-              color="gray"
-              leftSection={<IconExternalLink size={16} />}
-              size="md"
-            >
-              {t("transactions.viewOnProvider")}
-            </Button>
           </Group>
         </Stack>
       )}
