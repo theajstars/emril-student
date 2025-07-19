@@ -33,7 +33,7 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({
   children,
 }) => {
   const { i18n } = useTranslation();
-  const [currentLanguage, setCurrentLanguage] = useState(i18n.language || "en");
+  const [currentLanguage, setCurrentLanguage] = useState(i18n.language ?? "en");
 
   const availableLanguages = [
     { code: "en", name: "English", nativeName: "English" },

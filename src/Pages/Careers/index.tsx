@@ -457,7 +457,7 @@ const Careers: React.FC = () => {
                 }))}
                 className="language-selector"
                 size="xs"
-                w={50}
+                w={180}
                 rightSection={<IconChevronDown size={12} />}
                 styles={{
                   input: {
