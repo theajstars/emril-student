@@ -1,14 +1,79 @@
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
+import {
+  Container,
+  Paper,
+  Title,
+  Text,
+  Group,
+  Stack,
+  Card,
+  Badge,
+  Button,
+  Modal,
+  Grid,
+  Select,
+  TextInput,
+  Avatar,
+  Divider,
+  ActionIcon,
+  Tooltip,
+  Center,
+  Box,
+  Loader,
+  Alert,
+  Flex,
+  ThemeIcon,
+} from "@mantine/core";
+import {
+  IconSearch,
+  IconFilter,
+  IconCreditCard,
+  IconCalendar,
+  IconReceipt,
+  IconDownload,
+  IconEye,
+  IconCheck,
+  IconClock,
+  IconX,
+  IconArrowRight,
+  IconCopy,
+  IconExternalLink,
+  IconInfoCircle,
+  IconTrendingUp,
+  IconWallet,
+  IconRefresh,
+} from "@tabler/icons-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { useTranslation } from "react-i18next";
+import dayjs from "dayjs";
+import relativeTime from "dayjs/plugin/relativeTime";
+import { useDisclosure } from "@mantine/hooks";
 import { PaginationProps, TransactionProps } from "../../Lib/types";
 import { usePerformRequest } from "../../Lib/usePerformRequest";
 import { PaginatedResponse } from "../../Lib/responses";
 import { Endpoints } from "../../Lib/endpoints";
+import { Colors } from "../../Lib/data";
+import { DefaultSuccessNotification } from "../../Lib/methods";
+import MegaLoader from "../../Components/MegaLoader";
+import "./styles.scss";
+
+dayjs.extend(relativeTime);
 
 const Transactions: React.FC = () => {
+  const { t } = useTranslation();
   const [pagination, setPagination] = useState<PaginationProps>({
     limit: 20,
     page: 1,
   });
+
+  const [searchQuery, setSearchQuery] = useState("");
+  const [filterType, setFilterType] = useState<string>("all");
+  const [filterProvider, setFilterProvider] = useState<string>("all");
+  const [selectedTransaction, setSelectedTransaction] =
+    useState<TransactionProps | null>(null);
+  const [modalOpened, { open: openModal, close: closeModal }] =
+    useDisclosure(false);
+
   const {
     data: transactions,
     isLoading: isLoadingTransactions,
@@ -18,7 +83,558 @@ const Transactions: React.FC = () => {
     route: Endpoints.GetTransactions(pagination.page, pagination.limit).route,
   });
 
-  return <div>Transactions</div>;
+  // Filter and search transactions
+  const filteredTransactions = useMemo(() => {
+    if (!transactions?.data) return [];
+
+    return transactions.data.filter((transaction) => {
+      const matchesSearch =
+        searchQuery === "" ||
+        transaction.reference
+          .toLowerCase()
+          .includes(searchQuery.toLowerCase()) ||
+        transaction.id.toLowerCase().includes(searchQuery.toLowerCase());
+
+      const matchesType =
+        filterType === "all" || transaction.type === filterType;
+      const matchesProvider =
+        filterProvider === "all" || transaction.provider === filterProvider;
+
+      return matchesSearch && matchesType && matchesProvider;
+    });
+  }, [transactions?.data, searchQuery, filterType, filterProvider]);
+
+  const getProviderIcon = (provider: string) => {
+    switch (provider) {
+      case "paystack":
+        return <IconCreditCard size={16} />;
+      case "monnify":
+        return <IconWallet size={16} />;
+      case "offline":
+        return <IconReceipt size={16} />;
+      default:
+        return <IconCreditCard size={16} />;
+    }
+  };
+
+  const getProviderColor = (provider: string) => {
+    switch (provider) {
+      case "paystack":
+        return "blue";
+      case "monnify":
+        return "green";
+      case "offline":
+        return "gray";
+      default:
+        return "blue";
+    }
+  };
+
+  const getTypeColor = (type: string) => {
+    return type === "new" ? "green" : "orange";
+  };
+
+  const formatCurrency = (amount: number) => {
+    return new Intl.NumberFormat("en-NG", {
+      style: "currency",
+      currency: "NGN",
+    }).format(amount);
+  };
+
+  const copyToClipboard = (text: string, label: string) => {
+    navigator.clipboard.writeText(text);
+    DefaultSuccessNotification(`${label} copied to clipboard!`);
+  };
+
+  const handleViewTransaction = (transaction: TransactionProps) => {
+    setSelectedTransaction(transaction);
+    openModal();
+  };
+
+  const TransactionCard = ({
+    transaction,
+  }: {
+    transaction: TransactionProps;
+  }) => (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.3 }}
+      whileHover={{ y: -2 }}
+    >
+      <Card
+        className="transaction-card"
+        shadow="sm"
+        padding="lg"
+        radius="md"
+        withBorder
+      >
+        <Stack gap="md">
+          <Group justify="space-between" align="flex-start">
+            <div style={{ flex: 1 }}>
+              <Group gap="xs" mb="xs">
+                <Badge
+                  color={getTypeColor(transaction.type)}
+                  variant="light"
+                  size="sm"
+                  radius="sm"
+                >
+                  {transaction.type === "new" ? "New Purchase" : "Renewal"}
+                </Badge>
+                <Badge
+                  color={getProviderColor(transaction.provider)}
+                  variant="outline"
+                  size="sm"
+                  radius="sm"
+                  leftSection={getProviderIcon(transaction.provider)}
+                >
+                  {transaction.provider.charAt(0).toUpperCase() +
+                    transaction.provider.slice(1)}
+                </Badge>
+              </Group>
+
+              <Text size="lg" fw={600} c="dark.8" mb="xs">
+                {formatCurrency(transaction.amount)}
+              </Text>
+
+              <Text size="sm" c="dimmed" mb="xs">
+                Reference: {transaction.reference}
+              </Text>
+
+              <Text size="sm" c="dimmed">
+                {dayjs(transaction.createdAt).format("MMM DD, YYYY • HH:mm")}
+              </Text>
+            </div>
+
+            <ActionIcon
+              variant="subtle"
+              color="violet"
+              size="lg"
+              onClick={() => handleViewTransaction(transaction)}
+              className="view-button"
+            >
+              <IconEye size={18} />
+            </ActionIcon>
+          </Group>
+
+          <Divider />
+
+          <Group justify="space-between" align="center">
+            <Group gap="xs">
+              <ThemeIcon variant="light" color="green" size="sm">
+                <IconCheck size={12} />
+              </ThemeIcon>
+              <Text size="sm" c="green.7" fw={500}>
+                Completed
+              </Text>
+            </Group>
+
+            <Button
+              variant="light"
+              size="xs"
+              color="violet"
+              rightSection={<IconArrowRight size={14} />}
+              onClick={() => handleViewTransaction(transaction)}
+            >
+              View Details
+            </Button>
+          </Group>
+        </Stack>
+      </Card>
+    </motion.div>
+  );
+
+  const TransactionModal = () => (
+    <Modal
+      opened={modalOpened}
+      onClose={closeModal}
+      title={
+        <Group gap="sm">
+          <ThemeIcon variant="light" color="violet" size="lg">
+            <IconReceipt size={20} />
+          </ThemeIcon>
+          <div>
+            <Text size="lg" fw={600}>
+              Transaction Details
+            </Text>
+            <Text size="sm" c="dimmed">
+              Transaction ID: {selectedTransaction?.id}
+            </Text>
+          </div>
+        </Group>
+      }
+      size="lg"
+      radius="md"
+      centered
+      overlayProps={{ backgroundOpacity: 0.55, blur: 3 }}
+    >
+      {selectedTransaction && (
+        <Stack gap="xl">
+          {/* Amount and Status */}
+          <Paper withBorder p="xl" radius="md" className="transaction-summary">
+            <Center>
+              <Stack align="center" gap="md">
+                <ThemeIcon variant="light" color="green" size={60}>
+                  <IconCheck size={30} />
+                </ThemeIcon>
+                <div style={{ textAlign: "center" }}>
+                  <Text size="xl" fw={700} c="green.7" mb="xs">
+                    Payment Successful
+                  </Text>
+                  <Text size="2xl" fw={900} c="dark.8">
+                    {formatCurrency(selectedTransaction.amount)}
+                  </Text>
+                </div>
+              </Stack>
+            </Center>
+          </Paper>
+
+          {/* Transaction Info Grid */}
+          <Grid gutter="lg">
+            <Grid.Col span={6}>
+              <Paper withBorder p="md" radius="md">
+                <Group gap="sm" mb="xs">
+                  <IconCalendar size={16} color={Colors.PurplePrimary} />
+                  <Text size="sm" fw={500} c="dark.6">
+                    Date & Time
+                  </Text>
+                </Group>
+                <Text size="lg" fw={600}>
+                  {dayjs(selectedTransaction.createdAt).format("MMMM DD, YYYY")}
+                </Text>
+                <Text size="sm" c="dimmed">
+                  {dayjs(selectedTransaction.createdAt).format("HH:mm:ss")}
+                </Text>
+              </Paper>
+            </Grid.Col>
+
+            <Grid.Col span={6}>
+              <Paper withBorder p="md" radius="md">
+                <Group gap="sm" mb="xs">
+                  <IconCreditCard size={16} color={Colors.PurplePrimary} />
+                  <Text size="sm" fw={500} c="dark.6">
+                    Payment Method
+                  </Text>
+                </Group>
+                <Group gap="xs">
+                  {getProviderIcon(selectedTransaction.provider)}
+                  <Text size="lg" fw={600}>
+                    {selectedTransaction.provider.charAt(0).toUpperCase() +
+                      selectedTransaction.provider.slice(1)}
+                  </Text>
+                </Group>
+              </Paper>
+            </Grid.Col>
+
+            <Grid.Col span={6}>
+              <Paper withBorder p="md" radius="md">
+                <Group gap="sm" mb="xs">
+                  <IconRefresh size={16} color={Colors.PurplePrimary} />
+                  <Text size="sm" fw={500} c="dark.6">
+                    Transaction Type
+                  </Text>
+                </Group>
+                <Badge
+                  color={getTypeColor(selectedTransaction.type)}
+                  variant="light"
+                  size="lg"
+                >
+                  {selectedTransaction.type === "new"
+                    ? "New Purchase"
+                    : "Renewal"}
+                </Badge>
+              </Paper>
+            </Grid.Col>
+
+            <Grid.Col span={6}>
+              <Paper withBorder p="md" radius="md">
+                <Group gap="sm" mb="xs">
+                  <IconTrendingUp size={16} color={Colors.PurplePrimary} />
+                  <Text size="sm" fw={500} c="dark.6">
+                    Status
+                  </Text>
+                </Group>
+                <Group gap="xs">
+                  <ThemeIcon variant="light" color="green" size="sm">
+                    <IconCheck size={12} />
+                  </ThemeIcon>
+                  <Text size="lg" fw={600} c="green.7">
+                    Completed
+                  </Text>
+                </Group>
+              </Paper>
+            </Grid.Col>
+          </Grid>
+
+          {/* Reference Information */}
+          <Paper withBorder p="md" radius="md">
+            <Text size="sm" fw={500} c="dark.6" mb="xs">
+              Payment Reference
+            </Text>
+            <Group justify="space-between" align="center">
+              <Text size="lg" fw={600} style={{ fontFamily: "monospace" }}>
+                {selectedTransaction.reference}
+              </Text>
+              <Tooltip label="Copy Reference">
+                <ActionIcon
+                  variant="subtle"
+                  color="violet"
+                  onClick={() =>
+                    copyToClipboard(selectedTransaction.reference, "Reference")
+                  }
+                >
+                  <IconCopy size={16} />
+                </ActionIcon>
+              </Tooltip>
+            </Group>
+          </Paper>
+
+          <Divider />
+
+          {/* Action Buttons */}
+          <Group justify="center" gap="md">
+            <Button
+              variant="light"
+              color="violet"
+              leftSection={<IconDownload size={16} />}
+              size="md"
+            >
+              Download Receipt
+            </Button>
+            <Button
+              variant="outline"
+              color="gray"
+              leftSection={<IconExternalLink size={16} />}
+              size="md"
+            >
+              View on Provider
+            </Button>
+          </Group>
+        </Stack>
+      )}
+    </Modal>
+  );
+
+  if (isLoadingTransactions) {
+    return (
+      <Container size="xl" py="xl">
+        <Center h={400}>
+          <MegaLoader size={60} />
+        </Center>
+      </Container>
+    );
+  }
+
+  return (
+    <Container size="xl" py="xl" className="transactions-container">
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+      >
+        {/* Header */}
+        <Paper
+          withBorder
+          p="xl"
+          radius="md"
+          mb="xl"
+          className="transactions-header"
+        >
+          <Group justify="space-between" align="center" mb="lg">
+            <div>
+              <Title order={1} fw={700} mb="xs">
+                {t("navigation.transactions")}
+              </Title>
+              <Text size="lg" c="dimmed">
+                View and manage all your payment transactions
+              </Text>
+            </div>
+            <Button
+              variant="light"
+              color="violet"
+              leftSection={<IconRefresh size={16} />}
+              onClick={reloadTransactions}
+            >
+              Refresh
+            </Button>
+          </Group>
+
+          {/* Stats Cards */}
+          <Grid gutter="lg">
+            <Grid.Col span={{ base: 12, sm: 6, md: 3 }}>
+              <Paper withBorder p="md" radius="md" className="stat-card">
+                <Group gap="sm">
+                  <ThemeIcon variant="light" color="blue" size="lg">
+                    <IconReceipt size={20} />
+                  </ThemeIcon>
+                  <div>
+                    <Text size="sm" c="dimmed" fw={500}>
+                      Total Transactions
+                    </Text>
+                    <Text size="xl" fw={700}>
+                      {transactions?.data?.length || 0}
+                    </Text>
+                  </div>
+                </Group>
+              </Paper>
+            </Grid.Col>
+
+            <Grid.Col span={{ base: 12, sm: 6, md: 3 }}>
+              <Paper withBorder p="md" radius="md" className="stat-card">
+                <Group gap="sm">
+                  <ThemeIcon variant="light" color="green" size="lg">
+                    <IconTrendingUp size={20} />
+                  </ThemeIcon>
+                  <div>
+                    <Text size="sm" c="dimmed" fw={500}>
+                      Total Spent
+                    </Text>
+                    <Text size="xl" fw={700}>
+                      {formatCurrency(
+                        filteredTransactions.reduce(
+                          (sum, t) => sum + t.amount,
+                          0
+                        )
+                      )}
+                    </Text>
+                  </div>
+                </Group>
+              </Paper>
+            </Grid.Col>
+
+            <Grid.Col span={{ base: 12, sm: 6, md: 3 }}>
+              <Paper withBorder p="md" radius="md" className="stat-card">
+                <Group gap="sm">
+                  <ThemeIcon variant="light" color="orange" size="lg">
+                    <IconRefresh size={20} />
+                  </ThemeIcon>
+                  <div>
+                    <Text size="sm" c="dimmed" fw={500}>
+                      Renewals
+                    </Text>
+                    <Text size="xl" fw={700}>
+                      {
+                        filteredTransactions.filter((t) => t.type === "renewal")
+                          .length
+                      }
+                    </Text>
+                  </div>
+                </Group>
+              </Paper>
+            </Grid.Col>
+
+            <Grid.Col span={{ base: 12, sm: 6, md: 3 }}>
+              <Paper withBorder p="md" radius="md" className="stat-card">
+                <Group gap="sm">
+                  <ThemeIcon variant="light" color="violet" size="lg">
+                    <IconCreditCard size={20} />
+                  </ThemeIcon>
+                  <div>
+                    <Text size="sm" c="dimmed" fw={500}>
+                      New Purchases
+                    </Text>
+                    <Text size="xl" fw={700}>
+                      {
+                        filteredTransactions.filter((t) => t.type === "new")
+                          .length
+                      }
+                    </Text>
+                  </div>
+                </Group>
+              </Paper>
+            </Grid.Col>
+          </Grid>
+        </Paper>
+
+        {/* Filters */}
+        <Paper withBorder p="lg" radius="md" mb="xl">
+          <Group gap="md">
+            <TextInput
+              placeholder="Search by reference or ID..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.currentTarget.value)}
+              leftSection={<IconSearch size={16} />}
+              flex={1}
+              size="md"
+            />
+
+            <Select
+              placeholder="Transaction Type"
+              value={filterType}
+              onChange={(value) => setFilterType(value || "all")}
+              data={[
+                { value: "all", label: "All Types" },
+                { value: "new", label: "New Purchase" },
+                { value: "renewal", label: "Renewal" },
+              ]}
+              size="md"
+              w={150}
+            />
+
+            <Select
+              placeholder="Payment Provider"
+              value={filterProvider}
+              onChange={(value) => setFilterProvider(value || "all")}
+              data={[
+                { value: "all", label: "All Providers" },
+                { value: "paystack", label: "Paystack" },
+                { value: "monnify", label: "Monnify" },
+                { value: "offline", label: "Offline" },
+              ]}
+              size="md"
+              w={150}
+            />
+          </Group>
+        </Paper>
+
+        {/* Transactions Grid */}
+        {filteredTransactions.length === 0 ? (
+          <Paper withBorder p="xl" radius="md">
+            <Center>
+              <Stack align="center" gap="md">
+                <ThemeIcon variant="light" color="gray" size={80}>
+                  <IconReceipt size={40} />
+                </ThemeIcon>
+                <div style={{ textAlign: "center" }}>
+                  <Text size="xl" fw={600} mb="xs">
+                    No transactions found
+                  </Text>
+                  <Text c="dimmed">
+                    {searchQuery ||
+                    filterType !== "all" ||
+                    filterProvider !== "all"
+                      ? "Try adjusting your filters"
+                      : "Your transaction history will appear here"}
+                  </Text>
+                </div>
+              </Stack>
+            </Center>
+          </Paper>
+        ) : (
+          <Grid gutter="lg">
+            <AnimatePresence>
+              {filteredTransactions.map((transaction, index) => (
+                <Grid.Col
+                  key={transaction.id}
+                  span={{ base: 12, sm: 6, lg: 4 }}
+                >
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.3, delay: index * 0.1 }}
+                  >
+                    <TransactionCard transaction={transaction} />
+                  </motion.div>
+                </Grid.Col>
+              ))}
+            </AnimatePresence>
+          </Grid>
+        )}
+
+        <TransactionModal />
+      </motion.div>
+    </Container>
+  );
 };
 
 export default Transactions;
