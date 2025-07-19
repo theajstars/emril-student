@@ -138,6 +138,7 @@ const Courses: React.FC = () => {
   return (
     <Container maxWidth="lg">
       <div className="courses-container">
+        <br />
         <div className="component-header flex-row align-end justify-between">
           <div className="header-content">
             <Text
@@ -166,7 +167,7 @@ const Courses: React.FC = () => {
               radius="xl"
               size="md"
             >
-              {t("common.refresh")} {t("courses.title")}
+              {t("common.refresh")}
             </Button>
           </div>
         </div>
