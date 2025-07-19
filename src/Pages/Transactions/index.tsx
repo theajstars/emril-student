@@ -553,47 +553,6 @@ const Transactions: React.FC = () => {
           </Grid>
         </Paper>
 
-        {/* Filters */}
-        <Paper withBorder p="lg" radius="md" mb="xl">
-          <Group gap="md">
-            <TextInput
-              placeholder={t("transactions.searchPlaceholder")}
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.currentTarget.value)}
-              leftSection={<IconSearch size={16} />}
-              flex={1}
-              size="md"
-            />
-
-            <Select
-              placeholder={t("transactions.filterType")}
-              value={filterType}
-              onChange={(value) => setFilterType(value || "all")}
-              data={[
-                { value: "all", label: t("transactions.allTypes") },
-                { value: "new", label: t("transactions.newPurchase") },
-                { value: "renewal", label: t("transactions.renewal") },
-              ]}
-              size="md"
-              w={150}
-            />
-
-            <Select
-              placeholder={t("transactions.filterProvider")}
-              value={filterProvider}
-              onChange={(value) => setFilterProvider(value || "all")}
-              data={[
-                { value: "all", label: t("transactions.allProviders") },
-                { value: "paystack", label: t("transactions.paystack") },
-                { value: "monnify", label: t("transactions.monnify") },
-                { value: "offline", label: t("transactions.offline") },
-              ]}
-              size="md"
-              w={150}
-            />
-          </Group>
-        </Paper>
-
         {/* Transactions Grid */}
         {filteredTransactions.length === 0 ? (
           <Paper withBorder p="xl" radius="md">
