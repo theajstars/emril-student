@@ -143,7 +143,7 @@ const Transactions: React.FC = () => {
 
   const copyToClipboard = (text: string, label: string) => {
     navigator.clipboard.writeText(text);
-    DefaultSuccessNotification(`${label} copied to clipboard!`);
+    DefaultSuccessNotification(t("transactions.referenceCopied"));
   };
 
   const handleViewTransaction = (transaction: TransactionProps) => {
@@ -183,7 +183,9 @@ const Transactions: React.FC = () => {
                     size="sm"
                     radius="sm"
                   >
-                    {transaction.type === "new" ? "New Purchase" : "Renewal"}
+                    {transaction.type === "new"
+                      ? t("transactions.newPurchase")
+                      : t("transactions.renewal")}
                   </Badge>
                   <Badge
                     color={getProviderColor(transaction.provider)}
@@ -192,8 +194,7 @@ const Transactions: React.FC = () => {
                     radius="sm"
                     leftSection={getProviderIcon(transaction.provider)}
                   >
-                    {transaction.provider.charAt(0).toUpperCase() +
-                      transaction.provider.slice(1)}
+                    {t(`transactions.${transaction.provider}`)}
                   </Badge>
                 </Group>
 
@@ -231,7 +232,7 @@ const Transactions: React.FC = () => {
                   <IconCheck size={12} />
                 </ThemeIcon>
                 <Text size="sm" c="green.7" fw={500}>
-                  Completed
+                  {t("transactions.completed")}
                 </Text>
               </Group>
 
@@ -242,7 +243,7 @@ const Transactions: React.FC = () => {
                 rightSection={<IconArrowRight size={14} />}
                 onClick={() => handleViewTransaction(transaction)}
               >
-                View Details
+                {t("transactions.viewDetails")}
               </Button>
             </Group>
           </div>
@@ -262,10 +263,10 @@ const Transactions: React.FC = () => {
           </ThemeIcon>
           <div>
             <Text size="lg" fw={600}>
-              Transaction Details
+              {t("transactions.transactionDetails")}
             </Text>
             <Text size="sm" c="dimmed">
-              Transaction ID: {selectedTransaction?.id}
+              {t("transactions.transactionId")}: {selectedTransaction?.id}
             </Text>
           </div>
         </Group>
@@ -286,7 +287,7 @@ const Transactions: React.FC = () => {
                 </ThemeIcon>
                 <div style={{ textAlign: "center" }}>
                   <Text size="xl" fw={700} c="green.7" mb="xs">
-                    Payment Successful
+                    {t("transactions.paymentSuccessful")}
                   </Text>
                   <Text size="2xl" fw={900} c="dark.8">
                     {formatCurrency(selectedTransaction.amount)}
@@ -303,7 +304,7 @@ const Transactions: React.FC = () => {
                 <Group gap="sm" mb="xs">
                   <IconCalendar size={16} color={Colors.PurplePrimary} />
                   <Text size="sm" fw={500} c="dark.6">
-                    Date & Time
+                    {t("transactions.dateTime")}
                   </Text>
                 </Group>
                 <Text size="lg" fw={600}>
@@ -320,14 +321,13 @@ const Transactions: React.FC = () => {
                 <Group gap="sm" mb="xs">
                   <IconCreditCard size={16} color={Colors.PurplePrimary} />
                   <Text size="sm" fw={500} c="dark.6">
-                    Payment Method
+                    {t("transactions.paymentMethod")}
                   </Text>
                 </Group>
                 <Group gap="xs">
                   {getProviderIcon(selectedTransaction.provider)}
                   <Text size="lg" fw={600}>
-                    {selectedTransaction.provider.charAt(0).toUpperCase() +
-                      selectedTransaction.provider.slice(1)}
+                    {t(`transactions.${selectedTransaction.provider}`)}
                   </Text>
                 </Group>
               </Paper>
@@ -338,7 +338,7 @@ const Transactions: React.FC = () => {
                 <Group gap="sm" mb="xs">
                   <IconRefresh size={16} color={Colors.PurplePrimary} />
                   <Text size="sm" fw={500} c="dark.6">
-                    Transaction Type
+                    {t("transactions.transactionType")}
                   </Text>
                 </Group>
                 <Badge
@@ -347,8 +347,8 @@ const Transactions: React.FC = () => {
                   size="lg"
                 >
                   {selectedTransaction.type === "new"
-                    ? "New Purchase"
-                    : "Renewal"}
+                    ? t("transactions.newPurchase")
+                    : t("transactions.renewal")}
                 </Badge>
               </Paper>
             </Grid.Col>
@@ -358,7 +358,7 @@ const Transactions: React.FC = () => {
                 <Group gap="sm" mb="xs">
                   <IconTrendingUp size={16} color={Colors.PurplePrimary} />
                   <Text size="sm" fw={500} c="dark.6">
-                    Status
+                    {t("transactions.status")}
                   </Text>
                 </Group>
                 <Group gap="xs">
@@ -366,7 +366,7 @@ const Transactions: React.FC = () => {
                     <IconCheck size={12} />
                   </ThemeIcon>
                   <Text size="lg" fw={600} c="green.7">
-                    Completed
+                    {t("transactions.completed")}
                   </Text>
                 </Group>
               </Paper>
@@ -376,13 +376,13 @@ const Transactions: React.FC = () => {
           {/* Reference Information */}
           <Paper withBorder p="md" radius="md">
             <Text size="sm" fw={500} c="dark.6" mb="xs">
-              Payment Reference
+              {t("transactions.paymentReference")}
             </Text>
             <Group justify="space-between" align="center">
               <Text size="lg" fw={600} style={{ fontFamily: "monospace" }}>
                 {selectedTransaction.reference}
               </Text>
-              <Tooltip label="Copy Reference">
+              <Tooltip label={t("transactions.copyReference")}>
                 <ActionIcon
                   variant="subtle"
                   color="violet"
@@ -406,7 +406,7 @@ const Transactions: React.FC = () => {
               leftSection={<IconDownload size={16} />}
               size="md"
             >
-              Download Receipt
+              {t("transactions.downloadReceipt")}
             </Button>
             <Button
               variant="outline"
@@ -414,7 +414,7 @@ const Transactions: React.FC = () => {
               leftSection={<IconExternalLink size={16} />}
               size="md"
             >
-              View on Provider
+              {t("transactions.viewOnProvider")}
             </Button>
           </Group>
         </Stack>
@@ -453,7 +453,7 @@ const Transactions: React.FC = () => {
                 {t("navigation.transactions")}
               </Title>
               <Text size="lg" c="dimmed">
-                View and manage all your payment transactions
+                {t("transactions.subtitle")}
               </Text>
             </div>
             <Button
@@ -462,7 +462,7 @@ const Transactions: React.FC = () => {
               leftSection={<IconRefresh size={16} />}
               onClick={reloadTransactions}
             >
-              Refresh
+              {t("transactions.refresh")}
             </Button>
           </Group>
 
@@ -476,7 +476,7 @@ const Transactions: React.FC = () => {
                   </ThemeIcon>
                   <div>
                     <Text size="sm" c="dimmed" fw={500}>
-                      Total Transactions
+                      {t("transactions.totalTransactions")}
                     </Text>
                     <Text size="xl" fw={700}>
                       {transactions?.data?.length || 0}
@@ -494,7 +494,7 @@ const Transactions: React.FC = () => {
                   </ThemeIcon>
                   <div>
                     <Text size="sm" c="dimmed" fw={500}>
-                      Total Spent
+                      {t("transactions.totalSpent")}
                     </Text>
                     <Text size="xl" fw={700}>
                       {formatCurrency(
@@ -517,7 +517,7 @@ const Transactions: React.FC = () => {
                   </ThemeIcon>
                   <div>
                     <Text size="sm" c="dimmed" fw={500}>
-                      Renewals
+                      {t("transactions.renewals")}
                     </Text>
                     <Text size="xl" fw={700}>
                       {
@@ -538,7 +538,7 @@ const Transactions: React.FC = () => {
                   </ThemeIcon>
                   <div>
                     <Text size="sm" c="dimmed" fw={500}>
-                      New Purchases
+                      {t("transactions.newPurchases")}
                     </Text>
                     <Text size="xl" fw={700}>
                       {
@@ -557,7 +557,7 @@ const Transactions: React.FC = () => {
         <Paper withBorder p="lg" radius="md" mb="xl">
           <Group gap="md">
             <TextInput
-              placeholder="Search by reference or ID..."
+              placeholder={t("transactions.searchPlaceholder")}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.currentTarget.value)}
               leftSection={<IconSearch size={16} />}
@@ -566,27 +566,27 @@ const Transactions: React.FC = () => {
             />
 
             <Select
-              placeholder="Transaction Type"
+              placeholder={t("transactions.filterType")}
               value={filterType}
               onChange={(value) => setFilterType(value || "all")}
               data={[
-                { value: "all", label: "All Types" },
-                { value: "new", label: "New Purchase" },
-                { value: "renewal", label: "Renewal" },
+                { value: "all", label: t("transactions.allTypes") },
+                { value: "new", label: t("transactions.newPurchase") },
+                { value: "renewal", label: t("transactions.renewal") },
               ]}
               size="md"
               w={150}
             />
 
             <Select
-              placeholder="Payment Provider"
+              placeholder={t("transactions.filterProvider")}
               value={filterProvider}
               onChange={(value) => setFilterProvider(value || "all")}
               data={[
-                { value: "all", label: "All Providers" },
-                { value: "paystack", label: "Paystack" },
-                { value: "monnify", label: "Monnify" },
-                { value: "offline", label: "Offline" },
+                { value: "all", label: t("transactions.allProviders") },
+                { value: "paystack", label: t("transactions.paystack") },
+                { value: "monnify", label: t("transactions.monnify") },
+                { value: "offline", label: t("transactions.offline") },
               ]}
               size="md"
               w={150}
@@ -604,14 +604,14 @@ const Transactions: React.FC = () => {
                 </ThemeIcon>
                 <div style={{ textAlign: "center" }}>
                   <Text size="xl" fw={600} mb="xs">
-                    No transactions found
+                    {t("transactions.noTransactionsFound")}
                   </Text>
                   <Text c="dimmed">
                     {searchQuery ||
                     filterType !== "all" ||
                     filterProvider !== "all"
-                      ? "Try adjusting your filters"
-                      : "Your transaction history will appear here"}
+                      ? t("transactions.tryAdjustingFilters")
+                      : t("transactions.historyAppearHere")}
                   </Text>
                 </div>
               </Stack>
