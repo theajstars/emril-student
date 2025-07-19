@@ -721,6 +721,7 @@
     "copyReference": "Copier la Référence",
     "downloadReceipt": "Télécharger le Reçu",
     "viewOnProvider": "Voir chez le Fournisseur",
-    "referenceCopied": "Référence copiée dans le presse-papiers!"
+    "referenceCopied": "Référence copiée dans le presse-papiers!",
+    "receiptDownloaded": "Reçu téléchargé avec succès!"
   }
 }

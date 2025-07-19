@@ -55,6 +55,7 @@ import { Endpoints } from "../../Lib/endpoints";
 import { Colors } from "../../Lib/data";
 import { DefaultSuccessNotification } from "../../Lib/methods";
 import MegaLoader from "../../Components/MegaLoader";
+import jsPDF from "jspdf";
 import "./styles.scss";
 
 dayjs.extend(relativeTime);
@@ -149,6 +150,184 @@ const Transactions: React.FC = () => {
   const handleViewTransaction = (transaction: TransactionProps) => {
     setSelectedTransaction(transaction);
     openModal();
+  };
+
+  const downloadReceipt = (transaction: TransactionProps) => {
+    const pdf = new jsPDF();
+
+    // Set up the document
+    const pageWidth = pdf.internal.pageSize.getWidth();
+    const pageHeight = pdf.internal.pageSize.getHeight();
+    const margin = 20;
+
+    // Colors
+    const primaryColor = "#7c3aed";
+    const lightGray = "#6b7280";
+    const darkGray = "#374151";
+
+    // Header - Company Logo/Name
+    pdf.setFillColor(124, 58, 237); // Purple background
+    pdf.rect(0, 0, pageWidth, 40, "F");
+
+    pdf.setTextColor(255, 255, 255);
+    pdf.setFontSize(24);
+    pdf.setFont("helvetica", "bold");
+    pdf.text("Emril Academy", margin, 25);
+
+    pdf.setFontSize(12);
+    pdf.setFont("helvetica", "normal");
+    pdf.text("Payment Receipt", pageWidth - margin - 40, 25);
+
+    // Reset text color
+    pdf.setTextColor(0, 0, 0);
+
+    let yPosition = 60;
+
+    // Receipt Title
+    pdf.setFontSize(20);
+    pdf.setFont("helvetica", "bold");
+    pdf.text("Transaction Receipt", margin, yPosition);
+
+    yPosition += 20;
+
+    // Transaction Status
+    pdf.setFillColor(34, 197, 94); // Green background
+    pdf.roundedRect(margin, yPosition, 60, 15, 3, 3, "F");
+    pdf.setTextColor(255, 255, 255);
+    pdf.setFontSize(10);
+    pdf.setFont("helvetica", "bold");
+    pdf.text("COMPLETED", margin + 15, yPosition + 10);
+
+    yPosition += 30;
+
+    // Amount - Large and prominent
+    pdf.setTextColor(0, 0, 0);
+    pdf.setFontSize(28);
+    pdf.setFont("helvetica", "bold");
+    pdf.text(formatCurrency(transaction.amount), margin, yPosition);
+
+    yPosition += 25;
+
+    // Divider line
+    pdf.setLineWidth(0.5);
+    pdf.setDrawColor(229, 231, 235);
+    pdf.line(margin, yPosition, pageWidth - margin, yPosition);
+
+    yPosition += 20;
+
+    // Transaction Details Section
+    pdf.setFontSize(14);
+    pdf.setFont("helvetica", "bold");
+    pdf.text("Transaction Details", margin, yPosition);
+
+    yPosition += 15;
+
+    // Details in two columns
+    const leftCol = margin;
+    const rightCol = pageWidth / 2 + 10;
+
+    pdf.setFontSize(10);
+    pdf.setFont("helvetica", "normal");
+
+    // Left column
+    pdf.setTextColor(107, 114, 128);
+    pdf.text("Transaction ID:", leftCol, yPosition);
+    pdf.setTextColor(0, 0, 0);
+    pdf.setFont("helvetica", "bold");
+    pdf.text(transaction.id, leftCol, yPosition + 8);
+
+    // Right column
+    pdf.setFont("helvetica", "normal");
+    pdf.setTextColor(107, 114, 128);
+    pdf.text("Date & Time:", rightCol, yPosition);
+    pdf.setTextColor(0, 0, 0);
+    pdf.setFont("helvetica", "bold");
+    pdf.text(
+      dayjs(transaction.createdAt).format("MMMM DD, YYYY - HH:mm:ss"),
+      rightCol,
+      yPosition + 8
+    );
+
+    yPosition += 25;
+
+    // Payment Reference
+    pdf.setFont("helvetica", "normal");
+    pdf.setTextColor(107, 114, 128);
+    pdf.text("Payment Reference:", leftCol, yPosition);
+    pdf.setTextColor(0, 0, 0);
+    pdf.setFont("helvetica", "bold");
+    pdf.text(transaction.reference, leftCol, yPosition + 8);
+
+    // Transaction Type
+    pdf.setFont("helvetica", "normal");
+    pdf.setTextColor(107, 114, 128);
+    pdf.text("Transaction Type:", rightCol, yPosition);
+    pdf.setTextColor(0, 0, 0);
+    pdf.setFont("helvetica", "bold");
+    pdf.text(
+      transaction.type === "new" ? "New Purchase" : "Renewal",
+      rightCol,
+      yPosition + 8
+    );
+
+    yPosition += 25;
+
+    // Payment Method
+    pdf.setFont("helvetica", "normal");
+    pdf.setTextColor(107, 114, 128);
+    pdf.text("Payment Method:", leftCol, yPosition);
+    pdf.setTextColor(0, 0, 0);
+    pdf.setFont("helvetica", "bold");
+    pdf.text(
+      transaction.provider.charAt(0).toUpperCase() +
+        transaction.provider.slice(1),
+      leftCol,
+      yPosition + 8
+    );
+
+    yPosition += 30;
+
+    // Another divider
+    pdf.setLineWidth(0.5);
+    pdf.setDrawColor(229, 231, 235);
+    pdf.line(margin, yPosition, pageWidth - margin, yPosition);
+
+    yPosition += 20;
+
+    // Footer information
+    pdf.setFontSize(9);
+    pdf.setFont("helvetica", "normal");
+    pdf.setTextColor(107, 114, 128);
+
+    pdf.text("Thank you for choosing Emril Academy!", margin, yPosition);
+    pdf.text(
+      "For support, contact us at support@emrilacademy.com",
+      margin,
+      yPosition + 10
+    );
+    pdf.text(
+      `Receipt generated on ${dayjs().format("MMMM DD, YYYY at HH:mm")}`,
+      margin,
+      yPosition + 20
+    );
+
+    // Footer - Page number and company info
+    pdf.setFontSize(8);
+    pdf.text(
+      "Emril Academy • Premium Online Learning Platform",
+      margin,
+      pageHeight - 15
+    );
+    pdf.text("Page 1 of 1", pageWidth - margin - 20, pageHeight - 15);
+
+    // Save the PDF
+    const fileName = `Emril-Receipt-${transaction.reference}-${dayjs().format(
+      "YYYY-MM-DD"
+    )}.pdf`;
+    pdf.save(fileName);
+
+    // Show success notification
+    DefaultSuccessNotification(t("transactions.receiptDownloaded"));
   };
 
   const TransactionCard = ({
@@ -405,6 +584,7 @@ const Transactions: React.FC = () => {
               color="violet"
               leftSection={<IconDownload size={16} />}
               size="md"
+              onClick={() => downloadReceipt(selectedTransaction)}
             >
               {t("transactions.downloadReceipt")}
             </Button>

@@ -723,6 +723,7 @@
     "copyReference": "Copy Reference",
     "downloadReceipt": "Download Receipt",
     "viewOnProvider": "View on Provider",
-    "referenceCopied": "Reference copied to clipboard!"
+    "referenceCopied": "Reference copied to clipboard!",
+    "receiptDownloaded": "Receipt downloaded successfully!"
   }
 }

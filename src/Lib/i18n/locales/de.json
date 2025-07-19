@@ -721,6 +721,7 @@
     "copyReference": "Referenz kopieren",
     "downloadReceipt": "Beleg herunterladen",
     "viewOnProvider": "Beim Anbieter anzeigen",
-    "referenceCopied": "Referenz in die Zwischenablage kopiert!"
+    "referenceCopied": "Referenz in die Zwischenablage kopiert!",
+    "receiptDownloaded": "Beleg erfolgreich heruntergeladen!"
   }
 }

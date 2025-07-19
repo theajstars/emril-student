@@ -720,6 +720,7 @@
     "copyReference": "Copiar Referência",
     "downloadReceipt": "Baixar Comprovante",
     "viewOnProvider": "Ver no Provedor",
-    "referenceCopied": "Referência copiada para a área de transferência!"
+    "referenceCopied": "Referência copiada para a área de transferência!",
+    "receiptDownloaded": "Comprovante baixado com sucesso!"
   }
 }
