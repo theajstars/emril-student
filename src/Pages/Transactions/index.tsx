@@ -62,7 +62,7 @@ dayjs.extend(relativeTime);
 const Transactions: React.FC = () => {
   const { t } = useTranslation();
   const [pagination, setPagination] = useState<PaginationProps>({
-    limit: 20,
+    limit: 200,
     page: 1,
   });
 
@@ -169,76 +169,83 @@ const Transactions: React.FC = () => {
         radius="md"
         withBorder
       >
-        <Stack gap="md">
-          <Group justify="space-between" align="flex-start">
-            <div style={{ flex: 1 }}>
-              <Group gap="xs" mb="xs">
-                <Badge
-                  color={getTypeColor(transaction.type)}
-                  variant="light"
-                  size="sm"
-                  radius="sm"
-                >
-                  {transaction.type === "new" ? "New Purchase" : "Renewal"}
-                </Badge>
-                <Badge
-                  color={getProviderColor(transaction.provider)}
-                  variant="outline"
-                  size="sm"
-                  radius="sm"
-                  leftSection={getProviderIcon(transaction.provider)}
-                >
-                  {transaction.provider.charAt(0).toUpperCase() +
-                    transaction.provider.slice(1)}
-                </Badge>
+        <Stack
+          gap="md"
+          style={{ height: "100%", justifyContent: "space-between" }}
+        >
+          <div>
+            <Group justify="space-between" align="flex-start" mb="md">
+              <div style={{ flex: 1 }}>
+                <Group gap="xs" mb="xs">
+                  <Badge
+                    color={getTypeColor(transaction.type)}
+                    variant="light"
+                    size="sm"
+                    radius="sm"
+                  >
+                    {transaction.type === "new" ? "New Purchase" : "Renewal"}
+                  </Badge>
+                  <Badge
+                    color={getProviderColor(transaction.provider)}
+                    variant="outline"
+                    size="sm"
+                    radius="sm"
+                    leftSection={getProviderIcon(transaction.provider)}
+                  >
+                    {transaction.provider.charAt(0).toUpperCase() +
+                      transaction.provider.slice(1)}
+                  </Badge>
+                </Group>
+
+                <Text size="lg" fw={600} c="dark.8" mb="xs">
+                  {formatCurrency(transaction.amount)}
+                </Text>
+
+                <Text size="sm" c="dimmed" mb="xs">
+                  Reference: {transaction.reference}
+                </Text>
+
+                <Text size="sm" c="dimmed">
+                  {dayjs(transaction.createdAt).format("MMM DD, YYYY • HH:mm")}
+                </Text>
+              </div>
+
+              <ActionIcon
+                variant="subtle"
+                color="violet"
+                size="lg"
+                onClick={() => handleViewTransaction(transaction)}
+                className="view-button"
+              >
+                <IconEye size={18} />
+              </ActionIcon>
+            </Group>
+          </div>
+
+          <div>
+            <Divider mb="md" />
+
+            <Group justify="space-between" align="center">
+              <Group gap="xs">
+                <ThemeIcon variant="light" color="green" size="sm">
+                  <IconCheck size={12} />
+                </ThemeIcon>
+                <Text size="sm" c="green.7" fw={500}>
+                  Completed
+                </Text>
               </Group>
 
-              <Text size="lg" fw={600} c="dark.8" mb="xs">
-                {formatCurrency(transaction.amount)}
-              </Text>
-
-              <Text size="sm" c="dimmed" mb="xs">
-                Reference: {transaction.reference}
-              </Text>
-
-              <Text size="sm" c="dimmed">
-                {dayjs(transaction.createdAt).format("MMM DD, YYYY • HH:mm")}
-              </Text>
-            </div>
-
-            <ActionIcon
-              variant="subtle"
-              color="violet"
-              size="lg"
-              onClick={() => handleViewTransaction(transaction)}
-              className="view-button"
-            >
-              <IconEye size={18} />
-            </ActionIcon>
-          </Group>
-
-          <Divider />
-
-          <Group justify="space-between" align="center">
-            <Group gap="xs">
-              <ThemeIcon variant="light" color="green" size="sm">
-                <IconCheck size={12} />
-              </ThemeIcon>
-              <Text size="sm" c="green.7" fw={500}>
-                Completed
-              </Text>
+              <Button
+                variant="light"
+                size="xs"
+                color="violet"
+                rightSection={<IconArrowRight size={14} />}
+                onClick={() => handleViewTransaction(transaction)}
+              >
+                View Details
+              </Button>
             </Group>
-
-            <Button
-              variant="light"
-              size="xs"
-              color="violet"
-              rightSection={<IconArrowRight size={14} />}
-              onClick={() => handleViewTransaction(transaction)}
-            >
-              View Details
-            </Button>
-          </Group>
+          </div>
         </Stack>
       </Card>
     </motion.div>
