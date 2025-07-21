@@ -71,6 +71,8 @@ export interface PlanProps {
   _id: string;
   id: string;
   name: string;
+  stripePriceID: string;
+
   description: string;
   price: number;
   thumbnail: string;

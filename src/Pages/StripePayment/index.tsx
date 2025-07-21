@@ -170,12 +170,11 @@ const CheckoutForm: React.FC<{
     const discount = planDetails.discount
       ? (subtotal * planDetails.discount) / 100
       : 0;
-    const tax = (subtotal - discount) * 0.2; // 20% tax
+    // No tax
     return {
       subtotal,
       discount,
-      tax,
-      total: subtotal - discount + tax,
+      total: subtotal - discount,
     };
   };
 
@@ -203,13 +202,6 @@ const CheckoutForm: React.FC<{
               </Text>
             </Group>
           )}
-
-          <Group justify="space-between" mb="xs">
-            <Text size="sm">Tax (20%)</Text>
-            <Text size="sm" fw={600}>
-              {planDetails.currency} {totals.tax.toFixed(2)}
-            </Text>
-          </Group>
 
           <Divider my="sm" />
 
