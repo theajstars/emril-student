@@ -527,7 +527,7 @@ const TermsAndConditions: React.FC = () => {
                       Emril Academy offers various subscription plans and
                       individual course purchases. All fees are clearly
                       displayed before purchase and are charged in Nigerian
-                      Naira (₦) unless otherwise specified.
+                      Naira ($) unless otherwise specified.
                     </Text>
 
                     <Title order={4}>Subscription Plans:</Title>

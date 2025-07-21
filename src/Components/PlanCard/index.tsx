@@ -44,7 +44,7 @@ export default function PlanCard({
                 {plan.name}
               </Text>
               <Text fw={500} c={Colors.GreenPrimary} fz={30}>
-                ₦{getFinancialValueFromNumeric(plan.price)}
+                ${getFinancialValueFromNumeric(plan.price)}
               </Text>
             </div>
           </div>

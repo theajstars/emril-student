@@ -263,7 +263,7 @@ const MyCartSection = ({
                   Total Cost
                 </Text>
                 <Text className="total">
-                  ₦{getFinancialValueFromNumeric(totalAmount)}
+                  ${getFinancialValueFromNumeric(totalAmount)}
                 </Text>
                 <Button
                   color={Colors.PurplePrimary}
@@ -282,7 +282,7 @@ const MyCartSection = ({
             <div className="flex-col">
               <Text c={Colors.White}>Total Cost</Text>
               <Text c={Colors.WhiteBlueTransparent} fz={35} fw={500}>
-                ₦{getFinancialValueFromNumeric(totalAmount)}
+                ${getFinancialValueFromNumeric(totalAmount)}
               </Text>
             </div>
             <Button
@@ -351,7 +351,7 @@ const MyCartSection = ({
           </Text>
 
           <Text fz={24} c={Colors.GreenPrimary} fw={500}>
-            ₦{getFinancialValueFromNumeric(totalAmount)}
+            ${getFinancialValueFromNumeric(totalAmount)}
           </Text>
           <Divider w="100%" my={10} />
           {!studentProfile?.data ? (

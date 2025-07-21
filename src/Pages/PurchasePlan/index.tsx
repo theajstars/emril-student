@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Endpoints } from "../../Lib/endpoints";
 import { useParams, useNavigate } from "react-router-dom";
 import {
@@ -14,10 +14,8 @@ import {
 
 import { useDisclosure } from "@mantine/hooks";
 
-import { IconChevronRight } from "@tabler/icons-react";
+import { IconChevronRight, IconCreditCard } from "@tabler/icons-react";
 
-import { usePaystackPayment } from "react-paystack";
-import { HookConfig as PaystackHookConfig } from "react-paystack/dist/types";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -37,14 +35,18 @@ import {
 } from "../../Lib/types";
 import { NonPaginatedResponse } from "../../Lib/responses";
 import { DefaultSuccessNotification } from "../../Lib/methods";
+import StripePaymentModal from "../StripePayment";
 
 import "./styles.scss";
 
+// Note: Make sure to set REACT_APP_STRIPE_PUBLISHABLE_KEY in your .env file
+// Example: REACT_APP_STRIPE_PUBLISHABLE_KEY=pk_test_your_stripe_key_here
 const PurchasePlan: React.FC = () => {
   const { t } = useTranslation();
   const { planID } = useParams();
   const navigate = useNavigate();
   const isRenewalPayment = false;
+  const [stripeModalOpened, setStripeModalOpened] = useState(false);
 
   const { data: plan, isLoading: isLoadingPlan } = usePerformRequest<
     NonPaginatedResponse<PlanProps>
@@ -58,11 +60,6 @@ const PurchasePlan: React.FC = () => {
     { open: StartPaymentLoading, close: StopPaymentLoading },
   ] = useDisclosure(false);
 
-  const handlePaymentSuccess = () => {
-    console.log("Success active asf");
-  };
-
-  const initializePayment = usePaystackPayment({} as PaystackHookConfig);
   const {
     data: studentProfile,
     response: studentProfileResponse,
@@ -72,103 +69,86 @@ const PurchasePlan: React.FC = () => {
     method: Endpoints.GetStudentProfile().method,
     route: Endpoints.GetStudentProfile().route,
   });
-  const InitiatePayment = async () => {
+
+  const handlePaymentSuccess = () => {
+    DefaultSuccessNotification(t("plans.paymentSuccessful"));
+    navigate("/d/courses");
+  };
+
+  const handlePaymentError = (error: string) => {
+    DefaultErrorNotification(error || t("plans.paymentError"));
+  };
+
+  const handlePurchaseClick = () => {
+    if (!studentProfile?.data) {
+      DefaultErrorNotification("Please log in to purchase a plan");
+      return;
+    }
+    setStripeModalOpened(true);
+  };
+
+  const handleStripePaymentSuccess = async () => {
     StartPaymentLoading();
 
-    let checkoutPayloadForNewPayment: any = {
-      planID: plan?.data?.id,
-    };
-    let checkoutPaymentForRenewals: any = {
-      planID: plan?.data?.id,
-    };
+    try {
+      // Create checkout record
+      let checkoutPayloadForNewPayment: any = {
+        planID: plan?.data?.id,
+      };
 
-    const rCheckout = await PerformRequest<NonPaginatedResponse<CheckoutProps>>(
-      {
-        method: isRenewalPayment
-          ? Endpoints.GetCheckoutStudent().method
-          : Endpoints.GetCheckoutStudent().method,
-        route: isRenewalPayment
-          ? Endpoints.GetCheckoutStudent().route
-          : Endpoints.GetCheckoutStudent().route,
-        data: isRenewalPayment
-          ? checkoutPaymentForRenewals
-          : checkoutPayloadForNewPayment,
+      const rCheckout = await PerformRequest<
+        NonPaginatedResponse<CheckoutProps>
+      >({
+        method: Endpoints.GetCheckoutStudent().method,
+        route: Endpoints.GetCheckoutStudent().route,
+        data: checkoutPayloadForNewPayment,
         callback: () => {
           StopPaymentLoading();
         },
-      }
-    );
-    StopPaymentLoading();
-    if (rCheckout) {
-      if (rCheckout.status === HttpSuccessCodesObj.Created) {
-        localStorage.setItem("checkout", rCheckout.data.data.id);
-        DefaultSuccessNotification(t("plans.checkoutCompleted"));
-        const { paystackReference, amount } = rCheckout.data.data;
+      });
 
-        initializePayment({
-          config: {
-            // @ts-ignore
-            publicKey: process.env.REACT_APP_PAYSTACK_PUBLIC_TEST as string,
-            // publicKey: process.env.REACT_APP_PAYSTACK_PUBLIC_LIVE as string,
-            reference: paystackReference,
-            email: studentProfile?.data?.email as string,
-            amount,
-          },
-          onSuccess: async () => {
-            StartPaymentLoading();
-            DefaultSuccessNotification(t("plans.doNotClose"));
-            const rCreateTransaction = await PerformRequest<
-              NonPaginatedResponse<{
-                transaction: TransactionProps;
-              }>
-            >({
-              method: isRenewalPayment
-                ? Endpoints.GetStudentCreateTransctionRecord(
-                    paystackReference,
-                    rCheckout.data.data.id
-                  ).method
-                : Endpoints.GetStudentCreateTransctionRecord(
-                    paystackReference,
-                    rCheckout.data.data.id
-                  ).method,
-              route: isRenewalPayment
-                ? Endpoints.GetStudentCreateTransctionRecord(
-                    paystackReference,
-                    rCheckout.data.data.id
-                  ).route
-                : Endpoints.GetStudentCreateTransctionRecord(
-                    paystackReference,
-                    rCheckout.data.data.id
-                  ).route,
-              callback: () => {
-                StopPaymentLoading();
-                DefaultErrorNotification(t("plans.paymentError"));
-              },
-            });
-            if (rCreateTransaction) {
-              if (HttpSuccessCodes.includes(rCreateTransaction.status)) {
-                StopPaymentLoading();
-                if (handlePaymentSuccess) {
-                  console.log("Success active asf");
-                  handlePaymentSuccess();
-                }
-              }
-              if (rCreateTransaction.status === HttpSuccessCodesObj.Created) {
-                DefaultSuccessNotification(t("plans.checkoutCompleted"));
-                navigate("/d/courses");
-              }
-            }
-          },
-          onClose: () => {
-            DefaultErrorNotification(t("plans.transactionCancelled"));
+      if (rCheckout && rCheckout.status === HttpSuccessCodesObj.Created) {
+        // Create transaction record
+        const rCreateTransaction = await PerformRequest<
+          NonPaginatedResponse<{
+            transaction: TransactionProps;
+          }>
+        >({
+          method: Endpoints.GetStudentCreateTransctionRecord(
+            `stripe_${Date.now()}`, // Generate a unique reference
+            rCheckout.data.data.id
+          ).method,
+          route: Endpoints.GetStudentCreateTransctionRecord(
+            `stripe_${Date.now()}`,
+            rCheckout.data.data.id
+          ).route,
+          callback: () => {
+            StopPaymentLoading();
           },
         });
-      } else if (rCheckout.status === HttpErrorCodesObj.Conflict) {
-        DefaultErrorNotification(t("plans.checkoutError"));
+
+        if (
+          rCreateTransaction &&
+          HttpSuccessCodes.includes(rCreateTransaction.status)
+        ) {
+          StopPaymentLoading();
+          handlePaymentSuccess();
+        } else {
+          StopPaymentLoading();
+          DefaultErrorNotification(t("plans.transactionError"));
+        }
       } else {
+        StopPaymentLoading();
         DefaultErrorNotification(t("plans.checkoutError"));
       }
+    } catch (error) {
+      StopPaymentLoading();
+      DefaultErrorNotification(t("plans.paymentError"));
     }
+  };
+
+  const handleStripePaymentError = (error: string) => {
+    handlePaymentError(error);
   };
 
   if (isLoadingPlan || isLoadingProfile) {
@@ -205,6 +185,28 @@ const PurchasePlan: React.FC = () => {
     );
   }
 
+  // Convert plan data to Stripe modal format
+  const stripePlanDetails = {
+    name: plan.data.name,
+    price: plan.data.price,
+    currency: "GBP", // You can make this dynamic based on your needs
+    duration: "12 months", // Default duration since it's not in the plan data
+    features: [
+      "Access to all courses",
+      "Live tutoring sessions",
+      "Certificate upon completion",
+      "24/7 support",
+    ], // Default features since they're not in the plan data
+    originalPrice: undefined, // Not available in plan data
+    discount: undefined, // Not available in plan data
+  };
+
+  const customerInfo = {
+    name: studentProfile?.data?.name || "Student",
+    email: studentProfile?.data?.email || "",
+    phone: "", // Not available in student data
+  };
+
   return (
     <div className="purchase-plan-container">
       <Container size="md" py="xl">
@@ -237,14 +239,15 @@ const PurchasePlan: React.FC = () => {
 
               <Group justify="space-between" mt="xl">
                 <Text fw={700} fz={30} c={Colors.GreenPrimary}>
-                  ₦{plan.data.price.toLocaleString()}
+                  ${plan.data.price.toLocaleString()}
                 </Text>
                 <Button
                   size="md"
                   color={Colors.PurplePrimary}
-                  onClick={InitiatePayment}
+                  onClick={handlePurchaseClick}
                   loading={isPaymentLoading}
                   disabled={isPaymentLoading}
+                  leftSection={<IconCreditCard size={18} />}
                 >
                   {t("plans.purchase")}
                 </Button>
@@ -253,6 +256,16 @@ const PurchasePlan: React.FC = () => {
           </Stack>
         </Paper>
       </Container>
+
+      {/* Stripe Payment Modal */}
+      <StripePaymentModal
+        opened={stripeModalOpened}
+        onClose={() => setStripeModalOpened(false)}
+        planDetails={stripePlanDetails}
+        customerInfo={customerInfo}
+        onSuccess={handleStripePaymentSuccess}
+        onError={handleStripePaymentError}
+      />
     </div>
   );
 };
