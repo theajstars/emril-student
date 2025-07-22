@@ -160,7 +160,7 @@ const TopNav: React.FC = () => {
           <Group gap={2}>
             {/* Theme toggler */}
             <ActionIcon
-              variant="subtle"
+              variant="transparent"
               size={36}
               aria-label="Toggle theme"
               onClick={toggleTheme}
