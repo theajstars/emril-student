@@ -48,6 +48,12 @@ export interface StudentProps {
   isAccountSuspended: boolean;
   enrolledPlans: string[];
   conversationID: string;
+  address: {
+    country: string;
+    city: string;
+    zip: string;
+    street: string;
+  };
 }
 export interface TeacherProfileProps {
   _id: string;

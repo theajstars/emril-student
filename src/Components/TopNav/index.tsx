@@ -10,14 +10,17 @@ import {
   Drawer,
   Stack,
   Text,
+  Avatar,
+  Menu,
 } from "@mantine/core";
-import { useDisclosure, useWindowScroll } from "@mantine/hooks";
+import { useDisclosure, useWindowScroll, useMediaQuery } from "@mantine/hooks";
 import { IconSun, IconMoon } from "@tabler/icons-react";
 import { IconSearch } from "@tabler/icons-react";
 import { Modal, TextInput } from "@mantine/core";
 import { Card, Title } from "@mantine/core";
 import { AnimatePresence, motion as framerMotion } from "framer-motion";
 import { IconX } from "@tabler/icons-react";
+import { IconMenu2 } from "@tabler/icons-react";
 
 import { motion } from "framer-motion";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -43,6 +46,8 @@ const TopNav: React.FC = () => {
   const [scroll] = useWindowScroll();
   const location = useLocation();
   const { t } = useTranslation();
+  const isMobile = useMediaQuery("(max-width: 1100px)");
+  const [drawerOpened, setDrawerOpened] = useState(false);
 
   const { theme, toggleTheme } = context || {
     theme: "light",
@@ -138,6 +143,69 @@ const TopNav: React.FC = () => {
   ];
 
   const { colorScheme } = useMantineColorScheme();
+
+  if (isMobile) {
+    // Minimal, theme-aware mobile nav with Menu
+    return (
+      <nav className="topnav-mobile-theme">
+        <Group
+          justify="space-between"
+          align="center"
+          px={12}
+          py={0}
+          style={{ minHeight: 48, height: 48 }}
+        >
+          {/* Logo */}
+          <Avatar src={LogoSmall} size={32} radius={8} alt="Logo" />
+          <Menu
+            shadow="md"
+            width={200}
+            position="bottom-end"
+            withArrow
+            transitionProps={{ transition: "pop", duration: 120 }}
+            classNames={{ dropdown: "topnav-mobile-menu" }}
+          >
+            <Menu.Target>
+              <ActionIcon
+                variant="subtle"
+                size={36}
+                aria-label="Open menu"
+                style={{
+                  color: theme === "dark" ? Colors.White : Colors.PurplePrimary,
+                }}
+              >
+                <IconMenu2 size={22} />
+              </ActionIcon>
+            </Menu.Target>
+            <Menu.Dropdown>
+              {RouteList.map((link) => (
+                <Menu.Item
+                  key={link.label}
+                  leftSection={
+                    <link.icon size={16} style={{ marginRight: 8 }} />
+                  }
+                  onClick={() => navigate(link.link)}
+                  color={active === link.link ? "violet" : undefined}
+                  style={{
+                    fontWeight: active === link.link ? 700 : 500,
+                    background:
+                      active === link.link
+                        ? theme === "dark"
+                          ? Colors.PurplePrimary
+                          : Colors.PurplePrimary + "11"
+                        : undefined,
+                    color: active === link.link ? Colors.White : undefined,
+                  }}
+                >
+                  {t(`navigation.${link.label}`)}
+                </Menu.Item>
+              ))}
+            </Menu.Dropdown>
+          </Menu>
+        </Group>
+      </nav>
+    );
+  }
 
   return (
     <motion.div
