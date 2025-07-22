@@ -185,22 +185,6 @@ const PurchasePlan: React.FC = () => {
     );
   }
 
-  // Convert plan data to Stripe modal format
-  const stripePlanDetails = {
-    name: plan.data.name,
-    price: plan.data.price,
-    currency: "GBP", // You can make this dynamic based on your needs
-    duration: "12 months", // Default duration since it's not in the plan data
-    features: [
-      "Access to all courses",
-      "Live tutoring sessions",
-      "Certificate upon completion",
-      "24/7 support",
-    ], // Default features since they're not in the plan data
-    originalPrice: undefined, // Not available in plan data
-    discount: undefined, // Not available in plan data
-  };
-
   const customerInfo = {
     name: studentProfile?.data?.name || "Student",
     email: studentProfile?.data?.email || "",
@@ -261,7 +245,7 @@ const PurchasePlan: React.FC = () => {
       <StripePaymentModal
         opened={stripeModalOpened}
         onClose={() => setStripeModalOpened(false)}
-        planDetails={stripePlanDetails}
+        planDetails={plan.data}
         customerInfo={customerInfo}
         onSuccess={handleStripePaymentSuccess}
         onError={handleStripePaymentError}

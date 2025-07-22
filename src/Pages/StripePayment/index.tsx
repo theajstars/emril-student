@@ -44,6 +44,9 @@ import {
   DefaultErrorNotification,
   DefaultSuccessNotification,
 } from "../../Lib/methods";
+import { PerformRequest } from "../../Lib/usePerformRequest";
+import { Endpoints } from "../../Lib/endpoints";
+import { PlanProps } from "../../Lib/types";
 
 // Initialize Stripe (replace with your publishable key)
 const stripePromise = loadStripe(
@@ -53,15 +56,7 @@ const stripePromise = loadStripe(
 interface StripePaymentModalProps {
   opened: boolean;
   onClose: () => void;
-  planDetails?: {
-    name: string;
-    price: number;
-    currency: string;
-    duration: string;
-    features: string[];
-    originalPrice?: number;
-    discount?: number;
-  };
+  planDetails?: PlanProps;
   customerInfo?: {
     name: string;
     email: string;
@@ -90,7 +85,7 @@ const CARD_ELEMENT_OPTIONS = {
 const CheckoutForm: React.FC<{
   onSuccess: () => void;
   onError: (error: string) => void;
-  planDetails: any;
+  planDetails: PlanProps;
   customerInfo: any;
   onClose: () => void;
 }> = ({ onSuccess, onError, planDetails, customerInfo, onClose }) => {
@@ -151,6 +146,25 @@ const CheckoutForm: React.FC<{
         throw new Error(error.message);
       } else {
         DefaultSuccessNotification("Payment successful", paymentMethod?.id);
+        const SubscribeToPlan = async () => {
+          setLoading(true);
+          const r = await PerformRequest({
+            method: Endpoints.GetCreateStripeSubscription().method,
+            route: Endpoints.GetCreateStripeSubscription().route,
+            data: {
+              paymentMethodId: paymentMethod?.id,
+              planID: planDetails?.id,
+              billingInterval: "month",
+              priceId: planDetails.stripePriceID,
+            },
+            callback: () => {
+              setLoading(false);
+            },
+          });
+          setLoading(false);
+        };
+
+        await SubscribeToPlan();
       }
 
       // Simulate payment processing
@@ -165,20 +179,7 @@ const CheckoutForm: React.FC<{
     }
   };
 
-  const calculateTotal = () => {
-    const subtotal = planDetails.price;
-    const discount = planDetails.discount
-      ? (subtotal * planDetails.discount) / 100
-      : 0;
-    // No tax
-    return {
-      subtotal,
-      discount,
-      total: subtotal - discount,
-    };
-  };
-
-  const totals = calculateTotal();
+  const totals = planDetails.price;
 
   return (
     <form onSubmit={handleSubmit}>
@@ -187,21 +188,8 @@ const CheckoutForm: React.FC<{
         <Card withBorder p="md" radius="md" className="order-summary">
           <Group justify="space-between" mb="xs">
             <Text fw={600}>{planDetails.name}</Text>
-            <Text fw={600}>
-              {planDetails.currency} {planDetails.price}
-            </Text>
+            <Text fw={600}>${planDetails.price}</Text>
           </Group>
-
-          {planDetails.discount && (
-            <Group justify="space-between" mb="xs">
-              <Text size="sm" c="green">
-                Discount ({planDetails.discount}%)
-              </Text>
-              <Text size="sm" c="green" fw={600}>
-                -{planDetails.currency} {totals.discount.toFixed(2)}
-              </Text>
-            </Group>
-          )}
 
           <Divider my="sm" />
 
@@ -210,7 +198,7 @@ const CheckoutForm: React.FC<{
               Total
             </Text>
             <Text fw={700} size="lg" c="violet">
-              {planDetails.currency} {totals.total.toFixed(2)}
+              ${totals.toFixed(2)}
             </Text>
           </Group>
         </Card>
@@ -255,7 +243,7 @@ const CheckoutForm: React.FC<{
 
           <TextInput
             label="Phone Number"
-            placeholder="+44 7849 389090"
+            placeholder="E.g +44 7849 389090"
             value={billingInfo.phone}
             onChange={(e) =>
               setBillingInfo({ ...billingInfo, phone: e.target.value })
@@ -265,7 +253,7 @@ const CheckoutForm: React.FC<{
 
           <TextInput
             label="Address"
-            placeholder="123 Main Street"
+            placeholder="Enter your address"
             value={billingInfo.address}
             onChange={(e) =>
               setBillingInfo({ ...billingInfo, address: e.target.value })
@@ -277,7 +265,7 @@ const CheckoutForm: React.FC<{
           <Group gap="md">
             <TextInput
               label="City"
-              placeholder="London"
+              placeholder="Enter your city"
               value={billingInfo.city}
               onChange={(e) =>
                 setBillingInfo({ ...billingInfo, city: e.target.value })
@@ -287,7 +275,7 @@ const CheckoutForm: React.FC<{
             />
             <TextInput
               label="Postal Code"
-              placeholder="SW1A 1AA"
+              placeholder="Enter ZIP Code"
               value={billingInfo.postalCode}
               onChange={(e) =>
                 setBillingInfo({ ...billingInfo, postalCode: e.target.value })
@@ -349,9 +337,7 @@ const CheckoutForm: React.FC<{
           fullWidth
           className="pay-button"
         >
-          {loading
-            ? "Processing..."
-            : `Pay ${planDetails.currency} ${totals.total.toFixed(2)}`}
+          {loading ? "Processing..." : `Pay $${totals.toFixed(2)}`}
         </Button>
       </Stack>
     </form>
@@ -361,25 +347,8 @@ const CheckoutForm: React.FC<{
 const StripePaymentModal: React.FC<StripePaymentModalProps> = ({
   opened,
   onClose,
-  planDetails = {
-    name: "Premium Plan",
-    price: 299,
-    currency: "GBP",
-    duration: "12 months",
-    features: [
-      "Access to all courses",
-      "Live tutoring sessions",
-      "Certificate upon completion",
-      "24/7 support",
-    ],
-    originalPrice: 399,
-    discount: 25,
-  },
-  customerInfo = {
-    name: "John Doe",
-    email: "john.doe@example.com",
-    phone: "+44 7849 389090",
-  },
+  planDetails,
+  customerInfo,
   onSuccess,
   onError,
 }) => {
@@ -457,7 +426,7 @@ const StripePaymentModal: React.FC<StripePaymentModalProps> = ({
           <CheckoutForm
             onSuccess={onSuccess || (() => {})}
             onError={onError || ((error: string) => {})}
-            planDetails={planDetails}
+            planDetails={planDetails as PlanProps}
             customerInfo={customerInfo}
             onClose={handleClose}
           />

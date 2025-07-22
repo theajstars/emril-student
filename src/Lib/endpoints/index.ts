@@ -72,6 +72,12 @@ export const Endpoints = {
       method: "POST",
     };
   },
+  GetCreateStripeSubscription: (): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/stripe/subscribe`,
+      method: "POST",
+    };
+  },
   GetStudentCreateTransctionRecord: (
     reference: string,
     checkoutID: string
