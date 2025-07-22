@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import {
   Container,
   Paper,
@@ -27,187 +27,185 @@ import {
 } from "@tabler/icons-react";
 import { useDisclosure } from "@mantine/hooks";
 import "./styles.scss";
-
-// Dummy student data (replace with real API call)
-const dummyStudent = {
-  name: "Sarah Johnson",
-  email: "sarah.johnson@email.com",
-  phone: "+44 7849 389090",
-  avatar: "https://randomuser.me/api/portraits/women/44.jpg",
-  address: {
-    line1: "221B Baker Street",
-    city: "London",
-    country: "GB",
-    postalCode: "NW1 6XE",
-  },
-};
-
-const countryOptions = [
-  { value: "GB", label: "United Kingdom" },
-  { value: "US", label: "United States" },
-  { value: "CA", label: "Canada" },
-  { value: "AU", label: "Australia" },
-  { value: "DE", label: "Germany" },
-  { value: "FR", label: "France" },
-];
+import { AppContext } from "../Dashboard";
+import { PerformRequest } from "../../Lib/usePerformRequest";
+import { Endpoints } from "../../Lib/endpoints";
+import { useForm } from "@mantine/form";
+import { StudentProps } from "../../Lib/types";
+import { HttpErrorCodesObj, HttpSuccessCodesObj } from "../../Lib/data";
+import { DefaultSuccessNotification } from "../../Lib/methods";
+import MegaLoader from "../../Components/MegaLoader";
 
 const Profile: React.FC = () => {
-  const [student, setStudent] = useState(dummyStudent);
+  const context = useContext(AppContext);
+
   const [modalOpened, { open, close }] = useDisclosure(false);
-  const [address, setAddress] = useState(student.address);
+
   const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState(false);
-  const [error, setError] = useState("");
 
-  const handleAddressChange = (field: string, value: string) => {
-    setAddress((prev) => ({ ...prev, [field]: value }));
-  };
+  const profile = context?.profile as StudentProps;
 
-  const handleSave = async () => {
-    setLoading(true);
-    setError("");
-    setSuccess(false);
-    // Simulate API call
-    setTimeout(() => {
+  const addressForm = useForm({
+    initialValues: {
+      street: profile?.address?.street,
+      city: profile?.address?.city,
+      country: profile?.address?.country,
+      zip: profile?.address?.zip,
+    },
+    validate: {
+      street: (value) => (value.length > 0 ? null : "Street is required"),
+      city: (value) => (value.length > 0 ? null : "City is required"),
+      country: (value) => (value.length > 0 ? null : "Country is required"),
+      zip: (value) => (value.length > 0 ? null : "Zip is required"),
+    },
+  });
+  const UpdateAddress = async () => {
+    const { hasErrors } = addressForm.validate();
+    if (!hasErrors) {
+      setLoading(true);
+      const address = addressForm.values;
+      const r = await PerformRequest({
+        method: Endpoints.GetStudentUpdateAddress().method,
+        route: Endpoints.GetStudentUpdateAddress().route,
+        data: {
+          address: address,
+        },
+        callback: () => {
+          setLoading(false);
+        },
+      });
       setLoading(false);
-      setStudent((prev) => ({ ...prev, address }));
-      setSuccess(true);
-      setTimeout(() => {
-        setSuccess(false);
-        close();
-      }, 1200);
-    }, 1200);
+      if (r) {
+        if (r.status === HttpSuccessCodesObj.Success) {
+          DefaultSuccessNotification("Your address has been updated!");
+        } else {
+          if (r.status === HttpErrorCodesObj.Conflict) {
+          }
+        }
+      }
+    }
   };
-
   return (
     <div className="profile-page-bg">
-      <Container size="sm" py="xl">
-        <Paper shadow="md" radius="lg" p="xl" className="profile-card">
-          <Stack gap="xl" align="center">
-            <Avatar src={student.avatar} size={100} radius={50} />
-            <Title order={2} className="profile-name">
-              {student.name}
-            </Title>
-            <Group gap="md">
-              <Group gap={4}>
-                <IconMail size={18} />
-                <Text>{student.email}</Text>
-              </Group>
-              <Group gap={4}>
-                <IconPhone size={18} />
-                <Text>{student.phone}</Text>
-              </Group>
-            </Group>
-            <Divider my="sm" />
-            <Stack gap={4} align="center">
-              <Group gap={4}>
-                <IconMapPin size={18} />
-                <Text>
-                  {student.address.line1}, {student.address.city},{" "}
-                  {student.address.country} {student.address.postalCode}
-                </Text>
-              </Group>
-              <Button
-                variant="light"
-                size="xs"
-                leftSection={<IconEdit size={16} />}
-                onClick={open}
-                className="edit-address-btn"
-              >
-                Edit Address
-              </Button>
-            </Stack>
-          </Stack>
-        </Paper>
-      </Container>
+      {context && context.profile ? (
+        <>
+          <Container size="sm" py="xl">
+            <Paper shadow="md" radius="lg" p="xl" className="profile-card">
+              <Stack gap="xl" align="center">
+                <Avatar size={100} radius={50} />
+                <Title order={2} className="profile-name">
+                  {profile?.name}
+                </Title>
+                <Group gap="md">
+                  <Group gap={4}>
+                    <IconMail size={18} />
+                    <Text>{profile?.email}</Text>
+                  </Group>
+                  <Group gap={4}>
+                    <IconPhone size={18} />
+                    <Text>{"N/A"}</Text>
+                  </Group>
+                </Group>
+                <Divider my="sm" />
+                <Stack gap={4} align="center">
+                  <Group gap={4}>
+                    <IconMapPin size={18} />
+                    <Text>
+                      {profile.address?.street}, {profile.address?.city},{" "}
+                      {profile.address?.country} {profile.address?.zip}
+                    </Text>
+                  </Group>
+                  <Button
+                    variant="light"
+                    size="xs"
+                    leftSection={<IconEdit size={16} />}
+                    onClick={open}
+                    className="edit-address-btn"
+                  >
+                    Edit Address
+                  </Button>
+                </Stack>
+              </Stack>
+            </Paper>
+          </Container>
 
-      {/* Address Edit Modal */}
-      <Modal
-        opened={modalOpened}
-        onClose={close}
-        title={
-          <Group gap={8}>
-            <IconMapPin size={20} />
-            Edit Address
-          </Group>
-        }
-        centered
-        size="sm"
-        className="edit-address-modal"
-        overlayProps={{ blur: 2, opacity: 0.5 }}
-      >
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            handleSave();
-          }}
-        >
-          <Stack gap="md">
-            <TextInput
-              label="Address Line"
-              placeholder="123 Main Street"
-              value={address.line1}
-              onChange={(e) => handleAddressChange("line1", e.target.value)}
-              required
-            />
-            <Group gap="md">
-              <TextInput
-                label="City"
-                placeholder="London"
-                value={address.city}
-                onChange={(e) => handleAddressChange("city", e.target.value)}
-                required
-                style={{ flex: 1 }}
-              />
-              <TextInput
-                label="Postal Code"
-                placeholder="SW1A 1AA"
-                value={address.postalCode}
-                onChange={(e) =>
-                  handleAddressChange("postalCode", e.target.value)
-                }
-                required
-                style={{ flex: 1 }}
-              />
-            </Group>
-            <Select
-              label="Country"
-              placeholder="Select country"
-              data={countryOptions}
-              value={address.country}
-              onChange={(value) => handleAddressChange("country", value || "")}
-              required
-            />
-            <Group justify="flex-end" gap="sm">
-              <Button
-                variant="default"
-                onClick={close}
-                leftSection={<IconX size={16} />}
-              >
-                Cancel
-              </Button>
-              <Button
-                type="submit"
-                loading={loading}
-                leftSection={<IconCheck size={16} />}
-                className="save-address-btn"
-              >
-                Save
-              </Button>
-            </Group>
-            {success && (
-              <Notification color="green" icon={<IconCheck size={18} />}>
-                Address updated!
-              </Notification>
-            )}
-            {error && (
-              <Notification color="red" icon={<IconX size={18} />}>
-                {error}
-              </Notification>
-            )}
-          </Stack>
-        </form>
-      </Modal>
+          {/* Address Edit Modal */}
+          <Modal
+            opened={modalOpened}
+            onClose={close}
+            title={
+              <Group gap={8}>
+                <IconMapPin size={20} />
+                Edit Address
+              </Group>
+            }
+            centered
+            size="sm"
+            className="edit-address-modal"
+            overlayProps={{ blur: 2, opacity: 0.5 }}
+          >
+            <form onSubmit={addressForm.onSubmit(() => UpdateAddress())}>
+              <Stack gap="md">
+                <TextInput
+                  label="Street"
+                  placeholder="123 Main Street"
+                  {...addressForm.getInputProps("street")}
+                  required
+                />
+                <Group gap="md">
+                  <TextInput
+                    label="City"
+                    placeholder="London"
+                    {...addressForm.getInputProps("city")}
+                    required
+                    style={{ flex: 1 }}
+                  />
+                  <TextInput
+                    label="Zip"
+                    placeholder="SW1A 1AA"
+                    {...addressForm.getInputProps("zip")}
+                    required
+                    style={{ flex: 1 }}
+                  />
+                </Group>
+                <Select
+                  label="Country"
+                  placeholder="Select country"
+                  data={[
+                    { value: "GB", label: "United Kingdom" },
+                    { value: "US", label: "United States" },
+                    { value: "CA", label: "Canada" },
+                    { value: "AU", label: "Australia" },
+                    { value: "DE", label: "Germany" },
+                    { value: "FR", label: "France" },
+                  ]}
+                  {...addressForm.getInputProps("country")}
+                  required
+                />
+                <Group justify="flex-end" gap="sm">
+                  <Button
+                    variant="default"
+                    onClick={close}
+                    leftSection={<IconX size={16} />}
+                  >
+                    Cancel
+                  </Button>
+                  <Button
+                    type="submit"
+                    loading={loading}
+                    leftSection={<IconCheck size={16} />}
+                    className="save-address-btn"
+                  >
+                    Save
+                  </Button>
+                </Group>
+              </Stack>
+            </form>
+          </Modal>
+        </>
+      ) : (
+        <MegaLoader />
+      )}
     </div>
   );
 };
