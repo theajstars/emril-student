@@ -1,4 +1,9 @@
-import { IconBook, IconHome, IconCreditCard } from "@tabler/icons-react";
+import {
+  IconBook,
+  IconHome,
+  IconCreditCard,
+  IconUserCircle,
+} from "@tabler/icons-react";
 export const RouteList = [
   {
     link: "/d/overview",
@@ -20,5 +25,10 @@ export const RouteList = [
     link: "/d/transactions",
     label: "transactions",
     icon: IconCreditCard,
+  },
+  {
+    link: "/d/profile",
+    label: "profile",
+    icon: IconUserCircle,
   },
 ];

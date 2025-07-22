@@ -51,6 +51,7 @@ import Events from "./Pages/Events";
 import Transactions from "./Pages/Transactions";
 import TermsAndConditions from "./Pages/TermsAndConditions";
 import PrivacyPolicy from "./Pages/PrivacyPolicy";
+import Profile from "./Pages/Profile";
 
 // Enhanced AllFatherContext with theme support
 export type EnhancedAllFatherContextProps = AllFatherContextProps & {
@@ -144,6 +145,10 @@ const router = createBrowserRouter([
       {
         path: "/d/",
         element: <Overview />,
+      },
+      {
+        path: "/d/profile",
+        element: <Profile />,
       },
       {
         path: "/d/courses",

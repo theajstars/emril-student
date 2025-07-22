@@ -171,6 +171,8 @@ const TopNav: React.FC = () => {
                 <IconMoon size={20} />
               )}
             </ActionIcon>
+            {/* Language selector */}
+            <LanguageSelector scrollY={0} theme={theme} />
             {/* Burger/Menu */}
             <Menu
               shadow="md"
@@ -208,10 +210,6 @@ const TopNav: React.FC = () => {
                     {t(`navigation.${link.label}`)}
                   </Menu.Item>
                 ))}
-                <Menu.Divider />
-                <Menu.Item>
-                  <LanguageSelector scrollY={0} theme={theme} />
-                </Menu.Item>
               </Menu.Dropdown>
             </Menu>
           </Group>
