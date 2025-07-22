@@ -145,7 +145,7 @@ const TopNav: React.FC = () => {
   const { colorScheme } = useMantineColorScheme();
 
   if (isMobile) {
-    // Minimal, theme-aware mobile nav with Menu
+    // Minimal, theme-aware mobile nav with Menu and theme toggler
     return (
       <nav className="topnav-mobile-theme">
         <Group
@@ -157,51 +157,64 @@ const TopNav: React.FC = () => {
         >
           {/* Logo */}
           <Avatar src={LogoSmall} size={32} radius={8} alt="Logo" />
-          <Menu
-            shadow="md"
-            width={200}
-            position="bottom-end"
-            withArrow
-            transitionProps={{ transition: "pop", duration: 120 }}
-            classNames={{ dropdown: "topnav-mobile-menu" }}
-          >
-            <Menu.Target>
-              <ActionIcon
-                variant="subtle"
-                size={36}
-                aria-label="Open menu"
-                style={{
-                  color: theme === "dark" ? Colors.White : Colors.PurplePrimary,
-                }}
-              >
-                <IconMenu2 size={22} />
-              </ActionIcon>
-            </Menu.Target>
-            <Menu.Dropdown>
-              {RouteList.map((link) => (
-                <Menu.Item
-                  key={link.label}
-                  leftSection={
-                    <link.icon size={16} style={{ marginRight: 8 }} />
-                  }
-                  onClick={() => navigate(link.link)}
-                  color={active === link.link ? "violet" : undefined}
-                  style={{
-                    fontWeight: active === link.link ? 700 : 500,
-                    background:
-                      active === link.link
-                        ? theme === "dark"
-                          ? Colors.PurplePrimary
-                          : Colors.PurplePrimary + "11"
-                        : undefined,
-                    color: active === link.link ? Colors.White : undefined,
-                  }}
-                >
-                  {t(`navigation.${link.label}`)}
+          <Group gap={2}>
+            {/* Theme toggler */}
+            <ActionIcon
+              variant="subtle"
+              size={36}
+              aria-label="Toggle theme"
+              onClick={toggleTheme}
+            >
+              {theme === "dark" ? (
+                <IconSun size={20} />
+              ) : (
+                <IconMoon size={20} />
+              )}
+            </ActionIcon>
+            {/* Burger/Menu */}
+            <Menu
+              shadow="md"
+              width={200}
+              position="bottom-end"
+              withArrow
+              transitionProps={{ transition: "pop", duration: 120 }}
+              classNames={{ dropdown: "topnav-mobile-menu" }}
+            >
+              <Menu.Target>
+                <ActionIcon variant="subtle" size={36} aria-label="Open menu">
+                  <IconMenu2 size={22} />
+                </ActionIcon>
+              </Menu.Target>
+              <Menu.Dropdown>
+                {RouteList.map((link) => (
+                  <Menu.Item
+                    key={link.label}
+                    leftSection={
+                      <link.icon size={16} style={{ marginRight: 8 }} />
+                    }
+                    onClick={() => navigate(link.link)}
+                    color={active === link.link ? "violet" : undefined}
+                    style={{
+                      fontWeight: active === link.link ? 700 : 500,
+                      background:
+                        active === link.link
+                          ? theme === "dark"
+                            ? Colors.PurplePrimary
+                            : Colors.PurplePrimary + "11"
+                          : undefined,
+                      color: active === link.link ? Colors.White : undefined,
+                    }}
+                  >
+                    {t(`navigation.${link.label}`)}
+                  </Menu.Item>
+                ))}
+                <Menu.Divider />
+                <Menu.Item>
+                  <LanguageSelector scrollY={0} theme={theme} />
                 </Menu.Item>
-              ))}
-            </Menu.Dropdown>
-          </Menu>
+              </Menu.Dropdown>
+            </Menu>
+          </Group>
         </Group>
       </nav>
     );
@@ -330,13 +343,7 @@ const TopNav: React.FC = () => {
               onClick={toggle}
               hiddenFrom="xs"
               size="sm"
-              color={
-                scroll.y > 40
-                  ? Colors.White
-                  : theme === "dark"
-                  ? "var(--text-primary)"
-                  : Colors.PurplePrimary
-              }
+              color={Colors.PurplePrimary}
             />
           </div>
         </header>
