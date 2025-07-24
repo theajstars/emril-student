@@ -49,6 +49,7 @@ import { Endpoints } from "../../Lib/endpoints";
 import { PlanProps, StudentProps } from "../../Lib/types";
 import { AppContext } from "../Dashboard";
 import MegaLoader from "../../Components/MegaLoader";
+import { useNavigate } from "react-router-dom";
 
 // Initialize Stripe (replace with your publishable key)
 const stripePromise = loadStripe(
@@ -92,6 +93,7 @@ const CheckoutForm: React.FC<{
   onClose: () => void;
 }> = ({ onSuccess, onError, planDetails, profile, onClose }) => {
   const stripe = useStripe();
+  const navigate = useNavigate();
   const elements = useElements();
   const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
@@ -140,7 +142,6 @@ const CheckoutForm: React.FC<{
       if (error) {
         throw new Error(error.message);
       } else {
-        DefaultSuccessNotification("Payment successful", paymentMethod?.id);
         const SubscribeToPlan = async () => {
           setLoading(true);
           const r = await PerformRequest({
@@ -157,6 +158,8 @@ const CheckoutForm: React.FC<{
             },
           });
           setLoading(false);
+          DefaultSuccessNotification("Payment successful");
+          navigate("/d/courses");
         };
 
         await SubscribeToPlan();
@@ -235,58 +238,6 @@ const CheckoutForm: React.FC<{
             leftSection={<IconMail size={16} />}
             required
           />
-
-          {/* <TextInput
-            label="Address"
-            placeholder="Enter your address"
-            value={billingInfo.address}
-            onChange={(e) =>
-              setBillingInfo({ ...billingInfo, address: e.target.value })
-            }
-            leftSection={<IconMapPin size={16} />}
-            required
-          />
-
-          <Group gap="md">
-            <TextInput
-              label="City"
-              placeholder="Enter your city"
-              value={billingInfo.city}
-              onChange={(e) =>
-                setBillingInfo({ ...billingInfo, city: e.target.value })
-              }
-              required
-              style={{ flex: 1 }}
-            />
-            <TextInput
-              label="Postal Code"
-              placeholder="Enter ZIP Code"
-              value={billingInfo.postalCode}
-              onChange={(e) =>
-                setBillingInfo({ ...billingInfo, postalCode: e.target.value })
-              }
-              required
-              style={{ flex: 1 }}
-            />
-          </Group>
-
-          <Select
-            label="Country"
-            placeholder="Select your country"
-            value={billingInfo.country}
-            onChange={(value) =>
-              setBillingInfo({ ...billingInfo, country: value || "" })
-            }
-            data={[
-              { value: "GB", label: "United Kingdom" },
-              { value: "US", label: "United States" },
-              { value: "CA", label: "Canada" },
-              { value: "AU", label: "Australia" },
-              { value: "DE", label: "Germany" },
-              { value: "FR", label: "France" },
-            ]}
-            required
-          /> */}
         </Stack>
 
         {/* Payment Method */}
