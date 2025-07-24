@@ -1,68 +1,58 @@
-import React, { useState, useMemo } from "react";
 import {
-  Container,
-  Paper,
-  Title,
-  Text,
-  Group,
-  Stack,
-  Card,
+  ActionIcon,
+  Avatar,
   Badge,
   Button,
-  Modal,
-  Grid,
-  Select,
-  TextInput,
-  Avatar,
-  Divider,
-  ActionIcon,
-  Tooltip,
+  Card,
   Center,
-  Box,
-  Loader,
-  Alert,
-  Flex,
-  ThemeIcon,
+  Container,
+  Divider,
+  Grid,
+  Group,
+  Modal,
+  Paper,
+  Stack,
   Tabs,
+  Text,
+  ThemeIcon,
+  Title,
+  Tooltip,
 } from "@mantine/core";
+import { useDisclosure } from "@mantine/hooks";
 import {
-  IconSearch,
-  IconFilter,
-  IconCreditCard,
+  IconArrowRight,
   IconCalendar,
-  IconReceipt,
+  IconCheck,
+  IconCopy,
+  IconCreditCard,
   IconDownload,
   IconEye,
-  IconCheck,
-  IconClock,
-  IconX,
-  IconArrowRight,
-  IconCopy,
-  IconExternalLink,
-  IconInfoCircle,
+  IconReceipt,
+  IconRefresh,
   IconTrendingUp,
   IconWallet,
-  IconRefresh,
 } from "@tabler/icons-react";
-import { motion, AnimatePresence } from "framer-motion";
-import { useTranslation } from "react-i18next";
 import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime";
-import { useDisclosure } from "@mantine/hooks";
+import { AnimatePresence, motion } from "framer-motion";
+import jsPDF from "jspdf";
+import React, { useContext, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+import MegaLoader from "../../Components/MegaLoader";
+import { Colors } from "../../Lib/data";
+import { Endpoints } from "../../Lib/endpoints";
+import { DefaultSuccessNotification } from "../../Lib/methods";
+import { PaginatedResponse } from "../../Lib/responses";
 import { PaginationProps, TransactionProps } from "../../Lib/types";
 import { usePerformRequest } from "../../Lib/usePerformRequest";
-import { PaginatedResponse } from "../../Lib/responses";
-import { Endpoints } from "../../Lib/endpoints";
-import { Colors } from "../../Lib/data";
-import { DefaultSuccessNotification } from "../../Lib/methods";
-import MegaLoader from "../../Components/MegaLoader";
-import jsPDF from "jspdf";
 import "./styles.scss";
+import { AppContext } from "../Dashboard";
 
 dayjs.extend(relativeTime);
 
 const Billing: React.FC = () => {
   const { t } = useTranslation();
+  const context = useContext(AppContext);
   const [pagination, setPagination] = useState<PaginationProps>({
     limit: 200,
     page: 1,
@@ -789,9 +779,129 @@ const Billing: React.FC = () => {
             <TransactionModal />
           </motion.div>
         </Tabs.Panel>
-        <Tabs.Panel value="billing">
-          <Text>Billing bro</Text>
-          {/* BILLING CONTENT GOES HERE */}
+        <Tabs.Panel value="billing" w="100%">
+          {/* Billing Info and Subscriptions UI (dummy data) */}
+          <div className="billing-info-container">
+            <Paper
+              withBorder
+              p="xl"
+              radius="md"
+              mb="xl"
+              className="billing-info-card"
+            >
+              <Group align="flex-start" gap="xl">
+                <Avatar
+                  size={80}
+                  radius={40}
+                  src="https://randomuser.me/api/portraits/men/32.jpg"
+                  alt="User"
+                />
+                <Stack gap={4}>
+                  <Title order={3}>{context?.profile?.name}</Title>
+                  <Text c="dimmed">{context?.profile?.email}</Text>
+                  <Text size="sm">
+                    Stripe Customer ID: <b>{context?.stripeProfile?.id}</b>
+                  </Text>
+                  <Text size="sm">
+                    Card:{" "}
+                    <b>
+                      {context?.paymentMethod?.card.brand} ••••{" "}
+                      {context?.paymentMethod?.card.last4}
+                    </b>{" "}
+                    (Exp: {context?.paymentMethod?.card.exp_month}/
+                    {context?.paymentMethod?.card.exp_year})
+                  </Text>
+                  <Group gap="xs">
+                    <Badge color="green" variant="light">
+                      Active
+                    </Badge>
+                    <Badge color="blue" variant="light">
+                      Stripe
+                    </Badge>
+                  </Group>
+                </Stack>
+              </Group>
+            </Paper>
+
+            <Title order={4} mb="md">
+              Your Subscriptions
+            </Title>
+            <Stack gap="md">
+              {/* Dummy subscription plans */}
+              {[
+                {
+                  id: "sub_1",
+                  name: "Pro Plan",
+                  price: 29.99,
+                  interval: "month",
+                  status: "active",
+                  nextBilling: "2024-07-15",
+                  planId: "plan_1",
+                },
+                {
+                  id: "sub_2",
+                  name: "Basic Plan",
+                  price: 9.99,
+                  interval: "month",
+                  status: "canceled",
+                  nextBilling: "2024-06-01",
+                  planId: "plan_2",
+                },
+              ].map((sub) => (
+                <Card
+                  key={sub.id}
+                  withBorder
+                  p="lg"
+                  radius="md"
+                  className="subscription-card"
+                >
+                  <Group justify="space-between" align="center">
+                    <div>
+                      <Text fw={600} size="lg">
+                        {sub.name}
+                      </Text>
+                      <Text c="dimmed" size="sm">
+                        ${sub.price} / {sub.interval}
+                      </Text>
+                      <Text size="sm">
+                        Next billing: <b>{sub.nextBilling}</b>
+                      </Text>
+                      <Group gap="xs" mt={4}>
+                        <Badge
+                          color={sub.status === "active" ? "green" : "gray"}
+                          variant="light"
+                        >
+                          {sub.status === "active" ? "Active" : "Canceled"}
+                        </Badge>
+                      </Group>
+                    </div>
+                    <Group gap="sm">
+                      {sub.status === "active" ? (
+                        <Button
+                          color="red"
+                          variant="light"
+                          size="sm"
+                          radius="md"
+                        >
+                          End Subscription
+                        </Button>
+                      ) : (
+                        <Button
+                          color="gray"
+                          variant="outline"
+                          size="sm"
+                          radius="md"
+                          disabled
+                        >
+                          Ended
+                        </Button>
+                      )}
+                    </Group>
+                  </Group>
+                </Card>
+              ))}
+            </Stack>
+          </div>
         </Tabs.Panel>
       </Tabs>
     </Container>

@@ -20,6 +20,13 @@ export const Endpoints = {
       method: "GET",
     };
   },
+  GetStudentStripeCustomer: (): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/auth/stripe-profile`,
+      method: "GET",
+    };
+  },
+
   GetStudentUpdateAddress: (): EndpointReponseProps => {
     return {
       route: `${baseURL}/student/auth/address`,

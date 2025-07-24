@@ -10,7 +10,12 @@ import { AllFatherContext } from "../../App";
 import { AppContextProps } from "../../Context/AppContext";
 import { Endpoints } from "../../Lib/endpoints";
 import { NonPaginatedResponse } from "../../Lib/responses";
-import { StudentProps, TeacherProfileProps } from "../../Lib/types";
+import {
+  RequiredStripeCustomerProps,
+  RequiredStripePaymentMethodProps,
+  StudentProps,
+  TeacherProfileProps,
+} from "../../Lib/types";
 import { usePerformRequest } from "../../Lib/usePerformRequest";
 
 import TopNav from "../../Components/TopNav";
@@ -43,6 +48,21 @@ const Dashboard: React.FC = () => {
     route: Endpoints.GetStudentProfile().route,
   });
 
+  const {
+    data: stripeProfile,
+    response: stripeProfileResponse,
+    reloadData: reloadStripeProfile,
+    isLoading: isLoadingStripeProfile,
+  } = usePerformRequest<
+    NonPaginatedResponse<{
+      stripeProfile: RequiredStripeCustomerProps;
+      paymentMethod: RequiredStripePaymentMethodProps;
+    }>
+  >({
+    method: Endpoints.GetStudentStripeCustomer().method,
+    route: Endpoints.GetStudentStripeCustomer().route,
+  });
+
   useEffect(() => {
     if (studentProfileResponse && studentProfileResponse.status) {
       if (studentProfileResponse.status !== HttpSuccessCodesObj.Success) {
@@ -67,6 +87,10 @@ const Dashboard: React.FC = () => {
       value={{
         logout: LogoutAdmin,
         profile: studentProfile?.data,
+        stripeProfile: stripeProfile?.data?.stripeProfile,
+        paymentMethod: stripeProfile?.data?.paymentMethod,
+        isLoadingStripeProfile,
+        reloadStripeProfile,
         isLoadingProfile,
         reloadProfile: reloadStudentProfile,
         theme,

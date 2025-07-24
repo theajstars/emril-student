@@ -1,5 +1,7 @@
 import { Icon } from "@tabler/icons-react";
 
+import Stripe from "@stripe/stripe-js";
+
 export type DateTimestampProps = number;
 export interface NavbarRoute {
   link: string;
@@ -226,4 +228,42 @@ export interface BlogProps {
   updatedAt?: DateTimestampProps;
   likes: BlogLikeProps[];
   comments: BlogCommentProps[];
+}
+
+export interface RequiredStripeCustomerProps {
+  id: string;
+  balance: number;
+  created: number;
+  currency: string;
+
+  email: string;
+  invoice_prefix: string;
+  invoice_settings: {
+    default_payment_method: string | Stripe.PaymentMethod;
+  };
+
+  name: string;
+  phone: string | null;
+}
+
+export interface RequiredStripePaymentMethodProps {
+  id: string;
+  object: "payment_method";
+  card: {
+    brand: string;
+    country: string;
+    display_brand: string;
+    exp_month: number;
+    exp_year: number;
+    fingerprint: string;
+    funding: string;
+    last4: string;
+    networks: {
+      available: string[];
+    };
+    created: number;
+    customer: string; // Customer ID
+    livemode: boolean;
+    type: string;
+  };
 }
