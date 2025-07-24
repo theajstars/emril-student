@@ -131,7 +131,7 @@ const PlansNoAuth = () => {
                                 size={20}
                                 color={Colors.PurplePrimary}
                               />
-                              <Text>
+                              <Text c={Colors.PurplePrimary}>
                                 {t("home.features.expertInstructors")}
                               </Text>
                             </Group>
@@ -140,28 +140,34 @@ const PlansNoAuth = () => {
                                 size={20}
                                 color={Colors.PurplePrimary}
                               />
-                              <Text>{t("home.features.certification")}</Text>
+                              <Text c={Colors.PurplePrimary}>
+                                {t("home.features.certification")}
+                              </Text>
                             </Group>
                             <Group gap="sm">
                               <IconCheck
                                 size={20}
                                 color={Colors.PurplePrimary}
                               />
-                              <Text>24/7 {t("common.help")}</Text>
+                              <Text c={Colors.PurplePrimary}>
+                                24/7 {t("common.help")}
+                              </Text>
                             </Group>
                             <Group gap="sm">
                               <IconCheck
                                 size={20}
                                 color={Colors.PurplePrimary}
                               />
-                              <Text>{t("home.features.flexibleLearning")}</Text>
+                              <Text c={Colors.PurplePrimary}>
+                                {t("home.features.flexibleLearning")}
+                              </Text>
                             </Group>
                             <Group gap="sm">
                               <IconCheck
                                 size={20}
                                 color={Colors.PurplePrimary}
                               />
-                              <Text>
+                              <Text c={Colors.PurplePrimary}>
                                 {t("home.features.expertInstructorsDesc")}
                               </Text>
                             </Group>
@@ -184,11 +190,11 @@ const PlansNoAuth = () => {
                               ? t("plans.selected")
                               : t("plans.selectPlan")}
                           </Button>
-                          {plan.id === selectedPlan && (
+                          {/* {plan.id === selectedPlan && (
                             <Text size="sm" c="dimmed" mt="md">
                               {t("plans.viewCourses")}
                             </Text>
-                          )}
+                          )} */}
                           {plan.id === selectedPlan &&
                             studentProfile?.data &&
                             studentProfileResponse?.status === 200 && (

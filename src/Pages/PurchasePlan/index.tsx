@@ -38,6 +38,7 @@ import { DefaultSuccessNotification } from "../../Lib/methods";
 import StripePaymentModal from "../StripePayment";
 
 import "./styles.scss";
+import MegaLoader from "../../Components/MegaLoader";
 
 // Note: Make sure to set REACT_APP_STRIPE_PUBLISHABLE_KEY in your .env file
 // Example: REACT_APP_STRIPE_PUBLISHABLE_KEY=pk_test_your_stripe_key_here
@@ -154,16 +155,7 @@ const PurchasePlan: React.FC = () => {
   if (isLoadingPlan || isLoadingProfile) {
     return (
       <Container size="md" py="xl">
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            height: "100vh",
-          }}
-        >
-          <Loader size="lg" />
-        </div>
+        <MegaLoader />
       </Container>
     );
   }
@@ -196,12 +188,6 @@ const PurchasePlan: React.FC = () => {
       <Container size="md" py="xl">
         <Paper shadow="xs" withBorder p="xl" radius="md">
           <Stack gap="xl">
-            <div className="component-header">
-              <Text fw={600} size="xl">
-                {t("plans.title")}
-              </Text>
-            </div>
-
             {plan.data.thumbnail && (
               <Image
                 src={plan.data.thumbnail}

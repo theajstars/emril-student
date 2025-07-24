@@ -224,6 +224,9 @@ export default function App() {
   const toggleTheme = () => {
     const newTheme = theme === "light" ? "dark" : "light";
     setTheme(newTheme);
+    setTimeout(() => {
+      window.location.reload();
+    }, 100); // Give time for setTheme to update localStorage
   };
 
   // Update localStorage and body data-theme attribute when theme changes

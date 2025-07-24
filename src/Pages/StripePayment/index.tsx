@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import {
   Modal,
   Container,
@@ -46,7 +46,9 @@ import {
 } from "../../Lib/methods";
 import { PerformRequest } from "../../Lib/usePerformRequest";
 import { Endpoints } from "../../Lib/endpoints";
-import { PlanProps } from "../../Lib/types";
+import { PlanProps, StudentProps } from "../../Lib/types";
+import { AppContext } from "../Dashboard";
+import MegaLoader from "../../Components/MegaLoader";
 
 // Initialize Stripe (replace with your publishable key)
 const stripePromise = loadStripe(
@@ -86,18 +88,18 @@ const CheckoutForm: React.FC<{
   onSuccess: () => void;
   onError: (error: string) => void;
   planDetails: PlanProps;
-  customerInfo: any;
+  profile: StudentProps;
   onClose: () => void;
-}> = ({ onSuccess, onError, planDetails, customerInfo, onClose }) => {
+}> = ({ onSuccess, onError, planDetails, profile, onClose }) => {
   const stripe = useStripe();
   const elements = useElements();
   const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
   const [billingInfo, setBillingInfo] = useState({
-    firstName: customerInfo?.name?.split(" ")[0] || "",
-    lastName: customerInfo?.name?.split(" ").slice(1).join(" ") || "",
-    email: customerInfo?.email || "",
-    phone: customerInfo?.phone || "",
+    firstName: profile?.name?.split(" ")[0] || "",
+    lastName: profile?.name?.split(" ").slice(1).join(" ") || "",
+    email: profile?.email || "",
+
     address: "",
     city: "",
     country: "",
@@ -132,13 +134,6 @@ const CheckoutForm: React.FC<{
         billing_details: {
           name: `${billingInfo.firstName} ${billingInfo.lastName}`,
           email: billingInfo.email,
-          phone: billingInfo.phone,
-          address: {
-            line1: billingInfo.address,
-            city: billingInfo.city,
-            country: billingInfo.country,
-            postal_code: billingInfo.postalCode,
-          },
         },
       });
 
@@ -241,17 +236,7 @@ const CheckoutForm: React.FC<{
             required
           />
 
-          <TextInput
-            label="Phone Number"
-            placeholder="E.g +44 7849 389090"
-            value={billingInfo.phone}
-            onChange={(e) =>
-              setBillingInfo({ ...billingInfo, phone: e.target.value })
-            }
-            leftSection={<IconPhone size={16} />}
-          />
-
-          <TextInput
+          {/* <TextInput
             label="Address"
             placeholder="Enter your address"
             value={billingInfo.address}
@@ -301,7 +286,7 @@ const CheckoutForm: React.FC<{
               { value: "FR", label: "France" },
             ]}
             required
-          />
+          /> */}
         </Stack>
 
         {/* Payment Method */}
@@ -374,79 +359,86 @@ const StripePaymentModal: React.FC<StripePaymentModalProps> = ({
     setErrorMessage("");
     onClose();
   };
-
+  const context = useContext(AppContext);
   return (
-    <Modal
-      opened={opened}
-      onClose={handleClose}
-      size="md"
-      centered
-      withCloseButton={false}
-      className="stripe-payment-modal"
-      overlayProps={{
-        blur: 2,
-        opacity: 0.6,
-      }}
-    >
-      <Container size="sm" py="xl">
-        {/* Header */}
-        <Group justify="space-between" align="center" mb="xl">
-          <Group gap="sm">
-            <IconBrandStripe size={24} color="#6772e5" />
-            <div>
-              <Title order={3}>Checkout</Title>
-              <Text c="dimmed" size="sm">
-                Secure payment powered by Stripe
-              </Text>
-            </div>
-          </Group>
-          <ActionIcon
-            variant="subtle"
-            size="lg"
-            onClick={handleClose}
-            className="close-button"
-          >
-            <IconX size={20} />
-          </ActionIcon>
-        </Group>
-
-        {/* Security Badge */}
-        <Alert
-          icon={<IconShield size="1rem" />}
-          title="Secure Payment"
-          color="green"
-          mb="xl"
-          className="security-alert"
+    <>
+      {context && context.profile ? (
+        <Modal
+          opened={opened}
+          onClose={handleClose}
+          size="md"
+          centered
+          withCloseButton={false}
+          className="stripe-payment-modal"
+          overlayProps={{
+            blur: 2,
+            opacity: 0.6,
+          }}
         >
-          Your payment information is encrypted and secure.
-        </Alert>
+          <Container size="sm" py="xl">
+            {/* Header */}
+            <Group justify="space-between" align="center" mb="xl">
+              <Group gap="sm">
+                <IconBrandStripe size={24} color="#6772e5" />
+                <div>
+                  <Title order={3}>Checkout</Title>
+                  <Text c="dimmed" size="sm">
+                    Secure payment powered by Stripe
+                  </Text>
+                </div>
+              </Group>
+              <ActionIcon
+                variant="subtle"
+                size="lg"
+                onClick={handleClose}
+                className="close-button"
+              >
+                <IconX size={20} />
+              </ActionIcon>
+            </Group>
 
-        {/* Main Content */}
-        <Elements stripe={stripePromise}>
-          <CheckoutForm
-            onSuccess={onSuccess || (() => {})}
-            onError={onError || ((error: string) => {})}
-            planDetails={planDetails as PlanProps}
-            customerInfo={customerInfo}
-            onClose={handleClose}
-          />
-        </Elements>
+            {/* Security Badge */}
+            <Alert
+              icon={<IconShield size="1rem" />}
+              title="Secure Payment"
+              color="green"
+              mb="xl"
+              className="security-alert"
+            >
+              Your payment information is encrypted and secure.
+            </Alert>
 
-        {/* Error Alert */}
-        {paymentStatus === "error" && (
-          <Alert
-            icon={<IconAlertCircle size="1rem" />}
-            title="Payment Failed"
-            color="red"
-            mt="md"
-            withCloseButton
-            onClose={() => setPaymentStatus("idle")}
-          >
-            {errorMessage}
-          </Alert>
-        )}
-      </Container>
-    </Modal>
+            {/* Main Content */}
+
+            <Elements stripe={stripePromise}>
+              <CheckoutForm
+                onSuccess={onSuccess || (() => {})}
+                onError={onError || ((error: string) => {})}
+                planDetails={planDetails as PlanProps}
+                profile={context.profile}
+                onClose={handleClose}
+              />
+            </Elements>
+
+            {/* Error Alert */}
+            {paymentStatus === "error" && (
+              <Alert
+                icon={<IconAlertCircle size="1rem" />}
+                title="Payment Failed"
+                color="red"
+                mt="md"
+                withCloseButton
+                onClose={() => setPaymentStatus("idle")}
+              >
+                {errorMessage}
+              </Alert>
+            )}
+          </Container>
+        </Modal>
+      ) : (
+        <MegaLoader />
+      )}
+    </>
   );
 };
 
