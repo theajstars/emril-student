@@ -207,6 +207,7 @@ const CheckoutForm: React.FC<{
 
           <Group gap="md">
             <TextInput
+              disabled
               label="First Name"
               placeholder="John"
               value={billingInfo.firstName}
@@ -217,6 +218,7 @@ const CheckoutForm: React.FC<{
               style={{ flex: 1 }}
             />
             <TextInput
+              disabled
               label="Last Name"
               placeholder="Doe"
               value={billingInfo.lastName}
@@ -229,6 +231,7 @@ const CheckoutForm: React.FC<{
           </Group>
 
           <TextInput
+            disabled
             label="Email Address"
             placeholder="john.doe@example.com"
             value={billingInfo.email}
