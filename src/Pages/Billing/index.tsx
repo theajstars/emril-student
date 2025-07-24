@@ -23,6 +23,7 @@ import {
   Alert,
   Flex,
   ThemeIcon,
+  Tabs,
 } from "@mantine/core";
 import {
   IconSearch,
@@ -60,7 +61,7 @@ import "./styles.scss";
 
 dayjs.extend(relativeTime);
 
-const Transactions: React.FC = () => {
+const Billing: React.FC = () => {
   const { t } = useTranslation();
   const [pagination, setPagination] = useState<PaginationProps>({
     limit: 200,
@@ -606,173 +607,195 @@ const Transactions: React.FC = () => {
 
   return (
     <Container size="xl" py="xl" className="transactions-container">
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-      >
-        {/* Header */}
-        <Paper
-          withBorder
-          p="xl"
-          radius="md"
-          mb="xl"
-          className="transactions-header"
-        >
-          <Group justify="space-between" align="center" mb="lg">
-            <div>
-              <Title order={1} fw={700} mb="xs">
-                {t("navigation.transactions")}
-              </Title>
-              <Text size="lg" c="dimmed">
-                {t("transactions.subtitle")}
-              </Text>
-            </div>
-            <Button
-              variant="light"
-              color="violet"
-              leftSection={<IconRefresh size={16} />}
-              onClick={reloadTransactions}
+      <Tabs defaultValue="transactions" variant="default">
+        <Tabs.List grow>
+          <Tabs.Tab
+            value="transactions"
+            leftSection={<IconReceipt size={16} />}
+          >
+            {t("navigation.transactions")}
+          </Tabs.Tab>
+          <Tabs.Tab value="billing" leftSection={<IconCreditCard size={16} />}>
+            {t("navigation.billing")}
+          </Tabs.Tab>
+        </Tabs.List>
+
+        <Tabs.Panel value="transactions">
+          <br />
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            {/* Header */}
+            <Paper
+              withBorder
+              p="xl"
+              radius="md"
+              mb="xl"
+              className="transactions-header"
             >
-              {t("transactions.refresh")}
-            </Button>
-          </Group>
-
-          {/* Stats Cards */}
-          <Grid gutter="lg">
-            <Grid.Col span={{ base: 12, sm: 6, md: 3 }}>
-              <Paper withBorder p="md" radius="md" className="stat-card">
-                <Stack align="center" gap="sm">
-                  <ThemeIcon variant="light" color="blue" size="xl">
-                    <IconReceipt size={24} />
-                  </ThemeIcon>
-                  <div style={{ textAlign: "center" }}>
-                    <Text size="sm" c="dimmed" fw={500}>
-                      {t("transactions.totalTransactions")}
-                    </Text>
-                    <Text size="xl" fw={700}>
-                      {transactions?.data?.length || 0}
-                    </Text>
-                  </div>
-                </Stack>
-              </Paper>
-            </Grid.Col>
-
-            <Grid.Col span={{ base: 12, sm: 6, md: 3 }}>
-              <Paper withBorder p="md" radius="md" className="stat-card">
-                <Stack align="center" gap="sm">
-                  <ThemeIcon variant="light" color="green" size="xl">
-                    <IconTrendingUp size={24} />
-                  </ThemeIcon>
-                  <div style={{ textAlign: "center" }}>
-                    <Text size="sm" c="dimmed" fw={500}>
-                      {t("transactions.totalSpent")}
-                    </Text>
-                    <Text size="xl" fw={700}>
-                      {formatCurrency(
-                        filteredTransactions.reduce(
-                          (sum, t) => sum + t.amount,
-                          0
-                        )
-                      )}
-                    </Text>
-                  </div>
-                </Stack>
-              </Paper>
-            </Grid.Col>
-
-            <Grid.Col span={{ base: 12, sm: 6, md: 3 }}>
-              <Paper withBorder p="md" radius="md" className="stat-card">
-                <Stack align="center" gap="sm">
-                  <ThemeIcon variant="light" color="orange" size="xl">
-                    <IconRefresh size={24} />
-                  </ThemeIcon>
-                  <div style={{ textAlign: "center" }}>
-                    <Text size="sm" c="dimmed" fw={500}>
-                      {t("transactions.renewals")}
-                    </Text>
-                    <Text size="xl" fw={700}>
-                      {
-                        filteredTransactions.filter((t) => t.type === "renewal")
-                          .length
-                      }
-                    </Text>
-                  </div>
-                </Stack>
-              </Paper>
-            </Grid.Col>
-
-            <Grid.Col span={{ base: 12, sm: 6, md: 3 }}>
-              <Paper withBorder p="md" radius="md" className="stat-card">
-                <Stack align="center" gap="sm">
-                  <ThemeIcon variant="light" color="violet" size="xl">
-                    <IconCreditCard size={24} />
-                  </ThemeIcon>
-                  <div style={{ textAlign: "center" }}>
-                    <Text size="sm" c="dimmed" fw={500}>
-                      {t("transactions.newPurchases")}
-                    </Text>
-                    <Text size="xl" fw={700}>
-                      {
-                        filteredTransactions.filter((t) => t.type === "new")
-                          .length
-                      }
-                    </Text>
-                  </div>
-                </Stack>
-              </Paper>
-            </Grid.Col>
-          </Grid>
-        </Paper>
-
-        {/* Transactions Grid */}
-        {filteredTransactions.length === 0 ? (
-          <Paper withBorder p="xl" radius="md">
-            <Center>
-              <Stack align="center" gap="md">
-                <ThemeIcon variant="light" color="gray" size={80}>
-                  <IconReceipt size={40} />
-                </ThemeIcon>
-                <div style={{ textAlign: "center" }}>
-                  <Text size="xl" fw={600} mb="xs">
-                    {t("transactions.noTransactionsFound")}
-                  </Text>
-                  <Text c="dimmed">
-                    {searchQuery ||
-                    filterType !== "all" ||
-                    filterProvider !== "all"
-                      ? t("transactions.tryAdjustingFilters")
-                      : t("transactions.historyAppearHere")}
+              <Group justify="space-between" align="center" mb="lg">
+                <div>
+                  <Title order={1} fw={700} mb="xs">
+                    {t("navigation.transactions")}
+                  </Title>
+                  <Text size="lg" c="dimmed">
+                    {t("transactions.subtitle")}
                   </Text>
                 </div>
-              </Stack>
-            </Center>
-          </Paper>
-        ) : (
-          <Grid gutter="lg">
-            <AnimatePresence>
-              {filteredTransactions.map((transaction, index) => (
-                <Grid.Col
-                  key={transaction.id}
-                  span={{ base: 12, sm: 6, lg: 4 }}
+                <Button
+                  variant="light"
+                  color="violet"
+                  leftSection={<IconRefresh size={16} />}
+                  onClick={reloadTransactions}
                 >
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.3, delay: index * 0.1 }}
-                  >
-                    <TransactionCard transaction={transaction} />
-                  </motion.div>
-                </Grid.Col>
-              ))}
-            </AnimatePresence>
-          </Grid>
-        )}
+                  {t("transactions.refresh")}
+                </Button>
+              </Group>
 
-        <TransactionModal />
-      </motion.div>
+              {/* Stats Cards */}
+              <Grid gutter="lg">
+                <Grid.Col span={{ base: 12, sm: 6, md: 3 }}>
+                  <Paper withBorder p="md" radius="md" className="stat-card">
+                    <Stack align="center" gap="sm">
+                      <ThemeIcon variant="light" color="blue" size="xl">
+                        <IconReceipt size={24} />
+                      </ThemeIcon>
+                      <div style={{ textAlign: "center" }}>
+                        <Text size="sm" c="dimmed" fw={500}>
+                          {t("transactions.totalTransactions")}
+                        </Text>
+                        <Text size="xl" fw={700}>
+                          {transactions?.data?.length || 0}
+                        </Text>
+                      </div>
+                    </Stack>
+                  </Paper>
+                </Grid.Col>
+
+                <Grid.Col span={{ base: 12, sm: 6, md: 3 }}>
+                  <Paper withBorder p="md" radius="md" className="stat-card">
+                    <Stack align="center" gap="sm">
+                      <ThemeIcon variant="light" color="green" size="xl">
+                        <IconTrendingUp size={24} />
+                      </ThemeIcon>
+                      <div style={{ textAlign: "center" }}>
+                        <Text size="sm" c="dimmed" fw={500}>
+                          {t("transactions.totalSpent")}
+                        </Text>
+                        <Text size="xl" fw={700}>
+                          {formatCurrency(
+                            filteredTransactions.reduce(
+                              (sum, t) => sum + t.amount,
+                              0
+                            )
+                          )}
+                        </Text>
+                      </div>
+                    </Stack>
+                  </Paper>
+                </Grid.Col>
+
+                <Grid.Col span={{ base: 12, sm: 6, md: 3 }}>
+                  <Paper withBorder p="md" radius="md" className="stat-card">
+                    <Stack align="center" gap="sm">
+                      <ThemeIcon variant="light" color="orange" size="xl">
+                        <IconRefresh size={24} />
+                      </ThemeIcon>
+                      <div style={{ textAlign: "center" }}>
+                        <Text size="sm" c="dimmed" fw={500}>
+                          {t("transactions.renewals")}
+                        </Text>
+                        <Text size="xl" fw={700}>
+                          {
+                            filteredTransactions.filter(
+                              (t) => t.type === "renewal"
+                            ).length
+                          }
+                        </Text>
+                      </div>
+                    </Stack>
+                  </Paper>
+                </Grid.Col>
+
+                <Grid.Col span={{ base: 12, sm: 6, md: 3 }}>
+                  <Paper withBorder p="md" radius="md" className="stat-card">
+                    <Stack align="center" gap="sm">
+                      <ThemeIcon variant="light" color="violet" size="xl">
+                        <IconCreditCard size={24} />
+                      </ThemeIcon>
+                      <div style={{ textAlign: "center" }}>
+                        <Text size="sm" c="dimmed" fw={500}>
+                          {t("transactions.newPurchases")}
+                        </Text>
+                        <Text size="xl" fw={700}>
+                          {
+                            filteredTransactions.filter((t) => t.type === "new")
+                              .length
+                          }
+                        </Text>
+                      </div>
+                    </Stack>
+                  </Paper>
+                </Grid.Col>
+              </Grid>
+            </Paper>
+
+            {/* Transactions Grid */}
+            {filteredTransactions.length === 0 ? (
+              <Paper withBorder p="xl" radius="md">
+                <Center>
+                  <Stack align="center" gap="md">
+                    <ThemeIcon variant="light" color="gray" size={80}>
+                      <IconReceipt size={40} />
+                    </ThemeIcon>
+                    <div style={{ textAlign: "center" }}>
+                      <Text size="xl" fw={600} mb="xs">
+                        {t("transactions.noTransactionsFound")}
+                      </Text>
+                      <Text c="dimmed">
+                        {searchQuery ||
+                        filterType !== "all" ||
+                        filterProvider !== "all"
+                          ? t("transactions.tryAdjustingFilters")
+                          : t("transactions.historyAppearHere")}
+                      </Text>
+                    </div>
+                  </Stack>
+                </Center>
+              </Paper>
+            ) : (
+              <Grid gutter="lg">
+                <AnimatePresence>
+                  {filteredTransactions.map((transaction, index) => (
+                    <Grid.Col
+                      key={transaction.id}
+                      span={{ base: 12, sm: 6, lg: 4 }}
+                    >
+                      <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.3, delay: index * 0.1 }}
+                      >
+                        <TransactionCard transaction={transaction} />
+                      </motion.div>
+                    </Grid.Col>
+                  ))}
+                </AnimatePresence>
+              </Grid>
+            )}
+
+            <TransactionModal />
+          </motion.div>
+        </Tabs.Panel>
+        <Tabs.Panel value="billing">
+          <Text>Billing bro</Text>
+          {/* BILLING CONTENT GOES HERE */}
+        </Tabs.Panel>
+      </Tabs>
     </Container>
   );
 };
 
-export default Transactions;
+export default Billing;

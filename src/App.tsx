@@ -22,6 +22,7 @@ import { TeacherProfileProps } from "./Lib/types";
 import "./Lib/i18n";
 import { LanguageProvider } from "./Lib/i18n/LanguageContext";
 
+import ScrollToTop from "./Components/ScrollToTop";
 import Courses from "./Pages/Courses";
 import Dashboard from "./Pages/Dashboard";
 import Login from "./Pages/Login";
@@ -29,29 +30,28 @@ import Overview from "./Pages/Overview";
 import PlansNoAuth from "./Pages/PlansNoAuth";
 import Signup from "./Pages/Signup";
 import SingleCourse from "./Pages/SingleCourse";
-import ScrollToTop from "./Components/ScrollToTop";
 
 import CompleteResetPassword from "./Pages/Auth/CompleteResetPassword";
 import RequestResetPassword from "./Pages/Auth/RequestResetPassword";
+import Billing from "./Pages/Billing";
+import Blog from "./Pages/Blogs";
+import Careers from "./Pages/Careers";
 import Certificate from "./Pages/Certificate";
 import Conversations from "./Pages/Conversations";
 import CourseAssessments from "./Pages/CourseAssessments";
 import CoursePerformance from "./Pages/CoursePerformance";
 import Error404 from "./Pages/Error404";
+import Events from "./Pages/Events";
 import Home from "./Pages/Home";
 import LessonMaterials from "./Pages/LessonMaterials";
-import PurchasePlan from "./Pages/PurchasePlan";
-import SingleAssessment from "./Pages/SingleAssessment";
-import SingleLessonLiveKit from "./Pages/SingleLessonLiveKit";
-import "./styles/index.scss";
-import Blog from "./Pages/Blogs";
-import SingleBlog from "./Pages/SingleBlog";
-import Careers from "./Pages/Careers";
-import Events from "./Pages/Events";
-import Transactions from "./Pages/Transactions";
-import TermsAndConditions from "./Pages/TermsAndConditions";
 import PrivacyPolicy from "./Pages/PrivacyPolicy";
 import Profile from "./Pages/Profile";
+import PurchasePlan from "./Pages/PurchasePlan";
+import SingleAssessment from "./Pages/SingleAssessment";
+import SingleBlog from "./Pages/SingleBlog";
+import SingleLessonLiveKit from "./Pages/SingleLessonLiveKit";
+import TermsAndConditions from "./Pages/TermsAndConditions";
+import "./styles/index.scss";
 
 // Enhanced AllFatherContext with theme support
 export type EnhancedAllFatherContextProps = AllFatherContextProps & {
@@ -193,8 +193,8 @@ const router = createBrowserRouter([
         element: <Conversations />,
       },
       {
-        path: "/d/transactions",
-        element: <Transactions />,
+        path: "/d/billing",
+        element: <Billing />,
       },
     ],
   },

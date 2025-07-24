@@ -22,8 +22,8 @@ export const RouteList = [
     icon: IconCreditCard,
   },
   {
-    link: "/d/transactions",
-    label: "transactions",
+    link: "/d/billing",
+    label: "billing",
     icon: IconCreditCard,
   },
   {
