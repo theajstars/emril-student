@@ -164,8 +164,8 @@ const Signup: React.FC = () => {
                   {/* Name Input */}
                   <TextInput
                     leftSection={<IconUser size={16} />}
-                    label={t("auth.firstName")}
-                    placeholder={t("auth.firstName")}
+                    label={t("auth.fullName")}
+                    placeholder={t("auth.fullName")}
                     size="md"
                     radius="md"
                     variant="filled"

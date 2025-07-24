@@ -210,6 +210,16 @@ const TopNav: React.FC = () => {
                     {t(`navigation.${link.label}`)}
                   </Menu.Item>
                 ))}
+                {/* Add logout option */}
+                <Menu.Divider />
+                <Menu.Item
+                  color="red"
+                  onClick={handleLogout}
+                  leftSection={<IconX size={16} style={{ marginRight: 8 }} />}
+                  style={{ fontWeight: 700 }}
+                >
+                  {t("navigation.logout")}
+                </Menu.Item>
               </Menu.Dropdown>
             </Menu>
           </Group>

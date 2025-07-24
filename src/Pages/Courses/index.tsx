@@ -195,9 +195,18 @@ const Courses: React.FC = () => {
                     <Text fw={600} fz={20} mt={16} c={Colors.BluePrimary}>
                       {t("courses.noCourses")}
                     </Text>
-                    <Text fz="sm" c="dimmed" ta="center" mt={8}>
-                      {t("courses.noCourses")}
-                    </Text>
+                    <Link to="/plans">
+                      <Button
+                        variant="outline"
+                        color={Colors.PurplePrimary}
+                        fz="sm"
+                        c="dimmed"
+                        ta="center"
+                        mt={8}
+                      >
+                        {t("courses.viewPlans")}
+                      </Button>
+                    </Link>
                   </div>
                 </Paper>
               ) : (

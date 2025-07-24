@@ -93,6 +93,7 @@
     "beginner": "Beginner",
     "intermediate": "Intermediate",
     "advanced": "Advanced",
+    "viewPlans": "View Plans",
     "viewPerformanceCallout": "See how you're doing in this course!",
     "viewPerformance": "View My Performance"
   },
@@ -142,6 +143,7 @@
     "email": "Email",
     "password": "Password",
     "confirmPassword": "Confirm Password",
+    "fullName": "Full Name",
     "firstName": "First Name",
     "lastName": "Last Name",
     "forgotPassword": "Forgot Password?",
