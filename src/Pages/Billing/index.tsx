@@ -41,7 +41,7 @@ import jsPDF from "jspdf";
 import React, { useContext, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import MegaLoader from "../../Components/MegaLoader";
-import { Colors } from "../../Lib/data";
+import { Colors, HttpSuccessCodesObj } from "../../Lib/data";
 import { Endpoints } from "../../Lib/endpoints";
 import { DefaultSuccessNotification } from "../../Lib/methods";
 import { PaginatedResponse } from "../../Lib/responses";
@@ -50,7 +50,7 @@ import {
   SubscriptionProps,
   TransactionProps,
 } from "../../Lib/types";
-import { usePerformRequest } from "../../Lib/usePerformRequest";
+import { PerformRequest, usePerformRequest } from "../../Lib/usePerformRequest";
 import "./styles.scss";
 import { AppContext } from "../Dashboard";
 
@@ -169,14 +169,36 @@ const Billing: React.FC = () => {
     openCancelModal();
   };
 
-  const confirmCancelSubscription = () => {
-    // TODO: Implement actual cancellation logic
-    console.log("Cancelling subscription:", subscriptionToCancel?.id);
-    closeCancelModal();
-    setSubscriptionToCancel(null);
-    // Show success notification
-    DefaultSuccessNotification("Subscription cancelled successfully");
+  const [isCancelling, setCancelling] = useState(false);
+  const CancelSubscription = async () => {
+    setCancelling(true);
+    const r = await PerformRequest({
+      method: Endpoints.GetCancelStripeSubscription(
+        subscriptionToCancel?.planID as string
+      ).method,
+      route: Endpoints.GetCancelStripeSubscription(
+        subscriptionToCancel?.planID as string
+      ).route,
+      callback: () => {
+        setCancelling(false);
+      },
+    });
+    setCancelling(false);
+    if (r) {
+      if (r.status === HttpSuccessCodesObj.Success) {
+        DefaultSuccessNotification(t("transactions.subscriptionCancelled"));
+        reloadSubscriptions();
+        closeCancelModal();
+        setSubscriptionToCancel(null);
+      }
+    }
   };
+
+  // When a subscription has been cancelled and the period has NOT YET ended.
+  const ReactivateSubscription = async () => {};
+
+  // When a subscription IS NOT active and the period has ended.
+  const RestartSubscription = async () => {};
 
   const downloadReceipt = (transaction: TransactionProps) => {
     const pdf = new jsPDF();
@@ -909,12 +931,23 @@ const Billing: React.FC = () => {
                         >
                           Cancel
                         </Button>
+                      ) : sub.currentPeriodEnd < Date.now() ? (
+                        <Button
+                          color={Colors.GreenPrimary}
+                          variant="outline"
+                          size="sm"
+                          radius="md"
+                          onClick={RestartSubscription}
+                        >
+                          Restart
+                        </Button>
                       ) : (
                         <Button
                           color={Colors.GreenPrimary}
                           variant="outline"
                           size="sm"
                           radius="md"
+                          onClick={ReactivateSubscription}
                         >
                           Reactivate
                         </Button>
@@ -1029,7 +1062,8 @@ const Billing: React.FC = () => {
               </Button>
               <Button
                 color="red"
-                onClick={confirmCancelSubscription}
+                loading={isCancelling}
+                onClick={CancelSubscription}
                 leftSection={<IconX size={16} />}
               >
                 Yes, Cancel Subscription

@@ -87,15 +87,13 @@ export const Endpoints = {
   },
   GetStripeSubscriptions: (): EndpointReponseProps => {
     return {
-      route: `${baseURL}/student/stripe/cancel`,
-      method: "DELETE",
+      route: `${baseURL}/student/stripe/subscriptions`,
+      method: "GET",
     };
   },
-  GetCancelStripeSubscription: (
-    subscriptionID: string
-  ): EndpointReponseProps => {
+  GetCancelStripeSubscription: (planID: string): EndpointReponseProps => {
     return {
-      route: `${baseURL}/student/stripe/cancel/${subscriptionID}`,
+      route: `${baseURL}/student/stripe/${planID}`,
       method: "DELETE",
     };
   },

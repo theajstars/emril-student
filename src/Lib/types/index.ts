@@ -279,4 +279,5 @@ export interface SubscriptionProps {
   cancelAtPeriodEnd: boolean;
   createdAt: DateTimestampProps;
   updatedAt: DateTimestampProps;
+  cancelledAt: DateTimestampProps; // Date when the subscription was cancelled
 }
