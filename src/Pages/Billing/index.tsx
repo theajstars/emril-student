@@ -43,7 +43,11 @@ import { Colors } from "../../Lib/data";
 import { Endpoints } from "../../Lib/endpoints";
 import { DefaultSuccessNotification } from "../../Lib/methods";
 import { PaginatedResponse } from "../../Lib/responses";
-import { PaginationProps, TransactionProps } from "../../Lib/types";
+import {
+  PaginationProps,
+  SubscriptionProps,
+  TransactionProps,
+} from "../../Lib/types";
 import { usePerformRequest } from "../../Lib/usePerformRequest";
 import "./styles.scss";
 import { AppContext } from "../Dashboard";
@@ -73,6 +77,15 @@ const Billing: React.FC = () => {
   } = usePerformRequest<PaginatedResponse<TransactionProps[]>>({
     method: Endpoints.GetTransactions(pagination.page, pagination.limit).method,
     route: Endpoints.GetTransactions(pagination.page, pagination.limit).route,
+  });
+
+  const {
+    data: subscriptions,
+    isLoading: isLoadingSubscriptions,
+    reloadData: reloadSubscriptions,
+  } = usePerformRequest<PaginatedResponse<SubscriptionProps[]>>({
+    method: Endpoints.GetStripeSubscriptions().method,
+    route: Endpoints.GetStripeSubscriptions().route,
   });
 
   // Filter and search transactions

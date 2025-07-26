@@ -267,3 +267,16 @@ export interface RequiredStripePaymentMethodProps {
     type: string;
   };
 }
+export interface SubscriptionProps {
+  id: string;
+  studentID: string;
+  planID: string;
+  status: "active" | "canceled" | "past_due" | "unpaid";
+  stripeSubscriptionID: string;
+  stripeCustomerID: string;
+  currentPeriodStart: DateTimestampProps;
+  currentPeriodEnd: DateTimestampProps;
+  cancelAtPeriodEnd: boolean;
+  createdAt: DateTimestampProps;
+  updatedAt: DateTimestampProps;
+}

@@ -90,62 +90,6 @@ const PurchasePlan: React.FC = () => {
 
   const handleStripePaymentSuccess = async () => {
     StartPaymentLoading();
-
-    try {
-      // Create checkout record
-      let checkoutPayloadForNewPayment: any = {
-        planID: plan?.data?.id,
-      };
-
-      const rCheckout = await PerformRequest<
-        NonPaginatedResponse<CheckoutProps>
-      >({
-        method: Endpoints.GetCheckoutStudent().method,
-        route: Endpoints.GetCheckoutStudent().route,
-        data: checkoutPayloadForNewPayment,
-        callback: () => {
-          StopPaymentLoading();
-        },
-      });
-
-      if (rCheckout && rCheckout.status === HttpSuccessCodesObj.Created) {
-        // Create transaction record
-        const rCreateTransaction = await PerformRequest<
-          NonPaginatedResponse<{
-            transaction: TransactionProps;
-          }>
-        >({
-          method: Endpoints.GetStudentCreateTransctionRecord(
-            `stripe_${Date.now()}`, // Generate a unique reference
-            rCheckout.data.data.id
-          ).method,
-          route: Endpoints.GetStudentCreateTransctionRecord(
-            `stripe_${Date.now()}`,
-            rCheckout.data.data.id
-          ).route,
-          callback: () => {
-            StopPaymentLoading();
-          },
-        });
-
-        if (
-          rCreateTransaction &&
-          HttpSuccessCodes.includes(rCreateTransaction.status)
-        ) {
-          StopPaymentLoading();
-          handlePaymentSuccess();
-        } else {
-          StopPaymentLoading();
-          DefaultErrorNotification(t("plans.transactionError"));
-        }
-      } else {
-        StopPaymentLoading();
-        DefaultErrorNotification(t("plans.checkoutError"));
-      }
-    } catch (error) {
-      StopPaymentLoading();
-      DefaultErrorNotification(t("plans.paymentError"));
-    }
   };
 
   const handleStripePaymentError = (error: string) => {
