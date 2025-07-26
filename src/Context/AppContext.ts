@@ -1,6 +1,7 @@
 import { Dispatch, SetStateAction } from "react";
 import {
   AdminProfileProps,
+  PlanProps,
   RequiredStripeCustomerProps,
   RequiredStripePaymentMethodProps,
   StudentProps,
@@ -18,6 +19,9 @@ export type AppContextProps =
       paymentMethod?: RequiredStripePaymentMethodProps;
       isLoadingStripeProfile: boolean;
       reloadStripeProfile: () => any;
+      plans?: PlanProps[];
+      reloadPlans: () => any;
+      isLoadingPlans: boolean;
       theme: ThemeValueProps;
       setTheme: (theme: ThemeValueProps) => void;
     }

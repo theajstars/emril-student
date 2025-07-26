@@ -9,8 +9,9 @@ import SingleCourse from "../SingleCourse";
 import { AllFatherContext } from "../../App";
 import { AppContextProps } from "../../Context/AppContext";
 import { Endpoints } from "../../Lib/endpoints";
-import { NonPaginatedResponse } from "../../Lib/responses";
+import { NonPaginatedResponse, PaginatedResponse } from "../../Lib/responses";
 import {
+  PlanProps,
   RequiredStripeCustomerProps,
   RequiredStripePaymentMethodProps,
   StudentProps,
@@ -46,6 +47,14 @@ const Dashboard: React.FC = () => {
   } = usePerformRequest<NonPaginatedResponse<StudentProps>>({
     method: Endpoints.GetStudentProfile().method,
     route: Endpoints.GetStudentProfile().route,
+  });
+  const {
+    data: plans,
+    isLoading: isLoadingPlans,
+    reloadData: reloadPlans,
+  } = usePerformRequest<PaginatedResponse<PlanProps[]>>({
+    method: Endpoints.GetPlans(1, 300).method,
+    route: Endpoints.GetPlans(1, 300).route,
   });
 
   const {
@@ -95,6 +104,9 @@ const Dashboard: React.FC = () => {
         reloadProfile: reloadStudentProfile,
         theme,
         setTheme,
+        plans: plans?.data,
+        reloadPlans: reloadPlans,
+        isLoadingPlans,
       }}
     >
       <div className="dashboard-container">

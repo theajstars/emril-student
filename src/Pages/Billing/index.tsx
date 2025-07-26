@@ -140,9 +140,9 @@ const Billing: React.FC = () => {
   };
 
   const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat("en-NG", {
+    return new Intl.NumberFormat("en-US", {
       style: "currency",
-      currency: "NGN",
+      currency: "USD",
     }).format(amount);
   };
 
@@ -841,26 +841,7 @@ const Billing: React.FC = () => {
             </Title>
             <Stack gap="md">
               {/* Dummy subscription plans */}
-              {[
-                {
-                  id: "sub_1",
-                  name: "Pro Plan",
-                  price: 29.99,
-                  interval: "month",
-                  status: "active",
-                  nextBilling: "2024-07-15",
-                  planId: "plan_1",
-                },
-                {
-                  id: "sub_2",
-                  name: "Basic Plan",
-                  price: 9.99,
-                  interval: "month",
-                  status: "canceled",
-                  nextBilling: "2024-06-01",
-                  planId: "plan_2",
-                },
-              ].map((sub) => (
+              {subscriptions?.data?.map((sub) => (
                 <Card
                   key={sub.id}
                   withBorder
@@ -871,13 +852,20 @@ const Billing: React.FC = () => {
                   <Group justify="space-between" align="center">
                     <div>
                       <Text fw={600} size="lg">
-                        {sub.name}
+                        {context?.plans?.find((p) => p.id === sub.planID)?.name}
                       </Text>
                       <Text c="dimmed" size="sm">
-                        ${sub.price} / {sub.interval}
+                        {formatCurrency(
+                          context?.plans?.find((p) => p.id === sub.planID)
+                            ?.price || 0
+                        )}{" "}
+                        / month
                       </Text>
                       <Text size="sm">
-                        Next billing: <b>{sub.nextBilling}</b>
+                        Next billing:{" "}
+                        <b>
+                          {dayjs(sub.currentPeriodEnd).format("DD/MM/YYYY")}
+                        </b>
                       </Text>
                       <Group gap="xs" mt={4}>
                         <Badge
@@ -896,17 +884,16 @@ const Billing: React.FC = () => {
                           size="sm"
                           radius="md"
                         >
-                          End Subscription
+                          Cancel
                         </Button>
                       ) : (
                         <Button
-                          color="gray"
+                          color={Colors.GreenPrimary}
                           variant="outline"
                           size="sm"
                           radius="md"
-                          disabled
                         >
-                          Ended
+                          Reactivate
                         </Button>
                       )}
                     </Group>
