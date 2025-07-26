@@ -87,8 +87,16 @@ export const Endpoints = {
   },
   GetStripeSubscriptions: (): EndpointReponseProps => {
     return {
-      route: `${baseURL}/student/stripe/subscriptions`,
-      method: "GET",
+      route: `${baseURL}/student/stripe/cancel`,
+      method: "DELETE",
+    };
+  },
+  GetCancelStripeSubscription: (
+    subscriptionID: string
+  ): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/stripe/cancel/${subscriptionID}`,
+      method: "DELETE",
     };
   },
   GetStudentCreateTransctionRecord: (

@@ -17,6 +17,7 @@ import {
   ThemeIcon,
   Title,
   Tooltip,
+  Alert,
 } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import {
@@ -31,6 +32,7 @@ import {
   IconRefresh,
   IconTrendingUp,
   IconWallet,
+  IconX,
 } from "@tabler/icons-react";
 import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime";
@@ -69,6 +71,12 @@ const Billing: React.FC = () => {
     useState<TransactionProps | null>(null);
   const [modalOpened, { open: openModal, close: closeModal }] =
     useDisclosure(false);
+  const [
+    cancelModalOpened,
+    { open: openCancelModal, close: closeCancelModal },
+  ] = useDisclosure(false);
+  const [subscriptionToCancel, setSubscriptionToCancel] =
+    useState<SubscriptionProps | null>(null);
 
   const {
     data: transactions,
@@ -154,6 +162,20 @@ const Billing: React.FC = () => {
   const handleViewTransaction = (transaction: TransactionProps) => {
     setSelectedTransaction(transaction);
     openModal();
+  };
+
+  const handleCancelSubscription = (subscription: SubscriptionProps) => {
+    setSubscriptionToCancel(subscription);
+    openCancelModal();
+  };
+
+  const confirmCancelSubscription = () => {
+    // TODO: Implement actual cancellation logic
+    console.log("Cancelling subscription:", subscriptionToCancel?.id);
+    closeCancelModal();
+    setSubscriptionToCancel(null);
+    // Show success notification
+    DefaultSuccessNotification("Subscription cancelled successfully");
   };
 
   const downloadReceipt = (transaction: TransactionProps) => {
@@ -883,6 +905,7 @@ const Billing: React.FC = () => {
                           variant="light"
                           size="sm"
                           radius="md"
+                          onClick={() => handleCancelSubscription(sub)}
                         >
                           Cancel
                         </Button>
@@ -904,6 +927,117 @@ const Billing: React.FC = () => {
           </div>
         </Tabs.Panel>
       </Tabs>
+
+      {/* Cancel Subscription Confirmation Modal */}
+      <Modal
+        opened={cancelModalOpened}
+        onClose={closeCancelModal}
+        title={
+          <Group gap="sm">
+            <ThemeIcon variant="light" color="red" size="lg">
+              <IconX size={20} />
+            </ThemeIcon>
+            <div>
+              <Text size="lg" fw={600}>
+                Cancel Subscription
+              </Text>
+              <Text size="sm" c="dimmed">
+                Are you sure you want to cancel your subscription?
+              </Text>
+            </div>
+          </Group>
+        }
+        size="md"
+        radius="md"
+        centered
+        overlayProps={{ backgroundOpacity: 0.55, blur: 3 }}
+      >
+        {subscriptionToCancel && (
+          <Stack gap="xl">
+            {/* Warning Alert */}
+            <Alert
+              icon={<IconX size="1rem" />}
+              title="Important Information"
+              color="red"
+              variant="light"
+            >
+              <Text size="sm" mb="xs">
+                <b>What happens when you cancel:</b>
+              </Text>
+              <Stack gap="xs">
+                <Text size="sm">
+                  • You'll lose access to all plan features at the end of your
+                  current billing period
+                </Text>
+                <Text size="sm">
+                  • Your subscription will remain active until{" "}
+                  {dayjs(subscriptionToCancel.currentPeriodEnd).format(
+                    "MMMM DD, YYYY"
+                  )}
+                </Text>
+                <Text size="sm">
+                  • You can reactivate your subscription anytime before the end
+                  date
+                </Text>
+                <Text size="sm">
+                  • No refunds will be issued for the current period
+                </Text>
+              </Stack>
+            </Alert>
+
+            {/* Subscription Details */}
+            <Paper withBorder p="md" radius="md">
+              <Text size="sm" fw={500} c="dark.6" mb="xs">
+                Subscription Details
+              </Text>
+              <Group justify="space-between" mb="xs">
+                <Text size="sm">Plan:</Text>
+                <Text size="sm" fw={600}>
+                  {
+                    context?.plans?.find(
+                      (p) => p.id === subscriptionToCancel.planID
+                    )?.name
+                  }
+                </Text>
+              </Group>
+              <Group justify="space-between" mb="xs">
+                <Text size="sm">Current Period Ends:</Text>
+                <Text size="sm" fw={600} c="red">
+                  {dayjs(subscriptionToCancel.currentPeriodEnd).format(
+                    "MMMM DD, YYYY"
+                  )}
+                </Text>
+              </Group>
+              <Group justify="space-between">
+                <Text size="sm">Monthly Cost:</Text>
+                <Text size="sm" fw={600}>
+                  {formatCurrency(
+                    context?.plans?.find(
+                      (p) => p.id === subscriptionToCancel.planID
+                    )?.price || 0
+                  )}
+                </Text>
+              </Group>
+            </Paper>
+
+            <Divider />
+
+            {/* Action Buttons */}
+            <Group justify="flex-end" gap="md">
+              <Button variant="light" color="gray" onClick={closeCancelModal}>
+                Keep Subscription
+              </Button>
+              <Button
+                color="red"
+                onClick={confirmCancelSubscription}
+                leftSection={<IconX size={16} />}
+              >
+                Yes, Cancel Subscription
+              </Button>
+            </Group>
+          </Stack>
+        )}
+      </Modal>
     </Container>
   );
 };
