@@ -17,7 +17,7 @@ export const RouteList = [
     icon: IconBook,
   },
   {
-    link: "plans",
+    link: "/plans",
     label: "plans",
     icon: IconCreditCard,
   },
