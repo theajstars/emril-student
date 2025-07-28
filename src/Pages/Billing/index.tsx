@@ -125,6 +125,7 @@ const Account: React.FC = () => {
       setLoading(false);
       if (r) {
         if (r.status === HttpSuccessCodesObj.Success) {
+          context?.reloadProfile();
           DefaultSuccessNotification("Your address has been updated!");
           closeAddressModal();
         }
