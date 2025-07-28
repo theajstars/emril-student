@@ -103,7 +103,7 @@ const Login: React.FC = () => {
           DefaultErrorNotification(t("auth.userNotFound"));
         } else if (r.status === HttpErrorCodesObj.Unauthorized) {
           DefaultErrorNotification(t("auth.invalidPassword"));
-        } else if (r.status === HttpErrorCodesObj.AccountSuspended) {
+        } else if (r.status === HttpErrorCodesObj.BadRequest) {
           DefaultErrorNotification(t("auth.accountSuspended"));
         }
       }
