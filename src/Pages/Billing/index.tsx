@@ -18,6 +18,8 @@ import {
   Title,
   Tooltip,
   Alert,
+  TextInput,
+  Select,
 } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import {
@@ -33,6 +35,9 @@ import {
   IconTrendingUp,
   IconWallet,
   IconX,
+  IconUser,
+  IconEdit,
+  IconMapPin,
 } from "@tabler/icons-react";
 import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime";
@@ -49,14 +54,16 @@ import {
   PaginationProps,
   SubscriptionProps,
   TransactionProps,
+  StudentProps,
 } from "../../Lib/types";
 import { PerformRequest, usePerformRequest } from "../../Lib/usePerformRequest";
 import "./styles.scss";
 import { AppContext } from "../Dashboard";
+import { useForm } from "@mantine/form";
 
 dayjs.extend(relativeTime);
 
-const Billing: React.FC = () => {
+const Account: React.FC = () => {
   const { t } = useTranslation();
   const context = useContext(AppContext);
   const [pagination, setPagination] = useState<PaginationProps>({
@@ -77,6 +84,53 @@ const Billing: React.FC = () => {
   ] = useDisclosure(false);
   const [subscriptionToCancel, setSubscriptionToCancel] =
     useState<SubscriptionProps | null>(null);
+  const [
+    addressModalOpened,
+    { open: openAddressModal, close: closeAddressModal },
+  ] = useDisclosure(false);
+  const [loading, setLoading] = useState(false);
+
+  const profile = context?.profile as StudentProps;
+
+  const addressForm = useForm({
+    initialValues: {
+      street: profile?.address?.street || "",
+      city: profile?.address?.city || "",
+      country: profile?.address?.country || "",
+      zip: profile?.address?.zip || "",
+    },
+    validate: {
+      street: (value) => (value.length > 0 ? null : "Street is required"),
+      city: (value) => (value.length > 0 ? null : "City is required"),
+      country: (value) => (value.length > 0 ? null : "Country is required"),
+      zip: (value) => (value.length > 0 ? null : "Zip is required"),
+    },
+  });
+
+  const UpdateAddress = async () => {
+    const { hasErrors } = addressForm.validate();
+    if (!hasErrors) {
+      setLoading(true);
+      const address = addressForm.values;
+      const r = await PerformRequest({
+        method: Endpoints.GetStudentUpdateAddress().method,
+        route: Endpoints.GetStudentUpdateAddress().route,
+        data: {
+          address: address,
+        },
+        callback: () => {
+          setLoading(false);
+        },
+      });
+      setLoading(false);
+      if (r) {
+        if (r.status === HttpSuccessCodesObj.Success) {
+          DefaultSuccessNotification("Your address has been updated!");
+          closeAddressModal();
+        }
+      }
+    }
+  };
 
   const {
     data: transactions,
@@ -665,6 +719,9 @@ const Billing: React.FC = () => {
           <Tabs.Tab value="billing" leftSection={<IconCreditCard size={16} />}>
             {t("navigation.billing")}
           </Tabs.Tab>
+          <Tabs.Tab value="profile" leftSection={<IconUser size={16} />}>
+            Profile
+          </Tabs.Tab>
         </Tabs.List>
 
         <Tabs.Panel value="transactions">
@@ -959,6 +1016,199 @@ const Billing: React.FC = () => {
             </Stack>
           </div>
         </Tabs.Panel>
+        <Tabs.Panel value="profile" w="100%">
+          <br />
+          <motion.div
+            initial={{ opacity: 0, y: 30, width: "100%" }}
+            animate={{ opacity: 1, y: 0, width: "100%" }}
+            transition={{ duration: 0.6 }}
+          >
+            {/* Profile Header */}
+            <Paper
+              withBorder
+              p="xl"
+              radius="md"
+              mb="xl"
+              className="profile-header"
+            >
+              <Group justify="space-between" align="center" mb="lg">
+                <div>
+                  <Title order={1} fw={700} mb="xs">
+                    Profile
+                  </Title>
+                  <Text size="lg" c="dimmed">
+                    Manage your account information
+                  </Text>
+                </div>
+              </Group>
+
+              {/* Profile Info */}
+              <Grid gutter="lg">
+                <Grid.Col span={{ base: 12, md: 6 }}>
+                  <Paper
+                    withBorder
+                    p="md"
+                    radius="md"
+                    h={180}
+                    className="profile-info-card"
+                  >
+                    <Stack gap="md">
+                      <Group gap="sm">
+                        <IconUser size={20} color={Colors.PurplePrimary} />
+                        <Text size="lg" fw={600}>
+                          Personal Information
+                        </Text>
+                      </Group>
+                      <Stack gap="xs">
+                        <Group justify="space-between">
+                          <Text size="sm" c="dimmed">
+                            Name:
+                          </Text>
+                          <Text size="sm" fw={600}>
+                            {profile?.name}
+                          </Text>
+                        </Group>
+                        <Group justify="space-between">
+                          <Text size="sm" c="dimmed">
+                            Email:
+                          </Text>
+                          <Text size="sm" fw={600}>
+                            {profile?.email}
+                          </Text>
+                        </Group>
+                        <Group justify="space-between">
+                          <Text size="sm" c="dimmed">
+                            Joined:
+                          </Text>
+                          <Text size="sm" fw={600}>
+                            {dayjs(profile?.createdAt).format("MMMM DD, YYYY")}
+                          </Text>
+                        </Group>
+                      </Stack>
+                    </Stack>
+                  </Paper>
+                </Grid.Col>
+
+                <Grid.Col span={{ base: 12, md: 6 }}>
+                  <Paper
+                    withBorder
+                    p="md"
+                    radius="md"
+                    h={180}
+                    className="address-info-card"
+                  >
+                    <Stack gap="md">
+                      <Group gap="sm" justify="space-between">
+                        <Group gap="sm">
+                          <IconMapPin size={20} color={Colors.PurplePrimary} />
+                          <Text size="lg" fw={600}>
+                            Your Address
+                          </Text>
+                        </Group>
+                        <Button
+                          variant="light"
+                          size="xs"
+                          leftSection={<IconEdit size={14} />}
+                          onClick={openAddressModal}
+                        >
+                          Edit
+                        </Button>
+                      </Group>
+                      <Stack gap="xs">
+                        {profile?.address?.street ? (
+                          <>
+                            <Text size="sm">{profile?.address?.street}</Text>
+                            <Text size="sm">
+                              {profile?.address?.city},{" "}
+                              {profile?.address?.country}{" "}
+                              {profile?.address?.zip}
+                            </Text>
+                          </>
+                        ) : (
+                          <Text size="sm" c="dimmed">
+                            No address information available
+                          </Text>
+                        )}
+                      </Stack>
+                    </Stack>
+                  </Paper>
+                </Grid.Col>
+              </Grid>
+            </Paper>
+          </motion.div>
+
+          {/* Address Edit Modal */}
+          <Modal
+            opened={addressModalOpened}
+            onClose={closeAddressModal}
+            title={
+              <Group gap={8}>
+                <IconMapPin size={20} />
+                Edit Address
+              </Group>
+            }
+            centered
+            size="sm"
+            overlayProps={{ blur: 2, opacity: 0.5 }}
+          >
+            <form onSubmit={addressForm.onSubmit(() => UpdateAddress())}>
+              <Stack gap="md">
+                <TextInput
+                  label="Street Address"
+                  placeholder="Enter your street"
+                  {...addressForm.getInputProps("street")}
+                  required
+                />
+                <Group gap="md">
+                  <TextInput
+                    label="City"
+                    placeholder="Enter your city"
+                    {...addressForm.getInputProps("city")}
+                    required
+                    style={{ flex: 1 }}
+                  />
+                  <TextInput
+                    label="Zip"
+                    placeholder="Enter your zip"
+                    {...addressForm.getInputProps("zip")}
+                    required
+                    style={{ flex: 1 }}
+                  />
+                </Group>
+                <Select
+                  label="Country"
+                  placeholder="Select country"
+                  data={[
+                    { value: "GB", label: "United Kingdom" },
+                    { value: "US", label: "United States" },
+                    { value: "CA", label: "Canada" },
+                    { value: "AU", label: "Australia" },
+                    { value: "DE", label: "Germany" },
+                    { value: "FR", label: "France" },
+                  ]}
+                  {...addressForm.getInputProps("country")}
+                  required
+                />
+                <Group justify="flex-end" gap="sm">
+                  <Button
+                    variant="default"
+                    onClick={closeAddressModal}
+                    leftSection={<IconX size={16} />}
+                  >
+                    Cancel
+                  </Button>
+                  <Button
+                    type="submit"
+                    loading={loading}
+                    leftSection={<IconCheck size={16} />}
+                  >
+                    Save
+                  </Button>
+                </Group>
+              </Stack>
+            </form>
+          </Modal>
+        </Tabs.Panel>
       </Tabs>
 
       {/* Cancel Subscription Confirmation Modal */}
@@ -1076,4 +1326,4 @@ const Billing: React.FC = () => {
   );
 };
 
-export default Billing;
+export default Account;

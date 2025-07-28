@@ -33,7 +33,7 @@ import SingleCourse from "./Pages/SingleCourse";
 
 import CompleteResetPassword from "./Pages/Auth/CompleteResetPassword";
 import RequestResetPassword from "./Pages/Auth/RequestResetPassword";
-import Billing from "./Pages/Billing";
+import Account from "./Pages/Billing";
 import Blog from "./Pages/Blogs";
 import Careers from "./Pages/Careers";
 import Certificate from "./Pages/Certificate";
@@ -45,7 +45,6 @@ import Events from "./Pages/Events";
 import Home from "./Pages/Home";
 import LessonMaterials from "./Pages/LessonMaterials";
 import PrivacyPolicy from "./Pages/PrivacyPolicy";
-import Profile from "./Pages/Profile";
 import PurchasePlan from "./Pages/PurchasePlan";
 import SingleAssessment from "./Pages/SingleAssessment";
 import SingleBlog from "./Pages/SingleBlog";
@@ -147,10 +146,6 @@ const router = createBrowserRouter([
         element: <Overview />,
       },
       {
-        path: "/d/profile",
-        element: <Profile />,
-      },
-      {
         path: "/d/courses",
         element: <Courses />,
       },
@@ -193,8 +188,8 @@ const router = createBrowserRouter([
         element: <Conversations />,
       },
       {
-        path: "/d/billing",
-        element: <Billing />,
+        path: "/d/account",
+        element: <Account />,
       },
     ],
   },

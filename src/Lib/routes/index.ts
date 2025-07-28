@@ -17,18 +17,13 @@ export const RouteList = [
     icon: IconBook,
   },
   {
-    link: "/plans",
+    link: "plans",
     label: "plans",
     icon: IconCreditCard,
   },
   {
-    link: "/d/billing",
-    label: "billing",
+    link: "/d/account",
+    label: "account",
     icon: IconCreditCard,
-  },
-  {
-    link: "/d/profile",
-    label: "profile",
-    icon: IconUserCircle,
   },
 ];

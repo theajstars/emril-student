@@ -31,8 +31,7 @@ import SingleAssessment from "../SingleAssessment";
 import SingleLessonLiveKit from "../SingleLessonLiveKit";
 import "./styles.scss";
 import Transactions from "../Billing";
-import Profile from "../Profile";
-import Billing from "../Billing";
+import Account from "../Billing";
 export const AppContext = createContext<AppContextProps | undefined>(undefined);
 
 const Dashboard: React.FC = () => {
@@ -114,7 +113,6 @@ const Dashboard: React.FC = () => {
         <Routes>
           <Route path="/" element={<Overview />} />
           <Route path="/overview" element={<Overview />} />
-          <Route path="/profile" element={<Profile />} />
           <Route path="/courses" element={<Courses />} />
           <Route path="/course/:courseID" element={<SingleCourse />} />
           <Route path="/lesson/:lessonID" element={<SingleLessonLiveKit />} />
@@ -135,7 +133,7 @@ const Dashboard: React.FC = () => {
           />
           <Route path="/purchase-plan/:planID" element={<PurchasePlan />} />
           <Route path="/conversations" element={<Conversations />} />
-          <Route path="/billing" element={<Billing />} />
+          <Route path="/account" element={<Account />} />
         </Routes>
       </div>
     </AppContext.Provider>
