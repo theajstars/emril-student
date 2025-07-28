@@ -95,24 +95,14 @@ const Profile: React.FC = () => {
     <div className="profile-page-bg">
       {context && context.profile ? (
         <>
-          <Container size="lg" py="xl">
-            <Paper
-              shadow="md"
-              radius="lg"
-              p="xl"
-              className="profile-card"
-              style={{ padding: "2rem" }}
-            >
-              <Stack gap="xl" align="center" style={{ gap: "1.5rem" }}>
+          <Container size="xl" py="xl">
+            <Paper shadow="md" radius="lg" p="xl" className="profile-card">
+              <Stack gap="xl" align="center">
                 <Avatar size={100} radius={50} />
-                <Title
-                  order={2}
-                  className="profile-name"
-                  style={{ fontSize: "1.8rem" }}
-                >
+                <Title order={2} className="profile-name">
                   {profile?.name}
                 </Title>
-                <Group gap="lg" style={{ gap: "2rem" }}>
+                <Group gap="lg" justify="center" wrap="wrap">
                   <Group gap={4}>
                     <IconMail size={18} />
                     <Text size="md">{profile?.email}</Text>
@@ -134,7 +124,7 @@ const Profile: React.FC = () => {
                   </Badge>
                 </Group>
 
-                <Divider my="sm" style={{ margin: "1rem 0" }} />
+                <Divider my="sm" />
                 <Stack gap={4} align="center">
                   <Group gap={4}>
                     <IconMapPin size={18} />
