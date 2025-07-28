@@ -958,7 +958,10 @@ const Account: React.FC = () => {
                 <Avatar
                   size={80}
                   radius={40}
-                  src="https://randomuser.me/api/portraits/men/32.jpg"
+                  children={context?.profile?.name
+                    ?.split(" ")
+                    .map((n) => n[0])
+                    .join("")}
                   alt="User"
                 />
                 <Stack gap={4}>
