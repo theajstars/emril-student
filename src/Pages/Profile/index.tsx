@@ -95,21 +95,31 @@ const Profile: React.FC = () => {
     <div className="profile-page-bg">
       {context && context.profile ? (
         <>
-          <Container size="md" py="xl">
-            <Paper shadow="md" radius="lg" p="xl" className="profile-card">
-              <Stack gap="xl" align="center">
+          <Container size="lg" py="xl">
+            <Paper
+              shadow="md"
+              radius="lg"
+              p="xl"
+              className="profile-card"
+              style={{ padding: "2rem" }}
+            >
+              <Stack gap="xl" align="center" style={{ gap: "1.5rem" }}>
                 <Avatar size={100} radius={50} />
-                <Title order={2} className="profile-name">
+                <Title
+                  order={2}
+                  className="profile-name"
+                  style={{ fontSize: "1.8rem" }}
+                >
                   {profile?.name}
                 </Title>
-                <Group gap="md">
+                <Group gap="lg" style={{ gap: "2rem" }}>
                   <Group gap={4}>
                     <IconMail size={18} />
-                    <Text>{profile?.email}</Text>
+                    <Text size="md">{profile?.email}</Text>
                   </Group>
                   <Group gap={4}>
                     <IconPhone size={18} />
-                    <Text>{"N/A"}</Text>
+                    <Text size="md">{"N/A"}</Text>
                   </Group>
                 </Group>
 
@@ -124,18 +134,18 @@ const Profile: React.FC = () => {
                   </Badge>
                 </Group>
 
-                <Divider my="sm" />
+                <Divider my="sm" style={{ margin: "1rem 0" }} />
                 <Stack gap={4} align="center">
                   <Group gap={4}>
                     <IconMapPin size={18} />
-                    <Text>
+                    <Text size="md">
                       {profile.address?.street}, {profile.address?.city},{" "}
                       {profile.address?.country} {profile.address?.zip}
                     </Text>
                   </Group>
                   <Button
                     variant="light"
-                    size="xs"
+                    size="sm"
                     leftSection={<IconEdit size={16} />}
                     onClick={open}
                     className="edit-address-btn"
