@@ -42,7 +42,7 @@ export const Endpoints = {
   GetVerifyEmail: (): EndpointReponseProps => {
     return {
       route: `${baseURL}/student/auth/verify-email`,
-      method: "POST",
+      method: "GET",
     };
   },
   GetPlans: (page: number, limit: number): EndpointReponseProps => {

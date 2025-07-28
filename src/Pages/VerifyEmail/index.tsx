@@ -93,11 +93,15 @@ const VerifyEmail: React.FC = () => {
           setVerificationStatus("success");
           DefaultSuccessNotification("Email verified successfully!");
         } else if (r.status === HttpErrorCodesObj.BadRequest) {
-          setVerificationStatus("error");
-          setErrorMessage("Invalid or expired verification token");
+          // STUDENT ALREADY VERIFIED
+          setVerificationStatus("success");
+          DefaultSuccessNotification("Email already verified!");
         } else if (r.status === HttpErrorCodesObj.NotFound) {
           setVerificationStatus("error");
           setErrorMessage("Verification token not found");
+        } else if (r.status === HttpErrorCodesObj.Expired) {
+          setVerificationStatus("error");
+          setErrorMessage("Verification token expired");
         } else {
           setVerificationStatus("error");
           setErrorMessage(r.message || "Verification failed");
