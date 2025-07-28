@@ -691,50 +691,144 @@ const MyVideoConference: React.FC<{
     ],
     { onlySubscribed: false }
   );
+
+  // Find any screen share track (not just from teacher)
+  const anyScreenShare = tracks.find(
+    (t) => t.publication && t.publication.source === Track.Source.ScreenShare
+  );
+
+  // Find all screen shares
+  const allScreenShares = tracks.filter(
+    (t) => t.publication && t.publication.source === Track.Source.ScreenShare
+  );
+
+  // Find teacher's screen share specifically
   const teacherScreenShare = tracks.find(
     (t) =>
       t.publication &&
       t.publication.source === Track.Source.ScreenShare &&
       t.participant.identity === data.teacher.name
   );
+
+  // Use any screen share if teacher's specific one isn't found
+  const activeScreenShare = teacherScreenShare || anyScreenShare;
+  const screenShareOwner = activeScreenShare?.participant.identity || "Unknown";
+
+  console.log("All tracks:", tracks);
+  console.log("All screen shares:", allScreenShares);
+  console.log("Active screen share:", activeScreenShare);
+  console.log("Screen share owner:", screenShareOwner);
+
   const teacherCamera = tracks.find(
     (t) =>
       t.publication &&
       t.publication.source === Track.Source.Camera &&
       t.participant.identity === data.teacher.name
   );
+
   return (
     <>
-      {teacherScreenShare && (
+      {activeScreenShare ? (
         <>
-          <div className="screen-sharer-placeholder"></div>
-          <div className="screen-sharer">
-            <div className="screen-sharer-inside">
-              <ParticipantTile
-                style={{ width: "100%", height: "100%" }}
-                trackRef={teacherScreenShare}
-              />
+          {/* Screen Sharing Active - Full Screen Layout */}
+          <div className="screen-share-container">
+            {/* Debug Info */}
+            <div
+              style={{
+                position: "absolute",
+                top: "10px",
+                right: "10px",
+                zIndex: 2000,
+                background: "rgba(0,0,0,0.8)",
+                color: "white",
+                padding: "10px",
+                borderRadius: "8px",
+                fontSize: "12px",
+              }}
+            >
+              <div>Screen Share Detected!</div>
+              <div>Owner: {screenShareOwner}</div>
+              <div>Total Screen Shares: {allScreenShares.length}</div>
+            </div>
+
+            {/* Screen Share Display */}
+            <div className="screen-share-main">
+              <div className="screen-share-header">
+                <Badge
+                  color="green"
+                  variant="filled"
+                  size="lg"
+                  leftSection={<IconVideo size={14} />}
+                >
+                  {screenShareOwner} is sharing screen
+                </Badge>
+              </div>
+              <div className="screen-share-content">
+                <ParticipantTile
+                  style={{ width: "100%", height: "100%" }}
+                  trackRef={activeScreenShare}
+                />
+                {/* Fallback if ParticipantTile doesn't work */}
+              </div>
+            </div>
+
+            {/* Teacher Camera Overlay */}
+            {teacherCamera && (
+              <div className="teacher-camera-overlay">
+                <div className="camera-overlay-header">
+                  <Badge color="blue" variant="light" size="sm">
+                    {data.teacher.name}
+                  </Badge>
+                </div>
+                <ParticipantTile
+                  style={{ width: "100%", height: "100%" }}
+                  trackRef={teacherCamera}
+                />
+              </div>
+            )}
+
+            {/* Other Participants Grid (if any) */}
+            <div className="other-participants-grid">
+              <GridLayout
+                tracks={tracks.filter(
+                  (t) =>
+                    t.publication?.source !== Track.Source.ScreenShare &&
+                    t.participant.identity !== data.teacher.name
+                )}
+              >
+                {/* @ts-ignore */}
+                <ParticipantTile style={{ width: "200px", height: "150px" }} />
+              </GridLayout>
             </div>
           </div>
-          {teacherCamera && (
-            <div className="camera-inside">
-              <ParticipantTile
-                style={{ width: "100%", height: "100%" }}
-                trackRef={teacherCamera}
-              />
+        </>
+      ) : (
+        <>
+          {/* Normal Layout - No Screen Sharing */}
+          <div className="normal-layout">
+            {/* Screen Sharing Status Indicator */}
+            <div className="no-screen-share-indicator">
+              <Badge
+                color="gray"
+                variant="light"
+                size="lg"
+                leftSection={<IconVideo size={14} />}
+              >
+                No screen sharing active
+              </Badge>
             </div>
-          )}
+
+            <GridLayout
+              tracks={tracks.filter(
+                (t) => t.publication?.source !== Track.Source.ScreenShare
+              )}
+            >
+              {/* @ts-ignore */}
+              <ParticipantTile style={{ width: "300px", height: "300px" }} />
+            </GridLayout>
+          </div>
         </>
       )}
-      <GridLayout
-        tracks={tracks.filter(
-          (t) => t.publication?.source !== Track.Source.ScreenShare
-        )}
-        // tracks={tracks}
-      >
-        {/* @ts-ignore */}
-        <ParticipantTile style={{ width: "300px", height: "300px" }} />
-      </GridLayout>
     </>
   );
 };
