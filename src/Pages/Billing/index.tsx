@@ -94,10 +94,10 @@ const Account: React.FC = () => {
 
   const addressForm = useForm({
     initialValues: {
-      street: profile?.address?.street || "",
-      city: profile?.address?.city || "",
-      country: profile?.address?.country || "",
-      zip: profile?.address?.zip || "",
+      street: "",
+      city: "",
+      country: "",
+      zip: "",
     },
     validate: {
       street: (value) => (value.length > 0 ? null : "Street is required"),
@@ -106,6 +106,17 @@ const Account: React.FC = () => {
       zip: (value) => (value.length > 0 ? null : "Zip is required"),
     },
   });
+
+  const openAddressModalWithData = () => {
+    // Set form values with current profile address data
+    addressForm.setValues({
+      street: profile?.address?.street || "",
+      city: profile?.address?.city || "",
+      country: profile?.address?.country || "",
+      zip: profile?.address?.zip || "",
+    });
+    openAddressModal();
+  };
 
   const UpdateAddress = async () => {
     const { hasErrors } = addressForm.validate();
@@ -1110,7 +1121,7 @@ const Account: React.FC = () => {
                           variant="light"
                           size="xs"
                           leftSection={<IconEdit size={14} />}
-                          onClick={openAddressModal}
+                          onClick={openAddressModalWithData}
                         >
                           Edit
                         </Button>
