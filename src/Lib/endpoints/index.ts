@@ -45,9 +45,9 @@ export const Endpoints = {
       method: "POST",
     };
   },
-  GetVerifyEmail: (): EndpointReponseProps => {
+  GetVerifyEmail: (token: string): EndpointReponseProps => {
     return {
-      route: `${baseURL}/student/auth/verify-email`,
+      route: `${baseURL}/student/auth/verify-email?token=${token}`,
       method: "GET",
     };
   },

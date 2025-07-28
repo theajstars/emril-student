@@ -78,8 +78,8 @@ const VerifyEmail: React.FC = () => {
       const r = await PerformRequest<
         NonPaginatedResponse<VerificationResponse>
       >({
-        method: Endpoints.GetVerifyEmail().method,
-        route: Endpoints.GetVerifyEmail().route,
+        method: Endpoints.GetVerifyEmail(verificationToken).method,
+        route: Endpoints.GetVerifyEmail(verificationToken).route,
         data: {
           token: verificationToken,
         },
