@@ -70,3 +70,4 @@ export const YesOrNoList = [
 ];
 
 export const AppDomain = "emril.com";
+export const AppLocation = "London, United Kingdom";

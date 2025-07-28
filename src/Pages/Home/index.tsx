@@ -7,6 +7,7 @@ import {
   Button,
   Card,
   Container,
+  Divider,
   Grid,
   Group,
   Image,
@@ -15,14 +16,20 @@ import {
   Text,
   TextInput,
   useMantineTheme,
-  Select,
-  Divider,
 } from "@mantine/core";
 import {
   IconArrowRight,
   IconBook,
+  IconBrandFacebook,
+  IconBrandInstagram,
+  IconBrandLinkedin,
+  IconBrandTwitter,
+  IconBrandYoutube,
   IconClock,
+  IconMail,
+  IconMapPin,
   IconMenu2,
+  IconPhone,
   IconSchool,
   IconSearch,
   IconTrophy,
@@ -30,25 +37,18 @@ import {
   IconUsers,
   IconVideo,
   IconX,
-  IconBrandFacebook,
-  IconBrandTwitter,
-  IconBrandInstagram,
-  IconBrandLinkedin,
-  IconBrandYoutube,
-  IconPhone,
-  IconMail,
-  IconMapPin,
 } from "@tabler/icons-react";
 import { motion } from "framer-motion";
-import React, { useEffect, useState, useContext } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import "./styles.scss";
 import { useNavigate } from "react-router-dom";
-import { LogoSmall } from "../../Lib/data";
+import { AllFatherContext } from "../../App";
 import JumboStudents from "../../Assets/IMG/jumbo-students.jpg";
 import MegaLoader from "../../Components/MegaLoader";
+import { LogoSmall, AppLocation } from "../../Lib/data";
 import LanguageSelector from "../../Lib/i18n/LanguageSelector";
-import { AllFatherContext } from "../../App";
+
+import "./styles.scss";
 
 const Home: React.FC = () => {
   const navigate = useNavigate();
@@ -1261,7 +1261,7 @@ const Home: React.FC = () => {
                         color="var(--mantine-color-violet-6)"
                       />
                       <Text size="sm" c="dimmed">
-                        London, United Kingdom
+                        {AppLocation}
                       </Text>
                     </Group>
                   </Stack>
@@ -1458,7 +1458,7 @@ const Home: React.FC = () => {
                     Privacy Policy
                   </Text>
                   <Text size="xs" c="dimmed">
-                    Made with ❤️ in London
+                    Made with ❤️
                   </Text>
                 </Group>
               </Group>

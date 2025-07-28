@@ -227,3 +227,22 @@ export const showValidationErrors = (r: any) => {
     DefaultErrorNotification(r.data[0]);
   }
 };
+
+export const getBrowser = () => {
+  const userAgent = navigator.userAgent;
+  const browser = userAgent.split(" ")[0];
+  return browser;
+};
+
+export const getDevice = () => {
+  const userAgent = navigator.userAgent;
+  const device = userAgent.split(" ")[1];
+  return device;
+};
+
+export const getIpAddress = async () => {
+  const ipAddress = await fetch("https://api.ipify.org?format=json")
+    .then((res) => res.json())
+    .then((data) => data.ip);
+  return ipAddress;
+};

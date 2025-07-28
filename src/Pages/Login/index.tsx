@@ -32,6 +32,9 @@ import {
 import { Endpoints } from "../../Lib/endpoints";
 import {
   DefaultErrorNotification,
+  getBrowser,
+  getDevice,
+  getIpAddress,
   parseString,
   validateEmail,
 } from "../../Lib/methods";
@@ -72,6 +75,10 @@ const Login: React.FC = () => {
     const { hasErrors: formHasErrors } = loginForm.validate();
     if (!formHasErrors) {
       const { email, password } = loginForm.values;
+      const browser = getBrowser();
+      const device = getDevice();
+      const ipAddress = await getIpAddress();
+      console.log({ browser, device, ipAddress });
       setLoggingIn(true);
       const r = await PerformRequest<NonPaginatedResponse<LoginResponse>>({
         method: Endpoints.GetTeacherLogin().method,
@@ -79,6 +86,9 @@ const Login: React.FC = () => {
         data: {
           email: parseString(email, true),
           password: password,
+          browser: browser,
+          device: device,
+          ip: ipAddress,
         },
         callback: () => {
           setLoggingIn(false);

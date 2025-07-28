@@ -154,6 +154,7 @@ const RequestResetPassword: React.FC = () => {
                     {t("auth.resetPassword.subtitle")}
                   </Text>
                   <TextInput
+                    name="email"
                     leftSection={<IconMail size={16} />}
                     label={t("auth.resetPassword.emailLabel")}
                     placeholder={t("auth.resetPassword.emailLabel")}
