@@ -81,11 +81,11 @@ const Login: React.FC = () => {
     const { hasErrors: formHasErrors } = loginForm.validate();
     if (!formHasErrors) {
       const { email, password } = loginForm.values;
+      setLoggingIn(true);
       const browser = getBrowser();
       const device = getDevice();
       const ipAddress = await getIpAddress();
       console.log({ browser, device, ipAddress });
-      setLoggingIn(true);
       const r = await PerformRequest<NonPaginatedResponse<LoginResponse>>({
         method: Endpoints.GetTeacherLogin().method,
         route: Endpoints.GetTeacherLogin().route,
