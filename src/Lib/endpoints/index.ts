@@ -1,6 +1,6 @@
 import { EndpointReponseProps, ProfileTypeProps } from "../types";
-// const baseURL = "http://localhost:8080";
-const baseURL = process.env.REACT_APP_BASE_URL;
+const baseURL = "http://localhost:8080";
+// const baseURL = process.env.REACT_APP_BASE_URL;
 export const Endpoints = {
   GetTeacherLogin: (): EndpointReponseProps => {
     return {
@@ -255,6 +255,13 @@ export const Endpoints = {
   ): EndpointReponseProps => {
     return {
       route: `${baseURL}/student/blog/${blogID}/${commentID}`,
+      method: "DELETE",
+    };
+  },
+
+  GetDeleteStudentAccount: (): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/auth/delete`,
       method: "DELETE",
     };
   },

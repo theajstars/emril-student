@@ -41,21 +41,25 @@ export interface StudentProps {
   id: string;
   name: string;
   email: string;
+  previousEmail: string;
   password: string;
   login_method: "email_and_password" | "google" | "apple";
   isEmailVerified: boolean;
   isPhoneVerified: boolean;
-  isActive: boolean;
+  isActive: boolean; // A STUDENT IS ACTIVE WHEN THEY HAVE MADE A PAYMENT ON THE PLATFORM
   isAccountDeleted: boolean;
   isAccountSuspended: boolean;
   enrolledPlans: string[];
   conversationID: string;
+  createdAt: DateTimestampProps;
+  updatedAt: DateTimestampProps;
   address: {
     country: string;
     city: string;
     zip: string;
     street: string;
   };
+  deletedAt: DateTimestampProps;
 }
 export interface TeacherProfileProps {
   _id: string;

@@ -15,6 +15,7 @@ import {
   Select,
   Loader,
   Notification,
+  Badge,
 } from "@mantine/core";
 import {
   IconMail,
@@ -24,6 +25,7 @@ import {
   IconEdit,
   IconCheck,
   IconX,
+  IconCalendar,
 } from "@tabler/icons-react";
 import { useDisclosure } from "@mantine/hooks";
 import "./styles.scss";
@@ -35,6 +37,10 @@ import { StudentProps } from "../../Lib/types";
 import { HttpErrorCodesObj, HttpSuccessCodesObj } from "../../Lib/data";
 import { DefaultSuccessNotification } from "../../Lib/methods";
 import MegaLoader from "../../Components/MegaLoader";
+import dayjs from "dayjs";
+import relativeTime from "dayjs/plugin/relativeTime";
+
+dayjs.extend(relativeTime);
 
 const Profile: React.FC = () => {
   const context = useContext(AppContext);
@@ -89,7 +95,7 @@ const Profile: React.FC = () => {
     <div className="profile-page-bg">
       {context && context.profile ? (
         <>
-          <Container size="sm" py="xl">
+          <Container size="md" py="xl">
             <Paper shadow="md" radius="lg" p="xl" className="profile-card">
               <Stack gap="xl" align="center">
                 <Avatar size={100} radius={50} />
@@ -106,6 +112,18 @@ const Profile: React.FC = () => {
                     <Text>{"N/A"}</Text>
                   </Group>
                 </Group>
+
+                {/* Join Date Section */}
+                <Group gap={4}>
+                  <IconCalendar size={18} />
+                  <Text size="sm" c="dimmed">
+                    Joined {dayjs(profile?.createdAt).format("MMMM DD, YYYY")}
+                  </Text>
+                  <Badge variant="light" color="blue" size="xs">
+                    {dayjs(profile?.createdAt).fromNow()}
+                  </Badge>
+                </Group>
+
                 <Divider my="sm" />
                 <Stack gap={4} align="center">
                   <Group gap={4}>
