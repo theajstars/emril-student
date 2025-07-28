@@ -50,7 +50,10 @@ import { useTranslation } from "react-i18next";
 import MegaLoader from "../../Components/MegaLoader";
 import { Colors, HttpSuccessCodesObj } from "../../Lib/data";
 import { Endpoints } from "../../Lib/endpoints";
-import { DefaultSuccessNotification } from "../../Lib/methods";
+import {
+  DefaultErrorNotification,
+  DefaultSuccessNotification,
+} from "../../Lib/methods";
 import { PaginatedResponse } from "../../Lib/responses";
 import {
   PaginationProps,
@@ -62,6 +65,7 @@ import { PerformRequest, usePerformRequest } from "../../Lib/usePerformRequest";
 import "./styles.scss";
 import { AppContext } from "../Dashboard";
 import { useForm } from "@mantine/form";
+import StripeSupportedCountries from "../../Lib/countries";
 
 dayjs.extend(relativeTime);
 
@@ -147,6 +151,8 @@ const Account: React.FC = () => {
       if (r.status === HttpSuccessCodesObj.Success) {
         DefaultSuccessNotification("Your account has been deleted!");
         context?.logout();
+      } else {
+        DefaultErrorNotification(r.message ?? "An error occurred");
       }
     }
   };
@@ -1230,15 +1236,9 @@ const Account: React.FC = () => {
                 </Group>
                 <Select
                   label="Country"
+                  searchable
                   placeholder="Select country"
-                  data={[
-                    { value: "GB", label: "United Kingdom" },
-                    { value: "US", label: "United States" },
-                    { value: "CA", label: "Canada" },
-                    { value: "AU", label: "Australia" },
-                    { value: "DE", label: "Germany" },
-                    { value: "FR", label: "France" },
-                  ]}
+                  data={StripeSupportedCountries}
                   {...addressForm.getInputProps("country")}
                   required
                 />
