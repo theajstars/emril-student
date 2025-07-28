@@ -156,6 +156,7 @@
     "welcomeBack": "Welcome Back",
     "userNotFound": "User not found!",
     "invalidPassword": "Invalid password!",
+    "accountSuspended": "Your account has been suspended!",
     "createAccount": "Create Account",
     "termsOfService": "I agree to the ",
     "termsOfServiceError": "You must agree to the terms of service!",

@@ -71,7 +71,7 @@ const Login: React.FC = () => {
   const [showPassword, setShowPassword] = useState<boolean>(false);
 
   // IF THE USER SPECIFIES KEEP LOGGED IN, GENERATE LONGER LASTING TOKEN
-  const LoginTeacher = async () => {
+  const LoginStudent = async () => {
     const { hasErrors: formHasErrors } = loginForm.validate();
     if (!formHasErrors) {
       const { email, password } = loginForm.values;
@@ -103,6 +103,8 @@ const Login: React.FC = () => {
           DefaultErrorNotification(t("auth.userNotFound"));
         } else if (r.status === HttpErrorCodesObj.Unauthorized) {
           DefaultErrorNotification(t("auth.invalidPassword"));
+        } else if (r.status === HttpErrorCodesObj.AccountSuspended) {
+          DefaultErrorNotification(t("auth.accountSuspended"));
         }
       }
     }
@@ -154,7 +156,7 @@ const Login: React.FC = () => {
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
-                  LoginTeacher();
+                  LoginStudent();
                 }}
               >
                 <Stack gap="lg">
@@ -169,7 +171,7 @@ const Login: React.FC = () => {
                     {...loginForm.getInputProps("email")}
                     onKeyDown={(e) => {
                       if (e.key === "Enter") {
-                        LoginTeacher();
+                        LoginStudent();
                       }
                     }}
                     classNames={{
@@ -191,7 +193,7 @@ const Login: React.FC = () => {
                     {...loginForm.getInputProps("password")}
                     onKeyDown={(e) => {
                       if (e.key === "Enter") {
-                        LoginTeacher();
+                        LoginStudent();
                       }
                     }}
                     classNames={{

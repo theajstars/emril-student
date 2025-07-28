@@ -47,6 +47,7 @@ export const HttpErrorCodesObj = {
   Conflict: 409,
   InternalServerError: 500,
   UnprocessableEntity: 422,
+  AccountSuspended: 4011,
 };
 
 export const ValidOtpLength = 6;

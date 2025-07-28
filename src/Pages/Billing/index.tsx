@@ -20,6 +20,7 @@ import {
   Alert,
   TextInput,
   Select,
+  Checkbox,
 } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import {
@@ -38,6 +39,7 @@ import {
   IconUser,
   IconEdit,
   IconMapPin,
+  IconTrash,
 } from "@tabler/icons-react";
 import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime";
@@ -88,7 +90,14 @@ const Account: React.FC = () => {
     addressModalOpened,
     { open: openAddressModal, close: closeAddressModal },
   ] = useDisclosure(false);
+  const [
+    deleteAccountModalOpened,
+    { open: openDeleteAccountModal, close: closeDeleteAccountModal },
+  ] = useDisclosure(false);
   const [loading, setLoading] = useState(false);
+  const [deleteAccountLoading, setDeleteAccountLoading] = useState(false);
+  const [deleteConfirmation, setDeleteConfirmation] = useState("");
+  const [deleteCheckboxChecked, setDeleteCheckboxChecked] = useState(false);
 
   const profile = context?.profile as StudentProps;
 
@@ -116,6 +125,30 @@ const Account: React.FC = () => {
       zip: profile?.address?.zip || "",
     });
     openAddressModal();
+  };
+
+  const handleDeleteAccount = () => {
+    setDeleteConfirmation("");
+    setDeleteCheckboxChecked(false);
+    openDeleteAccountModal();
+  };
+
+  const DeleteAccount = async () => {
+    setDeleteAccountLoading(true);
+    const r = await PerformRequest({
+      method: Endpoints.GetDeleteStudentAccount().method,
+      route: Endpoints.GetDeleteStudentAccount().route,
+      callback: () => {
+        setDeleteAccountLoading(false);
+      },
+    });
+    setDeleteAccountLoading(false);
+    if (r) {
+      if (r.status === HttpSuccessCodesObj.Success) {
+        DefaultSuccessNotification("Your account has been deleted!");
+        context?.logout();
+      }
+    }
   };
 
   const UpdateAddress = async () => {
@@ -1052,6 +1085,14 @@ const Account: React.FC = () => {
                     Manage your account information
                   </Text>
                 </div>
+                <Button
+                  color="red"
+                  variant="light"
+                  leftSection={<IconTrash size={16} />}
+                  onClick={handleDeleteAccount}
+                >
+                  Delete Account
+                </Button>
               </Group>
 
               {/* Profile Info */}
@@ -1333,6 +1374,110 @@ const Account: React.FC = () => {
             </Group>
           </Stack>
         )}
+      </Modal>
+
+      {/* Delete Account Confirmation Modal */}
+      <Modal
+        opened={deleteAccountModalOpened}
+        onClose={closeDeleteAccountModal}
+        title={
+          <Group gap="sm">
+            <ThemeIcon variant="light" color="red" size="lg">
+              <IconTrash size={20} />
+            </ThemeIcon>
+            <div>
+              <Text size="lg" fw={600}>
+                Delete Account
+              </Text>
+              <Text size="sm" c="dimmed">
+                Are you sure you want to delete your account? This action cannot
+                be undone.
+              </Text>
+            </div>
+          </Group>
+        }
+        size="md"
+        radius="md"
+        centered
+        overlayProps={{ backgroundOpacity: 0.55, blur: 3 }}
+      >
+        <Stack gap="md">
+          <Alert
+            icon={<IconX size="1rem" />}
+            title="Important Information"
+            color="red"
+            variant="light"
+          >
+            <Text size="sm" mb="xs">
+              <b>What happens when you delete your account:</b>
+            </Text>
+            <Stack gap="xs">
+              <Text size="sm">
+                • All your personal data, including name, email, and payment
+                information, will be permanently deleted.
+              </Text>
+              <Text size="sm">
+                • Your account history, including transactions and
+                subscriptions, will be removed.
+              </Text>
+              <Text size="sm">
+                • No refunds will be issued for any unused services.
+              </Text>
+              <Text size="sm">• You will be logged out immediately.</Text>
+            </Stack>
+          </Alert>
+
+          <Paper withBorder p="md" radius="md">
+            <Group justify="space-between" align="center">
+              <Checkbox
+                label="I understand that this action cannot be undone and I confirm the deletion of my account."
+                checked={deleteCheckboxChecked}
+                onChange={(event) =>
+                  setDeleteCheckboxChecked(event.currentTarget.checked)
+                }
+                required
+              />
+            </Group>
+            <TextInput
+              label="Type 'I confirm the deletion of my account' to confirm"
+              placeholder="I confirm the deletion of my account"
+              value={deleteConfirmation}
+              onChange={(event) =>
+                setDeleteConfirmation(event.currentTarget.value)
+              }
+              required
+              error={
+                deleteConfirmation !== "I confirm the deletion of my account" &&
+                deleteConfirmation !== ""
+              }
+              mt="sm"
+            />
+          </Paper>
+
+          <Divider />
+
+          <Group justify="flex-end" gap="md">
+            <Button
+              variant="light"
+              color="gray"
+              onClick={closeDeleteAccountModal}
+            >
+              Cancel
+            </Button>
+            <Button
+              color="red"
+              loading={deleteAccountLoading}
+              onClick={DeleteAccount}
+              leftSection={<IconX size={16} />}
+              disabled={
+                !deleteCheckboxChecked ||
+                deleteConfirmation !== "I confirm the deletion of my account"
+              }
+            >
+              Yes, Delete Account
+            </Button>
+          </Group>
+        </Stack>
       </Modal>
     </Container>
   );
