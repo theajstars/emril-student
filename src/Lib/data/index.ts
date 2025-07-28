@@ -2,7 +2,9 @@ import LogoSmall from "../../Assets/IMG/LogoSmall.png";
 import { ProfileTypeProps } from "../types";
 
 export const AppName = "Emril Academy";
-
+export const ContactInformation = {
+  email: "info@emrilacademy.tech",
+};
 export const Colors = {
   BlackPrimary: "var(--black-primary)",
   BluePrimary: "var(--blue-primary)",

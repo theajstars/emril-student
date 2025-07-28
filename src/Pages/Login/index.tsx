@@ -11,6 +11,7 @@ import {
   Stack,
   Container,
   Title,
+  Alert,
 } from "@mantine/core";
 import { useForm } from "@mantine/form";
 import { motion } from "framer-motion";
@@ -19,6 +20,9 @@ import {
   IconLock,
   IconArrowRight,
   IconCheck,
+  IconAlertCircle,
+  IconPhone,
+  IconMail as IconMailAlert,
 } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 
@@ -28,6 +32,7 @@ import {
   HttpSuccessCodesObj,
   LogoSmall,
   AppName,
+  ContactInformation,
 } from "../../Lib/data";
 import { Endpoints } from "../../Lib/endpoints";
 import {
@@ -69,6 +74,7 @@ const Login: React.FC = () => {
     useState<boolean>(false);
   const [isLoggingIn, setLoggingIn] = useState<boolean>(false);
   const [showPassword, setShowPassword] = useState<boolean>(false);
+  const [isAccountSuspended, setIsAccountSuspended] = useState<boolean>(false);
 
   // IF THE USER SPECIFIES KEEP LOGGED IN, GENERATE LONGER LASTING TOKEN
   const LoginStudent = async () => {
@@ -104,6 +110,8 @@ const Login: React.FC = () => {
         } else if (r.status === HttpErrorCodesObj.Unauthorized) {
           DefaultErrorNotification(t("auth.invalidPassword"));
         } else if (r.status === HttpErrorCodesObj.BadRequest) {
+          // Account Suspended
+          setIsAccountSuspended(true);
           DefaultErrorNotification(t("auth.accountSuspended"));
         }
       }
@@ -153,6 +161,38 @@ const Login: React.FC = () => {
             transition={{ duration: 0.6, delay: 0.3 }}
           >
             <Paper className="login-form" radius="lg" p="xl" withBorder>
+              {/* Account Suspended Alert */}
+              {isAccountSuspended && (
+                <motion.div
+                  initial={{ opacity: 0, y: -20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4 }}
+                  style={{ marginBottom: "1rem" }}
+                >
+                  <Alert
+                    icon={<IconAlertCircle size="1rem" />}
+                    title="Account Suspended"
+                    color="red"
+                    variant="light"
+                    withCloseButton
+                    onClose={() => setIsAccountSuspended(false)}
+                  >
+                    <Stack gap="xs">
+                      <Text size="sm">
+                        Your account has been suspended. Please contact the
+                        administrator for assistance.
+                      </Text>
+                      <Group gap="xs" mt="xs">
+                        <IconMailAlert size={14} />
+                        <Text size="sm" fw={500}>
+                          {ContactInformation.email}
+                        </Text>
+                      </Group>
+                    </Stack>
+                  </Alert>
+                </motion.div>
+              )}
+
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
