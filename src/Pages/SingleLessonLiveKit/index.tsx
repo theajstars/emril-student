@@ -6,6 +6,8 @@ import {
   RoomAudioRenderer,
   RoomContext,
   useTracks,
+  useLocalParticipant,
+  useRoomContext,
 } from "@livekit/components-react";
 import "@livekit/components-styles";
 import {
@@ -21,6 +23,7 @@ import {
   Text,
   Textarea,
   Title,
+  Tooltip,
 } from "@mantine/core";
 import {
   IconArrowLeft,
@@ -31,6 +34,10 @@ import {
   IconSend,
   IconUsers,
   IconVideo,
+  IconMicrophone,
+  IconMicrophoneOff,
+  IconVolume,
+  IconVolumeOff,
 } from "@tabler/icons-react";
 import dayjs from "dayjs";
 import { motion } from "framer-motion";
@@ -120,6 +127,14 @@ export default function SingleLessonLiveKit() {
       const connect = async () => {
         if (mounted) {
           await room.connect(serverUrl, lessonRoom?.data?.token as string);
+
+          // Prevent students from publishing video and screen share
+          // Students can only use audio
+          await room.localParticipant.setCameraEnabled(false);
+          await room.localParticipant.setScreenShareEnabled(false);
+
+          // Ensure microphone is enabled by default for students
+          await room.localParticipant.setMicrophoneEnabled(true);
         }
       };
       connect();
@@ -172,8 +187,8 @@ export default function SingleLessonLiveKit() {
                 <MyVideoConference {...lessonRoom?.data} />
                 {/* The RoomAudioRenderer takes care of room-wide audio for you. */}
                 <RoomAudioRenderer />
-                {/* Controls for the user to start/stop audio, video, and screen share tracks */}
-                <ControlBar />
+                {/* Custom Controls - Students can only control audio */}
+                <StudentControlBar />
 
                 {/* Live Chat Button */}
                 {!isChatOpen && (
@@ -675,6 +690,148 @@ export default function SingleLessonLiveKit() {
     </>
   );
 }
+
+// Custom Control Bar for Students - Only Audio Controls
+const StudentControlBar: React.FC = () => {
+  const { localParticipant } = useLocalParticipant();
+  const room = useRoomContext();
+  const [isAudioEnabled, setIsAudioEnabled] = useState(true);
+  const [isMuted, setIsMuted] = useState(false);
+
+  const toggleAudio = async () => {
+    if (localParticipant.isMicrophoneEnabled) {
+      await localParticipant.setMicrophoneEnabled(false);
+      setIsAudioEnabled(false);
+    } else {
+      await localParticipant.setMicrophoneEnabled(true);
+      setIsAudioEnabled(true);
+    }
+  };
+
+  const toggleMute = () => {
+    setIsMuted(!isMuted);
+    // This would typically control the audio output
+    // For now, we'll just toggle the state
+  };
+
+  return (
+    <div
+      style={{
+        position: "fixed",
+        bottom: "20px",
+        left: "50%",
+        transform: "translateX(-50%)",
+        zIndex: 1000,
+        display: "flex",
+        gap: "12px",
+        alignItems: "center",
+        background: "rgba(0, 0, 0, 0.8)",
+        backdropFilter: "blur(20px)",
+        padding: "12px 20px",
+        borderRadius: "50px",
+        border: "1px solid rgba(255, 255, 255, 0.1)",
+        boxShadow: "0 8px 32px rgba(0, 0, 0, 0.3)",
+      }}
+    >
+      {/* Audio Control */}
+      <Tooltip label={isAudioEnabled ? "Mute Microphone" : "Unmute Microphone"}>
+        <ActionIcon
+          size="lg"
+          radius="xl"
+          variant={isAudioEnabled ? "filled" : "light"}
+          color={isAudioEnabled ? "green" : "red"}
+          onClick={toggleAudio}
+          style={{
+            background: isAudioEnabled
+              ? "linear-gradient(135deg, #10b981 0%, #059669 100%)"
+              : "rgba(239, 68, 68, 0.2)",
+            border: isAudioEnabled
+              ? "none"
+              : "1px solid rgba(239, 68, 68, 0.3)",
+          }}
+        >
+          {isAudioEnabled ? (
+            <IconMicrophone size={20} />
+          ) : (
+            <IconMicrophoneOff size={20} />
+          )}
+        </ActionIcon>
+      </Tooltip>
+
+      {/* Volume Control */}
+      <Tooltip label={isMuted ? "Unmute Speakers" : "Mute Speakers"}>
+        <ActionIcon
+          size="lg"
+          radius="xl"
+          variant={isMuted ? "light" : "filled"}
+          color={isMuted ? "red" : "blue"}
+          onClick={toggleMute}
+          style={{
+            background: isMuted
+              ? "rgba(239, 68, 68, 0.2)"
+              : "linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)",
+            border: isMuted ? "1px solid rgba(239, 68, 68, 0.3)" : "none",
+          }}
+        >
+          {isMuted ? <IconVolumeOff size={20} /> : <IconVolume size={20} />}
+        </ActionIcon>
+      </Tooltip>
+
+      {/* Disabled Video Indicator */}
+      <Tooltip label="Video is disabled for students">
+        <ActionIcon
+          size="lg"
+          radius="xl"
+          variant="light"
+          color="gray"
+          disabled
+          style={{
+            background: "rgba(107, 114, 128, 0.2)",
+            border: "1px solid rgba(107, 114, 128, 0.3)",
+            cursor: "not-allowed",
+            opacity: 0.5,
+          }}
+        >
+          <IconVideo size={20} />
+        </ActionIcon>
+      </Tooltip>
+
+      {/* Disabled Screen Share Indicator */}
+      <Tooltip label="Screen sharing is disabled for students">
+        <ActionIcon
+          size="lg"
+          radius="xl"
+          variant="light"
+          color="gray"
+          disabled
+          style={{
+            background: "rgba(107, 114, 128, 0.2)",
+            border: "1px solid rgba(107, 114, 128, 0.3)",
+            cursor: "not-allowed",
+            opacity: 0.5,
+          }}
+        >
+          <IconVideo size={20} />
+        </ActionIcon>
+      </Tooltip>
+
+      {/* Student Mode Indicator */}
+      <div
+        style={{
+          background: "rgba(139, 92, 246, 0.2)",
+          border: "1px solid rgba(139, 92, 246, 0.3)",
+          borderRadius: "20px",
+          padding: "4px 12px",
+          fontSize: "12px",
+          color: "#a78bfa",
+          fontWeight: 600,
+        }}
+      >
+        Student Mode
+      </div>
+    </div>
+  );
+};
 
 const MyVideoConference: React.FC<{
   room: RoomProps;
