@@ -30,8 +30,8 @@ import PurchasePlan from "../PurchasePlan";
 import SingleAssessment from "../SingleAssessment";
 import SingleLessonLiveKit from "../SingleLessonLiveKit";
 import "./styles.scss";
-import Transactions from "../Billing";
-import Account from "../Billing";
+import Transactions from "../Account";
+import Account from "../Account";
 export const AppContext = createContext<AppContextProps | undefined>(undefined);
 
 const Dashboard: React.FC = () => {

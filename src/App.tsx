@@ -33,7 +33,7 @@ import SingleCourse from "./Pages/SingleCourse";
 
 import CompleteResetPassword from "./Pages/Auth/CompleteResetPassword";
 import RequestResetPassword from "./Pages/Auth/RequestResetPassword";
-import Account from "./Pages/Billing";
+import Account from "./Pages/Account";
 import Blog from "./Pages/Blogs";
 import Careers from "./Pages/Careers";
 import Certificate from "./Pages/Certificate";
