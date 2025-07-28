@@ -20,6 +20,12 @@ export const Endpoints = {
       method: "GET",
     };
   },
+  GetResendVerificationEmail: (): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/auth/resend-verification-email`,
+      method: "POST",
+    };
+  },
   GetStudentStripeCustomer: (): EndpointReponseProps => {
     return {
       route: `${baseURL}/student/auth/stripe-profile`,

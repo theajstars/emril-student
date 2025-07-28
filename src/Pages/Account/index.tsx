@@ -40,6 +40,8 @@ import {
   IconEdit,
   IconMapPin,
   IconTrash,
+  IconMail,
+  IconAlertCircle,
 } from "@tabler/icons-react";
 import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime";
@@ -102,6 +104,8 @@ const Account: React.FC = () => {
   const [deleteAccountLoading, setDeleteAccountLoading] = useState(false);
   const [deleteConfirmation, setDeleteConfirmation] = useState("");
   const [deleteCheckboxChecked, setDeleteCheckboxChecked] = useState(false);
+  const [resendVerificationLoading, setResendVerificationLoading] =
+    useState(false);
 
   const profile = context?.profile as StudentProps;
 
@@ -138,6 +142,13 @@ const Account: React.FC = () => {
   };
 
   const DeleteAccount = async () => {
+    if (
+      deleteConfirmation !== "I confirm the deletion of my account" ||
+      !deleteCheckboxChecked
+    ) {
+      return;
+    }
+
     setDeleteAccountLoading(true);
     const r = await PerformRequest({
       method: Endpoints.GetDeleteStudentAccount().method,
@@ -153,6 +164,30 @@ const Account: React.FC = () => {
         context?.logout();
       } else {
         DefaultErrorNotification(r.message ?? "An error occurred");
+      }
+    }
+  };
+
+  const ResendVerificationEmail = async () => {
+    setResendVerificationLoading(true);
+    const r = await PerformRequest({
+      method: Endpoints.GetResendVerificationEmail().method, // Using reset password endpoint for now
+      route: Endpoints.GetResendVerificationEmail().route,
+      data: {
+        email: profile?.email,
+      },
+      callback: () => {
+        setResendVerificationLoading(false);
+      },
+    });
+    setResendVerificationLoading(false);
+    if (r) {
+      if (r.status === HttpSuccessCodesObj.Success) {
+        DefaultSuccessNotification("Verification email sent successfully!");
+      } else {
+        DefaultErrorNotification(
+          r.message ?? "Failed to send verification email"
+        );
       }
     }
   };
@@ -967,6 +1002,7 @@ const Account: React.FC = () => {
                 <Stack gap={4}>
                   <Title order={3}>{context?.profile?.name}</Title>
                   <Text c="dimmed">{context?.profile?.email}</Text>
+
                   <Text size="sm">
                     Stripe Customer ID: <b>{context?.stripeProfile?.id}</b>
                   </Text>
@@ -1104,6 +1140,47 @@ const Account: React.FC = () => {
                 </Button>
               </Group>
 
+              {/* Email Verification Alert */}
+              {!profile?.isEmailVerified && (
+                <motion.div
+                  initial={{ opacity: 0, y: -20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4 }}
+                  style={{ marginBottom: "1.5rem" }}
+                >
+                  <Alert
+                    icon={<IconAlertCircle size="1rem" />}
+                    title="Email Not Verified"
+                    color="orange"
+                    variant="light"
+                    withCloseButton={false}
+                  >
+                    <Stack gap="sm">
+                      <Text size="sm">
+                        Your email address <strong>{profile?.email}</strong> has
+                        not been verified yet. Please check your inbox and click
+                        the verification link, or resend the verification email.
+                      </Text>
+                      <Group gap="sm">
+                        <Button
+                          size="sm"
+                          variant="filled"
+                          color="orange"
+                          loading={resendVerificationLoading}
+                          onClick={ResendVerificationEmail}
+                          leftSection={<IconMail size={14} />}
+                        >
+                          Resend Verification Email
+                        </Button>
+                        <Text size="xs" c="dimmed">
+                          Check your spam folder if you don't receive the email
+                        </Text>
+                      </Group>
+                    </Stack>
+                  </Alert>
+                </motion.div>
+              )}
+
               {/* Profile Info */}
               <Grid gutter="lg">
                 <Grid.Col span={{ base: 12, md: 6 }}>
@@ -1134,9 +1211,27 @@ const Account: React.FC = () => {
                           <Text size="sm" c="dimmed">
                             Email:
                           </Text>
-                          <Text size="sm" fw={600}>
-                            {profile?.email}
-                          </Text>
+                          <Group gap="xs">
+                            <Text size="sm" fw={600}>
+                              {profile?.email}
+                            </Text>
+                            {profile?.isEmailVerified ? (
+                              <Badge color="green" variant="light">
+                                <IconCheck size={12} />
+                              </Badge>
+                            ) : (
+                              <Button
+                                variant="subtle"
+                                color="red"
+                                size="xs"
+                                loading={resendVerificationLoading}
+                                onClick={ResendVerificationEmail}
+                                leftSection={<IconMail size={12} />}
+                              >
+                                Resend
+                              </Button>
+                            )}
+                          </Group>
                         </Group>
                         <Group justify="space-between">
                           <Text size="sm" c="dimmed">
