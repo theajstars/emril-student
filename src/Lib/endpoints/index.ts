@@ -39,6 +39,12 @@ export const Endpoints = {
       method: "POST",
     };
   },
+  GetVerifyEmail: (): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/auth/verify-email`,
+      method: "POST",
+    };
+  },
   GetPlans: (page: number, limit: number): EndpointReponseProps => {
     return {
       route: `${baseURL}/student/plans/filter?page=${page}&limit=${limit}`,

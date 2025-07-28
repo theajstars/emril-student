@@ -51,6 +51,7 @@ import SingleBlog from "./Pages/SingleBlog";
 import SingleLessonLiveKit from "./Pages/SingleLessonLiveKit";
 import TermsAndConditions from "./Pages/TermsAndConditions";
 import "./styles/index.scss";
+import VerifyEmail from "./Pages/VerifyEmail";
 
 // Enhanced AllFatherContext with theme support
 export type EnhancedAllFatherContextProps = AllFatherContextProps & {
@@ -108,6 +109,10 @@ const router = createBrowserRouter([
   {
     path: "/sign-up",
     element: <Signup />,
+  },
+  {
+    path: "/verify-email",
+    element: <VerifyEmail />,
   },
   {
     path: "/blogs",
