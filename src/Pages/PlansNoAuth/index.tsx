@@ -1,4 +1,3 @@
-import { Carousel } from "@mantine/carousel";
 import {
   Button,
   Card,
@@ -8,13 +7,10 @@ import {
   Stack,
   Text,
   Title,
+  SimpleGrid,
 } from "@mantine/core";
 import { Grid2Props as GridProps, Grid2 as MuiGrid } from "@mui/material";
-import {
-  IconCheck,
-  IconChevronLeft,
-  IconChevronRight,
-} from "@tabler/icons-react";
+import { IconCheck } from "@tabler/icons-react";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -27,13 +23,12 @@ import { NonPaginatedResponse, PaginatedResponse } from "../../Lib/responses";
 import { CourseProps, PlanProps, StudentProps } from "../../Lib/types";
 import { usePerformRequest } from "../../Lib/usePerformRequest";
 
-import { useViewportSize } from "@mantine/hooks";
 import "./styles.scss";
+import { getEllipsisFromString } from "../../Lib/methods";
 
 const PlansNoAuth = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { width } = useViewportSize();
   const [duration, setDuration] = useState<"monthly" | "yearly">("monthly");
   const [selectedPlan, setSelectedPlan] = useState<string | null>("");
   const [planInCart, setPlanInCart] = useState<PlanProps | null>(null);
@@ -233,65 +228,41 @@ const PlansNoAuth = () => {
                 ) : (
                   <>
                     {courses?.data?.length && courses?.data?.length > 0 ? (
-                      <Carousel
-                        classNames={{
-                          controls: "plans-carousel-controls",
-                          control: "plans-carousel-control",
-                          indicator: "plans-carousel-indicator",
-                          indicators: "plans-carousel-indicators",
-                        }}
-                        nextControlIcon={
-                          <IconChevronRight
-                            className="plans-carousel-indicator-icon"
-                            size={20}
-                          />
-                        }
-                        previousControlIcon={
-                          <IconChevronLeft
-                            className="plans-carousel-indicator-icon"
-                            size={20}
-                          />
-                        }
-                        height={280}
-                        slideSize={width > 1200 ? "50%" : "100%"}
-                        slideGap="md"
-                        align="start"
-                        withControls
-                        withIndicators
-                        loop
-                      >
+                      <SimpleGrid cols={{ base: 1, md: 2, lg: 3 }} spacing="md">
                         {courses?.data?.map((course) => (
-                          <Carousel.Slide key={course.id}>
-                            <motion.div
-                              whileHover={{ scale: 1.02 }}
-                              transition={{ duration: 0.2 }}
-                            >
-                              <Card className="course-card">
-                                <div className="course-image">
-                                  <Image
-                                    src={
-                                      course.thumbnail ||
-                                      course.images[0] ||
-                                      "https://placehold.co/600x400"
-                                    }
-                                    alt={course.name}
-                                  />
-                                </div>
-                                <div className="course-content">
-                                  <Title order={3}>{course.name}</Title>
-                                  <Text
-                                    size="sm"
-                                    c={Colors.GrayTertiary}
-                                    lineClamp={3}
-                                  >
-                                    {course.description}
-                                  </Text>
-                                </div>
-                              </Card>
-                            </motion.div>
-                          </Carousel.Slide>
+                          <motion.div
+                            key={course.id}
+                            whileHover={{ scale: 1.02 }}
+                            transition={{ duration: 0.2 }}
+                          >
+                            <Card className="course-card">
+                              <div className="course-image">
+                                <Image
+                                  src={
+                                    course.thumbnail ||
+                                    course.images[0] ||
+                                    "https://placehold.co/600x400"
+                                  }
+                                  alt={course.name}
+                                />
+                              </div>
+                              <div className="course-content">
+                                <Title order={3}>{course.name}</Title>
+                                <Text
+                                  size="sm"
+                                  c={Colors.GrayTertiary}
+                                  lineClamp={3}
+                                >
+                                  {getEllipsisFromString(
+                                    course.description,
+                                    100
+                                  )}
+                                </Text>
+                              </div>
+                            </Card>
+                          </motion.div>
                         ))}
-                      </Carousel>
+                      </SimpleGrid>
                     ) : (
                       <Text c="dimmed" ta="center" py="xl">
                         {t("courses.noCourses")}
