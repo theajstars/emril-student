@@ -277,6 +277,22 @@ export const Endpoints = {
       method: "DELETE",
     };
   },
+  GetAllRecordingsEver: (page: number, limit: number): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/recordings?page=${page}&limit=${limit}`,
+      method: "GET",
+    };
+  },
+  GetAllRecordingsUnderCourse: (
+    courseID: string,
+    page: number,
+    limit: number
+  ): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/recordings/${courseID}?page=${page}&limit=${limit}`,
+      method: "GET",
+    };
+  },
 
   GetUploadFile: (): EndpointReponseProps => {
     return {
