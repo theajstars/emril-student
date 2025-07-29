@@ -889,25 +889,6 @@ const MyVideoConference: React.FC<{
         <>
           {/* Screen Sharing Active - Full Screen Layout */}
           <div className="screen-share-container">
-            {/* Debug Info */}
-            <div
-              style={{
-                position: "absolute",
-                top: "10px",
-                right: "10px",
-                zIndex: 2000,
-                background: "rgba(0,0,0,0.8)",
-                color: "white",
-                padding: "10px",
-                borderRadius: "8px",
-                fontSize: "12px",
-              }}
-            >
-              <div>Screen Share Detected!</div>
-              <div>Owner: {screenShareOwner}</div>
-              <div>Total Screen Shares: {allScreenShares.length}</div>
-            </div>
-
             {/* Screen Share Display */}
             <div className="screen-share-main">
               <div className="screen-share-header">

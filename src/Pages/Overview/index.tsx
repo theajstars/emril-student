@@ -510,26 +510,6 @@ const Overview: React.FC = () => {
                       <Text c="dimmed" ta="center" py="xl">
                         {t("overview.noUpcomingLessons")}
                       </Text>
-                      {/* Debug info */}
-                      <Paper p="sm" bg="gray.1" radius="md">
-                        <Text size="xs" c="dimmed">
-                          Debug Info: Found {lessons.length} total lessons
-                          {lessons.length > 0 && (
-                            <>
-                              <br />
-                              Sample lesson: {lessons[0]?.title}
-                              <br />
-                              Sample runTimes:{" "}
-                              {lessons[0]?.runTimes?.join(", ") || "None"}
-                              <br />
-                              Sample initialRunTime:{" "}
-                              {new Date(
-                                lessons[0]?.initialRunTime
-                              ).toLocaleString()}
-                            </>
-                          )}
-                        </Text>
-                      </Paper>
                     </Stack>
                   )}
                 </Paper>
