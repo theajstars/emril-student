@@ -97,7 +97,16 @@
     "advanced": "Advanced",
     "viewPlans": "View Plans",
     "viewPerformanceCallout": "See how you're doing in this course!",
-    "viewPerformance": "View My Performance"
+    "viewPerformance": "View My Performance",
+    "recordings": "Recordings",
+    "viewRecordings": "View Recordings",
+    "courseRecordings": "Course Recordings",
+    "lessonRecordings": "Lesson Recordings",
+    "noRecordings": "No recordings available",
+    "recordingDate": "Recording Date",
+    "recordingDuration": "Duration",
+    "downloadRecording": "Download Recording",
+    "playRecording": "Play Recording"
   },
   "lessons": {
     "title": "Lesson",

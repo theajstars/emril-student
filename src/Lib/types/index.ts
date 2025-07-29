@@ -285,3 +285,13 @@ export interface SubscriptionProps {
   updatedAt: DateTimestampProps;
   cancelledAt: DateTimestampProps; // Date when the subscription was cancelled
 }
+
+export interface RecordingProps {
+  id: string;
+  lessonID: string;
+  courseID: string;
+  files: string[];
+  createdBy: string;
+  createdAt: DateTimestampProps;
+  lastUpdatedAt: DateTimestampProps;
+}

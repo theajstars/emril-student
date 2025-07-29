@@ -13,6 +13,7 @@ import {
   Group,
   Divider,
   Stack,
+  Button,
 } from "@mantine/core";
 import {
   IconChevronRight,
@@ -25,6 +26,7 @@ import {
   IconBook,
   IconMessageCircle,
   IconFileAnalytics,
+  IconVideo,
 } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 import MegaLoader from "../../Components/MegaLoader";
@@ -148,6 +150,20 @@ const SingleCourse: React.FC = () => {
                       </Text>
                     </Spoiler>
                   </div>
+
+                  <Group gap="md" mt="lg">
+                    <Button
+                      variant="light"
+                      color={Colors.PurplePrimary}
+                      leftSection={<IconVideo size={16} />}
+                      onClick={() =>
+                        navigate(`/d/course/${courseID}/recordings`)
+                      }
+                      radius="md"
+                    >
+                      {t("courses.viewRecordings")}
+                    </Button>
+                  </Group>
                 </div>
 
                 <div className="course-side-info">

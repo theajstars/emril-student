@@ -55,7 +55,7 @@ import { PaginatedResponse } from "../../Lib/responses";
 import { usePerformRequest } from "../../Lib/usePerformRequest";
 import { AppContext } from "../Dashboard";
 
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./styles.scss";
 
 const selectProps: SelectProps = {
@@ -135,6 +135,7 @@ const Courses: React.FC = () => {
   };
   const showImageCarousel =
     courseImageFiles.length > 0 || courseForm.values.images.length > 0;
+  const navigate = useNavigate();
   return (
     <Container maxWidth="lg">
       <div className="courses-container">

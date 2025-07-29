@@ -1,0 +1,118 @@
+.course-recordings-container {
+  min-height: 100vh;
+  background: var(--mantine-color-body);
+  padding-top: 65px;
+
+  .page-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: linear-gradient(
+      135deg,
+      var(--purple-primary) 0%,
+      var(--blue-primary) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+  }
+
+  .recording-card {
+    transition: all 0.3s ease;
+    border: 1px solid var(--mantine-color-gray-3);
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+      border-color: var(--purple-primary);
+    }
+
+    .lesson-number {
+      .number-circle {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: linear-gradient(
+          135deg,
+          var(--purple-primary) 0%,
+          var(--blue-primary) 100%
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 12px rgba(var(--purple-primary-rgb), 0.3);
+      }
+    }
+  }
+
+  .no-recordings-alert {
+    border: 1px solid var(--mantine-color-blue-3);
+    background: linear-gradient(
+      135deg,
+      rgba(var(--blue-primary-rgb), 0.05) 0%,
+      rgba(var(--purple-primary-rgb), 0.05) 100%
+    );
+
+    .mantine-Alert-title {
+      font-weight: 600;
+      color: var(--mantine-color-blue-7);
+    }
+  }
+
+  .loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--mantine-color-gray-3);
+    border-top: 3px solid var(--purple-primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto;
+  }
+
+  @keyframes spin {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+// Dark mode styles
+[data-mantine-color-scheme="dark"] .course-recordings-container {
+  .recording-card {
+    background: var(--mantine-color-dark-7);
+    border-color: var(--mantine-color-dark-4);
+
+    &:hover {
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+  }
+
+  .no-recordings-alert {
+    background: linear-gradient(
+      135deg,
+      rgba(var(--blue-primary-rgb), 0.1) 0%,
+      rgba(var(--purple-primary-rgb), 0.1) 100%
+    );
+    border-color: var(--mantine-color-blue-6);
+  }
+}
+
+// Responsive styles
+@media (max-width: 768px) {
+  .course-recordings-container {
+    .page-title {
+      font-size: 2rem;
+    }
+
+    .recording-card {
+      .mantine-Grid-root {
+        .mantine-Grid-col {
+          margin-bottom: 16px;
+        }
+      }
+    }
+  }
+}

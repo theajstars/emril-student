@@ -52,6 +52,7 @@ import SingleLessonLiveKit from "./Pages/SingleLessonLiveKit";
 import TermsAndConditions from "./Pages/TermsAndConditions";
 import "./styles/index.scss";
 import VerifyEmail from "./Pages/VerifyEmail";
+import CourseRecordings from "./Pages/CourseRecordings";
 
 // Enhanced AllFatherContext with theme support
 export type EnhancedAllFatherContextProps = AllFatherContextProps & {
@@ -195,6 +196,10 @@ const router = createBrowserRouter([
       {
         path: "/d/account",
         element: <Account />,
+      },
+      {
+        path: "/d/course/:courseID/recordings",
+        element: <CourseRecordings />,
       },
     ],
   },
