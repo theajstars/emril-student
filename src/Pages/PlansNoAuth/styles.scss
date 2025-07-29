@@ -375,6 +375,22 @@
           rgba(var(--purple-primary-rgb), 0.1) 0%,
           transparent 100%
         );
+
+        h3,
+        .mantine-Title-root {
+          color: var(--mantine-color-white) !important;
+        }
+
+        .mantine-Text-root,
+        .plan-description {
+          color: var(--mantine-color-gray-3) !important;
+        }
+      }
+
+      .plan-features {
+        .mantine-Text-root {
+          color: var(--mantine-color-gray-2) !important;
+        }
       }
 
       .plan-footer {
@@ -413,6 +429,14 @@
 
       .course-content {
         background: var(--mantine-color-dark-7);
+
+        h3 {
+          color: var(--mantine-color-white);
+        }
+
+        p {
+          color: var(--mantine-color-gray-3);
+        }
       }
     }
 
