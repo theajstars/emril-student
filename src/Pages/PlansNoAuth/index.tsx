@@ -190,11 +190,7 @@ const PlansNoAuth = () => {
                               ? t("plans.selected")
                               : t("plans.selectPlan")}
                           </Button>
-                          {/* {plan.id === selectedPlan && (
-                            <Text size="sm" c="dimmed" mt="md">
-                              {t("plans.viewCourses")}
-                            </Text>
-                          )} */}
+
                           {plan.id === selectedPlan &&
                             studentProfile?.data &&
                             studentProfileResponse?.status === 200 && (
@@ -224,8 +220,7 @@ const PlansNoAuth = () => {
             <div className="courses-section">
               <Container size="lg">
                 <div className="section-header">
-                  <Title order={2}>{t("courses.title")}</Title>
-                  <Text>{t("courses.courseDetails")}</Text>
+                  <Title order={2}>{t("courses.coursesInPlan")}</Title>
                 </div>
 
                 {isLoadingCourses ? (

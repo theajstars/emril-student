@@ -65,6 +65,7 @@
   },
   "courses": {
     "title": "My Courses",
+    "coursesInPlan": "Courses in Plan",
     "noCourses": "No courses found",
     "enrollNow": "Enroll Now",
     "viewCourse": "View Course",
