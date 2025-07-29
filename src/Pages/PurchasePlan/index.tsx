@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Endpoints } from "../../Lib/endpoints";
 import { useParams, useNavigate } from "react-router-dom";
 import {
@@ -10,11 +10,25 @@ import {
   Button,
   Container,
   Loader,
+  Title,
+  SimpleGrid,
+  Card,
+  Badge,
+  Divider,
+  Modal,
 } from "@mantine/core";
 
 import { useDisclosure } from "@mantine/hooks";
 
-import { IconChevronRight, IconCreditCard } from "@tabler/icons-react";
+import {
+  IconChevronRight,
+  IconCreditCard,
+  IconCheck,
+  IconClock,
+  IconUsers,
+  IconStar,
+  IconBook,
+} from "@tabler/icons-react";
 
 import { useTranslation } from "react-i18next";
 
@@ -25,15 +39,19 @@ import {
   HttpSuccessCodes,
   HttpSuccessCodesObj,
 } from "../../Lib/data";
-import { DefaultErrorNotification } from "../../Lib/methods";
+import {
+  DefaultErrorNotification,
+  getEllipsisFromString,
+} from "../../Lib/methods";
 import { PerformRequest, usePerformRequest } from "../../Lib/usePerformRequest";
 import {
   CheckoutProps,
   PlanProps,
   StudentProps,
   TransactionProps,
+  CourseProps,
 } from "../../Lib/types";
-import { NonPaginatedResponse } from "../../Lib/responses";
+import { NonPaginatedResponse, PaginatedResponse } from "../../Lib/responses";
 import { DefaultSuccessNotification } from "../../Lib/methods";
 import StripePaymentModal from "../StripePayment";
 
@@ -48,6 +66,10 @@ const PurchasePlan: React.FC = () => {
   const navigate = useNavigate();
   const isRenewalPayment = false;
   const [stripeModalOpened, setStripeModalOpened] = useState(false);
+  const [selectedCourse, setSelectedCourse] = useState<CourseProps | null>(
+    null
+  );
+  const [isCourseModalOpen, setIsCourseModalOpen] = useState(false);
 
   const { data: plan, isLoading: isLoadingPlan } = usePerformRequest<
     NonPaginatedResponse<PlanProps>
@@ -55,6 +77,23 @@ const PurchasePlan: React.FC = () => {
     method: Endpoints.GetSinglePlanDetails(planID as string).method,
     route: Endpoints.GetSinglePlanDetails(planID as string).route,
   });
+
+  const {
+    data: courses,
+    isLoading: isLoadingCourses,
+    reloadData: reloadCourses,
+  } = usePerformRequest<PaginatedResponse<CourseProps[]>>({
+    method: Endpoints.GetCourses(1, 30).method,
+    route: Endpoints.GetCourses(1, 30).route,
+    body: planID ? { planID } : {},
+    showError: false,
+  });
+
+  useEffect(() => {
+    if (planID) {
+      reloadCourses();
+    }
+  }, [planID]);
 
   const [
     isPaymentLoading,
@@ -170,6 +209,173 @@ const PurchasePlan: React.FC = () => {
           </Stack>
         </Paper>
       </Container>
+
+      {/* Courses Section */}
+      {courses?.data && courses.data.length > 0 && (
+        <Container size="lg" py="xl">
+          <div className="courses-section">
+            <div className="section-header">
+              <Title order={2} className="section-title">
+                {t("courses.coursesInPlan")}
+              </Title>
+              <Text className="section-subtitle">
+                Explore the courses included in this plan
+              </Text>
+            </div>
+
+            {isLoadingCourses ? (
+              <div className="courses-loader">
+                <MegaLoader size={50} />
+              </div>
+            ) : (
+              <SimpleGrid
+                cols={{ base: 1, md: 2, lg: 3 }}
+                spacing="lg"
+                className="courses-grid"
+              >
+                {courses.data.map((course) => (
+                  <Card
+                    key={course.id}
+                    className="course-card"
+                    onClick={() => {
+                      setSelectedCourse(course);
+                      setIsCourseModalOpen(true);
+                    }}
+                    style={{ cursor: "pointer" }}
+                  >
+                    <div className="course-image">
+                      <Image
+                        src={
+                          course.thumbnail ||
+                          course.images[0] ||
+                          "https://placehold.co/600x400"
+                        }
+                        alt={course.name}
+                      />
+                    </div>
+                    <div className="course-content">
+                      <Title order={3} className="course-title">
+                        {course.name}
+                      </Title>
+                      <Text className="course-description">
+                        {getEllipsisFromString(course.description, 120)}
+                      </Text>
+                      <Group gap="sm" className="course-badges">
+                        <Badge
+                          leftSection={<IconClock size={12} />}
+                          color="blue"
+                          variant="light"
+                          size="sm"
+                        >
+                          8 weeks
+                        </Badge>
+                        <Badge
+                          leftSection={<IconUsers size={12} />}
+                          color="green"
+                          variant="light"
+                          size="sm"
+                        >
+                          1.2k
+                        </Badge>
+                      </Group>
+                    </div>
+                  </Card>
+                ))}
+              </SimpleGrid>
+            )}
+          </div>
+        </Container>
+      )}
+
+      {/* Course Details Modal */}
+      <Modal
+        opened={isCourseModalOpen}
+        onClose={() => setIsCourseModalOpen(false)}
+        size="lg"
+        centered
+        classNames={{
+          header: "course-modal-header",
+          body: "course-modal-body",
+          content: "course-modal-content",
+        }}
+      >
+        {selectedCourse && (
+          <div className="course-modal">
+            <div className="course-modal-hero">
+              <Image
+                src={
+                  selectedCourse.thumbnail ||
+                  selectedCourse.images[0] ||
+                  "https://placehold.co/800x400"
+                }
+                alt={selectedCourse.name}
+                className="course-modal-image"
+              />
+              <div className="course-modal-overlay">
+                <Title order={1} className="course-modal-title">
+                  {selectedCourse.name}
+                </Title>
+                <Group gap="md" className="course-modal-badges">
+                  <Badge
+                    leftSection={<IconClock size={14} />}
+                    color="blue"
+                    variant="light"
+                  >
+                    8 weeks
+                  </Badge>
+                  <Badge
+                    leftSection={<IconUsers size={14} />}
+                    color="green"
+                    variant="light"
+                  >
+                    1.2k students
+                  </Badge>
+                  <Badge
+                    leftSection={<IconStar size={14} />}
+                    color="yellow"
+                    variant="light"
+                  >
+                    4.8 rating
+                  </Badge>
+                </Group>
+              </div>
+            </div>
+
+            <div className="course-modal-content-wrapper">
+              <div className="course-modal-description">
+                <Title order={3} mb="md">
+                  About This Course
+                </Title>
+                <Text size="lg" lineClamp={0}>
+                  {selectedCourse.description}
+                </Text>
+              </div>
+
+              <Divider my="xl" />
+
+              <div className="course-modal-features">
+                <Title order={3} mb="md">
+                  What You'll Learn
+                </Title>
+                <Stack gap="md">
+                  <Group gap="sm">
+                    <IconCheck size={20} color={Colors.PurplePrimary} />
+                    <Text>Master the fundamentals of the subject</Text>
+                  </Group>
+                  <Group gap="sm">
+                    <IconCheck size={20} color={Colors.PurplePrimary} />
+                    <Text>Build real-world projects</Text>
+                  </Group>
+                  <Group gap="sm">
+                    <IconCheck size={20} color={Colors.PurplePrimary} />
+                    <Text>Access to expert support</Text>
+                  </Group>
+                </Stack>
+              </div>
+            </div>
+          </div>
+        )}
+      </Modal>
 
       {/* Stripe Payment Modal */}
       <StripePaymentModal
