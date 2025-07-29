@@ -11,6 +11,7 @@ import {
   Modal,
   Badge,
   Divider,
+  Alert,
 } from "@mantine/core";
 import { Grid2Props as GridProps, Grid2 as MuiGrid } from "@mui/material";
 import {
@@ -138,10 +139,22 @@ const PlansNoAuth = () => {
                       <Card className="plan-card">
                         <div className="plan-header">
                           <Title order={3}>{plan.name}</Title>
-                          <div className="price">${plan.price}</div>
+                          <div className="price">
+                            ${plan.price}
+                            <span className="period">{t("plans.monthly")}</span>
+                          </div>
                           <Text size="sm" c="dimmed" mt="md">
                             {plan.description}
                           </Text>
+                          <Badge
+                            color="blue"
+                            variant="light"
+                            size="sm"
+                            mt="sm"
+                            leftSection={<IconCheck size={12} />}
+                          >
+                            {t("plans.autoRenewal")}
+                          </Badge>
                         </div>
                         <div className="plan-features">
                           <Stack gap="md">
@@ -372,7 +385,6 @@ const PlansNoAuth = () => {
                         <IconCheck size={20} color={Colors.PurplePrimary} />
                         <Text>Build real-world projects</Text>
                       </Group>
-
                       <Group gap="sm">
                         <IconCheck size={20} color={Colors.PurplePrimary} />
                         <Text>Access to expert support</Text>
@@ -381,6 +393,23 @@ const PlansNoAuth = () => {
                   </div>
 
                   <Divider my="xl" />
+
+                  <div className="course-modal-subscription">
+                    <Title order={3} mb="md">
+                      Subscription Access
+                    </Title>
+                    <Alert
+                      icon={<IconCheck size={16} />}
+                      color="blue"
+                      variant="light"
+                      title="Included in your subscription"
+                    >
+                      <Text size="sm">
+                        This course is included in your selected plan. Subscribe
+                        to get unlimited access to all courses in this plan.
+                      </Text>
+                    </Alert>
+                  </div>
                 </div>
               </div>
             )}

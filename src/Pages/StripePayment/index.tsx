@@ -189,6 +189,10 @@ const CheckoutForm: React.FC<{
             <Text fw={600}>${planDetails.price}</Text>
           </Group>
 
+          <Text size="sm" c="dimmed" mb="xs">
+            Monthly subscription
+          </Text>
+
           <Divider my="sm" />
 
           <Group justify="space-between">
@@ -199,6 +203,21 @@ const CheckoutForm: React.FC<{
               ${totals.toFixed(2)}
             </Text>
           </Group>
+
+          <Alert
+            icon={<IconCheck size={16} />}
+            color="blue"
+            variant="light"
+            mt="md"
+            title="Subscription Details"
+          >
+            <Text size="sm">
+              • This is a monthly subscription that will be billed automatically
+              <br />
+              • You can cancel anytime from your account settings
+              <br />• Access to all courses included in this plan
+            </Text>
+          </Alert>
         </Card>
 
         {/* Billing Information */}
@@ -276,7 +295,9 @@ const CheckoutForm: React.FC<{
           fullWidth
           className="pay-button"
         >
-          {loading ? "Processing..." : `Pay $${totals.toFixed(2)}`}
+          {loading
+            ? "Processing..."
+            : `Subscribe for $${totals.toFixed(2)}/month`}
         </Button>
       </Stack>
     </form>

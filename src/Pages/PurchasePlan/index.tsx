@@ -16,6 +16,7 @@ import {
   Badge,
   Divider,
   Modal,
+  Alert,
 } from "@mantine/core";
 
 import { useDisclosure } from "@mantine/hooks";
@@ -191,9 +192,40 @@ const PurchasePlan: React.FC = () => {
               <Text c="dimmed">{plan.data.description}</Text>
 
               <Group justify="space-between" mt="xl">
-                <Text fw={700} fz={30} c={Colors.GreenPrimary}>
-                  ${plan.data.price.toLocaleString()}
-                </Text>
+                <div>
+                  <Text fw={700} fz={30} c={Colors.GreenPrimary}>
+                    ${plan.data.price.toLocaleString()}
+                    <span
+                      style={{
+                        fontSize: "1rem",
+                        color: "var(--mantine-color-dimmed)",
+                      }}
+                    >
+                      {t("plans.monthly")}
+                    </span>
+                  </Text>
+                  <Text size="sm" c="dimmed" mt={4}>
+                    {t("plans.subscriptionInfo")}
+                  </Text>
+                  <Group gap="xs" mt={8}>
+                    <Badge
+                      color="blue"
+                      variant="light"
+                      size="sm"
+                      leftSection={<IconCheck size={12} />}
+                    >
+                      {t("plans.autoRenewal")}
+                    </Badge>
+                    <Badge
+                      color="green"
+                      variant="light"
+                      size="sm"
+                      leftSection={<IconCheck size={12} />}
+                    >
+                      {t("plans.cancelAnytime")}
+                    </Badge>
+                  </Group>
+                </div>
                 <Button
                   size="md"
                   color={Colors.PurplePrimary}
@@ -371,6 +403,25 @@ const PurchasePlan: React.FC = () => {
                     <Text>Access to expert support</Text>
                   </Group>
                 </Stack>
+              </div>
+
+              <Divider my="xl" />
+
+              <div className="course-modal-subscription">
+                <Title order={3} mb="md">
+                  Subscription Access
+                </Title>
+                <Alert
+                  icon={<IconCheck size={16} />}
+                  color="blue"
+                  variant="light"
+                  title="Included in your subscription"
+                >
+                  <Text size="sm">
+                    This course is included in your selected plan. Subscribe to
+                    get unlimited access to all courses in this plan.
+                  </Text>
+                </Alert>
               </div>
             </div>
           </div>
