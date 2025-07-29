@@ -8,9 +8,18 @@ import {
   Text,
   Title,
   SimpleGrid,
+  Modal,
+  Badge,
+  Divider,
 } from "@mantine/core";
 import { Grid2Props as GridProps, Grid2 as MuiGrid } from "@mui/material";
-import { IconCheck } from "@tabler/icons-react";
+import {
+  IconCheck,
+  IconClock,
+  IconUsers,
+  IconStar,
+  IconBook,
+} from "@tabler/icons-react";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -33,6 +42,10 @@ const PlansNoAuth = () => {
   const [selectedPlan, setSelectedPlan] = useState<string | null>("");
   const [planInCart, setPlanInCart] = useState<PlanProps | null>(null);
   const [hoveredCourse, setHoveredCourse] = useState<string | null>(null);
+  const [selectedCourse, setSelectedCourse] = useState<CourseProps | null>(
+    null
+  );
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const { data: plans, isLoading: isLoadingPlans } = usePerformRequest<
     PaginatedResponse<PlanProps[]>
   >({
@@ -130,15 +143,7 @@ const PlansNoAuth = () => {
                                 {t("home.features.expertInstructors")}
                               </Text>
                             </Group>
-                            <Group gap="sm">
-                              <IconCheck
-                                size={20}
-                                color={Colors.PurplePrimary}
-                              />
-                              <Text c={Colors.PurplePrimary}>
-                                {t("home.features.certification")}
-                              </Text>
-                            </Group>
+
                             <Group gap="sm">
                               <IconCheck
                                 size={20}
@@ -235,7 +240,14 @@ const PlansNoAuth = () => {
                             whileHover={{ scale: 1.02 }}
                             transition={{ duration: 0.2 }}
                           >
-                            <Card className="course-card">
+                            <Card
+                              className="course-card"
+                              onClick={() => {
+                                setSelectedCourse(course);
+                                setIsModalOpen(true);
+                              }}
+                              style={{ cursor: "pointer" }}
+                            >
                               <div className="course-image">
                                 <Image
                                   src={
@@ -273,6 +285,99 @@ const PlansNoAuth = () => {
               </Container>
             </div>
           )}
+
+          {/* Course Details Modal */}
+          <Modal
+            opened={isModalOpen}
+            onClose={() => setIsModalOpen(false)}
+            size="lg"
+            centered
+            classNames={{
+              header: "course-modal-header",
+              body: "course-modal-body",
+              content: "course-modal-content",
+            }}
+          >
+            {selectedCourse && (
+              <div className="course-modal">
+                <div className="course-modal-hero">
+                  <Image
+                    src={
+                      selectedCourse.thumbnail ||
+                      selectedCourse.images[0] ||
+                      "https://placehold.co/800x400"
+                    }
+                    alt={selectedCourse.name}
+                    className="course-modal-image"
+                  />
+                  <div className="course-modal-overlay">
+                    <Title order={1} className="course-modal-title">
+                      {selectedCourse.name}
+                    </Title>
+                    <Group gap="md" className="course-modal-badges">
+                      <Badge
+                        leftSection={<IconClock size={14} />}
+                        color="blue"
+                        variant="light"
+                      >
+                        8 weeks
+                      </Badge>
+                      <Badge
+                        leftSection={<IconUsers size={14} />}
+                        color="green"
+                        variant="light"
+                      >
+                        1.2k students
+                      </Badge>
+                      <Badge
+                        leftSection={<IconStar size={14} />}
+                        color="yellow"
+                        variant="light"
+                      >
+                        4.8 rating
+                      </Badge>
+                    </Group>
+                  </div>
+                </div>
+
+                <div className="course-modal-content-wrapper">
+                  <div className="course-modal-description">
+                    <Title order={3} mb="md">
+                      About This Course
+                    </Title>
+                    <Text size="lg" lineClamp={0}>
+                      {selectedCourse.description}
+                    </Text>
+                  </div>
+
+                  <Divider my="xl" />
+
+                  <div className="course-modal-features">
+                    <Title order={3} mb="md">
+                      What You'll Learn
+                    </Title>
+                    <Stack gap="md">
+                      <Group gap="sm">
+                        <IconCheck size={20} color={Colors.PurplePrimary} />
+                        <Text>Master the fundamentals of the subject</Text>
+                      </Group>
+                      <Group gap="sm">
+                        <IconCheck size={20} color={Colors.PurplePrimary} />
+                        <Text>Build real-world projects</Text>
+                      </Group>
+
+                      <Group gap="sm">
+                        <IconCheck size={20} color={Colors.PurplePrimary} />
+                        <Text>Access to expert support</Text>
+                      </Group>
+                    </Stack>
+                  </div>
+
+                  <Divider my="xl" />
+                </div>
+              </div>
+            )}
+          </Modal>
         </motion.div>
       </div>
     </>
