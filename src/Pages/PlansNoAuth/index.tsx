@@ -21,7 +21,7 @@ import {
   IconBook,
 } from "@tabler/icons-react";
 import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import MegaLoader from "../../Components/MegaLoader";
@@ -38,6 +38,7 @@ import { getEllipsisFromString } from "../../Lib/methods";
 const PlansNoAuth = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const coursesSectionRef = useRef<HTMLDivElement>(null);
   const [duration, setDuration] = useState<"monthly" | "yearly">("monthly");
   const [selectedPlan, setSelectedPlan] = useState<string | null>("");
   const [planInCart, setPlanInCart] = useState<PlanProps | null>(null);
@@ -46,6 +47,16 @@ const PlansNoAuth = () => {
     null
   );
   const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const scrollToCourses = () => {
+    if (coursesSectionRef.current) {
+      coursesSectionRef.current.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }
+  };
+
   const { data: plans, isLoading: isLoadingPlans } = usePerformRequest<
     PaginatedResponse<PlanProps[]>
   >({
@@ -184,6 +195,7 @@ const PlansNoAuth = () => {
                             onClick={() => {
                               setSelectedPlan(plan.id);
                               setPlanInCart(plan);
+                              scrollToCourses();
                             }}
                           >
                             {plan.id === selectedPlan
@@ -217,7 +229,7 @@ const PlansNoAuth = () => {
           </div>
 
           {selectedPlan && (
-            <div className="courses-section">
+            <div className="courses-section" ref={coursesSectionRef}>
               <Container size="lg">
                 <div className="section-header">
                   <Title order={2}>{t("courses.coursesInPlan")}</Title>
