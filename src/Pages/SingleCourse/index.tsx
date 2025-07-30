@@ -152,16 +152,15 @@ const SingleCourse: React.FC = () => {
                   </div>
 
                   <Group gap="md" mt="lg">
-                    <Link to={`/d/recordings/${courseID}`}>
-                      <Button
-                        variant="light"
-                        color={Colors.PurplePrimary}
-                        leftSection={<IconVideo size={16} />}
-                        radius="md"
-                      >
-                        {t("courses.viewRecordings")}
-                      </Button>
-                    </Link>
+                    <Button
+                      variant="light"
+                      color={Colors.PurplePrimary}
+                      leftSection={<IconVideo size={16} />}
+                      onClick={() => navigate(`/d/recordings/${courseID}`)}
+                      radius="md"
+                    >
+                      {t("courses.viewRecordings")}
+                    </Button>
                   </Group>
                 </div>
 
