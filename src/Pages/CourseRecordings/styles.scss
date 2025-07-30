@@ -77,113 +77,6 @@
       transform: rotate(360deg);
     }
   }
-
-  // Recording Modal Styles
-  .recording-modal {
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 24px;
-
-      .header-content {
-        flex: 1;
-
-        .modal-title {
-          font-size: 1.8rem;
-          font-weight: 700;
-          background: linear-gradient(
-            135deg,
-            var(--purple-primary) 0%,
-            var(--blue-primary) 100%
-          );
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          background-clip: text;
-          margin-bottom: 12px;
-        }
-      }
-    }
-
-    .recording-hero {
-      margin-bottom: 32px;
-
-      .recording-thumbnail {
-        position: relative;
-        height: 300px;
-        border-radius: 16px;
-        overflow: hidden;
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
-
-        .thumbnail-overlay {
-          position: absolute;
-          top: 0;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          background: linear-gradient(
-            135deg,
-            rgba(0, 0, 0, 0.3) 0%,
-            rgba(0, 0, 0, 0.6) 100%
-          );
-        }
-
-        .play-button-overlay {
-          position: absolute;
-          top: 50%;
-          left: 50%;
-          transform: translate(-50%, -50%);
-          z-index: 2;
-
-          .mantine-Button-root {
-            backdrop-filter: blur(10px);
-            background: rgba(255, 255, 255, 0.9);
-            border: 2px solid rgba(255, 255, 255, 0.3);
-            transition: all 0.3s ease;
-
-            &:hover {
-              transform: scale(1.05);
-              box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
-            }
-          }
-        }
-      }
-    }
-
-    .recording-details {
-      .details-content {
-        .lesson-meta {
-          .meta-item {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 16px;
-            background: linear-gradient(
-              135deg,
-              rgba(var(--purple-primary-rgb), 0.05) 0%,
-              rgba(var(--blue-primary-rgb), 0.05) 100%
-            );
-            border-radius: 12px;
-            border: 1px solid rgba(var(--purple-primary-rgb), 0.1);
-            transition: all 0.3s ease;
-
-            &:hover {
-              transform: translateY(-2px);
-              box-shadow: 0 4px 16px rgba(var(--purple-primary-rgb), 0.15);
-            }
-          }
-        }
-      }
-
-      .course-info-item {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 8px 0;
-        color: var(--mantine-color-gray-7);
-      }
-    }
-  }
 }
 
 // Dark mode styles
@@ -205,35 +98,6 @@
     );
     border-color: var(--mantine-color-blue-6);
   }
-
-  .recording-modal {
-    .recording-hero {
-      .recording-thumbnail {
-        .play-button-overlay {
-          .mantine-Button-root {
-            background: rgba(0, 0, 0, 0.8);
-            color: white;
-            border-color: rgba(255, 255, 255, 0.2);
-          }
-        }
-      }
-    }
-
-    .recording-details {
-      .details-content {
-        .lesson-meta {
-          .meta-item {
-            background: linear-gradient(
-              135deg,
-              rgba(var(--purple-primary-rgb), 0.1) 0%,
-              rgba(var(--blue-primary-rgb), 0.1) 100%
-            );
-            border-color: rgba(var(--purple-primary-rgb), 0.2);
-          }
-        }
-      }
-    }
-  }
 }
 
 // Responsive styles
@@ -247,36 +111,6 @@
       .mantine-Grid-root {
         .mantine-Grid-col {
           margin-bottom: 16px;
-        }
-      }
-    }
-
-    .recording-modal {
-      .modal-header {
-        flex-direction: column;
-        gap: 16px;
-
-        .header-content {
-          .modal-title {
-            font-size: 1.5rem;
-          }
-        }
-      }
-
-      .recording-hero {
-        .recording-thumbnail {
-          height: 200px;
-        }
-      }
-
-      .recording-details {
-        .details-content {
-          .lesson-meta {
-            .mantine-Group-root {
-              flex-direction: column;
-              gap: 16px;
-            }
-          }
         }
       }
     }

@@ -14,9 +14,6 @@ import {
   Alert,
   TextInput,
   Select,
-  Modal,
-  ActionIcon,
-  Paper,
 } from "@mantine/core";
 import {
   IconSearch,
@@ -30,11 +27,6 @@ import {
   IconPlayerPlay,
   IconArrowLeft,
   IconUserCircle,
-  IconX,
-  IconUsers,
-  IconStar,
-  IconFileText,
-  IconMessageCircle,
 } from "@tabler/icons-react";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
@@ -56,9 +48,6 @@ const CourseRecordings: React.FC = () => {
   const { courseID } = useParams();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedStatus, setSelectedStatus] = useState<string>("all");
-  const [selectedRecording, setSelectedRecording] =
-    useState<LessonProps | null>(null);
-  const [isModalOpen, setIsModalOpen] = useState(false);
 
   // Fetch course details
   const { data: course, isLoading: isLoadingCourse } = usePerformRequest<
@@ -128,16 +117,6 @@ const CourseRecordings: React.FC = () => {
   const isLessonCompleted = (lesson: LessonProps) => {
     const now = Date.now();
     return lesson.initialRunTime < now;
-  };
-
-  const openRecordingModal = (lesson: LessonProps) => {
-    setSelectedRecording(lesson);
-    setIsModalOpen(true);
-  };
-
-  const closeRecordingModal = () => {
-    setSelectedRecording(null);
-    setIsModalOpen(false);
   };
 
   if (isLoadingCourse || isLoadingLessons) {
@@ -324,8 +303,6 @@ const CourseRecordings: React.FC = () => {
                     p="lg"
                     radius="md"
                     className="recording-card"
-                    style={{ cursor: "pointer" }}
-                    onClick={() => openRecordingModal(lesson)}
                   >
                     <Grid gutter="lg">
                       {/* Lesson Info */}
@@ -386,10 +363,7 @@ const CourseRecordings: React.FC = () => {
                               variant="light"
                               color={Colors.PurplePrimary}
                               leftSection={<IconPlayerPlay size={16} />}
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                navigate(`/d/lesson/${lesson.id}`);
-                              }}
+                              onClick={() => navigate(`/d/lesson/${lesson.id}`)}
                               fullWidth
                             >
                               {isLessonCompleted(lesson)
@@ -401,7 +375,6 @@ const CourseRecordings: React.FC = () => {
                                 variant="subtle"
                                 color={Colors.GreenPrimary}
                                 leftSection={<IconDownload size={16} />}
-                                onClick={(e) => e.stopPropagation()}
                                 fullWidth
                               >
                                 {t("courses.downloadRecording")}
@@ -437,232 +410,6 @@ const CourseRecordings: React.FC = () => {
           </motion.div>
         )}
       </Container>
-
-      {/* Recording Details Modal */}
-      <Modal
-        opened={isModalOpen}
-        onClose={closeRecordingModal}
-        size="xl"
-        centered
-        withCloseButton={false}
-        styles={{
-          content: {
-            background: "linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%)",
-            borderRadius: "20px",
-            boxShadow: "0 20px 60px rgba(0, 0, 0, 0.15)",
-          },
-          header: {
-            margin: 0,
-            padding: "24px 24px 0",
-          },
-          body: {
-            padding: "24px",
-          },
-        }}
-        transitionProps={{
-          transition: "fade",
-          duration: 300,
-        }}
-      >
-        {selectedRecording && (
-          <div className="recording-modal">
-            {/* Modal Header */}
-            <div className="modal-header">
-              <div className="header-content">
-                <Title order={2} className="modal-title">
-                  {selectedRecording.title}
-                </Title>
-                <Badge
-                  color={
-                    isLessonCompleted(selectedRecording) ? "green" : "blue"
-                  }
-                  variant="light"
-                  size="lg"
-                  leftSection={<IconVideo size={16} />}
-                >
-                  {isLessonCompleted(selectedRecording)
-                    ? "Completed Recording"
-                    : "Upcoming Lesson"}
-                </Badge>
-              </div>
-              <ActionIcon
-                variant="light"
-                color="gray"
-                onClick={closeRecordingModal}
-                size="lg"
-                radius="xl"
-              >
-                <IconX size={18} />
-              </ActionIcon>
-            </div>
-
-            {/* Recording Hero Section */}
-            <div className="recording-hero">
-              <div
-                className="recording-thumbnail"
-                style={{
-                  backgroundImage: course?.data?.thumbnail
-                    ? `url(${course.data.thumbnail})`
-                    : course?.data?.images && course.data.images.length > 0
-                    ? `url(${course.data.images[0]})`
-                    : "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-                  backgroundSize: "cover",
-                  backgroundPosition: "center",
-                }}
-              >
-                <div className="thumbnail-overlay" />
-                <div className="play-button-overlay">
-                  <Button
-                    size="lg"
-                    radius="xl"
-                    color={Colors.PurplePrimary}
-                    leftSection={<IconPlayerPlay size={24} />}
-                    onClick={() =>
-                      navigate(`/d/lesson/${selectedRecording.id}`)
-                    }
-                  >
-                    {isLessonCompleted(selectedRecording)
-                      ? "Play Recording"
-                      : "Join Lesson"}
-                  </Button>
-                </div>
-              </div>
-            </div>
-
-            {/* Recording Details */}
-            <div className="recording-details">
-              <Grid gutter="lg">
-                <Grid.Col span={{ base: 12, md: 8 }}>
-                  <div className="details-content">
-                    <Title order={3} mb="md">
-                      Lesson Description
-                    </Title>
-                    <Text c="dimmed" size="lg" lineClamp={4} mb="lg">
-                      {selectedRecording.description}
-                    </Text>
-
-                    <div className="lesson-meta">
-                      <Group gap="xl">
-                        <div className="meta-item">
-                          <IconCalendar
-                            size={20}
-                            color={Colors.PurplePrimary}
-                          />
-                          <div>
-                            <Text size="sm" c="dimmed">
-                              {t("courses.recordingDate")}
-                            </Text>
-                            <Text fw={600}>
-                              {formatDate(selectedRecording.initialRunTime)}
-                            </Text>
-                          </div>
-                        </div>
-                        {selectedRecording.runTimes &&
-                          selectedRecording.runTimes.length > 0 && (
-                            <div className="meta-item">
-                              <IconClock
-                                size={20}
-                                color={Colors.PurplePrimary}
-                              />
-                              <div>
-                                <Text size="sm" c="dimmed">
-                                  {t("courses.recordingDuration")}
-                                </Text>
-                                <Text fw={600}>
-                                  {formatDuration(
-                                    Math.round(
-                                      selectedRecording.runTimes[0] / 60
-                                    )
-                                  )}
-                                </Text>
-                              </div>
-                            </div>
-                          )}
-                      </Group>
-                    </div>
-                  </div>
-                </Grid.Col>
-
-                <Grid.Col span={{ base: 12, md: 4 }}>
-                  <Stack gap="lg">
-                    {/* Course Info */}
-                    <Paper withBorder p="md" radius="md">
-                      <Title order={4} mb="sm">
-                        Course Information
-                      </Title>
-                      <div className="course-info-item">
-                        <IconBook size={16} />
-                        <Text size="sm" fw={500}>
-                          {course?.data?.name}
-                        </Text>
-                      </div>
-                      {teacher?.data && (
-                        <div className="course-info-item">
-                          <IconUserCircle size={16} />
-                          <Text size="sm" fw={500}>
-                            {teacher.data.name}
-                          </Text>
-                        </div>
-                      )}
-                    </Paper>
-
-                    {/* Actions */}
-                    <Paper withBorder p="md" radius="md">
-                      <Title order={4} mb="sm">
-                        Actions
-                      </Title>
-                      <Stack gap="sm">
-                        <Button
-                          fullWidth
-                          color={Colors.PurplePrimary}
-                          leftSection={<IconPlayerPlay size={16} />}
-                          onClick={() =>
-                            navigate(`/d/lesson/${selectedRecording.id}`)
-                          }
-                        >
-                          {isLessonCompleted(selectedRecording)
-                            ? "Play Recording"
-                            : "Join Lesson"}
-                        </Button>
-                        {isLessonCompleted(selectedRecording) && (
-                          <Button
-                            fullWidth
-                            variant="light"
-                            color={Colors.GreenPrimary}
-                            leftSection={<IconDownload size={16} />}
-                          >
-                            Download Recording
-                          </Button>
-                        )}
-                        <Button
-                          fullWidth
-                          variant="subtle"
-                          leftSection={<IconFileText size={16} />}
-                          onClick={() =>
-                            navigate(`/d/assessments/${selectedRecording.id}`)
-                          }
-                        >
-                          View Assessments
-                        </Button>
-                        <Button
-                          fullWidth
-                          variant="subtle"
-                          leftSection={<IconDownload size={16} />}
-                          onClick={() =>
-                            navigate(`/d/materials/${selectedRecording.id}`)
-                          }
-                        >
-                          Download Materials
-                        </Button>
-                      </Stack>
-                    </Paper>
-                  </Stack>
-                </Grid.Col>
-              </Grid>
-            </div>
-          </div>
-        )}
-      </Modal>
     </div>
   );
 };
