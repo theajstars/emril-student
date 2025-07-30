@@ -135,10 +135,7 @@ const Dashboard: React.FC = () => {
           <Route path="/purchase-plan/:planID" element={<PurchasePlan />} />
           <Route path="/conversations" element={<Conversations />} />
           <Route path="/account" element={<Account />} />
-          <Route
-            path="/course-recordings/:courseID"
-            element={<CourseRecordings />}
-          />
+          <Route path="/recordings/:courseID" element={<CourseRecordings />} />
         </Routes>
       </div>
     </AppContext.Provider>

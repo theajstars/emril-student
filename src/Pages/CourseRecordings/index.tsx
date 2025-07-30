@@ -1,46 +1,47 @@
-import React, { useState, useMemo } from "react";
 import {
-  Container,
-  Title,
-  Text,
-  Card,
-  Group,
-  Badge,
-  Stack,
-  Button,
-  Grid,
-  Avatar,
-  Divider,
   Alert,
-  TextInput,
-  Select,
+  Avatar,
+  Badge,
+  Button,
+  Card,
+  Container,
+  Grid,
+  Group,
+  Stack,
+  Text,
+  Title,
 } from "@mantine/core";
 import {
-  IconSearch,
+  IconArrowLeft,
   IconBook,
-  IconClock,
   IconCalendar,
-  IconCheck,
-  IconVideo,
-  IconFilter,
+  IconClock,
   IconDownload,
   IconPlayerPlay,
-  IconArrowLeft,
   IconUserCircle,
+  IconVideo,
 } from "@tabler/icons-react";
+import dayjs from "dayjs";
 import { motion } from "framer-motion";
+import React, { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useParams } from "react-router-dom";
-import dayjs from "dayjs";
 
-import { usePerformRequest } from "../../Lib/usePerformRequest";
-import { Endpoints } from "../../Lib/endpoints";
-import { PaginatedResponse, NonPaginatedResponse } from "../../Lib/responses";
-import { CourseProps, LessonProps, TeacherProfileProps } from "../../Lib/types";
 import { Colors } from "../../Lib/data";
+import { Endpoints } from "../../Lib/endpoints";
 import { getEllipsisFromString } from "../../Lib/methods";
+import { NonPaginatedResponse, PaginatedResponse } from "../../Lib/responses";
+import {
+  CourseProps,
+  LessonProps,
+  PaginationProps,
+  RecordingProps,
+  TeacherProfileProps,
+} from "../../Lib/types";
+import { usePerformRequest } from "../../Lib/usePerformRequest";
 
 import "./styles.scss";
+import MegaLoader from "../../Components/MegaLoader";
 
 const CourseRecordings: React.FC = () => {
   const { t } = useTranslation();
@@ -65,6 +66,27 @@ const CourseRecordings: React.FC = () => {
       .method,
     route: Endpoints.GetSingleTeacherProfile(course?.data?.teacherID as string)
       .route,
+  });
+
+  const [pagination, setPagination] = useState<PaginationProps>({
+    page: 1,
+    limit: 20,
+  });
+  const {
+    data: recordings,
+    isLoading: isLoadingRecordings,
+    reloadData: reloadRecordings,
+  } = usePerformRequest<PaginatedResponse<RecordingProps[]>>({
+    method: Endpoints.GetAllRecordingsUnderCourse(
+      courseID as string,
+      pagination.page,
+      pagination.limit
+    ).method,
+    route: Endpoints.GetAllRecordingsUnderCourse(
+      courseID as string,
+      pagination.page,
+      pagination.limit
+    ).route,
   });
 
   // Fetch lessons for this course
@@ -250,164 +272,101 @@ const CourseRecordings: React.FC = () => {
           </Card>
         </motion.div>
 
-        {/* Search and Filters */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-        >
-          <Card withBorder p="lg" radius="md" mb="xl">
-            <Grid gutter="md">
-              <Grid.Col span={{ base: 12, md: 6 }}>
-                <TextInput
-                  placeholder="Search recordings..."
-                  leftSection={<IconSearch size={16} />}
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                />
-              </Grid.Col>
-              <Grid.Col span={{ base: 12, md: 6 }}>
-                <Select
-                  placeholder="Filter by status"
-                  leftSection={<IconFilter size={16} />}
-                  value={selectedStatus}
-                  onChange={(value) => setSelectedStatus(value || "all")}
-                  data={[
-                    { value: "all", label: "All Recordings" },
-                    { value: "completed", label: "Completed" },
-                    { value: "upcoming", label: "Upcoming" },
-                  ]}
-                />
-              </Grid.Col>
-            </Grid>
-          </Card>
-        </motion.div>
-
         {/* Recordings List */}
-        {filteredLessons.length > 0 ? (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-          >
-            <Stack gap="md">
-              {filteredLessons.map((lesson, index) => (
-                <motion.div
-                  key={lesson.id}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.6, delay: 0.1 * index }}
-                >
-                  <Card
-                    withBorder
-                    p="lg"
-                    radius="md"
-                    className="recording-card"
-                  >
-                    <Grid gutter="lg">
-                      {/* Lesson Info */}
-                      <Grid.Col span={{ base: 12, md: 8 }}>
-                        <Group gap="md" align="flex-start">
-                          <div className="lesson-number">
-                            <div className="number-circle">
-                              <Text c="white" fw={500} size="sm">
-                                {index + 1}
-                              </Text>
-                            </div>
-                          </div>
-                          <div style={{ flex: 1 }}>
-                            <Title order={4} mb="xs">
-                              {lesson.title}
-                            </Title>
-                            <Text c="dimmed" size="sm" mb="md" lineClamp={2}>
-                              {lesson.description}
-                            </Text>
-                            <Group gap="lg">
-                              <Group gap={4}>
-                                <IconCalendar size={14} />
-                                <Text size="sm" c="dimmed">
-                                  {formatDate(lesson.initialRunTime)}
-                                </Text>
-                              </Group>
-                              {lesson.runTimes &&
-                                lesson.runTimes.length > 0 && (
-                                  <Group gap={4}>
-                                    <IconClock size={14} />
-                                    <Text size="sm" c="dimmed">
-                                      {formatDuration(
-                                        Math.round(lesson.runTimes[0] / 60)
-                                      )}
-                                    </Text>
-                                  </Group>
-                                )}
-                            </Group>
-                          </div>
-                        </Group>
-                      </Grid.Col>
-
-                      {/* Actions */}
-                      <Grid.Col span={{ base: 12, md: 4 }}>
-                        <Stack gap="md">
-                          <Badge
-                            color={isLessonCompleted(lesson) ? "green" : "blue"}
-                            variant="light"
-                            size="lg"
-                          >
-                            {isLessonCompleted(lesson)
-                              ? "Completed"
-                              : "Upcoming"}
-                          </Badge>
-
-                          <Group gap="sm">
-                            <Button
-                              variant="light"
-                              color={Colors.PurplePrimary}
-                              leftSection={<IconPlayerPlay size={16} />}
-                              onClick={() => navigate(`/d/lesson/${lesson.id}`)}
-                              fullWidth
-                            >
-                              {isLessonCompleted(lesson)
-                                ? t("courses.playRecording")
-                                : t("courses.joinLesson")}
-                            </Button>
-                            {isLessonCompleted(lesson) && (
-                              <Button
-                                variant="subtle"
-                                color={Colors.GreenPrimary}
-                                leftSection={<IconDownload size={16} />}
-                                fullWidth
-                              >
-                                {t("courses.downloadRecording")}
-                              </Button>
-                            )}
-                          </Group>
-                        </Stack>
-                      </Grid.Col>
-                    </Grid>
-                  </Card>
-                </motion.div>
-              ))}
-            </Stack>
-          </motion.div>
+        {isLoadingRecordings ? (
+          <>
+            <MegaLoader />
+          </>
         ) : (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-          >
-            <Alert
-              icon={<IconVideo size={20} />}
-              title={t("courses.noRecordings")}
-              color="blue"
-              variant="light"
-              className="no-recordings-alert"
-            >
-              <Text>
-                No recordings found for this course. Check back later for new
-                content!
-              </Text>
-            </Alert>
-          </motion.div>
+          <>
+            {recordings && recordings.data && recordings.data.length > 0 ? (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.3 }}
+              >
+                <Stack gap="md">
+                  {recordings?.data?.map((recording, index) => (
+                    <motion.div
+                      key={recording.id}
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.6, delay: 0.1 * index }}
+                    >
+                      <Card
+                        withBorder
+                        p="lg"
+                        radius="md"
+                        className="recording-card"
+                      >
+                        <Grid gutter="lg">
+                          {/* Lesson Info */}
+                          <Grid.Col span={{ base: 12, md: 8 }}>
+                            <Group gap="md" align="flex-start">
+                              <div className="lesson-number">
+                                <div className="number-circle">
+                                  <Text c="white" fw={500} size="sm">
+                                    {index + 1}
+                                  </Text>
+                                </div>
+                              </div>
+                              <div style={{ flex: 1 }}>
+                                <Title order={4} mb="xs">
+                                  {
+                                    lessons?.data?.find(
+                                      (lesson) =>
+                                        lesson.id === recording.lessonID
+                                    )?.title
+                                  }
+                                </Title>
+                                <Text
+                                  c="dimmed"
+                                  size="sm"
+                                  mb="md"
+                                  lineClamp={2}
+                                >
+                                  {
+                                    lessons?.data?.find(
+                                      (lesson) =>
+                                        lesson.id === recording.lessonID
+                                    )?.description
+                                  }
+                                </Text>
+                              </div>
+                            </Group>
+                          </Grid.Col>
+
+                          {/* Actions */}
+                          <Grid.Col span={{ base: 12, md: 4 }}>
+                            <Stack gap="md"></Stack>
+                          </Grid.Col>
+                        </Grid>
+                      </Card>
+                    </motion.div>
+                  ))}
+                </Stack>
+              </motion.div>
+            ) : (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.3 }}
+              >
+                <Alert
+                  icon={<IconVideo size={20} />}
+                  title={t("courses.noRecordings")}
+                  color="blue"
+                  variant="light"
+                  className="no-recordings-alert"
+                >
+                  <Text>
+                    No recordings found for this course. Check back later for
+                    new content!
+                  </Text>
+                </Alert>
+              </motion.div>
+            )}
+          </>
         )}
       </Container>
     </div>

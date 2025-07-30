@@ -198,7 +198,7 @@ const router = createBrowserRouter([
         element: <Account />,
       },
       {
-        path: "/d/course/:courseID/recordings",
+        path: "/d/recordings/:courseID",
         element: <CourseRecordings />,
       },
     ],
