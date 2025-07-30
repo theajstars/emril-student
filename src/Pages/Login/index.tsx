@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, redirect, useLocation, useNavigate } from "react-router-dom";
 import {
   Button,
   Checkbox,
@@ -52,6 +52,8 @@ import LanguageSelector from "../../Lib/i18n/LanguageSelector";
 const Login: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const location = useLocation();
+  const redirect = location.search.split("redirect=")[1];
 
   interface LoginFormProps {
     email: string;
@@ -87,8 +89,8 @@ const Login: React.FC = () => {
       const ipAddress = await getIpAddress();
       console.log({ browser, device, ipAddress });
       const r = await PerformRequest<NonPaginatedResponse<LoginResponse>>({
-        method: Endpoints.GetTeacherLogin().method,
-        route: Endpoints.GetTeacherLogin().route,
+        method: Endpoints.GetStudentLogin().method,
+        route: Endpoints.GetStudentLogin().route,
         data: {
           email: parseString(email, true),
           password: password,
@@ -104,7 +106,11 @@ const Login: React.FC = () => {
       if (r) {
         if (r.status === HttpSuccessCodesObj.Success) {
           localStorage.setItem("t", r.data.data.token);
-          navigate("/d/courses");
+          if (redirect) {
+            navigate(redirect);
+          } else {
+            navigate("/d/courses");
+          }
         } else if (r.status === HttpErrorCodesObj.NotFound) {
           DefaultErrorNotification(t("auth.userNotFound"));
         } else if (r.status === HttpErrorCodesObj.Unauthorized) {

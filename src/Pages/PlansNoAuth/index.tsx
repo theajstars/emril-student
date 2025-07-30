@@ -102,6 +102,14 @@ const PlansNoAuth = () => {
     },
   };
 
+  const RouteToSubsribe = () => {
+    if (studentProfile?.data) {
+      navigate(`/d/purchase-plan/${selectedPlan}`);
+    } else {
+      navigate(`/login?redirect=/d/purchase-plan/${selectedPlan}`);
+    }
+  };
+
   return (
     <>
       <TopNav />
@@ -132,112 +140,114 @@ const PlansNoAuth = () => {
 
           <div className="plans-section">
             <Container size="lg">
-              <div className="plans-grid">
-                <MuiGrid {...gridProps} container spacing={3}>
-                  {plans?.data?.map((plan) => (
-                    <MuiGrid key={plan.id} {...gridProps}>
-                      <Card className="plan-card">
-                        <div className="plan-header">
-                          <Title order={3}>{plan.name}</Title>
-                          <div className="price">
-                            ${plan.price}
-                            <span className="period">{t("plans.monthly")}</span>
+              {isLoadingPlans ? (
+                <MegaLoader />
+              ) : (
+                <div className="plans-grid">
+                  <MuiGrid {...gridProps} container spacing={3}>
+                    {plans?.data?.map((plan) => (
+                      <MuiGrid key={plan.id} {...gridProps}>
+                        <Card className="plan-card">
+                          <div className="plan-header">
+                            <Title order={3}>{plan.name}</Title>
+                            <div className="price">
+                              ${plan.price}
+                              <span className="period">
+                                {t("plans.monthly")}
+                              </span>
+                            </div>
+                            <Text size="sm" c="dimmed" mt="md">
+                              {plan.description}
+                            </Text>
+                            <Badge
+                              color="blue"
+                              variant="light"
+                              size="sm"
+                              mt="sm"
+                              leftSection={<IconCheck size={12} />}
+                            >
+                              {t("plans.autoRenewal")}
+                            </Badge>
                           </div>
-                          <Text size="sm" c="dimmed" mt="md">
-                            {plan.description}
-                          </Text>
-                          <Badge
-                            color="blue"
-                            variant="light"
-                            size="sm"
-                            mt="sm"
-                            leftSection={<IconCheck size={12} />}
-                          >
-                            {t("plans.autoRenewal")}
-                          </Badge>
-                        </div>
-                        <div className="plan-features">
-                          <Stack gap="md">
-                            <Group gap="sm">
-                              <IconCheck
-                                size={20}
-                                color={Colors.PurplePrimary}
-                              />
-                              <Text c={Colors.PurplePrimary}>
-                                {t("home.features.expertInstructors")}
-                              </Text>
-                            </Group>
+                          <div className="plan-features">
+                            <Stack gap="md">
+                              <Group gap="sm">
+                                <IconCheck
+                                  size={20}
+                                  color={Colors.PurplePrimary}
+                                />
+                                <Text c={Colors.PurplePrimary}>
+                                  {t("home.features.expertInstructors")}
+                                </Text>
+                              </Group>
 
-                            <Group gap="sm">
-                              <IconCheck
-                                size={20}
-                                color={Colors.PurplePrimary}
-                              />
-                              <Text c={Colors.PurplePrimary}>
-                                24/7 {t("common.help")}
-                              </Text>
-                            </Group>
-                            <Group gap="sm">
-                              <IconCheck
-                                size={20}
-                                color={Colors.PurplePrimary}
-                              />
-                              <Text c={Colors.PurplePrimary}>
-                                {t("home.features.flexibleLearning")}
-                              </Text>
-                            </Group>
-                            <Group gap="sm">
-                              <IconCheck
-                                size={20}
-                                color={Colors.PurplePrimary}
-                              />
-                              <Text c={Colors.PurplePrimary}>
-                                {t("home.features.expertInstructorsDesc")}
-                              </Text>
-                            </Group>
-                          </Stack>
-                        </div>
-                        <div className="plan-footer">
-                          <Button
-                            fullWidth
-                            size="lg"
-                            color={Colors.PurplePrimary}
-                            variant={
-                              plan.id === selectedPlan ? "filled" : "light"
-                            }
-                            onClick={() => {
-                              setSelectedPlan(plan.id);
-                              setPlanInCart(plan);
-                              scrollToCourses();
-                            }}
-                          >
-                            {plan.id === selectedPlan
-                              ? t("plans.selected")
-                              : t("plans.selectPlan")}
-                          </Button>
+                              <Group gap="sm">
+                                <IconCheck
+                                  size={20}
+                                  color={Colors.PurplePrimary}
+                                />
+                                <Text c={Colors.PurplePrimary}>
+                                  24/7 {t("common.help")}
+                                </Text>
+                              </Group>
+                              <Group gap="sm">
+                                <IconCheck
+                                  size={20}
+                                  color={Colors.PurplePrimary}
+                                />
+                                <Text c={Colors.PurplePrimary}>
+                                  {t("home.features.flexibleLearning")}
+                                </Text>
+                              </Group>
+                              <Group gap="sm">
+                                <IconCheck
+                                  size={20}
+                                  color={Colors.PurplePrimary}
+                                />
+                                <Text c={Colors.PurplePrimary}>
+                                  {t("home.features.expertInstructorsDesc")}
+                                </Text>
+                              </Group>
+                            </Stack>
+                          </div>
+                          <div className="plan-footer">
+                            <Button
+                              fullWidth
+                              size="lg"
+                              color={Colors.PurplePrimary}
+                              variant={
+                                plan.id === selectedPlan ? "filled" : "light"
+                              }
+                              onClick={() => {
+                                setSelectedPlan(plan.id);
+                                setPlanInCart(plan);
+                                scrollToCourses();
+                              }}
+                            >
+                              {plan.id === selectedPlan
+                                ? t("plans.selected")
+                                : t("plans.selectPlan")}
+                            </Button>
 
-                          {plan.id === selectedPlan &&
-                            studentProfile?.data &&
-                            studentProfileResponse?.status === 200 && (
+                            {plan.id === selectedPlan && (
                               <Button
                                 fullWidth
                                 size="md"
                                 color={Colors.GreenPrimary}
                                 variant="light"
                                 mt="md"
-                                onClick={() =>
-                                  navigate(`/d/purchase-plan/${plan.id}`)
-                                }
+                                onClick={RouteToSubsribe}
                               >
                                 {t("plans.purchase")}
                               </Button>
                             )}
-                        </div>
-                      </Card>
-                    </MuiGrid>
-                  ))}
-                </MuiGrid>
-              </div>
+                          </div>
+                        </Card>
+                      </MuiGrid>
+                    ))}
+                  </MuiGrid>
+                </div>
+              )}
             </Container>
           </div>
 
