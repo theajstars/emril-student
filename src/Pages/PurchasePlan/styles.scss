@@ -267,6 +267,161 @@
   }
 }
 
+// Email Verification Alert Styles
+.email-verification-alert {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 165, 0, 0.1) 0%,
+    rgba(255, 140, 0, 0.1) 100%
+  );
+  border: 1px solid rgba(255, 165, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #ff8c00, #ffa500);
+  }
+
+  .verification-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff8c00, #ffa500);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: 0 8px 16px rgba(255, 165, 0, 0.3);
+    animation: pulse 2s infinite;
+  }
+
+  .verification-title {
+    color: #ff8c00;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .mantine-Alert-root {
+    background: rgba(255, 165, 0, 0.1);
+    border: 1px solid rgba(255, 165, 0, 0.2);
+    border-radius: 12px;
+
+    .mantine-Alert-icon {
+      color: #ff8c00;
+    }
+
+    .mantine-Alert-title {
+      color: #ff8c00;
+      font-weight: 700;
+    }
+
+    .mantine-Text-root {
+      color: var(--mantine-color-text);
+      line-height: 1.6;
+    }
+
+    .mantine-Button-root {
+      border-radius: 8px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 16px rgba(255, 165, 0, 0.3);
+      }
+    }
+  }
+
+  .mantine-Group-root {
+    .mantine-Text-root {
+      color: var(--mantine-color-dimmed);
+    }
+
+    .mantine-Button-root {
+      border-radius: 8px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background: rgba(255, 165, 0, 0.1);
+      }
+    }
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 8px 16px rgba(255, 165, 0, 0.3);
+  }
+  50% {
+    box-shadow: 0 8px 16px rgba(255, 165, 0, 0.6);
+  }
+  100% {
+    box-shadow: 0 8px 16px rgba(255, 165, 0, 0.3);
+  }
+}
+
+// Dark mode styles for email verification
+[data-mantine-color-scheme="dark"] .email-verification-alert {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 165, 0, 0.15) 0%,
+    rgba(255, 140, 0, 0.15) 100%
+  );
+  border-color: rgba(255, 165, 0, 0.4);
+
+  .verification-title {
+    color: #ffa500;
+  }
+
+  .mantine-Alert-root {
+    background: rgba(255, 165, 0, 0.15);
+    border-color: rgba(255, 165, 0, 0.3);
+
+    .mantine-Alert-title {
+      color: #ffa500;
+    }
+
+    .mantine-Text-root {
+      color: var(--mantine-color-gray-2);
+    }
+  }
+
+  .mantine-Group-root {
+    .mantine-Text-root {
+      color: var(--mantine-color-gray-3);
+    }
+  }
+}
+
+// Responsive styles for email verification
+@media (max-width: 768px) {
+  .email-verification-alert {
+    .verification-icon {
+      width: 50px;
+      height: 50px;
+    }
+
+    .verification-title {
+      font-size: 1.2rem;
+    }
+
+    .mantine-Alert-root {
+      .mantine-Group-root {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+    }
+  }
+}
+
 // Dark mode styles
 [data-mantine-color-scheme="dark"] {
   .courses-section {

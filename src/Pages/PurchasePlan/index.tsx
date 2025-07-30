@@ -29,6 +29,9 @@ import {
   IconUsers,
   IconStar,
   IconBook,
+  IconMail,
+  IconAlertCircle,
+  IconRefresh,
 } from "@tabler/icons-react";
 
 import { useTranslation } from "react-i18next";
@@ -59,6 +62,7 @@ import StripePaymentModal from "../StripePayment";
 import "./styles.scss";
 import MegaLoader from "../../Components/MegaLoader";
 import { AppContext } from "../Dashboard";
+import { motion } from "framer-motion";
 
 // Note: Make sure to set REACT_APP_STRIPE_PUBLISHABLE_KEY in your .env file
 // Example: REACT_APP_STRIPE_PUBLISHABLE_KEY=pk_test_your_stripe_key_here
@@ -74,6 +78,8 @@ const PurchasePlan: React.FC = () => {
     null
   );
   const [isCourseModalOpen, setIsCourseModalOpen] = useState(false);
+  const [resendVerificationLoading, setResendVerificationLoading] =
+    useState(false);
 
   const { data: plan, isLoading: isLoadingPlan } = usePerformRequest<
     NonPaginatedResponse<PlanProps>
@@ -113,6 +119,30 @@ const PurchasePlan: React.FC = () => {
     method: Endpoints.GetStudentProfile().method,
     route: Endpoints.GetStudentProfile().route,
   });
+
+  const ResendVerificationEmail = async () => {
+    setResendVerificationLoading(true);
+    const r = await PerformRequest({
+      method: Endpoints.GetResendVerificationEmail().method,
+      route: Endpoints.GetResendVerificationEmail().route,
+      data: {
+        email: context?.profile?.email,
+      },
+      callback: () => {
+        setResendVerificationLoading(false);
+      },
+    });
+    setResendVerificationLoading(false);
+    if (r) {
+      if (r.status === HttpSuccessCodesObj.Success) {
+        DefaultSuccessNotification("Verification email sent successfully!");
+      } else {
+        DefaultErrorNotification(
+          r.message ?? "Failed to send verification email"
+        );
+      }
+    }
+  };
 
   const handlePaymentSuccess = () => {
     DefaultSuccessNotification(t("plans.paymentSuccessful"));
@@ -173,6 +203,85 @@ const PurchasePlan: React.FC = () => {
   return (
     <div className="purchase-plan-container">
       <Container size="md" py="xl">
+        {/* Email Verification Alert */}
+        {context?.profile && !context.profile.isEmailVerified && (
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+            style={{ marginBottom: "2rem" }}
+          >
+            <Paper
+              shadow="md"
+              withBorder
+              p="xl"
+              radius="lg"
+              className="email-verification-alert"
+            >
+              <Stack gap="lg">
+                <Group gap="md" align="center">
+                  <div className="verification-icon">
+                    <IconMail size={24} />
+                  </div>
+                  <div>
+                    <Title order={3} className="verification-title">
+                      Email Verification Required
+                    </Title>
+                    <Text size="sm" c="dimmed">
+                      Please verify your email address to continue with your
+                      purchase
+                    </Text>
+                  </div>
+                </Group>
+
+                <Alert
+                  icon={<IconAlertCircle size={16} />}
+                  color="orange"
+                  variant="light"
+                  title="Verification Required"
+                >
+                  <Text size="sm" mb="md">
+                    Your email address <strong>{context.profile.email}</strong>{" "}
+                    needs to be verified before you can make a purchase. Please
+                    check your inbox and click the verification link.
+                  </Text>
+
+                  <Group gap="sm">
+                    <Button
+                      size="sm"
+                      variant="filled"
+                      color="orange"
+                      loading={resendVerificationLoading}
+                      onClick={ResendVerificationEmail}
+                      leftSection={<IconRefresh size={14} />}
+                    >
+                      Resend Verification Email
+                    </Button>
+                    <Text size="xs" c="dimmed">
+                      Check your spam folder if you don't receive the email
+                    </Text>
+                  </Group>
+                </Alert>
+
+                <Group gap="sm" justify="center">
+                  <Text size="sm" c="dimmed">
+                    Already verified?
+                  </Text>
+                  <Button
+                    variant="subtle"
+                    size="sm"
+                    loading={context?.isLoadingProfile}
+                    onClick={() => context?.reloadProfile()}
+                    leftSection={<IconRefresh size={14} />}
+                  >
+                    Refresh Page
+                  </Button>
+                </Group>
+              </Stack>
+            </Paper>
+          </motion.div>
+        )}
+
         <Paper shadow="xs" withBorder p="xl" radius="md">
           <Stack gap="xl">
             {plan.data.thumbnail && (
@@ -234,10 +343,15 @@ const PurchasePlan: React.FC = () => {
                   color={Colors.PurplePrimary}
                   onClick={handlePurchaseClick}
                   loading={isPaymentLoading}
-                  disabled={isPaymentLoading}
+                  disabled={
+                    isPaymentLoading ||
+                    (context?.profile && !context.profile.isEmailVerified)
+                  }
                   leftSection={<IconCreditCard size={18} />}
                 >
-                  {t("plans.purchase")}
+                  {context?.profile && !context.profile.isEmailVerified
+                    ? "Email Verification Required"
+                    : t("plans.purchase")}
                 </Button>
               </Group>
             </Stack>
