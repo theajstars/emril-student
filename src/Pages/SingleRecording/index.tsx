@@ -1,18 +1,16 @@
 import React from "react";
 import { useParams } from "react-router-dom";
-
-import { Text } from "@mantine/core";
-
+import { Alert, Text } from "@mantine/core";
 import { motion } from "framer-motion";
-
 import { IconVideo } from "@tabler/icons-react";
-import { Alert } from "@mantine/core";
+import { useTranslation } from "react-i18next";
+import MegaLoader from "../../Components/MegaLoader";
 import { usePerformRequest } from "../../Lib/usePerformRequest";
 import { NonPaginatedResponse } from "../../Lib/responses";
 import { RecordingProps } from "../../Lib/types";
 import { Endpoints } from "../../Lib/endpoints";
-import MegaLoader from "../../Components/MegaLoader";
-import { useTranslation } from "react-i18next";
+import "./styles.scss";
+import { Container } from "@mui/material";
 
 const SingleRecording: React.FC = () => {
   const { recordingID } = useParams();
@@ -24,15 +22,15 @@ const SingleRecording: React.FC = () => {
     method: Endpoints.GetSingleRecording(recordingID as string).method,
     route: Endpoints.GetSingleRecording(recordingID as string).route,
   });
+
   return (
     <>
       {isLoadingRecording ? (
         <MegaLoader />
       ) : (
         <>
-          {recording && recording.data ? (
-            <></>
-          ) : (
+          <br />
+          <Container maxWidth="lg">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -40,18 +38,20 @@ const SingleRecording: React.FC = () => {
             >
               <Alert
                 icon={<IconVideo size={20} />}
-                title={t("courses.noRecordings")}
+                title="Recording Details"
                 color="blue"
                 variant="light"
                 className="no-recordings-alert"
               >
-                <Text>
-                  No recordings found for this course. Check back later for new
-                  content!
-                </Text>
+                <Text>Recording ID: {recordingID}</Text>
+                {recording?.data?.files && (
+                  <Text mt="xs">
+                    Files: {recording.data.files.length} videos available
+                  </Text>
+                )}
               </Alert>
             </motion.div>
-          )}
+          </Container>
         </>
       )}
     </>
