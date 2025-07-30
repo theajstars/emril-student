@@ -1,6 +1,15 @@
 import React, { useState, useRef } from "react";
 import { useParams } from "react-router-dom";
-import { Alert, Text, Button, Group, Stack, Card, Badge } from "@mantine/core";
+import {
+  Alert,
+  Text,
+  Button,
+  Group,
+  Stack,
+  Card,
+  Badge,
+  Progress,
+} from "@mantine/core";
 import { motion } from "framer-motion";
 import {
   IconVideo,
@@ -30,6 +39,8 @@ const SingleRecording: React.FC = () => {
   const [muted, setMuted] = useState(false);
   const [showPlaylist, setShowPlaylist] = useState(true);
   const [theatreMode, setTheatreMode] = useState(true);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   const { data: recording, isLoading: isLoadingRecording } = usePerformRequest<
@@ -45,6 +56,7 @@ const SingleRecording: React.FC = () => {
   const handlePlaylistItemClick = (index: number) => {
     setCurrentIndex(index);
     setPlaying(true);
+    setCurrentTime(0);
   };
 
   const togglePlaylist = () => {
@@ -77,8 +89,33 @@ const SingleRecording: React.FC = () => {
     if (currentIndex < files.length - 1) {
       setCurrentIndex(currentIndex + 1);
       setPlaying(true);
+      setCurrentTime(0);
     } else {
       setPlaying(false);
+    }
+  };
+
+  const handleTimeUpdate = () => {
+    if (videoRef.current) {
+      setCurrentTime(videoRef.current.currentTime);
+    }
+  };
+
+  const handleLoadedMetadata = () => {
+    if (videoRef.current) {
+      setDuration(videoRef.current.duration);
+    }
+  };
+
+  const handleProgressClick = (event: React.MouseEvent<HTMLDivElement>) => {
+    if (videoRef.current) {
+      const rect = event.currentTarget.getBoundingClientRect();
+      const clickX = event.clientX - rect.left;
+      const progressWidth = rect.width;
+      const clickPosition = clickX / progressWidth;
+      const newTime = clickPosition * duration;
+      videoRef.current.currentTime = newTime;
+      setCurrentTime(newTime);
     }
   };
 
@@ -87,6 +124,8 @@ const SingleRecording: React.FC = () => {
     const secs = Math.floor(seconds % 60);
     return `${mins}:${secs.toString().padStart(2, "0")}`;
   };
+
+  const progressPercentage = duration > 0 ? (currentTime / duration) * 100 : 0;
 
   return (
     <>
@@ -114,11 +153,28 @@ const SingleRecording: React.FC = () => {
                     onEnded={handleVideoEnded}
                     onPlay={() => setPlaying(true)}
                     onPause={() => setPlaying(false)}
+                    onTimeUpdate={handleTimeUpdate}
+                    onLoadedMetadata={handleLoadedMetadata}
                     muted={muted}
                   />
 
                   {/* Custom Controls Overlay */}
                   <div className="video-controls-overlay">
+                    {/* Progress Bar */}
+                    <div className="progress-bar-container">
+                      <div
+                        className="progress-bar"
+                        onClick={handleProgressClick}
+                      >
+                        <Progress
+                          value={progressPercentage}
+                          color="blue"
+                          size="sm"
+                          className="progress-fill"
+                        />
+                      </div>
+                    </div>
+
                     <div className="controls-bottom">
                       <Group justify="space-between" p="md">
                         <Group gap="xs">
@@ -146,6 +202,9 @@ const SingleRecording: React.FC = () => {
                               <IconVolume size={16} />
                             )}
                           </Button>
+                          <Text c="white" fw={600} size="sm">
+                            {formatTime(currentTime)} / {formatTime(duration)}
+                          </Text>
                           <Text c="white" fw={600} size="sm">
                             Video {currentIndex + 1} of {files.length}
                           </Text>
