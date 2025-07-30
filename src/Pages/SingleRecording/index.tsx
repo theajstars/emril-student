@@ -119,43 +119,6 @@ const SingleRecording: React.FC = () => {
 
                   {/* Custom Controls Overlay */}
                   <div className="video-controls-overlay">
-                    <div className="controls-top">
-                      <Group justify="space-between" p="md">
-                        <Text c="white" fw={600} size="lg">
-                          Video {currentIndex + 1} of {files.length}
-                        </Text>
-                        <Group gap="xs">
-                          <Button
-                            variant="subtle"
-                            color="white"
-                            size="sm"
-                            onClick={toggleTheatreMode}
-                          >
-                            <IconMaximize size={16} />
-                          </Button>
-                          <Button variant="subtle" color="white" size="sm">
-                            <IconSettings size={16} />
-                          </Button>
-                        </Group>
-                      </Group>
-                    </div>
-
-                    <div className="controls-center">
-                      <Button
-                        variant="subtle"
-                        color="white"
-                        size="xl"
-                        onClick={togglePlayPause}
-                        className="play-pause-button"
-                      >
-                        {playing ? (
-                          <IconPlayerPause size={32} />
-                        ) : (
-                          <IconPlayerPlay size={32} />
-                        )}
-                      </Button>
-                    </div>
-
                     <div className="controls-bottom">
                       <Group justify="space-between" p="md">
                         <Group gap="xs">
@@ -183,9 +146,20 @@ const SingleRecording: React.FC = () => {
                               <IconVolume size={16} />
                             )}
                           </Button>
+                          <Text c="white" fw={600} size="sm">
+                            Video {currentIndex + 1} of {files.length}
+                          </Text>
                         </Group>
 
                         <Group gap="xs">
+                          <Button
+                            variant="subtle"
+                            color="white"
+                            size="sm"
+                            onClick={toggleTheatreMode}
+                          >
+                            <IconMaximize size={16} />
+                          </Button>
                           <Button
                             variant="subtle"
                             color="white"
