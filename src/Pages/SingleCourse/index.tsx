@@ -51,8 +51,8 @@ const SingleCourse: React.FC = () => {
     reloadData: reloadCourse,
     response: courseAxiosResponse,
   } = usePerformRequest<NonPaginatedResponse<CourseProps>>({
-    route: Endpoints.GetSingleCourseDetails(courseID as string).route,
-    method: Endpoints.GetSingleCourseDetails(courseID as string).method,
+    route: Endpoints.GetSingleCourseDetailsAuth(courseID as string).route,
+    method: Endpoints.GetSingleCourseDetailsAuth(courseID as string).method,
   });
 
   const {
