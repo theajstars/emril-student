@@ -33,6 +33,7 @@ import "./styles.scss";
 import Transactions from "../Account";
 import Account from "../Account";
 import CourseRecordings from "../CourseRecordings";
+import SingleRecording from "../SingleRecording";
 export const AppContext = createContext<AppContextProps | undefined>(undefined);
 
 const Dashboard: React.FC = () => {
@@ -136,6 +137,7 @@ const Dashboard: React.FC = () => {
           <Route path="/conversations" element={<Conversations />} />
           <Route path="/account" element={<Account />} />
           <Route path="/recordings/:courseID" element={<CourseRecordings />} />
+          <Route path="/recording/:recordingID" element={<SingleRecording />} />
         </Routes>
       </div>
     </AppContext.Provider>

@@ -53,6 +53,7 @@ import TermsAndConditions from "./Pages/TermsAndConditions";
 import "./styles/index.scss";
 import VerifyEmail from "./Pages/VerifyEmail";
 import CourseRecordings from "./Pages/CourseRecordings";
+import SingleRecording from "./Pages/SingleRecording";
 
 // Enhanced AllFatherContext with theme support
 export type EnhancedAllFatherContextProps = AllFatherContextProps & {
@@ -200,6 +201,10 @@ const router = createBrowserRouter([
       {
         path: "/d/recordings/:courseID",
         element: <CourseRecordings />,
+      },
+      {
+        path: "/d/recording/:recordingID",
+        element: <SingleRecording />,
       },
     ],
   },

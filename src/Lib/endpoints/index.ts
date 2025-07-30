@@ -293,6 +293,12 @@ export const Endpoints = {
       method: "GET",
     };
   },
+  GetSingleRecording: (recordingID: string): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/recording/${recordingID}`,
+      method: "GET",
+    };
+  },
 
   GetUploadFile: (): EndpointReponseProps => {
     return {

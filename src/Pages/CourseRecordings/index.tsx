@@ -25,7 +25,7 @@ import dayjs from "dayjs";
 import { motion } from "framer-motion";
 import React, { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 
 import { Colors } from "../../Lib/data";
 import { Endpoints } from "../../Lib/endpoints";
@@ -332,13 +332,33 @@ const CourseRecordings: React.FC = () => {
                                     )?.description
                                   }
                                 </Text>
+
+                                <div className="flex-row align-center">
+                                  <IconCalendar />
+                                  <Text ml={5} fz="sm">
+                                    {dayjs(recording.createdAt).format(
+                                      "ddd, DD MMM YYYY"
+                                    )}{" "}
+                                    at{" "}
+                                    {dayjs(recording.createdAt).format(
+                                      "hh:mm A"
+                                    )}
+                                  </Text>
+                                </div>
+                                <br />
+                                <Link to={`/d/recording/${recording.id}`}>
+                                  <Button
+                                    variant="outline"
+                                    color={Colors.PurplePrimary}
+                                    onClick={() =>
+                                      navigate(`/d/recording/${recording.id}`)
+                                    }
+                                  >
+                                    {t("common.view")}
+                                  </Button>
+                                </Link>
                               </div>
                             </Group>
-                          </Grid.Col>
-
-                          {/* Actions */}
-                          <Grid.Col span={{ base: 12, md: 4 }}>
-                            <Stack gap="md"></Stack>
                           </Grid.Col>
                         </Grid>
                       </Card>
