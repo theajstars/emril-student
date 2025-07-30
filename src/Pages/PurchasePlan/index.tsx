@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import { Endpoints } from "../../Lib/endpoints";
 import { useParams, useNavigate } from "react-router-dom";
 import {
@@ -58,11 +58,14 @@ import StripePaymentModal from "../StripePayment";
 
 import "./styles.scss";
 import MegaLoader from "../../Components/MegaLoader";
+import { AppContext } from "../Dashboard";
 
 // Note: Make sure to set REACT_APP_STRIPE_PUBLISHABLE_KEY in your .env file
 // Example: REACT_APP_STRIPE_PUBLISHABLE_KEY=pk_test_your_stripe_key_here
 const PurchasePlan: React.FC = () => {
   const { t } = useTranslation();
+
+  const context = useContext(AppContext);
   const { planID } = useParams();
   const navigate = useNavigate();
   const isRenewalPayment = false;
