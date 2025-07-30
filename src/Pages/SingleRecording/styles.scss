@@ -1,0 +1,311 @@
+.single-recording-container {
+  min-height: 100vh;
+  background: #0f0f0f;
+  color: white;
+
+  &.theatre-mode {
+    .video-player-wrapper {
+      display: flex;
+      height: 100vh;
+    }
+  }
+}
+
+.video-player-wrapper {
+  display: flex;
+  height: 100vh;
+  background: #000;
+}
+
+.main-player-section {
+  flex: 1;
+  position: relative;
+  background: #000;
+
+  .video-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #000;
+
+    .react-player {
+      position: absolute !important;
+      top: 0;
+      left: 0;
+    }
+  }
+}
+
+.video-controls-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.7) 0%,
+    transparent 20%,
+    transparent 80%,
+    rgba(0, 0, 0, 0.7) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+
+  &:hover {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .controls-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 20px;
+
+    .mantine-Group {
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 8px;
+      backdrop-filter: blur(10px);
+    }
+  }
+
+  .controls-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    .play-pause-button {
+      background: rgba(0, 0, 0, 0.7) !important;
+      border-radius: 50% !important;
+      width: 80px !important;
+      height: 80px !important;
+      backdrop-filter: blur(10px);
+
+      &:hover {
+        background: rgba(0, 0, 0, 0.8) !important;
+        transform: scale(1.1);
+      }
+    }
+  }
+
+  .controls-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20px;
+
+    .mantine-Group {
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 8px;
+      backdrop-filter: blur(10px);
+    }
+  }
+}
+
+.playlist-section {
+  width: 350px;
+  background: #1a1a1a;
+  border-left: 1px solid #333;
+  overflow-y: auto;
+  padding: 20px;
+
+  .playlist-header {
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #333;
+
+    .mantine-Text {
+      color: white;
+    }
+  }
+
+  .playlist-list {
+    .playlist-item {
+      background: #2a2a2a;
+      border: 1px solid #333;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background: #3a3a3a;
+        border-color: #555;
+        transform: translateX(5px);
+      }
+
+      &.active {
+        background: #3b82f6;
+        border-color: #60a5fa;
+
+        .mantine-Text {
+          color: white;
+        }
+
+        .mantine-Badge {
+          background: white;
+          color: #3b82f6;
+        }
+      }
+
+      .playlist-thumbnail {
+        position: relative;
+        width: 60px;
+        height: 40px;
+        border-radius: 6px;
+        overflow: hidden;
+        background: #444;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .thumbnail-placeholder {
+          color: #666;
+        }
+
+        .playing-indicator {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          background: rgba(0, 0, 0, 0.8);
+          border-radius: 50%;
+          width: 24px;
+          height: 24px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: white;
+        }
+      }
+
+      .playlist-item-content {
+        .mantine-Text {
+          color: #e5e5e5;
+
+          &[data-c="dimmed"] {
+            color: #999;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Dark mode adjustments
+[data-mantine-color-scheme="dark"] {
+  .single-recording-container {
+    background: #0f0f0f;
+  }
+
+  .playlist-section {
+    background: #1a1a1a;
+    border-left-color: #333;
+
+    .playlist-item {
+      background: #2a2a2a;
+      border-color: #333;
+
+      &:hover {
+        background: #3a3a3a;
+        border-color: #555;
+      }
+
+      &.active {
+        background: #3b82f6;
+        border-color: #60a5fa;
+      }
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .video-player-wrapper {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .playlist-section {
+    width: 100%;
+    height: 300px;
+    border-left: none;
+    border-top: 1px solid #333;
+  }
+
+  .video-controls-overlay {
+    .controls-top,
+    .controls-bottom {
+      padding: 10px;
+    }
+
+    .controls-center {
+      .play-pause-button {
+        width: 60px !important;
+        height: 60px !important;
+      }
+    }
+  }
+}
+
+// Scrollbar styling for playlist
+.playlist-section {
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #1a1a1a;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 3px;
+
+    &:hover {
+      background: #666;
+    }
+  }
+}
+
+// Animation for playlist items
+.playlist-item {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+// Loading state
+.no-recordings-alert {
+  margin: 40px auto;
+  max-width: 500px;
+
+  .mantine-Alert {
+    background: #1a1a1a;
+    border: 1px solid #333;
+
+    .mantine-Alert-icon {
+      color: #3b82f6;
+    }
+
+    .mantine-Alert-title {
+      color: white;
+    }
+
+    .mantine-Text {
+      color: #e5e5e5;
+    }
+  }
+}
