@@ -3,7 +3,7 @@ import { ProfileTypeProps } from "../types";
 
 export const AppName = "Emril Academy";
 export const ContactInformation = {
-  email: "info@emrilacademy.tech",
+  email: "info@emrilacademy.com",
 };
 export const Colors = {
   BlackPrimary: "var(--black-primary)",
