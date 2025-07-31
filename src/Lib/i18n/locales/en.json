@@ -61,7 +61,8 @@
     "viewCourse": "View Course",
     "courseId": "Course ID",
     "upcoming": "Upcoming",
-    "completed": "Completed"
+    "completed": "Completed",
+    "conversations": "Conversations"
   },
   "courses": {
     "title": "My Courses",

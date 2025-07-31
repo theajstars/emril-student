@@ -31,6 +31,7 @@ import {
   IconChevronUp,
   IconCalendarOff,
   IconCoffee,
+  IconMessageCircle,
 } from "@tabler/icons-react";
 import { Link } from "react-router-dom";
 import { useMemo, useState } from "react";
@@ -288,6 +289,16 @@ const Overview: React.FC = () => {
             <Title order={2} mb="lg">
               {t("overview.title")}
             </Title>
+            <Group gap="md">
+              <Button
+                variant="subtle"
+                leftSection={<IconMessageCircle size={16} />}
+                component={Link}
+                to="/d/conversations"
+              >
+                {t("overview.conversations")}
+              </Button>
+            </Group>
           </div>
 
           <Grid>

@@ -34,7 +34,8 @@
     "viewCourse": "Kurs anzeigen",
     "courseId": "Kurs-ID",
     "upcoming": "Bevorstehend",
-    "completed": "Abgeschlossen"
+    "completed": "Abgeschlossen",
+    "conversations": "Gespräche"
   },
   "courses": {
     "title": "Meine Kurse",

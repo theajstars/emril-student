@@ -17,6 +17,11 @@
 
   .component-header {
     margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
 
     h2 {
       background: linear-gradient(45deg, #6366f1, #8b5cf6);
@@ -24,6 +29,37 @@
       -webkit-text-fill-color: transparent;
       background-clip: text;
       font-weight: 700;
+      margin: 0;
+    }
+
+    .mantine-Group-root {
+      .mantine-Button-root {
+        background: linear-gradient(
+          135deg,
+          var(--purple-primary),
+          var(--blue-primary)
+        );
+        border: none;
+        color: white;
+        font-weight: 600;
+        border-radius: 12px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(var(--purple-primary-rgb), 0.2);
+
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 20px rgba(var(--purple-primary-rgb), 0.3);
+          background: linear-gradient(
+            135deg,
+            var(--blue-primary),
+            var(--purple-primary)
+          );
+        }
+
+        &:active {
+          transform: translateY(0);
+        }
+      }
     }
   }
 
