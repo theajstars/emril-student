@@ -58,6 +58,7 @@ import "./styles/index.scss";
 import { Endpoints } from "./Lib/endpoints";
 import { usePerformRequest } from "./Lib/usePerformRequest";
 import { NonPaginatedResponse } from "./Lib/responses";
+import { useCountryDetection } from "./Hooks";
 
 // Enhanced AllFatherContext with theme support
 export type EnhancedAllFatherContextProps = AllFatherContextProps & {
@@ -228,6 +229,22 @@ export default function App() {
     },
   ]);
 
+  const { country } = useCountryDetection();
+
+  const getCurrencyDependingOnLocation = () => {
+    switch (country) {
+      case "NG":
+        return "NGN";
+      case "US":
+        return "USD";
+      case "GB":
+        return "GBP";
+      case "CA":
+        return "CAD";
+      default:
+        return "USD";
+    }
+  };
   const [theme, setTheme] = useState<ThemeValueProps>(() => {
     // Get theme from localStorage or default to light
     const savedTheme = localStorage.getItem("app-theme") as ThemeValueProps;
@@ -271,7 +288,7 @@ export default function App() {
         <AllFatherContext.Provider
           value={{
             profile: profile?.data || null,
-
+            currency: getCurrencyDependingOnLocation(),
             logout,
             theme,
             setTheme,

@@ -308,3 +308,5 @@ export interface RecordingProps {
   createdAt: DateTimestampProps;
   lastUpdatedAt: DateTimestampProps;
 }
+
+export type CurrencyProps = "NGN" | "USD" | "EUR" | "GBP" | "CAD";

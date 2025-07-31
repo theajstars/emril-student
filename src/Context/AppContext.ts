@@ -1,6 +1,7 @@
 import { Dispatch, SetStateAction } from "react";
 import {
   AdminProfileProps,
+  CurrencyProps,
   PlanProps,
   RequiredStripeCustomerProps,
   RequiredStripePaymentMethodProps,
@@ -24,5 +25,6 @@ export type AppContextProps =
       isLoadingPlans: boolean;
       theme: ThemeValueProps;
       setTheme: (theme: ThemeValueProps) => void;
+      currency: CurrencyProps;
     }
   | undefined;

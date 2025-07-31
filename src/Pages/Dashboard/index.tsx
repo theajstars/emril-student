@@ -35,11 +35,29 @@ import Account from "../Account";
 import CourseRecordings from "../CourseRecordings";
 import SingleRecording from "../SingleRecording";
 import SearchPage from "../Search";
+import { useCountryDetection } from "../../Hooks";
 export const AppContext = createContext<AppContextProps | undefined>(undefined);
 
 const Dashboard: React.FC = () => {
   const navigate = useNavigate();
   const globalContext = useContext(AllFatherContext);
+
+  const { country } = useCountryDetection();
+
+  const getCurrencyDependingOnLocation = () => {
+    switch (country) {
+      case "NG":
+        return "NGN";
+      case "US":
+        return "USD";
+      case "GB":
+        return "GBP";
+      case "CA":
+        return "CAD";
+      default:
+        return "USD";
+    }
+  };
 
   const {
     data: studentProfile,
@@ -105,6 +123,7 @@ const Dashboard: React.FC = () => {
         isLoadingProfile,
         reloadProfile: reloadStudentProfile,
         theme,
+        currency: getCurrencyDependingOnLocation(),
         setTheme,
         plans: plans?.data,
         reloadPlans: reloadPlans,
