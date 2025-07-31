@@ -3,9 +3,11 @@ import {
   Alert,
   Card,
   Container,
+  Divider,
   Group,
   Loader,
   Modal,
+  Paper,
   Stack,
   Text,
   Title,
@@ -93,7 +95,7 @@ const FlutterwavePaymentModal: React.FC<FlutterwavePaymentModalProps> = ({
 
   const config = {
     public_key:
-      process.env.REACT_APP_FLUTTERWAVE_PUBLIC_KEY ||
+      process.env.REACT_APP_FLUTTERWAVE_PUBLIC_KEY_TEST ||
       "FLWPUBK_TEST-xxxxxxxxxxxxxxxxxxxxx-X",
     tx_ref: `EMRIL_${Date.now()}`,
     amount: planDetails?.price || 0,
@@ -171,6 +173,48 @@ const FlutterwavePaymentModal: React.FC<FlutterwavePaymentModalProps> = ({
             </Alert>
 
             {/* Flutterwave Payment Button */}
+            {/* Payment Details */}
+            <Paper withBorder radius="md" p="lg" mb="xl">
+              <Stack gap="sm">
+                <Group justify="space-between">
+                  <Text fw={500} size="sm" c="dimmed">
+                    Plan
+                  </Text>
+                  <Text fw={600}>{planDetails?.name}</Text>
+                </Group>
+
+                <Divider />
+
+                <Group justify="space-between">
+                  <Text fw={500} size="sm" c="dimmed">
+                    Billing Cycle
+                  </Text>
+                  <Text fw={600}>Monthly</Text>
+                </Group>
+
+                <Divider />
+
+                <Group justify="space-between" align="center">
+                  <Text fw={700} size="lg">
+                    Total Amount
+                  </Text>
+                  <Text
+                    fw={700}
+                    size="xl"
+                    style={{
+                      background: "linear-gradient(45deg, #f5a623, #f7b84d)",
+                      WebkitBackgroundClip: "text",
+                      WebkitTextFillColor: "transparent",
+                    }}
+                  >
+                    {new Intl.NumberFormat("en-US", {
+                      style: "currency",
+                      currency: "USD",
+                    }).format(planDetails?.price || 0)}
+                  </Text>
+                </Group>
+              </Stack>
+            </Paper>
 
             <div className="flutterwave-button-container">
               <FlutterWaveButton
