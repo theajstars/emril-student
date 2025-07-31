@@ -55,6 +55,7 @@ import VerifyEmail from "./Pages/VerifyEmail";
 import CourseRecordings from "./Pages/CourseRecordings";
 import SingleRecording from "./Pages/SingleRecording";
 import SearchPage from "./Pages/Search";
+import CountryDetectionExample from "./Examples";
 
 // Enhanced AllFatherContext with theme support
 export type EnhancedAllFatherContextProps = AllFatherContextProps & {
@@ -278,6 +279,7 @@ export default function App() {
           />
           <ScrollToTop />
           <RouterProvider router={router} />
+          {/* <CountryDetectionExample /> */}
         </AllFatherContext.Provider>
       </LanguageProvider>
     </MantineProvider>

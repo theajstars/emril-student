@@ -27,6 +27,7 @@ import MegaLoader from "../../Components/MegaLoader";
 import { DefaultSuccessNotification } from "../../Lib/methods";
 import { PlanProps } from "../../Lib/types";
 import { AppContext } from "../Dashboard";
+import { useCountryDetection } from "../../Hooks";
 import "./styles.scss";
 
 interface FlutterwavePaymentModalProps {
@@ -58,6 +59,7 @@ const FlutterwavePaymentModal: React.FC<FlutterwavePaymentModalProps> = ({
   const [errorMessage, setErrorMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const context = useContext(AppContext);
+  const { country } = useCountryDetection();
 
   const handleSuccess = () => {
     setPaymentStatus("success");
@@ -99,7 +101,7 @@ const FlutterwavePaymentModal: React.FC<FlutterwavePaymentModalProps> = ({
       "FLWPUBK_TEST-xxxxxxxxxxxxxxxxxxxxx-X",
     tx_ref: `EMRIL_${Date.now()}`,
     amount: planDetails?.price || 0,
-    currency: "USD",
+    currency: country === "Nigeria" ? "NGN" : "USD",
     payment_options: "card,mobilemoney,ussd",
     redirect_url: window.location.origin + "/d/courses",
     customer: {
@@ -116,6 +118,15 @@ const FlutterwavePaymentModal: React.FC<FlutterwavePaymentModalProps> = ({
       plan_id: planDetails?.id || "",
       plan_name: planDetails?.name || "",
     },
+  };
+
+  // Format currency based on detected country
+  const formatCurrency = (amount: number) => {
+    const currency = country === "Nigeria" ? "NGN" : "USD";
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: currency,
+    }).format(amount);
   };
 
   useEffect(() => {
@@ -207,10 +218,7 @@ const FlutterwavePaymentModal: React.FC<FlutterwavePaymentModalProps> = ({
                       WebkitTextFillColor: "transparent",
                     }}
                   >
-                    {new Intl.NumberFormat("en-US", {
-                      style: "currency",
-                      currency: "USD",
-                    }).format(planDetails?.price || 0)}
+                    {formatCurrency(planDetails?.price || 0)}
                   </Text>
                 </Group>
               </Stack>
