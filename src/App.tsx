@@ -16,7 +16,7 @@ import "@mantine/notifications/styles.css";
 import { createContext, useEffect, useState } from "react";
 import { AllFatherContextProps } from "./Context/AllFatherContext";
 import { ThemeValueProps } from "./Context/AppContext";
-import { StudentProps, TeacherProfileProps } from "./Lib/types";
+import { CurrencyProps, StudentProps, TeacherProfileProps } from "./Lib/types";
 
 // i18n imports
 import "./Lib/i18n";
@@ -229,20 +229,24 @@ export default function App() {
     },
   ]);
 
-  const { country } = useCountryDetection();
+  const { country, currency } = useCountryDetection();
 
   const getCurrencyDependingOnLocation = () => {
-    switch (country) {
-      case "NG":
-        return "NGN";
-      case "US":
-        return "USD";
-      case "GB":
-        return "GBP";
-      case "CA":
-        return "CAD";
-      default:
-        return "USD";
+    if (currency) {
+      return currency;
+    } else {
+      switch (country) {
+        case "NG":
+          return "NGN";
+        case "US":
+          return "USD";
+        case "GB":
+          return "GBP";
+        case "CA":
+          return "CAD";
+        default:
+          return "USD";
+      }
     }
   };
   const [theme, setTheme] = useState<ThemeValueProps>(() => {
@@ -288,7 +292,7 @@ export default function App() {
         <AllFatherContext.Provider
           value={{
             profile: profile?.data || null,
-            currency: getCurrencyDependingOnLocation(),
+            currency: getCurrencyDependingOnLocation() as CurrencyProps,
             logout,
             theme,
             setTheme,

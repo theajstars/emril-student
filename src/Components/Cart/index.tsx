@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 
 import { useNavigate } from "react-router-dom";
 
@@ -19,6 +19,7 @@ import { Colors, HttpSuccessCodes, HttpSuccessCodesObj } from "../../Lib/data";
 import {
   DefaultErrorNotification,
   DefaultSuccessNotification,
+  getCurrencySymbol,
   getFinancialValueFromNumeric,
 } from "../../Lib/methods";
 
@@ -37,6 +38,7 @@ import { NonPaginatedResponse } from "../../Lib/responses";
 
 import { ThemeValueProps } from "../../Context/AppContext";
 import "./styles.scss";
+import { AppContext } from "../../Pages/Dashboard";
 
 interface MyCartSectionProps {
   totalSaved: number;
@@ -58,6 +60,7 @@ const MyCartSection = ({
 }: MyCartSectionProps) => {
   const [theme, setTheme] = useState<ThemeValueProps>("light");
   const navigate = useNavigate();
+  const context = useContext(AppContext);
 
   const { width: browserCurrentWidth } = useViewportSize();
   const isSmallScreen = browserCurrentWidth < 3000000;
@@ -262,7 +265,8 @@ const MyCartSection = ({
                   Total Cost
                 </Text>
                 <Text className="total">
-                  ${getFinancialValueFromNumeric(totalAmount)}
+                  {getCurrencySymbol(context?.currency)}
+                  {getFinancialValueFromNumeric(totalAmount)}
                 </Text>
                 <Button
                   color={Colors.PurplePrimary}
@@ -281,7 +285,8 @@ const MyCartSection = ({
             <div className="flex-col">
               <Text c={Colors.White}>Total Cost</Text>
               <Text c={Colors.WhiteBlueTransparent} fz={35} fw={500}>
-                ${getFinancialValueFromNumeric(totalAmount)}
+                {getCurrencySymbol(context?.currency)}
+                {getFinancialValueFromNumeric(totalAmount)}
               </Text>
             </div>
             <Button
@@ -350,7 +355,8 @@ const MyCartSection = ({
           </Text>
 
           <Text fz={24} c={Colors.GreenPrimary} fw={500}>
-            ${getFinancialValueFromNumeric(totalAmount)}
+            {getCurrencySymbol(context?.currency)}
+            {getFinancialValueFromNumeric(totalAmount)}
           </Text>
           <Divider w="100%" my={10} />
           {!studentProfile?.data ? (

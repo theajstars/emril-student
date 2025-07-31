@@ -45,6 +45,7 @@ import {
 } from "../../Lib/data";
 import {
   DefaultErrorNotification,
+  getCurrencySymbol,
   getEllipsisFromString,
 } from "../../Lib/methods";
 import { PerformRequest, usePerformRequest } from "../../Lib/usePerformRequest";
@@ -401,7 +402,8 @@ const PurchasePlan: React.FC = () => {
               <Group justify="space-between" mt="xl">
                 <div>
                   <Text fw={700} fz={30} c={Colors.GreenPrimary}>
-                    ${plan.data.price.toLocaleString()}
+                    {getCurrencySymbol(context?.currency)}
+                    {plan.data.price.toLocaleString()}
                     <span
                       style={{
                         fontSize: "1rem",

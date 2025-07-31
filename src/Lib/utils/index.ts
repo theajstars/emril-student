@@ -4,6 +4,7 @@ interface GeoLocationData {
   city?: string;
   region?: string;
   timezone?: string;
+  currency: string;
 }
 
 export const detectUserCountry = async (): Promise<GeoLocationData | null> => {
@@ -18,6 +19,7 @@ export const detectUserCountry = async (): Promise<GeoLocationData | null> => {
       city: data.city,
       region: data.region,
       timezone: data.timezone,
+      currency: data.currency,
     };
   } catch (error) {
     console.error("Failed to detect country:", error);
@@ -38,6 +40,7 @@ export const detectUserCountryWithIpInfo =
         city: data.city,
         region: data.region,
         timezone: data.timezone,
+        currency: data.currency,
       };
     } catch (error) {
       console.error("Failed to detect country:", error);

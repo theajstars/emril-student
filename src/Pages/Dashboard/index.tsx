@@ -11,6 +11,7 @@ import { AppContextProps } from "../../Context/AppContext";
 import { Endpoints } from "../../Lib/endpoints";
 import { NonPaginatedResponse, PaginatedResponse } from "../../Lib/responses";
 import {
+  CurrencyProps,
   PlanProps,
   RequiredStripeCustomerProps,
   RequiredStripePaymentMethodProps,
@@ -42,20 +43,24 @@ const Dashboard: React.FC = () => {
   const navigate = useNavigate();
   const globalContext = useContext(AllFatherContext);
 
-  const { country } = useCountryDetection();
+  const { country, currency } = useCountryDetection();
 
   const getCurrencyDependingOnLocation = () => {
-    switch (country) {
-      case "NG":
-        return "NGN";
-      case "US":
-        return "USD";
-      case "GB":
-        return "GBP";
-      case "CA":
-        return "CAD";
-      default:
-        return "USD";
+    if (currency) {
+      return currency;
+    } else {
+      switch (country) {
+        case "NG":
+          return "NGN";
+        case "US":
+          return "USD";
+        case "GB":
+          return "GBP";
+        case "CA":
+          return "CAD";
+        default:
+          return "USD";
+      }
     }
   };
 
@@ -123,7 +128,7 @@ const Dashboard: React.FC = () => {
         isLoadingProfile,
         reloadProfile: reloadStudentProfile,
         theme,
-        currency: getCurrencyDependingOnLocation(),
+        currency: getCurrencyDependingOnLocation() as CurrencyProps,
         setTheme,
         plans: plans?.data,
         reloadPlans: reloadPlans,

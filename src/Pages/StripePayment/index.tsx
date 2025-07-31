@@ -43,6 +43,7 @@ import "./styles.scss";
 import {
   DefaultErrorNotification,
   DefaultSuccessNotification,
+  getCurrencySymbol,
 } from "../../Lib/methods";
 import { PerformRequest } from "../../Lib/usePerformRequest";
 import { Endpoints } from "../../Lib/endpoints";
@@ -94,6 +95,7 @@ const CheckoutForm: React.FC<{
 }> = ({ onSuccess, onError, planDetails, profile, onClose }) => {
   const stripe = useStripe();
   const navigate = useNavigate();
+  const context = useContext(AppContext);
   const elements = useElements();
   const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
@@ -186,7 +188,10 @@ const CheckoutForm: React.FC<{
         <Card withBorder p="md" radius="md" className="order-summary">
           <Group justify="space-between" mb="xs">
             <Text fw={600}>{planDetails.name}</Text>
-            <Text fw={600}>${planDetails.price}</Text>
+            <Text fw={600}>
+              {getCurrencySymbol(context?.currency)}
+              {planDetails.price}
+            </Text>
           </Group>
 
           <Text size="sm" c="dimmed" mb="xs">
@@ -200,7 +205,8 @@ const CheckoutForm: React.FC<{
               Total
             </Text>
             <Text fw={700} size="lg" c="violet">
-              ${totals.toFixed(2)}
+              {getCurrencySymbol(context?.currency)}
+              {totals.toFixed(2)}
             </Text>
           </Group>
 
@@ -297,7 +303,8 @@ const CheckoutForm: React.FC<{
         >
           {loading
             ? "Processing..."
-            : `Subscribe for $${totals.toFixed(2)}/month`}
+            : `Subscribe for ${getCurrencySymbol(context?.currency)}
+            ${totals.toFixed(2)}/month`}
         </Button>
       </Stack>
     </form>

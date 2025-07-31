@@ -22,7 +22,7 @@ import {
   IconBook,
 } from "@tabler/icons-react";
 import { motion } from "framer-motion";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, useContext } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import MegaLoader from "../../Components/MegaLoader";
@@ -32,15 +32,17 @@ import { Endpoints } from "../../Lib/endpoints";
 import { NonPaginatedResponse, PaginatedResponse } from "../../Lib/responses";
 import { CourseProps, PlanProps, StudentProps } from "../../Lib/types";
 import { usePerformRequest } from "../../Lib/usePerformRequest";
-import { DefaultErrorNotification } from "../../Lib/methods";
+import { DefaultErrorNotification, getCurrencySymbol } from "../../Lib/methods";
 
 import "./styles.scss";
 import { getEllipsisFromString } from "../../Lib/methods";
+import { AppContext } from "../Dashboard";
 
 const PlansNoAuth = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const coursesSectionRef = useRef<HTMLDivElement>(null);
+  const context = useContext(AppContext);
 
   const [selectedPlan, setSelectedPlan] = useState<string | null>("");
 
@@ -169,7 +171,8 @@ const PlansNoAuth = () => {
                               </Badge>
                             )}
                             <div className="price">
-                              ${plan.price}
+                              {getCurrencySymbol(context?.currency)}
+                              {plan.price}
                               <span className="period">
                                 {t("plans.monthly")}
                               </span>

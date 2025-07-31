@@ -4,6 +4,7 @@ import { detectUserCountry, getCountryFromLanguage } from "../Lib/utils";
 interface UseCountryDetectionReturn {
   country: string | null;
   countryCode: string | null;
+  currency: string | null;
   isLoading: boolean;
   error: string | null;
   refetch: () => Promise<void>;
@@ -14,7 +15,7 @@ export const useCountryDetection = (): UseCountryDetectionReturn => {
   const [countryCode, setCountryCode] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-
+  const [currency, setCurrency] = useState<string | null>(null);
   const detectCountry = async () => {
     try {
       setIsLoading(true);
@@ -26,6 +27,7 @@ export const useCountryDetection = (): UseCountryDetectionReturn => {
       if (geoData) {
         setCountry(geoData.country);
         setCountryCode(geoData.country_code);
+        setCurrency(geoData.currency);
       } else {
         // Fallback to browser language
         const fallbackCountry = getCountryFromLanguage();
@@ -54,6 +56,7 @@ export const useCountryDetection = (): UseCountryDetectionReturn => {
   return {
     country,
     countryCode,
+    currency,
     isLoading,
     error,
     refetch,

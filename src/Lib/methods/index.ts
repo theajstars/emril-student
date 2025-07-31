@@ -1,7 +1,12 @@
 import { notifications } from "@mantine/notifications";
 import { AppDomain, Colors } from "../data";
 import { PerformRequest } from "../usePerformRequest";
-import { ConversationProps, EntityProps, ProfileTypeProps } from "../types";
+import {
+  ConversationProps,
+  CurrencyProps,
+  EntityProps,
+  ProfileTypeProps,
+} from "../types";
 import { Endpoints } from "../endpoints";
 import { NonPaginatedResponse } from "../responses";
 
@@ -245,4 +250,20 @@ export const getIpAddress = async () => {
     .then((res) => res.json())
     .then((data) => data.ip);
   return ipAddress;
+};
+export const getCurrencySymbol = (currency?: CurrencyProps) => {
+  switch (currency) {
+    case "NGN":
+      return "₦";
+    case "USD":
+      return "$";
+    case "EUR":
+      return "€";
+    case "GBP":
+      return "£";
+    case "CAD":
+      return "CA$";
+    default:
+      return "$";
+  }
 };
