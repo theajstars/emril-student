@@ -159,7 +159,16 @@
     "cancelSubscription": "Cancel Subscription",
     "subscriptionActive": "Subscription Active",
     "nextBillingDate": "Next Billing Date",
-    "subscriptionStatus": "Subscription Status"
+    "subscriptionStatus": "Subscription Status",
+    "choosePaymentMethod": "Choose Payment Method",
+    "selectPaymentProvider": "Select your preferred payment provider",
+    "stripe": "Stripe",
+    "flutterwave": "Flutterwave",
+    "stripeDescription": "Pay with Stripe",
+    "flutterwaveDescription": "Pay with Flutterwave",
+    "continueWithPayment": "Continue with Payment",
+    "continueWithStripe": "Continue with Stripe",
+    "continueWithFlutterwave": "Continue with Flutterwave"
   },
   "auth": {
     "login": "Login",

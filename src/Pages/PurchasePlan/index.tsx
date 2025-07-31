@@ -58,6 +58,8 @@ import {
 import { NonPaginatedResponse, PaginatedResponse } from "../../Lib/responses";
 import { DefaultSuccessNotification } from "../../Lib/methods";
 import StripePaymentModal from "../StripePayment";
+import FlutterwavePaymentModal from "../FlutterwavePayment";
+import PaymentMethodSelectionModal from "../PaymentMethodSelection";
 
 import "./styles.scss";
 import MegaLoader from "../../Components/MegaLoader";
@@ -74,6 +76,9 @@ const PurchasePlan: React.FC = () => {
   const navigate = useNavigate();
   const isRenewalPayment = false;
   const [stripeModalOpened, setStripeModalOpened] = useState(false);
+  const [flutterwaveModalOpened, setFlutterwaveModalOpened] = useState(false);
+  const [paymentMethodModalOpened, setPaymentMethodModalOpened] =
+    useState(false);
   const [selectedCourse, setSelectedCourse] = useState<CourseProps | null>(
     null
   );
@@ -158,7 +163,7 @@ const PurchasePlan: React.FC = () => {
       DefaultErrorNotification("Please log in to purchase a plan");
       return;
     }
-    setStripeModalOpened(true);
+    setPaymentMethodModalOpened(true);
   };
 
   const handleStripePaymentSuccess = async () => {
@@ -167,6 +172,22 @@ const PurchasePlan: React.FC = () => {
 
   const handleStripePaymentError = (error: string) => {
     handlePaymentError(error);
+  };
+
+  const handleFlutterwavePaymentSuccess = async () => {
+    StartPaymentLoading();
+  };
+
+  const handleFlutterwavePaymentError = (error: string) => {
+    handlePaymentError(error);
+  };
+
+  const handleStripeSelected = () => {
+    setStripeModalOpened(true);
+  };
+
+  const handleFlutterwaveSelected = () => {
+    setFlutterwaveModalOpened(true);
   };
 
   if (isLoadingPlan || isLoadingProfile) {
@@ -553,6 +574,26 @@ const PurchasePlan: React.FC = () => {
         customerInfo={customerInfo}
         onSuccess={handleStripePaymentSuccess}
         onError={handleStripePaymentError}
+      />
+
+      {/* Flutterwave Payment Modal */}
+      <FlutterwavePaymentModal
+        opened={flutterwaveModalOpened}
+        onClose={() => setFlutterwaveModalOpened(false)}
+        planDetails={plan.data}
+        customerInfo={customerInfo}
+        onSuccess={handleFlutterwavePaymentSuccess}
+        onError={handleFlutterwavePaymentError}
+      />
+
+      {/* Payment Method Selection Modal */}
+      <PaymentMethodSelectionModal
+        opened={paymentMethodModalOpened}
+        onClose={() => setPaymentMethodModalOpened(false)}
+        planDetails={plan.data}
+        customerInfo={customerInfo}
+        onStripeSelected={handleStripeSelected}
+        onFlutterwaveSelected={handleFlutterwaveSelected}
       />
     </div>
   );

@@ -1,0 +1,185 @@
+.payment-method-selection-modal {
+  .mantine-Modal-content {
+    background: var(--mantine-color-body);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .close-button {
+    color: var(--mantine-color-gray-6);
+    transition: all 0.2s ease;
+
+    &:hover {
+      color: var(--mantine-color-gray-8);
+      background: var(--mantine-color-gray-1);
+    }
+  }
+
+  .security-alert {
+    border: 1px solid var(--mantine-color-green-3);
+    background: linear-gradient(
+      135deg,
+      rgba(var(--green-primary-rgb), 0.05) 0%,
+      rgba(var(--green-primary-rgb), 0.1) 100%
+    );
+
+    .mantine-Alert-icon {
+      color: var(--green-primary);
+    }
+
+    .mantine-Alert-title {
+      color: var(--green-primary);
+      font-weight: 600;
+    }
+  }
+
+  .payment-method-card {
+    border: 2px solid var(--mantine-color-gray-3);
+    background: var(--mantine-color-body);
+    transition: all 0.3s ease;
+    position: relative;
+
+    &:hover {
+      border-color: var(--mantine-color-gray-4);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    &.selected {
+      border-color: var(--green-primary);
+      background: linear-gradient(
+        135deg,
+        rgba(var(--green-primary-rgb), 0.05) 0%,
+        rgba(var(--green-primary-rgb), 0.1) 100%
+      );
+      box-shadow: 0 4px 12px rgba(var(--green-primary-rgb), 0.2);
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(
+          90deg,
+          var(--green-primary),
+          var(--blue-primary)
+        );
+        border-radius: 4px 4px 0 0;
+      }
+    }
+  }
+
+  .continue-button {
+    background: linear-gradient(
+      135deg,
+      var(--purple-primary) 0%,
+      var(--blue-primary) 100%
+    );
+    border: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+
+    &:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(var(--purple-primary-rgb), 0.3);
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+
+  .mantine-Card-root {
+    border: 1px solid var(--mantine-color-gray-3);
+    background: var(--mantine-color-body);
+    transition: all 0.3s ease;
+
+    &:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+  }
+
+  .mantine-Stack-root {
+    .mantine-Group-root {
+      .mantine-Text-root {
+        &:first-child {
+          color: var(--mantine-color-text);
+          font-weight: 600;
+        }
+
+        &:last-child {
+          color: var(--mantine-color-dimmed);
+        }
+      }
+    }
+  }
+}
+
+// Dark mode styles
+[data-mantine-color-scheme="dark"] .payment-method-selection-modal {
+  .mantine-Modal-content {
+    background: var(--mantine-color-dark-7);
+    border: 1px solid var(--mantine-color-dark-4);
+  }
+
+  .security-alert {
+    border-color: var(--mantine-color-green-3);
+    background: linear-gradient(
+      135deg,
+      rgba(var(--green-primary-rgb), 0.1) 0%,
+      rgba(var(--green-primary-rgb), 0.15) 100%
+    );
+  }
+
+  .payment-method-card {
+    background: var(--mantine-color-dark-6);
+    border-color: var(--mantine-color-dark-4);
+
+    &:hover {
+      border-color: var(--mantine-color-dark-3);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    &.selected {
+      background: linear-gradient(
+        135deg,
+        rgba(var(--green-primary-rgb), 0.1) 0%,
+        rgba(var(--green-primary-rgb), 0.15) 100%
+      );
+    }
+  }
+
+  .mantine-Card-root {
+    background: var(--mantine-color-dark-6);
+    border-color: var(--mantine-color-dark-4);
+
+    &:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+  }
+}
+
+// Responsive styles
+@media (max-width: 768px) {
+  .payment-method-selection-modal {
+    .mantine-Container-root {
+      padding: 16px;
+    }
+
+    .mantine-Group-root {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .payment-method-card {
+      .mantine-Group-root {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+    }
+  }
+}
