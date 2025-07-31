@@ -1,4 +1,3 @@
-// @ts-nocheck
 import {
   ControlBar,
   GridLayout,
@@ -58,6 +57,7 @@ import { usePerformRequest } from "../../Lib/usePerformRequest";
 import { AppContext } from "../Dashboard";
 
 import "./styles.scss";
+import { HttpErrorCodesObj } from "../../Lib/data";
 
 const serverUrl = process.env.REACT_APP_LIVEKIT_SERVER_URL as string;
 
@@ -72,6 +72,7 @@ export default function SingleLessonLiveKit() {
     data: lessonRoom,
     response: lessonRoomResponse,
     reloadData: reloadLessonRoom,
+    error: lessonRoomError,
   } = usePerformRequest<
     NonPaginatedResponse<{
       room: RoomProps;
@@ -90,7 +91,7 @@ export default function SingleLessonLiveKit() {
 
   useEffect(() => {
     if (lessonRoomResponse && lessonRoomResponse.status) {
-      if (lessonRoomResponse.status === 404) {
+      if (lessonRoomResponse.status === HttpErrorCodesObj.NotFound) {
         setLessonLive(false);
       }
     }
@@ -120,8 +121,6 @@ export default function SingleLessonLiveKit() {
   // Connect to room
   useEffect(() => {
     if (lessonRoom && lessonRoom?.data) {
-      console.log("Ballsacks");
-      console.log("lessonRoom", lessonRoom.data.token);
       let mounted = true;
 
       const connect = async () => {
@@ -177,7 +176,7 @@ export default function SingleLessonLiveKit() {
         <MegaLoader />
       ) : (
         <>
-          {isLessonLive && lessonRoom && lessonRoom?.data ? (
+          {isLessonLive && lessonRoom && lessonRoom?.data && (
             <RoomContext.Provider value={room}>
               <div
                 data-lk-theme="default"
@@ -484,7 +483,8 @@ export default function SingleLessonLiveKit() {
                 )}
               </div>
             </RoomContext.Provider>
-          ) : (
+          )}
+          {!isLessonLive && (
             // BEAUTIFUL LESSON NOT LIVE UI
             <div
               style={{
@@ -636,7 +636,7 @@ export default function SingleLessonLiveKit() {
                               {t("lessons.students")}
                             </Text>
                             <Text size="lg" fw={700} c="white">
-                              12
+                              --
                             </Text>
                           </Stack>
                         </Card>
@@ -655,7 +655,11 @@ export default function SingleLessonLiveKit() {
                               {t("lessons.instructor")}
                             </Text>
                             <Text size="lg" fw={700} c="white">
-                              Dr. Sarah
+                              {
+                                //@ts-ignore
+                                lessonRoomError?.response?.data?.data?.teacher
+                                  ?.name ?? "--"
+                              }
                             </Text>
                           </Stack>
                         </Card>
@@ -871,11 +875,6 @@ const MyVideoConference: React.FC<{
   const activeScreenShare = teacherScreenShare || anyScreenShare;
   const screenShareOwner = activeScreenShare?.participant.identity || "Unknown";
 
-  console.log("All tracks:", tracks);
-  console.log("All screen shares:", allScreenShares);
-  console.log("Active screen share:", activeScreenShare);
-  console.log("Screen share owner:", screenShareOwner);
-
   const teacherCamera = tracks.find(
     (t) =>
       t.publication &&
@@ -902,6 +901,7 @@ const MyVideoConference: React.FC<{
                 </Badge>
               </div>
               <div className="screen-share-content">
+                {/* @ts-ignore */}
                 <ParticipantTile
                   style={{ width: "100%", height: "100%" }}
                   trackRef={activeScreenShare}
@@ -918,6 +918,7 @@ const MyVideoConference: React.FC<{
                     {data.teacher.name}
                   </Badge>
                 </div>
+                {/* @ts-ignore */}
                 <ParticipantTile
                   style={{ width: "100%", height: "100%" }}
                   trackRef={teacherCamera}
