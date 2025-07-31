@@ -43,15 +43,11 @@ import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
 import { AllFatherContext } from "../../App";
 import JumboStudents from "../../Assets/IMG/jumbo-students.jpg";
-import MegaLoader from "../../Components/MegaLoader";
 import { AppLocation, LogoSmall } from "../../Lib/data";
 import LanguageSelector from "../../Lib/i18n/LanguageSelector";
 
 import "./styles.scss";
-import { usePerformRequest } from "../../Lib/usePerformRequest";
-import { NonPaginatedResponse } from "../../Lib/responses";
-import { StudentProps } from "../../Lib/types";
-import { Endpoints } from "../../Lib/endpoints";
+import MegaLoader from "../../Components/MegaLoader";
 
 const Home: React.FC = () => {
   const navigate = useNavigate();
@@ -109,13 +105,6 @@ const Home: React.FC = () => {
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
-
-  const { data: profile } = usePerformRequest<
-    NonPaginatedResponse<StudentProps>
-  >({
-    method: Endpoints.GetStudentProfile().method,
-    route: Endpoints.GetStudentProfile().route,
-  });
 
   const testimonials = [
     {
@@ -216,6 +205,28 @@ const Home: React.FC = () => {
 
   return (
     <>
+      <motion.div
+        initial={{ opacity: 1 }}
+        animate={{
+          opacity: loading ? 1 : 0,
+          pointerEvents: loading ? "auto" : "none",
+        }}
+        transition={{ duration: 0.5 }}
+        style={{
+          position: "fixed",
+          top: 0,
+          left: 0,
+          width: "100vw",
+          height: "100vh",
+          background: "linear-gradient(120deg, #18122B 60%, #a78bfa 100%)",
+          zIndex: 9999,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <MegaLoader size={64} color="violet" type="bars" />
+      </motion.div>
       <div
         className="home-container"
         style={{ opacity: loading ? 0 : 1, transition: "opacity 0.5s" }}
@@ -264,7 +275,7 @@ const Home: React.FC = () => {
                   <LanguageSelector />
                 </Group>
 
-                {profile && profile?.data && profile?.data?.id ? (
+                {context && context?.profile && context?.profile?.id ? (
                   <Link to="/d">
                     <Button
                       variant="outline"

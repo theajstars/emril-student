@@ -16,7 +16,7 @@ import "@mantine/notifications/styles.css";
 import { createContext, useEffect, useState } from "react";
 import { AllFatherContextProps } from "./Context/AllFatherContext";
 import { ThemeValueProps } from "./Context/AppContext";
-import { TeacherProfileProps } from "./Lib/types";
+import { StudentProps, TeacherProfileProps } from "./Lib/types";
 
 // i18n imports
 import "./Lib/i18n";
@@ -31,31 +31,33 @@ import PlansNoAuth from "./Pages/PlansNoAuth";
 import Signup from "./Pages/Signup";
 import SingleCourse from "./Pages/SingleCourse";
 
+import Account from "./Pages/Account";
 import CompleteResetPassword from "./Pages/Auth/CompleteResetPassword";
 import RequestResetPassword from "./Pages/Auth/RequestResetPassword";
-import Account from "./Pages/Account";
 import Blog from "./Pages/Blogs";
 import Careers from "./Pages/Careers";
 import Certificate from "./Pages/Certificate";
 import Conversations from "./Pages/Conversations";
 import CourseAssessments from "./Pages/CourseAssessments";
 import CoursePerformance from "./Pages/CoursePerformance";
+import CourseRecordings from "./Pages/CourseRecordings";
 import Error404 from "./Pages/Error404";
 import Events from "./Pages/Events";
 import Home from "./Pages/Home";
 import LessonMaterials from "./Pages/LessonMaterials";
 import PrivacyPolicy from "./Pages/PrivacyPolicy";
 import PurchasePlan from "./Pages/PurchasePlan";
+import SearchPage from "./Pages/Search";
 import SingleAssessment from "./Pages/SingleAssessment";
 import SingleBlog from "./Pages/SingleBlog";
 import SingleLessonLiveKit from "./Pages/SingleLessonLiveKit";
-import TermsAndConditions from "./Pages/TermsAndConditions";
-import "./styles/index.scss";
-import VerifyEmail from "./Pages/VerifyEmail";
-import CourseRecordings from "./Pages/CourseRecordings";
 import SingleRecording from "./Pages/SingleRecording";
-import SearchPage from "./Pages/Search";
-import CountryDetectionExample from "./Examples";
+import TermsAndConditions from "./Pages/TermsAndConditions";
+import VerifyEmail from "./Pages/VerifyEmail";
+import "./styles/index.scss";
+import { Endpoints } from "./Lib/endpoints";
+import { usePerformRequest } from "./Lib/usePerformRequest";
+import { NonPaginatedResponse } from "./Lib/responses";
 
 // Enhanced AllFatherContext with theme support
 export type EnhancedAllFatherContextProps = AllFatherContextProps & {
@@ -89,152 +91,159 @@ const mantineTheme = createMantineTheme({
   },
 });
 
-const router = createBrowserRouter([
-  {
-    path: "/",
-    element: <Home />,
-  },
-  {
-    path: "/search",
-    element: <SearchPage />,
-  },
-  {
-    path: "/plans",
-    element: <PlansNoAuth />,
-  },
-  {
-    path: "/login",
-    element: <Login />,
-  },
-  {
-    path: "/forgot-password",
-    element: <RequestResetPassword />,
-  },
-  {
-    path: "/reset-password",
-    element: <CompleteResetPassword />,
-  },
-  {
-    path: "/sign-up",
-    element: <Signup />,
-  },
-  {
-    path: "/verify-email",
-    element: <VerifyEmail />,
-  },
-  {
-    path: "/blogs",
-    element: <Blog />,
-  },
-  {
-    path: "/blog/:blogID",
-    element: <SingleBlog />,
-  },
-  {
-    path: "/careers",
-    element: <Careers />,
-  },
-  {
-    path: "/events",
-    element: <Events />,
-  },
-  {
-    path: "/terms",
-    element: <TermsAndConditions />,
-  },
-  {
-    path: "/privacy",
-    element: <PrivacyPolicy />,
-  },
-  {
-    path: "/d",
-    element: <Dashboard />,
-    children: [
-      {
-        path: "/d/overview",
-        element: <Overview />,
-      },
-      {
-        path: "/d/",
-        element: <Overview />,
-      },
-      {
-        path: "/d/courses",
-        element: <Courses />,
-      },
-      {
-        path: "/d/course/:courseID",
-        element: <SingleCourse />,
-      },
-      {
-        path: "/d/lesson/:lessonID",
-        element: <SingleLessonLiveKit />,
-        // element: <SingleLesson />,
-      },
-      {
-        path: "/d/assessments/:lessonID",
-        element: <CourseAssessments />,
-      },
-      {
-        path: "/d/performance/:courseID",
-        element: <CoursePerformance />,
-      },
-      {
-        path: "/d/certificate/:courseID",
-        element: <Certificate />,
-      },
-      {
-        path: "/d/materials/:lessonID",
-        element: <LessonMaterials />,
-      },
-
-      {
-        path: "/d/assessment/:assessmentID",
-        element: <SingleAssessment />,
-      },
-      {
-        path: "/d/purchase-plan/:planID",
-        element: <PurchasePlan />,
-      },
-      {
-        path: "/d/conversations",
-        element: <Conversations />,
-      },
-      {
-        path: "/d/account",
-        element: <Account />,
-      },
-      {
-        path: "/d/recordings/:courseID",
-        element: <CourseRecordings />,
-      },
-      {
-        path: "/d/recording/:recordingID",
-        element: <SingleRecording />,
-      },
-    ],
-  },
-  {
-    path: "*",
-    element: <Error404 />,
-  },
-]);
-
 const AllFatherContext = createContext<EnhancedAllFatherContextProps | null>(
   null
 );
 
 export { AllFatherContext };
 export default function App() {
-  const [profile, setProfile] = useState<TeacherProfileProps | null>(null);
+  const router = createBrowserRouter([
+    {
+      path: "/",
+      element: <Home />,
+    },
+    {
+      path: "/search",
+      element: <SearchPage />,
+    },
+    {
+      path: "/plans",
+      element: <PlansNoAuth />,
+    },
+    {
+      path: "/login",
+      element: <Login />,
+    },
+    {
+      path: "/forgot-password",
+      element: <RequestResetPassword />,
+    },
+    {
+      path: "/reset-password",
+      element: <CompleteResetPassword />,
+    },
+    {
+      path: "/sign-up",
+      element: <Signup />,
+    },
+    {
+      path: "/verify-email",
+      element: <VerifyEmail />,
+    },
+    {
+      path: "/blogs",
+      element: <Blog />,
+    },
+    {
+      path: "/blog/:blogID",
+      element: <SingleBlog />,
+    },
+    {
+      path: "/careers",
+      element: <Careers />,
+    },
+    {
+      path: "/events",
+      element: <Events />,
+    },
+    {
+      path: "/terms",
+      element: <TermsAndConditions />,
+    },
+    {
+      path: "/privacy",
+      element: <PrivacyPolicy />,
+    },
+    {
+      path: "/d",
+      element: <Dashboard />,
+      children: [
+        {
+          path: "/d/overview",
+          element: <Overview />,
+        },
+        {
+          path: "/d/",
+          element: <Overview />,
+        },
+        {
+          path: "/d/courses",
+          element: <Courses />,
+        },
+        {
+          path: "/d/course/:courseID",
+          element: <SingleCourse />,
+        },
+        {
+          path: "/d/lesson/:lessonID",
+          element: <SingleLessonLiveKit />,
+          // element: <SingleLesson />,
+        },
+        {
+          path: "/d/assessments/:lessonID",
+          element: <CourseAssessments />,
+        },
+        {
+          path: "/d/performance/:courseID",
+          element: <CoursePerformance />,
+        },
+        {
+          path: "/d/certificate/:courseID",
+          element: <Certificate />,
+        },
+        {
+          path: "/d/materials/:lessonID",
+          element: <LessonMaterials />,
+        },
+
+        {
+          path: "/d/assessment/:assessmentID",
+          element: <SingleAssessment />,
+        },
+        {
+          path: "/d/purchase-plan/:planID",
+          element: <PurchasePlan />,
+        },
+        {
+          path: "/d/conversations",
+          element: <Conversations />,
+        },
+        {
+          path: "/d/account",
+          element: <Account />,
+        },
+        {
+          path: "/d/recordings/:courseID",
+          element: <CourseRecordings />,
+        },
+        {
+          path: "/d/recording/:recordingID",
+          element: <SingleRecording />,
+        },
+      ],
+    },
+    {
+      path: "*",
+      element: <Error404 />,
+    },
+  ]);
+
   const [theme, setTheme] = useState<ThemeValueProps>(() => {
     // Get theme from localStorage or default to light
     const savedTheme = localStorage.getItem("app-theme") as ThemeValueProps;
     return savedTheme || "light";
   });
 
+  const { data: profile } = usePerformRequest<
+    NonPaginatedResponse<StudentProps>
+  >({
+    method: Endpoints.GetStudentProfile().method,
+    route: Endpoints.GetStudentProfile().route,
+  });
+
   const logout = () => {
-    setProfile(null);
+    localStorage.removeItem("t");
+    window.location.href = "/login";
   };
 
   const toggleTheme = () => {
@@ -261,8 +270,8 @@ export default function App() {
       <LanguageProvider>
         <AllFatherContext.Provider
           value={{
-            profile,
-            setProfile,
+            profile: profile?.data || null,
+
             logout,
             theme,
             setTheme,
