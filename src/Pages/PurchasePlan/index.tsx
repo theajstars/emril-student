@@ -158,11 +158,28 @@ const PurchasePlan: React.FC = () => {
     DefaultErrorNotification(error || t("plans.paymentError"));
   };
 
+  const customerInfo = {
+    name: studentProfile?.data?.name || "Student",
+    email: studentProfile?.data?.email || "",
+    phone: "", // Not available in student data
+  };
+
+  // Check if student is already enrolled in this plan
+  const studentPlans: string[] = studentProfile?.data?.enrolledPlans ?? [];
+  const isAlreadyEnrolled = studentPlans.includes(planID!);
+
   const handlePurchaseClick = () => {
     if (!studentProfile?.data) {
       DefaultErrorNotification("Please log in to purchase a plan");
       return;
     }
+
+    // Check if student is already enrolled in this plan
+    if (isAlreadyEnrolled) {
+      DefaultErrorNotification("You are already enrolled in this plan!");
+      return;
+    }
+
     setPaymentMethodModalOpened(true);
   };
 
@@ -214,12 +231,6 @@ const PurchasePlan: React.FC = () => {
       </Container>
     );
   }
-
-  const customerInfo = {
-    name: studentProfile?.data?.name || "Student",
-    email: studentProfile?.data?.email || "",
-    phone: "", // Not available in student data
-  };
 
   return (
     <div className="purchase-plan-container">
@@ -303,6 +314,69 @@ const PurchasePlan: React.FC = () => {
           </motion.div>
         )}
 
+        {/* Enrollment Status Alert */}
+        {isAlreadyEnrolled && (
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+            style={{ marginBottom: "2rem" }}
+          >
+            <Paper
+              shadow="md"
+              withBorder
+              p="xl"
+              radius="lg"
+              className="enrollment-status-alert"
+            >
+              <Stack gap="lg">
+                <Group gap="md" align="center">
+                  <div className="enrollment-icon">
+                    <IconCheck size={24} color={Colors.GreenPrimary} />
+                  </div>
+                  <div>
+                    <Title order={3} className="enrollment-title">
+                      Already Enrolled
+                    </Title>
+                    <Text size="sm" c="dimmed">
+                      You are already enrolled in this plan and have access to
+                      all its courses
+                    </Text>
+                  </div>
+                </Group>
+
+                <Alert
+                  icon={<IconCheck size={16} />}
+                  color="green"
+                  variant="light"
+                  title="Active Subscription"
+                >
+                  <Text size="sm" mb="md">
+                    You have an active subscription to{" "}
+                    <strong>{plan.data.name}</strong>. You can access all
+                    courses in this plan from your dashboard.
+                  </Text>
+
+                  <Group gap="sm">
+                    <Button
+                      size="sm"
+                      variant="filled"
+                      color="green"
+                      onClick={() => navigate("/d/courses")}
+                      leftSection={<IconBook size={14} />}
+                    >
+                      View My Courses
+                    </Button>
+                    <Text size="xs" c="dimmed">
+                      Access your enrolled courses and continue learning
+                    </Text>
+                  </Group>
+                </Alert>
+              </Stack>
+            </Paper>
+          </motion.div>
+        )}
+
         <Paper shadow="xs" withBorder p="xl" radius="md">
           <Stack gap="xl">
             {plan.data.thumbnail && (
@@ -361,17 +435,20 @@ const PurchasePlan: React.FC = () => {
                 </div>
                 <Button
                   size="md"
-                  color={Colors.PurplePrimary}
+                  color={isAlreadyEnrolled ? "gray" : Colors.PurplePrimary}
                   onClick={handlePurchaseClick}
                   loading={isPaymentLoading}
                   disabled={
                     isPaymentLoading ||
-                    (context?.profile && !context.profile.isEmailVerified)
+                    (context?.profile && !context.profile.isEmailVerified) ||
+                    isAlreadyEnrolled
                   }
                   leftSection={<IconCreditCard size={18} />}
                 >
                   {context?.profile && !context.profile.isEmailVerified
                     ? "Email Verification Required"
+                    : isAlreadyEnrolled
+                    ? t("plans.alreadyEnrolled")
                     : t("plans.purchase")}
                 </Button>
               </Group>

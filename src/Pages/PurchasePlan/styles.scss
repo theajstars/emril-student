@@ -539,3 +539,85 @@
     }
   }
 }
+
+// Enrollment Status Alert Styles
+.enrollment-status-alert {
+  background: linear-gradient(
+    135deg,
+    rgba(34, 197, 94, 0.05) 0%,
+    rgba(34, 197, 94, 0.1) 100%
+  );
+  border: 1px solid rgba(34, 197, 94, 0.2);
+
+  .enrollment-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+
+    svg {
+      color: white;
+    }
+  }
+
+  .enrollment-title {
+    color: #22c55e;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .mantine-Alert-root {
+    border: 1px solid rgba(34, 197, 94, 0.2);
+    background: rgba(34, 197, 94, 0.05);
+
+    .mantine-Alert-icon {
+      color: #22c55e;
+    }
+
+    .mantine-Alert-title {
+      color: #22c55e;
+      font-weight: 600;
+    }
+  }
+
+  .mantine-Button-root {
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+    border: none;
+    color: white;
+    font-weight: 600;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(34, 197, 94, 0.4);
+      background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+}
+
+// Dark mode adjustments for enrollment alert
+[data-mantine-color-scheme="dark"] {
+  .enrollment-status-alert {
+    background: linear-gradient(
+      135deg,
+      rgba(34, 197, 94, 0.1) 0%,
+      rgba(34, 197, 94, 0.15) 100%
+    );
+    border: 1px solid rgba(34, 197, 94, 0.3);
+
+    .mantine-Alert-root {
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+    }
+  }
+}

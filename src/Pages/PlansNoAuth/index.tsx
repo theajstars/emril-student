@@ -32,6 +32,7 @@ import { Endpoints } from "../../Lib/endpoints";
 import { NonPaginatedResponse, PaginatedResponse } from "../../Lib/responses";
 import { CourseProps, PlanProps, StudentProps } from "../../Lib/types";
 import { usePerformRequest } from "../../Lib/usePerformRequest";
+import { DefaultErrorNotification } from "../../Lib/methods";
 
 import "./styles.scss";
 import { getEllipsisFromString } from "../../Lib/methods";
@@ -104,6 +105,11 @@ const PlansNoAuth = () => {
 
   const RouteToSubsribe = () => {
     if (studentProfile?.data) {
+      // Check if student is already enrolled in this plan
+      if (studentPlans.includes(selectedPlan!)) {
+        DefaultErrorNotification("You are already enrolled in this plan!");
+        return;
+      }
       navigate(`/d/purchase-plan/${selectedPlan}`);
     } else {
       navigate(`/login?redirect=/d/purchase-plan/${selectedPlan}`);
@@ -150,6 +156,18 @@ const PlansNoAuth = () => {
                         <Card className="plan-card">
                           <div className="plan-header">
                             <Title order={3}>{plan.name}</Title>
+                            {studentPlans.includes(plan.id) && (
+                              <Badge
+                                color="green"
+                                variant="filled"
+                                size="sm"
+                                leftSection={<IconCheck size={12} />}
+                                className="enrollment-badge"
+                                mt="xs"
+                              >
+                                {t("plans.alreadyEnrolled")}
+                              </Badge>
+                            )}
                             <div className="price">
                               ${plan.price}
                               <span className="period">
@@ -233,12 +251,23 @@ const PlansNoAuth = () => {
                               <Button
                                 fullWidth
                                 size="md"
-                                color={Colors.GreenPrimary}
-                                variant="light"
+                                color={
+                                  studentPlans.includes(plan.id)
+                                    ? "gray"
+                                    : Colors.GreenPrimary
+                                }
+                                variant={
+                                  studentPlans.includes(plan.id)
+                                    ? "light"
+                                    : "light"
+                                }
                                 mt="md"
                                 onClick={RouteToSubsribe}
+                                disabled={studentPlans.includes(plan.id)}
                               >
-                                {t("plans.purchase")}
+                                {studentPlans.includes(plan.id)
+                                  ? t("plans.alreadyEnrolled")
+                                  : t("plans.purchase")}
                               </Button>
                             )}
                           </div>
