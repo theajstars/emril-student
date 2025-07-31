@@ -40,10 +40,9 @@ const PlansNoAuth = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const coursesSectionRef = useRef<HTMLDivElement>(null);
-  const [duration, setDuration] = useState<"monthly" | "yearly">("monthly");
+
   const [selectedPlan, setSelectedPlan] = useState<string | null>("");
-  const [planInCart, setPlanInCart] = useState<PlanProps | null>(null);
-  const [hoveredCourse, setHoveredCourse] = useState<string | null>(null);
+
   const [selectedCourse, setSelectedCourse] = useState<CourseProps | null>(
     null
   );
@@ -220,7 +219,7 @@ const PlansNoAuth = () => {
                               }
                               onClick={() => {
                                 setSelectedPlan(plan.id);
-                                setPlanInCart(plan);
+
                                 scrollToCourses();
                               }}
                             >
