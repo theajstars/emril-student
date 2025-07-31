@@ -91,6 +91,7 @@ const PlansNoAuth = () => {
     route: Endpoints.GetStudentProfile().route,
   });
 
+  const studentPlans: string[] = studentProfile?.data?.enrolledPlans ?? [];
   const gridProps: GridProps = {
     size: {
       xs: 12,
