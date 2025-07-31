@@ -120,12 +120,11 @@ export interface TransactionProps {
   id: string;
   studentID: string;
   planID: string; // ID OF THE PLAN BEING PURCHASED
-  createdAt: DateTimestampProps;
-  reference: string; // PAYSTACK REFERENCE
-
+  createdAt: number;
+  reference: string; // PAYSTACK REFERENCE OR STRIPE ID
   type: "renewal" | "new"; // IS IT A SUBSCRIPTION RENEWAL OR FIRST TIME PURCHASE
   amount: number;
-  provider: "paystack" | "monnify" | "offline";
+  provider: "paystack" | "stripe" | "flutterwave";
 }
 
 export interface CheckoutProps {
@@ -275,15 +274,29 @@ export interface SubscriptionProps {
   id: string;
   studentID: string;
   planID: string;
-  status: "active" | "canceled" | "past_due" | "unpaid";
-  stripeSubscriptionID: string;
-  stripeCustomerID: string;
+  status: "active" | "canceled" | "past_due" | "unpaid" | "inactive";
+  provider: "stripe" | "paystack";
+  // Stripe fields
+  stripeSubscriptionID?: string;
+  stripeCustomerID?: string;
+  // Paystack fields
+  paystackSubscriptionCode?: string;
+  paystackCustomerCode?: string;
+  paystackPlanCode?: string;
+  paystackAuthorizationCode?: string;
+
+  // Flutterwave fields
+  flutterwaveSubscriptionID?: string;
+  flutterwaveCustomerID?: string;
+  flutterwavePlanCode?: string;
+  flutterwaveAuthorizationCode?: string;
   currentPeriodStart: DateTimestampProps;
   currentPeriodEnd: DateTimestampProps;
+  cancelledAt?: DateTimestampProps; // Date when the subscription was cancelled
   cancelAtPeriodEnd: boolean;
   createdAt: DateTimestampProps;
   updatedAt: DateTimestampProps;
-  cancelledAt: DateTimestampProps; // Date when the subscription was cancelled
+  expiresAt?: DateTimestampProps;
 }
 
 export interface RecordingProps {
