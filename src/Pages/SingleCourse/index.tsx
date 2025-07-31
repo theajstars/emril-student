@@ -50,7 +50,9 @@ const SingleCourse: React.FC = () => {
     isLoading: isLoadingCourse,
     reloadData: reloadCourse,
     response: courseAxiosResponse,
-  } = usePerformRequest<NonPaginatedResponse<CourseProps>>({
+  } = usePerformRequest<
+    NonPaginatedResponse<CourseProps & { isAuth: boolean }>
+  >({
     route: Endpoints.GetSingleCourseDetailsAuth(courseID as string).route,
     method: Endpoints.GetSingleCourseDetailsAuth(courseID as string).method,
   });
@@ -152,15 +154,17 @@ const SingleCourse: React.FC = () => {
                   </div>
 
                   <Group gap="md" mt="lg">
-                    <Button
-                      variant="light"
-                      color={Colors.PurplePrimary}
-                      leftSection={<IconVideo size={16} />}
-                      onClick={() => navigate(`/d/recordings/${courseID}`)}
-                      radius="md"
-                    >
-                      {t("courses.viewRecordings")}
-                    </Button>
+                    {course?.data?.isAuth && (
+                      <Button
+                        variant="light"
+                        color={Colors.PurplePrimary}
+                        leftSection={<IconVideo size={16} />}
+                        onClick={() => navigate(`/d/recordings/${courseID}`)}
+                        radius="md"
+                      >
+                        {t("courses.viewRecordings")}
+                      </Button>
+                    )}
                   </Group>
                 </div>
 
@@ -219,21 +223,23 @@ const SingleCourse: React.FC = () => {
                               {teacher?.data?.name}
                             </Text>
                             <Text fz="sm" c="dimmed" mt={2}>
-                              {t("lessons.students")}
+                              {t("courses.instructor")}
                             </Text>
-                            <Link
-                              to={`/d/conversations?c=${teacher?.data?.conversationID}`}
-                            >
-                              <div className="flex-row align-center underline-blue">
-                                <IconMessageCircle
-                                  color={Colors.BluePrimary}
-                                  size={16}
-                                />
-                                <Text c={Colors.BluePrimary} fz="sm">
-                                  {t("common.messages")}
-                                </Text>
-                              </div>
-                            </Link>
+                            {course?.data?.isAuth && (
+                              <Link
+                                to={`/d/conversations?c=${teacher?.data?.conversationID}`}
+                              >
+                                <div className="flex-row align-center underline-blue">
+                                  <IconMessageCircle
+                                    color={Colors.BluePrimary}
+                                    size={16}
+                                  />
+                                  <Text c={Colors.BluePrimary} fz="sm">
+                                    {t("common.messages")}
+                                  </Text>
+                                </div>
+                              </Link>
+                            )}
                           </>
                         ) : (
                           <>
