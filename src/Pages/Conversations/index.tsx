@@ -132,7 +132,6 @@ const Conversations: React.FC = () => {
           setParticipantConversation(response.data);
         }
       } catch (error) {
-        console.error("Error fetching participant conversation:", error);
       } finally {
         setIsLoadingParticipantConversation(false);
       }

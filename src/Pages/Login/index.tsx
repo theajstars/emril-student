@@ -87,7 +87,7 @@ const Login: React.FC = () => {
       const browser = getBrowser();
       const device = getDevice();
       const ipAddress = await getIpAddress();
-      console.log({ browser, device, ipAddress });
+
       const r = await PerformRequest<NonPaginatedResponse<LoginResponse>>({
         method: Endpoints.GetStudentLogin().method,
         route: Endpoints.GetStudentLogin().route,

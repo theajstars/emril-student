@@ -100,7 +100,7 @@ const SingleBlog: React.FC = () => {
       setMetaTags(data.data);
 
       // Check if current user has liked
-      console.log("Liketh", studentProfile?.data?.id, data.data.likes);
+
       const likes = data.data.likes.map((l) => l.studentID);
       setIsLiked(likes.includes(studentProfile?.data?.id as string));
       setComments(data.data.comments);
@@ -219,8 +219,6 @@ const SingleBlog: React.FC = () => {
     };
   }, []);
 
-  console.log(data);
-
   const [isTogglingLike, setIsTogglingLike] = useState(false);
   const ToggleLikeBlog = async () => {
     // Check if user is logged in
@@ -244,8 +242,6 @@ const SingleBlog: React.FC = () => {
         setLikesCount((prev) => (isLiked ? prev - 1 : prev + 1));
       }
     }
-
-    console.log(r);
   };
 
   const commentForm = useForm({
@@ -358,10 +354,7 @@ const SingleBlog: React.FC = () => {
         document.execCommand("copy");
         document.body.removeChild(textArea);
         DefaultSuccessNotification("Article link copied to clipboard!");
-      } catch (fallbackError) {
-        console.error("All copy methods failed:", fallbackError);
-        console.error("Sorry, sharing is not supported on this device");
-      }
+      } catch (fallbackError) {}
     } finally {
       setIsSharing(false);
     }

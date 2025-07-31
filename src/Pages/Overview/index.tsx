@@ -55,15 +55,6 @@ const Overview: React.FC = () => {
 
   const lessons = calendar?.data || [];
 
-  // Debug logging to understand the data structure
-  console.log("Calendar data:", calendar);
-  console.log("Lessons:", lessons);
-  if (lessons.length > 0) {
-    console.log("Sample lesson:", lessons[0]);
-    console.log("Sample lesson initialRunTime:", lessons[0].initialRunTime);
-    console.log("Sample lesson runTimes:", lessons[0].runTimes);
-  }
-
   // Separate upcoming and past lessons
   const { upcomingLessons, pastLessons, lessonDates } = useMemo(() => {
     const now = Date.now(); // Using timestamp for comparison
@@ -75,20 +66,8 @@ const Overview: React.FC = () => {
       const lessonDate = new Date(lesson.initialRunTime);
       dates.push(lessonDate);
 
-      console.log(`Processing lesson: ${lesson.title}`);
-      console.log(
-        `Lesson initialRunTime: ${lesson.initialRunTime} (${new Date(
-          lesson.initialRunTime
-        )})`
-      );
-      console.log(`Current time: ${now} (${new Date(now)})`);
-
       // Use initialRunTime to determine if lesson is upcoming
       const isUpcoming = lesson.initialRunTime > now;
-
-      console.log(
-        `Lesson "${lesson.title}" is ${isUpcoming ? "upcoming" : "past"}`
-      );
 
       if (isUpcoming) {
         upcoming.push(lesson);
@@ -96,9 +75,6 @@ const Overview: React.FC = () => {
         past.push(lesson);
       }
     });
-
-    console.log(`Total upcoming lessons: ${upcoming.length}`);
-    console.log(`Total past lessons: ${past.length}`);
 
     // Sort upcoming by initialRunTime (earliest first)
     upcoming.sort((a, b) => a.initialRunTime - b.initialRunTime);

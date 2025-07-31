@@ -167,7 +167,6 @@ const MyCartSection = ({
               if (HttpSuccessCodes.includes(rCreateTransaction.status)) {
                 StopPaymentLoading();
                 if (handlePaymentSuccess) {
-                  console.log("Success active asf");
                   handlePaymentSuccess();
                 }
               }

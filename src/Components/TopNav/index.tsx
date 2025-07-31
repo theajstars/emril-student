@@ -178,23 +178,11 @@ const TopNav: React.FC = () => {
               aria-label="Search"
               onClick={() => {
                 setSearchModalOpened(true);
-                console.log("searchModalOpened set to true");
               }}
             >
               <IconSearch size={20} />
             </ActionIcon>
-            {/* TEMP DEBUG BUTTON: Always open modal */}
-            <Button
-              size="xs"
-              onClick={() => {
-                setSearchModalOpened(true);
-                console.log(
-                  "DEBUG: searchModalOpened set to true from debug button"
-                );
-              }}
-            >
-              DEBUG OPEN MODAL
-            </Button>
+
             {/* Language selector */}
             <LanguageSelector scrollY={0} theme={theme} />
             {/* Burger/Menu */}

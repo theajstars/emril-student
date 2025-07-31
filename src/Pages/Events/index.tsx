@@ -49,6 +49,7 @@ import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import dayjs from "dayjs";
 import "./styles.scss";
+import { DefaultErrorNotification } from "../../Lib/methods";
 
 interface Event {
   id: string;
@@ -294,9 +295,7 @@ const Events: React.FC = () => {
     if (navigator.share && navigator.canShare(shareData)) {
       try {
         await navigator.share(shareData);
-      } catch (err) {
-        console.log("Error sharing:", err);
-      }
+      } catch (err) {}
     } else {
       // Fallback to clipboard
       try {
@@ -305,7 +304,7 @@ const Events: React.FC = () => {
         );
         // You could add a toast notification here
       } catch (err) {
-        console.log("Error copying to clipboard:", err);
+        DefaultErrorNotification("Could not copy to clipboard");
       }
     }
   };
