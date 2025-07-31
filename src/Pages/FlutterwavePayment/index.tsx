@@ -1,48 +1,31 @@
-import React, { useContext, useState, useEffect } from "react";
 import {
-  Modal,
-  Container,
-  Title,
-  Text,
-  Stack,
-  Button,
-  Group,
   ActionIcon,
-  Box,
-  Card,
-  Divider,
   Alert,
+  Card,
+  Container,
+  Group,
   Loader,
-  TextInput,
-  Select,
-  Checkbox,
+  Modal,
+  Stack,
+  Text,
+  Title,
 } from "@mantine/core";
 import {
-  IconX,
-  IconCreditCard,
-  IconLock,
-  IconShield,
-  IconCheck,
   IconAlertCircle,
   IconBrandFlutter,
-  IconMail,
-  IconPhone,
-  IconMapPin,
-  IconBuilding,
+  IconCheck,
+  IconShield,
+  IconX,
 } from "@tabler/icons-react";
-import { motion } from "framer-motion";
+import React, { useContext, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import "./styles.scss";
-import {
-  DefaultErrorNotification,
-  DefaultSuccessNotification,
-} from "../../Lib/methods";
-import { PerformRequest } from "../../Lib/usePerformRequest";
-import { Endpoints } from "../../Lib/endpoints";
-import { PlanProps, StudentProps } from "../../Lib/types";
-import { AppContext } from "../Dashboard";
-import MegaLoader from "../../Components/MegaLoader";
 import { useNavigate } from "react-router-dom";
+import { FlutterWaveButton, closePaymentModal } from "flutterwave-react-v3";
+import MegaLoader from "../../Components/MegaLoader";
+import { DefaultSuccessNotification } from "../../Lib/methods";
+import { PlanProps } from "../../Lib/types";
+import { AppContext } from "../Dashboard";
+import "./styles.scss";
 
 interface FlutterwavePaymentModalProps {
   opened: boolean;
@@ -95,79 +78,49 @@ const FlutterwavePaymentModal: React.FC<FlutterwavePaymentModalProps> = ({
     onClose();
   };
 
-  const initializeFlutterwavePayment = async () => {
-    if (!planDetails || !customerInfo) return;
-
-    setIsLoading(true);
-    setPaymentStatus("processing");
-
-    try {
-      // Initialize Flutterwave payment
-      const paymentData = {
-        tx_ref: `EMRIL_${Date.now()}`,
-        amount: planDetails.price,
-        currency: "USD",
-        redirect_url: window.location.origin + "/d/courses",
-        customer: {
-          email: customerInfo.email,
-          name: customerInfo.name,
-          phone_number: customerInfo.phone || "",
-        },
-        customizations: {
-          title: "Emril Academy",
-          description: `Subscription to ${planDetails.name}`,
-          logo: "https://your-logo-url.com/logo.png",
-        },
-        meta: {
-          plan_id: planDetails.id,
-          plan_name: planDetails.name,
-        },
-      };
-
-      // Load Flutterwave script dynamically
-      const script = document.createElement("script");
-      script.src = "https://checkout.flutterwave.com/v3.js";
-      script.async = true;
-      document.head.appendChild(script);
-
-      script.onload = () => {
-        // @ts-ignore - Flutterwave is loaded globally
-        if (window.FlutterwaveCheckout) {
-          // @ts-ignore
-          window.FlutterwaveCheckout({
-            ...paymentData,
-            callback: function (response: any) {
-              if (response.status === "successful") {
-                handleSuccess();
-              } else {
-                handleError("Payment was not successful");
-              }
-            },
-            onClose: function () {
-              setPaymentStatus("idle");
-              setIsLoading(false);
-            },
-          });
-        } else {
-          handleError("Flutterwave failed to load");
-        }
-      };
-
-      script.onerror = () => {
-        handleError("Failed to load Flutterwave");
-      };
-    } catch (error) {
-      handleError("Payment initialization failed");
-    } finally {
-      setIsLoading(false);
+  const handlePaymentSuccess = (response: any) => {
+    if (response.status === "successful") {
+      handleSuccess();
+    } else {
+      handleError("Payment was not successful");
     }
   };
 
+  const handlePaymentClose = () => {
+    setPaymentStatus("idle");
+    setIsLoading(false);
+  };
+
+  const config = {
+    public_key:
+      process.env.REACT_APP_FLUTTERWAVE_PUBLIC_KEY ||
+      "FLWPUBK_TEST-xxxxxxxxxxxxxxxxxxxxx-X",
+    tx_ref: `EMRIL_${Date.now()}`,
+    amount: planDetails?.price || 0,
+    currency: "USD",
+    payment_options: "card,mobilemoney,ussd",
+    redirect_url: window.location.origin + "/d/courses",
+    customer: {
+      email: customerInfo?.email || "",
+      name: customerInfo?.name || "",
+      phone_number: customerInfo?.phone || "",
+    },
+    customizations: {
+      title: "Emril Academy",
+      description: `Subscription to ${planDetails?.name || "Plan"}`,
+      logo: "https://your-logo-url.com/logo.png",
+    },
+    meta: {
+      plan_id: planDetails?.id || "",
+      plan_name: planDetails?.name || "",
+    },
+  };
+
   useEffect(() => {
-    if (opened && planDetails && customerInfo) {
-      initializeFlutterwavePayment();
+    if (!opened) {
+      closePaymentModal();
     }
-  }, [opened, planDetails, customerInfo]);
+  }, [opened]);
 
   return (
     <>
@@ -217,39 +170,18 @@ const FlutterwavePaymentModal: React.FC<FlutterwavePaymentModalProps> = ({
               Your payment information is encrypted and secure.
             </Alert>
 
-            {/* Payment Details */}
-            {planDetails && (
-              <Card shadow="sm" p="lg" radius="md" withBorder mb="xl">
-                <Stack gap="md">
-                  <Group justify="space-between">
-                    <Text fw={600}>Plan:</Text>
-                    <Text>{planDetails.name}</Text>
-                  </Group>
-                  <Group justify="space-between">
-                    <Text fw={600}>Amount:</Text>
-                    <Text fw={700} size="lg" c="green">
-                      ${planDetails.price.toLocaleString()}/month
-                    </Text>
-                  </Group>
-                  <Group justify="space-between">
-                    <Text fw={600}>Customer:</Text>
-                    <Text>{customerInfo?.name}</Text>
-                  </Group>
-                  <Group justify="space-between">
-                    <Text fw={600}>Email:</Text>
-                    <Text>{customerInfo?.email}</Text>
-                  </Group>
-                </Stack>
-              </Card>
-            )}
+            {/* Flutterwave Payment Button */}
 
-            {/* Loading State */}
-            {isLoading && (
-              <Stack align="center" gap="md">
-                <Loader size="lg" color="yellow" />
-                <Text>Initializing payment...</Text>
-              </Stack>
-            )}
+            <div className="flutterwave-button-container">
+              <FlutterWaveButton
+                {...config}
+                callback={handlePaymentSuccess}
+                onClose={handlePaymentClose}
+                className="flutterwave-pay-button"
+              >
+                Pay with Flutterwave
+              </FlutterWaveButton>
+            </div>
 
             {/* Error Alert */}
             {paymentStatus === "error" && (

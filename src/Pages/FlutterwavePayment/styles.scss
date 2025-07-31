@@ -33,6 +33,34 @@
     }
   }
 
+  .flutterwave-button-container {
+    margin-bottom: 24px;
+
+    .flutterwave-pay-button {
+      width: 100%;
+      padding: 16px 24px;
+      background: linear-gradient(135deg, #f5a623 0%, #f7931e 100%);
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(245, 166, 35, 0.3);
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(245, 166, 35, 0.4);
+        background: linear-gradient(135deg, #f7931e 0%, #f5a623 100%);
+      }
+
+      &:active {
+        transform: translateY(0);
+      }
+    }
+  }
+
   .mantine-Card-root {
     border: 1px solid var(--mantine-color-gray-3);
     background: var(--mantine-color-body);
