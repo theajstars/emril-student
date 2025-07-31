@@ -327,15 +327,6 @@ const Home: React.FC = () => {
 
               {/* Header Actions */}
               <Group gap="md" className="header-actions">
-                <ActionIcon
-                  display="none"
-                  variant="subtle"
-                  size="lg"
-                  onClick={() => setSearchModalOpened(true)}
-                  className="search-btn"
-                >
-                  <IconSearch size={20} />
-                </ActionIcon>
                 <Group
                   gap="md"
                   className="language-switcher"
@@ -453,26 +444,6 @@ const Home: React.FC = () => {
               </Group>
             </Stack>
           </Container>
-        </Modal>
-
-        {/* Search Modal */}
-        <Modal
-          opened={searchModalOpened}
-          onClose={() => setSearchModalOpened(false)}
-          size="lg"
-          centered
-          title={t("common.search")}
-        >
-          <Stack gap="md">
-            <TextInput
-              placeholder={t("common.search")}
-              size="lg"
-              leftSection={<IconSearch size={20} />}
-            />
-            <Button fullWidth size="lg" radius="xl">
-              {t("common.search")}
-            </Button>
-          </Stack>
         </Modal>
 
         {/* Hero Section */}
