@@ -16,9 +16,6 @@ import {
 import { useDisclosure, useWindowScroll, useMediaQuery } from "@mantine/hooks";
 import { IconSun, IconMoon } from "@tabler/icons-react";
 import { IconSearch } from "@tabler/icons-react";
-import { Modal, TextInput } from "@mantine/core";
-import { Card, Title } from "@mantine/core";
-import { AnimatePresence, motion as framerMotion } from "framer-motion";
 import { IconX } from "@tabler/icons-react";
 import { IconMenu2 } from "@tabler/icons-react";
 
@@ -30,12 +27,6 @@ import "./styles.scss";
 import { RouteList } from "../../Lib/routes";
 import { useTranslation } from "react-i18next";
 import LanguageSelector from "../../Lib/i18n/LanguageSelector";
-import { PerformRequest } from "../../Lib/usePerformRequest";
-import { NonPaginatedResponse } from "../../Lib/responses";
-import { CourseProps } from "../../Lib/types";
-import { Endpoints } from "../../Lib/endpoints";
-import { useForm } from "@mantine/form";
-import { DefaultWarningNotification } from "../../Lib/methods";
 import { useMantineColorScheme } from "@mantine/core";
 
 const TopNav: React.FC = () => {
@@ -47,50 +38,10 @@ const TopNav: React.FC = () => {
   const location = useLocation();
   const { t } = useTranslation();
   const isMobile = useMediaQuery("(max-width: 1100px)");
-  const [drawerOpened, setDrawerOpened] = useState(false);
 
   const { theme, toggleTheme } = context || {
     theme: "light",
     toggleTheme: () => {},
-  };
-
-  const searchForm = useForm({
-    initialValues: {
-      search: "",
-    },
-    validate: {
-      search: (value) =>
-        value && value.length > 0 ? null : t("error.required"),
-    },
-  });
-  const [
-    isSearchResultsOpen,
-    { open: OpenSearchResults, close: CloseSearchResults },
-  ] = useDisclosure(false);
-  const [isLoading, setLoading] = useState(false);
-  const [searchModalOpened, setSearchModalOpened] = useState(false);
-
-  const [searchResults, setSearchResults] = useState<CourseProps[]>([]);
-  const SearchForCourses = async (search: string) => {
-    setLoading(true);
-    const r = await PerformRequest<NonPaginatedResponse<CourseProps[]>>({
-      method: Endpoints.GetSearchCourses().method,
-      route: Endpoints.GetSearchCourses().route,
-      data: { search },
-      callback: () => {
-        setLoading(false);
-      },
-    });
-    setLoading(false);
-    if (r) {
-      if (r?.data?.data.length > 0) {
-        setSearchModalOpened(false);
-        OpenSearchResults();
-        setSearchResults(r.data.data);
-      } else {
-        DefaultWarningNotification(t("courses.noCourses"));
-      }
-    }
   };
 
   const handleLogout = () => {
@@ -176,9 +127,7 @@ const TopNav: React.FC = () => {
               variant="subtle"
               size={36}
               aria-label="Search"
-              onClick={() => {
-                setSearchModalOpened(true);
-              }}
+              onClick={() => navigate("/search")}
             >
               <IconSearch size={20} />
             </ActionIcon>
@@ -270,7 +219,7 @@ const TopNav: React.FC = () => {
               variant="subtle"
               size="lg"
               style={{ marginLeft: 8 }}
-              onClick={() => setSearchModalOpened(true)}
+              onClick={() => navigate("/search")}
               aria-label={t("common.search")}
             >
               <IconSearch size={22} />
@@ -368,43 +317,6 @@ const TopNav: React.FC = () => {
           </div>
         </header>
       </Container>
-      <Modal
-        opened={searchModalOpened}
-        onClose={() => setSearchModalOpened(false)}
-        size="lg"
-        centered
-        title={t("common.search")}
-        overlayProps={{ blur: 3, opacity: 0.15 }}
-        radius="lg"
-        padding="xl"
-      >
-        <form
-          onSubmit={searchForm.onSubmit(({ search }) =>
-            SearchForCourses(search)
-          )}
-        >
-          <Stack gap="md">
-            <TextInput
-              placeholder={t("common.search")}
-              size="lg"
-              leftSection={<IconSearch size={20} />}
-              {...searchForm.getInputProps("search")}
-              autoFocus
-              disabled={isLoading}
-            />
-            <Button
-              type="submit"
-              fullWidth
-              size="lg"
-              radius="xl"
-              loading={isLoading}
-              disabled={isLoading}
-            >
-              {t("common.search")}
-            </Button>
-          </Stack>
-        </form>
-      </Modal>
 
       {/* Mobile Navigation Drawer */}
       <Drawer
@@ -506,216 +418,6 @@ const TopNav: React.FC = () => {
           </Button>
         </Stack>
       </Drawer>
-
-      {/* Search Results Modal - slides in from the left */}
-      <AnimatePresence>
-        {isSearchResultsOpen && (
-          <framerMotion.div
-            initial={{ x: "-100%", opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            exit={{ x: "-100%", opacity: 0 }}
-            transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            style={{
-              position: "fixed",
-              top: 0,
-              left: 0,
-              width: "100vw",
-              height: "100vh",
-              zIndex: 99999,
-              background: "rgba(24,18,43,0.97)",
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              justifyContent: "flex-start",
-              overflowY: "auto",
-              padding: 0,
-            }}
-          >
-            <div
-              style={{
-                width: "100%",
-                maxWidth: "100vw",
-                minHeight: "100vh",
-                margin: 0,
-                padding: "0 0 48px 0",
-                background: "transparent",
-                borderRadius: 0,
-                boxShadow: "none",
-                position: "relative",
-              }}
-            >
-              <Group
-                justify="space-between"
-                align="center"
-                mb={24}
-                style={{
-                  position: "sticky",
-                  top: 0,
-                  background: "rgba(24,18,43,0.97)",
-                  zIndex: 100,
-                  padding: "32px 40px 16px 40px",
-                }}
-              >
-                <Title
-                  order={2}
-                  style={{
-                    fontWeight: 900,
-                    fontSize: 36,
-                    color: "#fff",
-                    letterSpacing: -1,
-                  }}
-                >
-                  {t("common.search")}
-                </Title>
-                <ActionIcon
-                  variant="subtle"
-                  size="xl"
-                  onClick={CloseSearchResults}
-                  style={{ color: "#fff", background: "rgba(124,60,237,0.08)" }}
-                  aria-label={t("common.close")}
-                >
-                  <IconX size={32} />
-                </ActionIcon>
-              </Group>
-              <div
-                style={{
-                  width: "100%",
-                  maxWidth: 900,
-                  margin: "0 auto",
-                  padding: "0 24px",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: 24,
-                }}
-              >
-                {searchResults.map((course: any) => (
-                  <Card
-                    key={course.id}
-                    shadow="sm"
-                    padding="xl"
-                    radius={12}
-                    withBorder
-                    style={{
-                      marginBottom: 16,
-                      border:
-                        colorScheme === "dark"
-                          ? "1.5px solid #a78bfa"
-                          : "1.5px solid #ede9fe",
-                      background: colorScheme === "dark" ? "#18122b" : "#fff",
-                      boxShadow:
-                        colorScheme === "dark"
-                          ? "0 2px 16px rgba(80,0,120,0.13)"
-                          : "0 2px 12px rgba(139,92,246,0.07)",
-                      transition: "box-shadow 0.2s cubic-bezier(.4,0,.2,1)",
-                      cursor: "pointer",
-                      minHeight: 120,
-                      display: "flex",
-                      flexDirection: "row",
-                      alignItems: "flex-start",
-                      gap: 24,
-                    }}
-                    onClick={() => {
-                      CloseSearchResults();
-                      navigate(`/d/course/${course.id}`);
-                    }}
-                  >
-                    <div style={{ flex: 1, minWidth: 0 }}>
-                      <Text
-                        fw={900}
-                        fz={22}
-                        mb={4}
-                        style={{
-                          color: colorScheme === "dark" ? "#fff" : "#2d225a",
-                          letterSpacing: -0.5,
-                        }}
-                      >
-                        {course.name}
-                      </Text>
-
-                      {course.description && (
-                        <Text
-                          fz={15}
-                          mb={8}
-                          lineClamp={3}
-                          style={{
-                            minHeight: 44,
-                            fontWeight: 500,
-                            color:
-                              colorScheme === "dark" ? "#c7bfff" : "#4b5563",
-                          }}
-                        >
-                          {course.description}
-                        </Text>
-                      )}
-                      <Group gap={16} mt={8}>
-                        {typeof course.price !== "undefined" &&
-                          course.price !== null && (
-                            <Text
-                              fz={15}
-                              fw={700}
-                              style={{
-                                color:
-                                  colorScheme === "dark"
-                                    ? "#b794f4"
-                                    : "#7c3aed",
-                              }}
-                            >
-                              {course.price}
-                            </Text>
-                          )}
-                        {typeof course.rating !== "undefined" &&
-                          course.rating !== null && (
-                            <Text
-                              fz={15}
-                              fw={700}
-                              style={{
-                                color:
-                                  colorScheme === "dark"
-                                    ? "#fde68a"
-                                    : "#facc15",
-                              }}
-                            >
-                              ★ {course.rating}
-                            </Text>
-                          )}
-                        {typeof course.students !== "undefined" &&
-                          course.students !== null && (
-                            <Text
-                              fz={15}
-                              fw={600}
-                              style={{
-                                color:
-                                  colorScheme === "dark"
-                                    ? "#bdb4e6"
-                                    : "#6b7280",
-                              }}
-                            >
-                              {course.students} {t("courses.students")}
-                            </Text>
-                          )}
-                      </Group>
-                    </div>
-                    <Button
-                      size="md"
-                      radius={10}
-                      variant="gradient"
-                      gradient={{ from: "violet", to: "blue", deg: 90 }}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        CloseSearchResults();
-                        navigate(`/d/course/${course.id}`);
-                      }}
-                      style={{ fontWeight: 700, minWidth: 120 }}
-                    >
-                      {t("courses.viewCourse")}
-                    </Button>
-                  </Card>
-                ))}
-              </div>
-            </div>
-          </framerMotion.div>
-        )}
-      </AnimatePresence>
     </motion.div>
   );
 };

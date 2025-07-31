@@ -54,6 +54,7 @@ import "./styles/index.scss";
 import VerifyEmail from "./Pages/VerifyEmail";
 import CourseRecordings from "./Pages/CourseRecordings";
 import SingleRecording from "./Pages/SingleRecording";
+import SearchPage from "./Pages/Search";
 
 // Enhanced AllFatherContext with theme support
 export type EnhancedAllFatherContextProps = AllFatherContextProps & {
@@ -91,6 +92,10 @@ const router = createBrowserRouter([
   {
     path: "/",
     element: <Home />,
+  },
+  {
+    path: "/search",
+    element: <SearchPage />,
   },
   {
     path: "/plans",

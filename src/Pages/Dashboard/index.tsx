@@ -34,6 +34,7 @@ import Transactions from "../Account";
 import Account from "../Account";
 import CourseRecordings from "../CourseRecordings";
 import SingleRecording from "../SingleRecording";
+import SearchPage from "../Search";
 export const AppContext = createContext<AppContextProps | undefined>(undefined);
 
 const Dashboard: React.FC = () => {
@@ -138,6 +139,7 @@ const Dashboard: React.FC = () => {
           <Route path="/account" element={<Account />} />
           <Route path="/recordings/:courseID" element={<CourseRecordings />} />
           <Route path="/recording/:recordingID" element={<SingleRecording />} />
+          <Route path="/search" element={<SearchPage />} />
         </Routes>
       </div>
     </AppContext.Provider>
