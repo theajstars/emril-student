@@ -31,7 +31,6 @@ import {
   IconMenu2,
   IconPhone,
   IconSchool,
-  IconSearch,
   IconTrophy,
   IconUser,
   IconUsers,
@@ -41,21 +40,25 @@ import {
 import { motion } from "framer-motion";
 import React, { useContext, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { AllFatherContext } from "../../App";
 import JumboStudents from "../../Assets/IMG/jumbo-students.jpg";
 import MegaLoader from "../../Components/MegaLoader";
-import { LogoSmall, AppLocation } from "../../Lib/data";
+import { AppLocation, LogoSmall } from "../../Lib/data";
 import LanguageSelector from "../../Lib/i18n/LanguageSelector";
 
 import "./styles.scss";
+import { usePerformRequest } from "../../Lib/usePerformRequest";
+import { NonPaginatedResponse } from "../../Lib/responses";
+import { StudentProps } from "../../Lib/types";
+import { Endpoints } from "../../Lib/endpoints";
 
 const Home: React.FC = () => {
   const navigate = useNavigate();
   const theme = useMantineTheme();
   const { t, i18n } = useTranslation();
   const [mobileMenuOpened, setMobileMenuOpened] = useState(false);
-  const [searchModalOpened, setSearchModalOpened] = useState(false);
+
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const [expanded, setExpanded] = useState<number | null>(null);
   const [testimonialExpanded, setTestimonialExpanded] = useState<number | null>(
@@ -107,6 +110,13 @@ const Home: React.FC = () => {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
+  const { data: profile } = usePerformRequest<
+    NonPaginatedResponse<StudentProps>
+  >({
+    method: Endpoints.GetStudentProfile().method,
+    route: Endpoints.GetStudentProfile().route,
+  });
+
   const testimonials = [
     {
       name: "Sarah Johnson",
@@ -131,65 +141,6 @@ const Home: React.FC = () => {
         "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face",
       text: t("home.testimonials.lawStudent"),
       rating: 5,
-    },
-  ];
-
-  const courses = [
-    {
-      id: 1,
-      title: t("home.courses.1.title"),
-      instructor: t("home.courses.1.instructor"),
-      duration: t("home.courses.1.duration"),
-      students: 1247,
-      rating: 4.9,
-      price: "$299",
-      originalPrice: "$399",
-      image:
-        "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=400&h=250&fit=crop",
-      category: t("home.courses.1.category"),
-      level: t("home.courses.1.level"),
-    },
-    {
-      id: 2,
-      title: t("home.courses.2.title"),
-      instructor: t("home.courses.2.instructor"),
-      duration: t("home.courses.2.duration"),
-      students: 892,
-      rating: 4.8,
-      price: "$199",
-      originalPrice: "$249",
-      image:
-        "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=400&h=250&fit=crop",
-      category: t("home.courses.2.category"),
-      level: t("home.courses.2.level"),
-    },
-    {
-      id: 3,
-      title: t("home.courses.3.title"),
-      instructor: t("home.courses.3.instructor"),
-      duration: t("home.courses.3.duration"),
-      students: 567,
-      rating: 4.7,
-      price: "$249",
-      originalPrice: "$299",
-      image:
-        "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=400&h=250&fit=crop",
-      category: t("home.courses.3.category"),
-      level: t("home.courses.3.level"),
-    },
-    {
-      id: 4,
-      title: t("home.courses.4.title"),
-      instructor: t("home.courses.4.instructor"),
-      duration: t("home.courses.4.duration"),
-      students: 2156,
-      rating: 4.9,
-      price: "$179",
-      originalPrice: "$229",
-      image:
-        "https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?w=400&h=250&fit=crop",
-      category: t("home.courses.4.category"),
-      level: t("home.courses.4.level"),
     },
   ];
 
@@ -265,28 +216,6 @@ const Home: React.FC = () => {
 
   return (
     <>
-      <motion.div
-        initial={{ opacity: 1 }}
-        animate={{
-          opacity: loading ? 1 : 0,
-          pointerEvents: loading ? "auto" : "none",
-        }}
-        transition={{ duration: 0.5 }}
-        style={{
-          position: "fixed",
-          top: 0,
-          left: 0,
-          width: "100vw",
-          height: "100vh",
-          background: "linear-gradient(120deg, #18122B 60%, #a78bfa 100%)",
-          zIndex: 9999,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
-        <MegaLoader size={64} color="violet" type="bars" />
-      </motion.div>
       <div
         className="home-container"
         style={{ opacity: loading ? 0 : 1, transition: "opacity 0.5s" }}
@@ -334,22 +263,37 @@ const Home: React.FC = () => {
                 >
                   <LanguageSelector />
                 </Group>
-                <Button
-                  onClick={() => navigate("/login")}
-                  variant="outline"
-                  radius="xl"
-                  size="sm"
-                >
-                  {t("auth.signIn")}
-                </Button>
-                <Button
-                  radius="xl"
-                  size="sm"
-                  className="cta-button"
-                  onClick={() => navigate("/sign-up")}
-                >
-                  {t("home.hero.getStarted")}
-                </Button>
+
+                {profile && profile?.data && profile?.data?.id ? (
+                  <Link to="/d">
+                    <Button
+                      variant="outline"
+                      radius="xl"
+                      size="sm"
+                      onClick={() => navigate("/d")}
+                    >
+                      {t("home.hero.goToDashboard")}
+                    </Button>
+                  </Link>
+                ) : (
+                  <>
+                    <Link to="/login">
+                      <Button variant="outline" radius="xl" size="sm">
+                        {t("auth.signIn")}
+                      </Button>
+                    </Link>
+
+                    <Link to="/sign-up">
+                      <Button
+                        radius="xl"
+                        size="sm"
+                        onClick={() => navigate("/sign-up")}
+                      >
+                        {t("home.hero.getStarted")}
+                      </Button>
+                    </Link>
+                  </>
+                )}
               </Group>
 
               {/* Mobile Menu Button */}
