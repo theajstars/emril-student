@@ -14,11 +14,13 @@ import {
 import { useForm } from "@mantine/form";
 import { IconCalendar, IconCreditCard, IconLock, IconPhone, IconUser } from "@tabler/icons-react";
 import { useContext, useState } from "react";
-import { FlutterwaveLogoSmall } from "../../Lib/data";
+import { FlutterwaveLogoSmall, HttpSuccessCodesObj } from "../../Lib/data";
 import { PlanProps } from "../../Lib/types";
 import { AppContext } from "../Dashboard";
 import "./styles.scss";
 import { PerformRequest } from "../../Lib/usePerformRequest";
+import { FlutterwaveInitiatePaymentResponse, NonPaginatedResponse } from "../../Lib/responses";
+import { Endpoints } from "../../Lib/endpoints";
 
 const validateCardNumber = (value: string) => {
   const sanitized = value.replace(/\s+/g, "");
@@ -111,7 +113,22 @@ const FlutterwaveModal = ({
           phone_number: phoneNumber,
           cardholder_name: cardName,
         };
-        const r = await PerformRequest;
+        const r = await PerformRequest<NonPaginatedResponse<FlutterwaveInitiatePaymentResponse>>({
+          method: Endpoints.GetSubscribeWithFlutterwave().method,
+          route: Endpoints.GetSubscribeWithFlutterwave().route,
+          data: d,
+          callback: () => {
+            setLoading(false);
+          },
+        });
+        setLoading(false);
+        if (r) {
+          if (r.status === HttpSuccessCodesObj.Success) {
+            // SUCCESSFUL BUT AUTHORIZATION IS REQUIRED
+          } else if (r.status === HttpSuccessCodesObj.Created) {
+            // SUCCESSFUL AND AUTHORIZATION IS NOT REQUIRED
+          }
+        }
       } catch (error) {}
     }
   };
