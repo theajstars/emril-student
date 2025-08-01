@@ -1,5 +1,6 @@
 import LogoSmall from "../../Assets/IMG/LogoSmall.png";
 import { ProfileTypeProps } from "../types";
+import FlutterwaveLogoFull from "../../Assets/IMG/flutterwave-full.svg";
 
 export const AppName = "Emril Academy";
 export const ContactInformation = {
@@ -30,7 +31,7 @@ export const Colors = {
   Transparent: "var(--transparent)",
 };
 export const ValidIDLength = 32;
-export { LogoSmall };
+export { LogoSmall, FlutterwaveLogoFull };
 
 export const HttpSuccessCodes: number[] = [200, 201];
 export const HttpErrorCodes: number[] = [400, 401, 402, 403, 404, 409, 500];
@@ -61,11 +62,7 @@ export const AdminRolesList = [
   { label: "Admin", value: "admin" },
 ];
 
-export const ProfileTypesList: ProfileTypeProps[] = [
-  "student",
-  "teacher",
-  "admin",
-];
+export const ProfileTypesList: ProfileTypeProps[] = ["student", "teacher", "admin"];
 
 export const YesOrNoList = [
   { label: "Yes", value: "yes", alternativeLabel: "Active" },
