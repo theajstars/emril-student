@@ -124,14 +124,17 @@ const FlutterwaveModal = ({
         setLoading(false);
         if (r) {
           if (r.status === HttpSuccessCodesObj.Success) {
-            // SUCCESSFUL BUT AUTHORIZATION IS REQUIRED
+            // SUCCESSFUL BUT AUTHORIZATION REQUIRED
           } else if (r.status === HttpSuccessCodesObj.Created) {
-            // SUCCESSFUL AND AUTHORIZATION IS NOT REQUIRED
+            // SUCCESSFUL AND AUTHORIZATION NOT REQUIRED
+          } else {
+            // Payment failed lmaoo 🤣🤣🤣🤣
           }
         }
       } catch (error) {}
     }
   };
+
   return (
     <>
       {context && context.profile ? (
