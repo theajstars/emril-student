@@ -13,12 +13,7 @@ interface RequestOptions {
   body?: any;
   showError?: boolean;
 }
-export function usePerformRequest<Type>({
-  method,
-  route,
-  body,
-  showError = true,
-}: RequestOptions) {
+export function usePerformRequest<Type>({ method, route, body, showError = true }: RequestOptions) {
   const [data, setData] = useState<Type>();
   const [response, setResponse] = useState<AxiosResponse>();
   const [error, setError] = useState<AxiosError>();
@@ -35,30 +30,28 @@ export function usePerformRequest<Type>({
       url: route,
     };
     setLoading(true);
-    const r: any = await axios
-      .request(config)
-      .catch((e: AxiosError<Type, Type>) => {
-        setError(e);
-        setStatus(e.response?.status as number);
+    const r: any = await axios.request(config).catch((e: AxiosError<Type, Type>) => {
+      setError(e);
+      setStatus(e.response?.status as number);
 
-        if (e?.status === HttpErrorCodesObj.Forbidden) {
-          // @ts-ignore
-          if (e?.response && e.response?.data && e.response.data?.data[0]) {
-            if (showError) {
-              // @ts-ignore
-              DefaultErrorNotification(e.response.data?.data[0]);
-            }
-          } else {
-            if (showError) {
-              // @ts-ignore
-              DefaultErrorNotification(e.response?.data?.message);
-            }
+      if (e?.status === HttpErrorCodesObj.Forbidden) {
+        // @ts-ignore
+        if (e?.response && e.response?.data && e.response.data?.data[0]) {
+          if (showError) {
+            // @ts-ignore
+            DefaultErrorNotification(e.response.data?.data[0]);
+          }
+        } else {
+          if (showError) {
+            // @ts-ignore
+            DefaultErrorNotification(e.response?.data?.message);
           }
         }
-        return {
-          status: e.response?.status,
-        };
-      });
+      }
+      return {
+        status: e.response?.status,
+      };
+    });
     setResponse(r as AxiosResponse);
     setStatus(r.status);
     setLoading(false);

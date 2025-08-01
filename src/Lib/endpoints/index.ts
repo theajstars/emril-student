@@ -58,10 +58,7 @@ export const Endpoints = {
     };
   },
 
-  GetSinglePlanDetails: (
-    planID: string,
-    currency?: string
-  ): EndpointReponseProps => {
+  GetSinglePlanDetails: (planID: string, currency?: string): EndpointReponseProps => {
     return {
       route: `${baseURL}/student/plan/${planID}/${currency ?? "USD"}`,
       method: "GET",
@@ -100,6 +97,20 @@ export const Endpoints = {
       method: "POST",
     };
   },
+
+  GetSubscribeWithFlutterwave: (): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/flutterwave/subscribe`,
+      method: "POST",
+    };
+  },
+  GetValidateOTPWithFlutterwave: (transactionID: string): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/flutterwave/validate-card-charge-otp/${transactionID}`,
+      method: "POST",
+    };
+  },
+
   GetCreateStripeSubscription: (): EndpointReponseProps => {
     return {
       route: `${baseURL}/student/stripe/subscribe`,
@@ -146,11 +157,7 @@ export const Endpoints = {
       method: "GET",
     };
   },
-  GetLessonsUnderCourse: (
-    courseID: string,
-    page: number,
-    limit: number
-  ): EndpointReponseProps => {
+  GetLessonsUnderCourse: (courseID: string, page: number, limit: number): EndpointReponseProps => {
     return {
       route: `${baseURL}/student/lessons/${courseID}?page=${page}&limit=${limit}`,
       method: "GET",
@@ -191,9 +198,7 @@ export const Endpoints = {
     };
   },
 
-  GetStudentPerformanceInSingleCourse: (
-    courseID: string
-  ): EndpointReponseProps => {
+  GetStudentPerformanceInSingleCourse: (courseID: string): EndpointReponseProps => {
     return {
       route: `${baseURL}/student/performance/${courseID}`,
       method: "GET",
@@ -218,9 +223,7 @@ export const Endpoints = {
       method: "GET",
     };
   },
-  GetConversationWithParticipant: (
-    participantConversationID: string
-  ): EndpointReponseProps => {
+  GetConversationWithParticipant: (participantConversationID: string): EndpointReponseProps => {
     return {
       route: `${baseURL}/student/conversation/${participantConversationID}`,
       method: "GET",
@@ -271,10 +274,7 @@ export const Endpoints = {
       method: "PUT",
     };
   },
-  GetDeleteCommentFromBlog: (
-    blogID: string,
-    commentID: string
-  ): EndpointReponseProps => {
+  GetDeleteCommentFromBlog: (blogID: string, commentID: string): EndpointReponseProps => {
     return {
       route: `${baseURL}/student/blog/${blogID}/${commentID}`,
       method: "DELETE",
