@@ -60,7 +60,7 @@ const FlutterwaveModal = ({
   onError,
 }: FlutterwaveModalProps) => {
   const [loading, setLoading] = useState(false);
-  const form = useForm({
+  const cardForm = useForm({
     initialValues: {
       cardNumber: "",
       cardName: "",
@@ -75,11 +75,11 @@ const FlutterwaveModal = ({
     },
   });
 
-  const handleSubmit = (values: typeof form.values) => {
+  const handleSubmit = (values: typeof cardForm.values) => {
     setLoading(true);
     setTimeout(() => {
       setLoading(false);
-      form.reset();
+      cardForm.reset();
       // Show success notification or animation here
       alert("Payment submitted! (Demo only)");
     }, 1800);
@@ -87,6 +87,25 @@ const FlutterwaveModal = ({
   const context = useContext(AppContext);
   const handleClose = () => {
     onClose();
+  };
+
+  // INITIATE PAYMENT MIGHT ALSO FINALIZE PAYMENT IF NO FURTHER AUTHORIZATION FROM THE CARD ISSUER IS REQUIRED
+  const InitiatePayment = async () => {
+    const { hasErrors } = cardForm.validate();
+    if (!hasErrors && planDetails && planDetails.id) {
+      try {
+        const { cardNumber, cardName, expiry, cvv } = cardForm.values;
+        const d = {
+          planID: planDetails?.id,
+          card_number: cardNumber,
+          cvv,
+          // expiry_month, expiry_year
+          amount: planDetails.price,
+          // phone_number
+          cardholder_name: cardName,
+        };
+      } catch (error) {}
+    }
   };
   return (
     <>
@@ -114,19 +133,19 @@ const FlutterwaveModal = ({
               <Text c="dimmed" size="sm" ta="center" mb={24}>
                 Enter your card details to complete your payment securely.
               </Text>
-              <form onSubmit={form.onSubmit(handleSubmit)} autoComplete="off">
+              <form onSubmit={cardForm.onSubmit(handleSubmit)} autoComplete="off">
                 <Stack gap={18}>
                   <TextInput
                     label="Card Number"
                     placeholder="1234 5678 9012 3456"
                     leftSection={<IconCreditCard size={18} />}
                     maxLength={19}
-                    {...form.getInputProps("cardNumber")}
+                    {...cardForm.getInputProps("cardNumber")}
                     onChange={(e) => {
                       // Format as 1234 5678 9012 3456
                       let v = e.target.value.replace(/\D/g, "").slice(0, 16);
                       v = v.replace(/(.{4})/g, "$1 ").trim();
-                      form.setFieldValue("cardNumber", v);
+                      cardForm.setFieldValue("cardNumber", v);
                     }}
                     inputMode="numeric"
                     required
@@ -135,7 +154,7 @@ const FlutterwaveModal = ({
                     label="Cardholder Name"
                     placeholder="Name on card"
                     leftSection={<IconUser size={18} />}
-                    {...form.getInputProps("cardName")}
+                    {...cardForm.getInputProps("cardName")}
                     required
                   />
                   <Group grow>
@@ -144,12 +163,12 @@ const FlutterwaveModal = ({
                       placeholder="MM/YY"
                       leftSection={<IconCalendar size={18} />}
                       maxLength={5}
-                      {...form.getInputProps("expiry")}
+                      {...cardForm.getInputProps("expiry")}
                       onChange={(e) => {
                         // Format as MM/YY
                         let v = e.target.value.replace(/[^0-9]/g, "").slice(0, 4);
                         if (v.length > 2) v = v.slice(0, 2) + "/" + v.slice(2);
-                        form.setFieldValue("expiry", v);
+                        cardForm.setFieldValue("expiry", v);
                       }}
                       inputMode="numeric"
                       required
@@ -159,7 +178,7 @@ const FlutterwaveModal = ({
                       placeholder="123"
                       leftSection={<IconLock size={18} />}
                       maxLength={4}
-                      {...form.getInputProps("cvv")}
+                      {...cardForm.getInputProps("cvv")}
                       inputMode="numeric"
                       required
                     />
