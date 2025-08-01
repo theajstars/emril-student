@@ -118,6 +118,7 @@ export const Endpoints = {
       method: "DELETE",
     };
   },
+
   GetStudentCreateTransctionRecord: (
     reference: string,
     checkoutID: string

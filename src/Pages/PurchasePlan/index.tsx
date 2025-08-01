@@ -152,7 +152,7 @@ const PurchasePlan: React.FC = () => {
 
   const handlePaymentSuccess = () => {
     DefaultSuccessNotification(t("plans.paymentSuccessful"));
-    navigate("/d/courses");
+    // navigate("/d/courses");
   };
 
   const handlePaymentError = (error: string) => {
@@ -198,6 +198,21 @@ const PurchasePlan: React.FC = () => {
 
   const handleFlutterwavePaymentError = (error: string) => {
     handlePaymentError(error);
+  };
+
+  const handleFlutterwavePaymentMethodId = (
+    paymentMethodId: string,
+    transactionDetails: any
+  ) => {
+    console.log("Payment Method ID received:", paymentMethodId);
+    console.log("Full transaction details:", transactionDetails);
+
+    // Here you can send the payment method ID to your backend
+    // For example:
+    // sendPaymentMethodIdToBackend(paymentMethodId, transactionDetails);
+
+    // You can also store it in state or context for later use
+    // setPaymentMethodId(paymentMethodId);
   };
 
   const handleStripeSelected = () => {
@@ -663,6 +678,7 @@ const PurchasePlan: React.FC = () => {
         customerInfo={customerInfo}
         onSuccess={handleFlutterwavePaymentSuccess}
         onError={handleFlutterwavePaymentError}
+        onPaymentMethodId={handleFlutterwavePaymentMethodId}
       />
 
       {/* Payment Method Selection Modal */}

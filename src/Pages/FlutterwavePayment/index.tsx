@@ -41,6 +41,10 @@ interface FlutterwavePaymentModalProps {
   };
   onSuccess?: () => void;
   onError?: (error: string) => void;
+  onPaymentMethodId?: (
+    paymentMethodId: string,
+    transactionDetails: any
+  ) => void;
 }
 
 const FlutterwavePaymentModal: React.FC<FlutterwavePaymentModalProps> = ({
@@ -50,9 +54,10 @@ const FlutterwavePaymentModal: React.FC<FlutterwavePaymentModalProps> = ({
   customerInfo,
   onSuccess,
   onError,
+  onPaymentMethodId,
 }) => {
   const { t } = useTranslation();
-  const navigate = useNavigate();
+
   const [paymentStatus, setPaymentStatus] = useState<
     "idle" | "processing" | "success" | "error"
   >("idle");
@@ -65,9 +70,6 @@ const FlutterwavePaymentModal: React.FC<FlutterwavePaymentModalProps> = ({
     setPaymentStatus("success");
     DefaultSuccessNotification("Payment successful!");
     onSuccess?.();
-    setTimeout(() => {
-      navigate("/d/courses");
-    }, 2000);
   };
 
   const handleError = (error: string) => {
@@ -82,9 +84,47 @@ const FlutterwavePaymentModal: React.FC<FlutterwavePaymentModalProps> = ({
     onClose();
   };
 
+  const processPaymentMethodId = (response: any) => {
+    // Extract payment method ID from the response
+    const paymentMethodId =
+      response.payment_type ||
+      response.payment_method ||
+      response.channel ||
+      "unknown";
+
+    // Extract other useful transaction details
+    const transactionDetails = {
+      transactionId: response.id || response.transaction_id || response.tx_ref,
+      paymentMethodId,
+      amount: response.amount,
+      currency: response.currency,
+      status: response.status,
+      customer: response.customer,
+      meta: response.meta,
+      flw_ref: response.flw_ref,
+      reference: response.reference,
+    };
+
+    console.log("Payment Method ID:", paymentMethodId);
+    console.log("Transaction Details:", transactionDetails);
+
+    // Call the optional callback if provided
+    if (onPaymentMethodId) {
+      onPaymentMethodId(paymentMethodId, transactionDetails);
+    }
+
+    return { paymentMethodId, transactionDetails };
+  };
+
   const handlePaymentSuccess = (response: any) => {
+    console.log("Flutterwave response:", response);
     if (response.status === "successful") {
-      console.log(response);
+      console.log("Full Flutterwave response:", response);
+
+      // Process payment method ID
+      const { paymentMethodId, transactionDetails } =
+        processPaymentMethodId(response);
+
       handleSuccess();
     } else {
       handleError("Payment was not successful");
@@ -104,7 +144,6 @@ const FlutterwavePaymentModal: React.FC<FlutterwavePaymentModalProps> = ({
     amount: planDetails?.price || 0,
     currency: country === "Nigeria" ? "NGN" : "USD",
     payment_options: "card,mobilemoney,ussd",
-    redirect_url: window.location.origin + "/d/courses",
     customer: {
       email: customerInfo?.email || "",
       name: customerInfo?.name || "",
@@ -172,17 +211,6 @@ const FlutterwavePaymentModal: React.FC<FlutterwavePaymentModalProps> = ({
                 <IconX size={20} />
               </ActionIcon>
             </Group>
-
-            {/* Security Badge */}
-            <Alert
-              icon={<IconShield size="1rem" />}
-              title="Secure Payment"
-              color="green"
-              mb="xl"
-              className="security-alert"
-            >
-              Your payment information is encrypted and secure.
-            </Alert>
 
             {/* Flutterwave Payment Button */}
             {/* Payment Details */}
