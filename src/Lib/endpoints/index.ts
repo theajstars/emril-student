@@ -58,9 +58,12 @@ export const Endpoints = {
     };
   },
 
-  GetSinglePlanDetails: (planID: string): EndpointReponseProps => {
+  GetSinglePlanDetails: (
+    planID: string,
+    currency?: string
+  ): EndpointReponseProps => {
     return {
-      route: `${baseURL}/student/plan/${planID}`,
+      route: `${baseURL}/student/plan/${planID}/${currency ?? "USD"}`,
       method: "GET",
     };
   },

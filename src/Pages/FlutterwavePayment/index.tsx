@@ -84,6 +84,7 @@ const FlutterwavePaymentModal: React.FC<FlutterwavePaymentModalProps> = ({
 
   const handlePaymentSuccess = (response: any) => {
     if (response.status === "successful") {
+      console.log(response);
       handleSuccess();
     } else {
       handleError("Payment was not successful");
