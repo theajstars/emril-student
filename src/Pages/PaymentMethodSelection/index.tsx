@@ -24,7 +24,7 @@ import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import "./styles.scss";
 import { PlanProps } from "../../Lib/types";
-import { Colors } from "../../Lib/data";
+import { Colors, FlutterwaveLogoSmall } from "../../Lib/data";
 
 interface PaymentMethodSelectionModalProps {
   opened: boolean;
@@ -39,9 +39,7 @@ interface PaymentMethodSelectionModalProps {
   onFlutterwaveSelected?: () => void;
 }
 
-const PaymentMethodSelectionModal: React.FC<
-  PaymentMethodSelectionModalProps
-> = ({
+const PaymentMethodSelectionModal: React.FC<PaymentMethodSelectionModalProps> = ({
   opened,
   onClose,
   planDetails,
@@ -50,9 +48,7 @@ const PaymentMethodSelectionModal: React.FC<
   onFlutterwaveSelected,
 }) => {
   const { t } = useTranslation();
-  const [selectedMethod, setSelectedMethod] = useState<
-    "stripe" | "flutterwave" | null
-  >(null);
+  const [selectedMethod, setSelectedMethod] = useState<"stripe" | "flutterwave" | null>(null);
 
   const handleMethodSelect = (method: "stripe" | "flutterwave") => {
     setSelectedMethod(method);
@@ -94,12 +90,7 @@ const PaymentMethodSelectionModal: React.FC<
               {t("plans.selectPaymentProvider")}
             </Text>
           </div>
-          <ActionIcon
-            variant="subtle"
-            size="lg"
-            onClick={handleClose}
-            className="close-button"
-          >
+          <ActionIcon variant="subtle" size="lg" onClick={handleClose} className="close-button">
             <IconX size={20} />
           </ActionIcon>
         </Group>
@@ -124,9 +115,7 @@ const PaymentMethodSelectionModal: React.FC<
                 p="lg"
                 radius="md"
                 withBorder
-                className={`payment-method-card ${
-                  selectedMethod === "stripe" ? "selected" : ""
-                }`}
+                className={`payment-method-card ${selectedMethod === "stripe" ? "selected" : ""}`}
                 onClick={() => handleMethodSelect("stripe")}
                 style={{ cursor: "pointer" }}
               >
@@ -170,7 +159,7 @@ const PaymentMethodSelectionModal: React.FC<
               >
                 <Group justify="space-between" align="center">
                   <Group gap="md">
-                    <IconBrandFlutter size={32} color="#f5a623" />
+                    <img src={FlutterwaveLogoSmall} className="flutterwave-logo" alt="" />
                     <div>
                       <Text fw={600} size="lg">
                         {t("plans.flutterwave")}

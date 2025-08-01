@@ -14,6 +14,10 @@
       background: var(--mantine-color-gray-1);
     }
   }
+  .flutterwave-logo {
+    width: 32px;
+    height: 32px;
+  }
 
   .security-alert {
     border: 1px solid var(--mantine-color-green-3);
@@ -60,22 +64,14 @@
         left: 0;
         right: 0;
         height: 4px;
-        background: linear-gradient(
-          90deg,
-          var(--green-primary),
-          var(--blue-primary)
-        );
+        background: linear-gradient(90deg, var(--green-primary), var(--blue-primary));
         border-radius: 4px 4px 0 0;
       }
     }
   }
 
   .continue-button {
-    background: linear-gradient(
-      135deg,
-      var(--purple-primary) 0%,
-      var(--blue-primary) 100%
-    );
+    background: linear-gradient(135deg, var(--purple-primary) 0%, var(--blue-primary) 100%);
     border: none;
     font-weight: 600;
     transition: all 0.3s ease;

@@ -1,6 +1,7 @@
 import LogoSmall from "../../Assets/IMG/LogoSmall.png";
 import { ProfileTypeProps } from "../types";
 import FlutterwaveLogoFull from "../../Assets/IMG/flutterwave-full.svg";
+import FlutterwaveLogoSmall from "../../Assets/IMG/flutterwave-small.svg";
 
 export const AppName = "Emril Academy";
 export const ContactInformation = {
@@ -31,7 +32,7 @@ export const Colors = {
   Transparent: "var(--transparent)",
 };
 export const ValidIDLength = 32;
-export { LogoSmall, FlutterwaveLogoFull };
+export { LogoSmall, FlutterwaveLogoFull, FlutterwaveLogoSmall };
 
 export const HttpSuccessCodes: number[] = [200, 201];
 export const HttpErrorCodes: number[] = [400, 401, 402, 403, 404, 409, 500];

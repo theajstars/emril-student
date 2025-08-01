@@ -1,24 +1,23 @@
-import React, { useContext, useState } from "react";
 import {
-  TextInput,
-  PasswordInput,
   Button,
-  Paper,
-  Title,
-  Group,
-  Stack,
-  Text,
-  Container,
   Center,
+  Group,
   Loader,
   Modal,
+  Paper,
+  PasswordInput,
+  Stack,
+  Text,
+  TextInput,
+  Title,
 } from "@mantine/core";
 import { useForm } from "@mantine/form";
-import { IconCreditCard, IconUser, IconCalendar, IconLock } from "@tabler/icons-react";
-import "./styles.scss";
-import { Link } from "react-router-dom";
+import { IconCalendar, IconCreditCard, IconLock, IconUser } from "@tabler/icons-react";
+import { useContext, useState } from "react";
+import { FlutterwaveLogoSmall } from "../../Lib/data";
 import { PlanProps } from "../../Lib/types";
 import { AppContext } from "../Dashboard";
+import "./styles.scss";
 
 const validateCardNumber = (value: string) => {
   const sanitized = value.replace(/\s+/g, "");
@@ -107,7 +106,7 @@ const FlutterwaveModal = ({
           <div className="flutterwave-form-container">
             <Paper radius={24} p={32} shadow="xl" className="form">
               <Center mb={16}>
-                <IconCreditCard size={40} color="#7c3aed" />
+                <img className="flutterwave-logo" src={FlutterwaveLogoSmall} alt="" />
               </Center>
               <Title order={2} ta="center" mb={8} className="gradient-title">
                 Card Payment
