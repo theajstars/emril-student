@@ -1,14 +1,6 @@
 import { notifications } from "@mantine/notifications";
 import { AppDomain, Colors } from "../data";
-import { PerformRequest } from "../usePerformRequest";
-import {
-  ConversationProps,
-  CurrencyProps,
-  EntityProps,
-  ProfileTypeProps,
-} from "../types";
-import { Endpoints } from "../endpoints";
-import { NonPaginatedResponse } from "../responses";
+import { CurrencyProps } from "../types";
 
 export const validateEmail = (email: string, isCustomDomain?: boolean) => {
   const re = isCustomDomain

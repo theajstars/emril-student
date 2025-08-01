@@ -85,11 +85,54 @@ const FlutterwavePaymentModal: React.FC<FlutterwavePaymentModalProps> = ({
   };
 
   const processPaymentMethodId = (response: any) => {
+    console.log("=== FLUTTERWAVE RESPONSE DEBUG ===");
+    console.log("Full response object:", response);
+    console.log("Response keys:", Object.keys(response));
+    console.log("Response type:", typeof response);
+
+    // Try different possible fields for payment method ID
+    const possiblePaymentMethodFields = [
+      "payment_type",
+      "payment_method",
+      "channel",
+      "payment_channel",
+      "payment_option",
+      "method",
+      "type",
+      "card_type",
+      "bank",
+      "processor_response",
+      "processor_response_code",
+      "processor_response_text",
+    ];
+
+    console.log("Checking possible payment method fields:");
+    possiblePaymentMethodFields.forEach((field) => {
+      if (response[field]) {
+        console.log(`${field}:`, response[field]);
+      }
+    });
+
+    // Also check nested objects
+    if (response.meta) {
+      console.log("Meta object:", response.meta);
+    }
+    if (response.data) {
+      console.log("Data object:", response.data);
+    }
+    if (response.customer) {
+      console.log("Customer object:", response.customer);
+    }
+
     // Extract payment method ID from the response
     const paymentMethodId =
       response.payment_type ||
       response.payment_method ||
       response.channel ||
+      response.payment_channel ||
+      response.payment_option ||
+      response.method ||
+      response.type ||
       "unknown";
 
     // Extract other useful transaction details
@@ -103,10 +146,13 @@ const FlutterwavePaymentModal: React.FC<FlutterwavePaymentModalProps> = ({
       meta: response.meta,
       flw_ref: response.flw_ref,
       reference: response.reference,
+      fullResponse: response, // Include full response for debugging
     };
 
+    console.log("=== EXTRACTED PAYMENT METHOD ID ===");
     console.log("Payment Method ID:", paymentMethodId);
     console.log("Transaction Details:", transactionDetails);
+    console.log("=== END DEBUG ===");
 
     // Call the optional callback if provided
     if (onPaymentMethodId) {
@@ -117,9 +163,12 @@ const FlutterwavePaymentModal: React.FC<FlutterwavePaymentModalProps> = ({
   };
 
   const handlePaymentSuccess = (response: any) => {
-    console.log("Flutterwave response:", response);
+    console.log("=== FLUTTERWAVE PAYMENT SUCCESS ===");
+    console.log("Raw response:", response);
+    console.log("Response status:", response.status);
+
     if (response.status === "successful") {
-      console.log("Full Flutterwave response:", response);
+      console.log("Payment was successful!");
 
       // Process payment method ID
       const { paymentMethodId, transactionDetails } =
@@ -127,6 +176,7 @@ const FlutterwavePaymentModal: React.FC<FlutterwavePaymentModalProps> = ({
 
       handleSuccess();
     } else {
+      console.log("Payment was NOT successful. Status:", response.status);
       handleError("Payment was not successful");
     }
   };
