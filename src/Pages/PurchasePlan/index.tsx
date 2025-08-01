@@ -65,14 +65,10 @@ const PurchasePlan: React.FC = () => {
   const isRenewalPayment = false;
   const [stripeModalOpened, setStripeModalOpened] = useState(false);
   const [flutterwaveModalOpened, setFlutterwaveModalOpened] = useState(false);
-  const [paymentMethodModalOpened, setPaymentMethodModalOpened] =
-    useState(false);
-  const [selectedCourse, setSelectedCourse] = useState<CourseProps | null>(
-    null
-  );
+  const [paymentMethodModalOpened, setPaymentMethodModalOpened] = useState(false);
+  const [selectedCourse, setSelectedCourse] = useState<CourseProps | null>(null);
   const [isCourseModalOpen, setIsCourseModalOpen] = useState(false);
-  const [resendVerificationLoading, setResendVerificationLoading] =
-    useState(false);
+  const [resendVerificationLoading, setResendVerificationLoading] = useState(false);
 
   const { data: plan, isLoading: isLoadingPlan } = usePerformRequest<
     NonPaginatedResponse<PlanProps>
@@ -98,10 +94,8 @@ const PurchasePlan: React.FC = () => {
     }
   }, [planID]);
 
-  const [
-    isPaymentLoading,
-    { open: StartPaymentLoading, close: StopPaymentLoading },
-  ] = useDisclosure(false);
+  const [isPaymentLoading, { open: StartPaymentLoading, close: StopPaymentLoading }] =
+    useDisclosure(false);
 
   const {
     data: studentProfile,
@@ -130,9 +124,7 @@ const PurchasePlan: React.FC = () => {
       if (r.status === HttpSuccessCodesObj.Success) {
         DefaultSuccessNotification("Verification email sent successfully!");
       } else {
-        DefaultErrorNotification(
-          r.message ?? "Failed to send verification email"
-        );
+        DefaultErrorNotification(r.message ?? "Failed to send verification email");
       }
     }
   };
@@ -187,10 +179,7 @@ const PurchasePlan: React.FC = () => {
     handlePaymentError(error);
   };
 
-  const handleFlutterwavePaymentMethodId = (
-    paymentMethodId: string,
-    transactionDetails: any
-  ) => {
+  const handleFlutterwavePaymentMethodId = (paymentMethodId: string, transactionDetails: any) => {
     console.log("Payment Method ID received:", paymentMethodId);
     console.log("Full transaction details:", transactionDetails);
 
@@ -246,13 +235,7 @@ const PurchasePlan: React.FC = () => {
             transition={{ duration: 0.4 }}
             style={{ marginBottom: "2rem" }}
           >
-            <Paper
-              shadow="md"
-              withBorder
-              p="xl"
-              radius="lg"
-              className="email-verification-alert"
-            >
+            <Paper shadow="md" withBorder p="xl" radius="lg" className="email-verification-alert">
               <Stack gap="lg">
                 <Group gap="md" align="center">
                   <div className="verification-icon">
@@ -263,8 +246,7 @@ const PurchasePlan: React.FC = () => {
                       Email Verification Required
                     </Title>
                     <Text size="sm" c="dimmed">
-                      Please verify your email address to continue with your
-                      purchase
+                      Please verify your email address to continue with your purchase
                     </Text>
                   </div>
                 </Group>
@@ -276,9 +258,9 @@ const PurchasePlan: React.FC = () => {
                   title="Verification Required"
                 >
                   <Text size="sm" mb="md">
-                    Your email address <strong>{context.profile.email}</strong>{" "}
-                    needs to be verified before you can make a purchase. Please
-                    check your inbox and click the verification link.
+                    Your email address <strong>{context.profile.email}</strong> needs to be verified
+                    before you can make a purchase. Please check your inbox and click the
+                    verification link.
                   </Text>
 
                   <Group gap="sm">
@@ -325,13 +307,7 @@ const PurchasePlan: React.FC = () => {
             transition={{ duration: 0.4 }}
             style={{ marginBottom: "2rem" }}
           >
-            <Paper
-              shadow="md"
-              withBorder
-              p="xl"
-              radius="lg"
-              className="enrollment-status-alert"
-            >
+            <Paper shadow="md" withBorder p="xl" radius="lg" className="enrollment-status-alert">
               <Stack gap="lg">
                 <Group gap="md" align="center">
                   <div className="enrollment-icon">
@@ -342,8 +318,7 @@ const PurchasePlan: React.FC = () => {
                       Already Enrolled
                     </Title>
                     <Text size="sm" c="dimmed">
-                      You are already enrolled in this plan and have access to
-                      all its courses
+                      You are already enrolled in this plan and have access to all its courses
                     </Text>
                   </div>
                 </Group>
@@ -355,9 +330,8 @@ const PurchasePlan: React.FC = () => {
                   title="Active Subscription"
                 >
                   <Text size="sm" mb="md">
-                    You have an active subscription to{" "}
-                    <strong>{plan.data.name}</strong>. You can access all
-                    courses in this plan from your dashboard.
+                    You have an active subscription to <strong>{plan.data.name}</strong>. You can
+                    access all courses in this plan from your dashboard.
                   </Text>
 
                   <Group gap="sm">
@@ -382,16 +356,6 @@ const PurchasePlan: React.FC = () => {
 
         <Paper shadow="xs" withBorder p="xl" radius="md">
           <Stack gap="xl">
-            {plan.data.thumbnail && (
-              <Image
-                src={plan.data.thumbnail}
-                alt={plan.data.name}
-                height={200}
-                fit="cover"
-                radius="md"
-              />
-            )}
-
             <Stack gap="md">
               <div className="flex-row align-center">
                 <IconChevronRight color={Colors.PurplePrimary} />
@@ -470,9 +434,7 @@ const PurchasePlan: React.FC = () => {
               <Title order={2} className="section-title">
                 {t("courses.coursesInPlan")}
               </Title>
-              <Text className="section-subtitle">
-                Explore the courses included in this plan
-              </Text>
+              <Text className="section-subtitle">Explore the courses included in this plan</Text>
             </div>
 
             {isLoadingCourses ? (
@@ -480,11 +442,7 @@ const PurchasePlan: React.FC = () => {
                 <MegaLoader size={50} />
               </div>
             ) : (
-              <SimpleGrid
-                cols={{ base: 1, md: 2, lg: 3 }}
-                spacing="lg"
-                className="courses-grid"
-              >
+              <SimpleGrid cols={{ base: 1, md: 2, lg: 3 }} spacing="lg" className="courses-grid">
                 {courses.data.map((course) => (
                   <Card
                     key={course.id}
@@ -497,11 +455,7 @@ const PurchasePlan: React.FC = () => {
                   >
                     <div className="course-image">
                       <Image
-                        src={
-                          course.thumbnail ||
-                          course.images[0] ||
-                          "https://placehold.co/600x400"
-                        }
+                        src={course.thumbnail || course.images[0] || "https://placehold.co/600x400"}
                         alt={course.name}
                       />
                     </div>
@@ -568,25 +522,13 @@ const PurchasePlan: React.FC = () => {
                   {selectedCourse.name}
                 </Title>
                 <Group gap="md" className="course-modal-badges">
-                  <Badge
-                    leftSection={<IconClock size={14} />}
-                    color="blue"
-                    variant="light"
-                  >
+                  <Badge leftSection={<IconClock size={14} />} color="blue" variant="light">
                     8 weeks
                   </Badge>
-                  <Badge
-                    leftSection={<IconUsers size={14} />}
-                    color="green"
-                    variant="light"
-                  >
+                  <Badge leftSection={<IconUsers size={14} />} color="green" variant="light">
                     1.2k students
                   </Badge>
-                  <Badge
-                    leftSection={<IconStar size={14} />}
-                    color="yellow"
-                    variant="light"
-                  >
+                  <Badge leftSection={<IconStar size={14} />} color="yellow" variant="light">
                     4.8 rating
                   </Badge>
                 </Group>
@@ -638,8 +580,8 @@ const PurchasePlan: React.FC = () => {
                   title="Included in your subscription"
                 >
                   <Text size="sm">
-                    This course is included in your selected plan. Subscribe to
-                    get unlimited access to all courses in this plan.
+                    This course is included in your selected plan. Subscribe to get unlimited access
+                    to all courses in this plan.
                   </Text>
                 </Alert>
               </div>
