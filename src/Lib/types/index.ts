@@ -125,6 +125,9 @@ export interface TransactionProps {
   type: "renewal" | "new"; // IS IT A SUBSCRIPTION RENEWAL OR FIRST TIME PURCHASE
   amount: number;
   provider: "paystack" | "stripe" | "flutterwave";
+  status: "pending" | "success" | "failed" | "successful";
+  flwReference?: string;
+  currency?: CurrencyProps;
 }
 
 export interface CheckoutProps {

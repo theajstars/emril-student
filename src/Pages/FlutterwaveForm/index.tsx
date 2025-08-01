@@ -96,6 +96,7 @@ const FlutterwaveModal = ({
     onClose();
   };
 
+  const [reference, setReference] = useState<string | undefined>(undefined);
   // INITIATE PAYMENT MIGHT ALSO FINALIZE PAYMENT IF NO FURTHER AUTHORIZATION FROM THE CARD ISSUER IS REQUIRED
   const InitiatePayment = async () => {
     const { hasErrors } = cardForm.validate();
@@ -124,7 +125,8 @@ const FlutterwaveModal = ({
         setLoading(false);
         if (r) {
           if (r.status === HttpSuccessCodesObj.Success) {
-            // SUCCESSFUL BUT AUTHORIZATION REQUIRED
+            setReference(r?.data?.data?.transaction?.flwReference);
+            // SUCCESSFUL BUT AUTHORIZATION REQUIRED (OTP SENT TO PHONE)
           } else if (r.status === HttpSuccessCodesObj.Created) {
             // SUCCESSFUL AND AUTHORIZATION NOT REQUIRED
           } else {
