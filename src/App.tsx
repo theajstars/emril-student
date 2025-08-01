@@ -59,6 +59,7 @@ import { Endpoints } from "./Lib/endpoints";
 import { usePerformRequest } from "./Lib/usePerformRequest";
 import { NonPaginatedResponse } from "./Lib/responses";
 import { useCountryDetection } from "./Hooks";
+import FlutterwaveForm from "./Pages/FlutterwaveForm";
 
 // Enhanced AllFatherContext with theme support
 export type EnhancedAllFatherContextProps = AllFatherContextProps & {
@@ -102,6 +103,10 @@ export default function App() {
     {
       path: "/",
       element: <Home />,
+    },
+    {
+      path: "/form",
+      element: <FlutterwaveForm />,
     },
     {
       path: "/search",

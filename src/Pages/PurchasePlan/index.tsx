@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useContext } from "react";
 import { Endpoints } from "../../Lib/endpoints";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, Link } from "react-router-dom";
 import {
   Text,
   Image,
@@ -450,6 +450,7 @@ const PurchasePlan: React.FC = () => {
                     </Badge>
                   </Group>
                 </div>
+                <Link to="/form">Form</Link>
                 <Button
                   size="md"
                   color={isAlreadyEnrolled ? "gray" : Colors.PurplePrimary}
