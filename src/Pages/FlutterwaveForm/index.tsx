@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import {
   TextInput,
   PasswordInput,
@@ -11,6 +11,7 @@ import {
   Container,
   Center,
   Loader,
+  Modal,
 } from "@mantine/core";
 import { useForm } from "@mantine/form";
 import {
@@ -21,6 +22,8 @@ import {
 } from "@tabler/icons-react";
 import "./styles.scss";
 import { Link } from "react-router-dom";
+import { PlanProps } from "../../Lib/types";
+import { AppContext } from "../Dashboard";
 
 const validateCardNumber = (value: string) => {
   const sanitized = value.replace(/\s+/g, "");
@@ -41,7 +44,27 @@ const validateCVV = (value: string) => {
   return null;
 };
 
-const FlutterwaveForm = () => {
+interface FlutterwaveModalProps {
+  opened: boolean;
+  onClose: () => void;
+  planDetails?: PlanProps;
+  customerInfo?: {
+    name: string;
+    email: string;
+    phone?: string;
+  };
+  onSuccess?: () => void;
+  onError?: (error: string) => void;
+}
+
+const FlutterwaveModal = ({
+  opened,
+  onClose,
+  planDetails,
+  customerInfo,
+  onSuccess,
+  onError,
+}: FlutterwaveModalProps) => {
   const [loading, setLoading] = useState(false);
   const form = useForm({
     initialValues: {
@@ -67,88 +90,115 @@ const FlutterwaveForm = () => {
       alert("Payment submitted! (Demo only)");
     }, 1800);
   };
-
+  const context = useContext(AppContext);
+  const handleClose = () => {
+    onClose();
+  };
   return (
-    <div className="flutterwave-form-container">
-      <Container size={420} my={60}>
-        <Paper radius={24} p={32} shadow="xl" className="form">
-          <Center mb={16}>
-            <IconCreditCard size={40} color="#7c3aed" />
-          </Center>
-          <Title order={2} ta="center" mb={8} className="gradient-title">
-            Card Payment
-          </Title>
-          <Text c="dimmed" size="sm" ta="center" mb={24}>
-            Enter your card details to complete your payment securely.
-          </Text>
-          <form onSubmit={form.onSubmit(handleSubmit)} autoComplete="off">
-            <Stack gap={18}>
-              <TextInput
-                label="Card Number"
-                placeholder="1234 5678 9012 3456"
-                leftSection={<IconCreditCard size={18} />}
-                maxLength={19}
-                {...form.getInputProps("cardNumber")}
-                onChange={(e) => {
-                  // Format as 1234 5678 9012 3456
-                  let v = e.target.value.replace(/\D/g, "").slice(0, 16);
-                  v = v.replace(/(.{4})/g, "$1 ").trim();
-                  form.setFieldValue("cardNumber", v);
-                }}
-                inputMode="numeric"
-                required
-              />
-              <TextInput
-                label="Cardholder Name"
-                placeholder="Name on card"
-                leftSection={<IconUser size={18} />}
-                {...form.getInputProps("cardName")}
-                required
-              />
-              <Group grow>
-                <TextInput
-                  label="Expiry Date"
-                  placeholder="MM/YY"
-                  leftSection={<IconCalendar size={18} />}
-                  maxLength={5}
-                  {...form.getInputProps("expiry")}
-                  onChange={(e) => {
-                    // Format as MM/YY
-                    let v = e.target.value.replace(/[^0-9]/g, "").slice(0, 4);
-                    if (v.length > 2) v = v.slice(0, 2) + "/" + v.slice(2);
-                    form.setFieldValue("expiry", v);
-                  }}
-                  inputMode="numeric"
-                  required
-                />
-                <PasswordInput
-                  label="CVV"
-                  placeholder="123"
-                  leftSection={<IconLock size={18} />}
-                  maxLength={4}
-                  {...form.getInputProps("cvv")}
-                  inputMode="numeric"
-                  required
-                />
-              </Group>
-              <Button
-                type="submit"
-                size="md"
-                radius="md"
-                fullWidth
-                className="pay-now-btn"
-                loading={loading}
-                disabled={loading}
-                mt={8}
-              >
-                {loading ? <Loader size={20} color="white" /> : "Pay Now"}
-              </Button>
-            </Stack>
-          </form>
-        </Paper>
-      </Container>
-    </div>
+    <>
+      {context && context.profile ? (
+        <Modal
+          opened={opened}
+          onClose={handleClose}
+          size="md"
+          centered
+          withCloseButton={false}
+          className="stripe-payment-modal"
+          overlayProps={{
+            blur: 2,
+            opacity: 0.6,
+          }}
+        >
+          <div className="flutterwave-form-container">
+            <Container size={420} my={60}>
+              <Paper radius={24} p={32} shadow="xl" className="form">
+                <Center mb={16}>
+                  <IconCreditCard size={40} color="#7c3aed" />
+                </Center>
+                <Title order={2} ta="center" mb={8} className="gradient-title">
+                  Card Payment
+                </Title>
+                <Text c="dimmed" size="sm" ta="center" mb={24}>
+                  Enter your card details to complete your payment securely.
+                </Text>
+                <form onSubmit={form.onSubmit(handleSubmit)} autoComplete="off">
+                  <Stack gap={18}>
+                    <TextInput
+                      label="Card Number"
+                      placeholder="1234 5678 9012 3456"
+                      leftSection={<IconCreditCard size={18} />}
+                      maxLength={19}
+                      {...form.getInputProps("cardNumber")}
+                      onChange={(e) => {
+                        // Format as 1234 5678 9012 3456
+                        let v = e.target.value.replace(/\D/g, "").slice(0, 16);
+                        v = v.replace(/(.{4})/g, "$1 ").trim();
+                        form.setFieldValue("cardNumber", v);
+                      }}
+                      inputMode="numeric"
+                      required
+                    />
+                    <TextInput
+                      label="Cardholder Name"
+                      placeholder="Name on card"
+                      leftSection={<IconUser size={18} />}
+                      {...form.getInputProps("cardName")}
+                      required
+                    />
+                    <Group grow>
+                      <TextInput
+                        label="Expiry Date"
+                        placeholder="MM/YY"
+                        leftSection={<IconCalendar size={18} />}
+                        maxLength={5}
+                        {...form.getInputProps("expiry")}
+                        onChange={(e) => {
+                          // Format as MM/YY
+                          let v = e.target.value
+                            .replace(/[^0-9]/g, "")
+                            .slice(0, 4);
+                          if (v.length > 2)
+                            v = v.slice(0, 2) + "/" + v.slice(2);
+                          form.setFieldValue("expiry", v);
+                        }}
+                        inputMode="numeric"
+                        required
+                      />
+                      <PasswordInput
+                        label="CVV"
+                        placeholder="123"
+                        leftSection={<IconLock size={18} />}
+                        maxLength={4}
+                        {...form.getInputProps("cvv")}
+                        inputMode="numeric"
+                        required
+                      />
+                    </Group>
+                    <Button
+                      type="submit"
+                      size="md"
+                      radius="md"
+                      fullWidth
+                      className="pay-now-btn"
+                      loading={loading}
+                      disabled={loading}
+                      mt={8}
+                    >
+                      {loading ? <Loader size={20} color="white" /> : "Pay Now"}
+                    </Button>
+                  </Stack>
+                </form>
+              </Paper>
+            </Container>
+          </div>
+        </Modal>
+      ) : (
+        <div>
+          <Text>Please login to continue</Text>
+        </div>
+      )}
+    </>
   );
 };
 
-export default FlutterwaveForm;
+export default FlutterwaveModal;

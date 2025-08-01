@@ -1,71 +1,58 @@
-import React, { useState, useEffect, useContext } from "react";
-import { Endpoints } from "../../Lib/endpoints";
-import { useParams, useNavigate, Link } from "react-router-dom";
 import {
-  Text,
-  Image,
-  Stack,
-  Group,
-  Paper,
-  Button,
-  Container,
-  Loader,
-  Title,
-  SimpleGrid,
-  Card,
-  Badge,
-  Divider,
-  Modal,
   Alert,
+  Badge,
+  Button,
+  Card,
+  Container,
+  Divider,
+  Group,
+  Image,
+  Modal,
+  Paper,
+  SimpleGrid,
+  Stack,
+  Text,
+  Title,
 } from "@mantine/core";
+import React, { useContext, useEffect, useState } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { Endpoints } from "../../Lib/endpoints";
 
 import { useDisclosure } from "@mantine/hooks";
 
 import {
-  IconChevronRight,
-  IconCreditCard,
-  IconCheck,
-  IconClock,
-  IconUsers,
-  IconStar,
-  IconBook,
-  IconMail,
   IconAlertCircle,
+  IconBook,
+  IconCheck,
+  IconChevronRight,
+  IconClock,
+  IconCreditCard,
+  IconMail,
   IconRefresh,
+  IconStar,
+  IconUsers,
 } from "@tabler/icons-react";
 
 import { useTranslation } from "react-i18next";
 
-import {
-  Colors,
-  HttpErrorCodes,
-  HttpErrorCodesObj,
-  HttpSuccessCodes,
-  HttpSuccessCodesObj,
-} from "../../Lib/data";
+import { Colors, HttpSuccessCodesObj } from "../../Lib/data";
 import {
   DefaultErrorNotification,
+  DefaultSuccessNotification,
   getCurrencySymbol,
   getEllipsisFromString,
 } from "../../Lib/methods";
-import { PerformRequest, usePerformRequest } from "../../Lib/usePerformRequest";
-import {
-  CheckoutProps,
-  PlanProps,
-  StudentProps,
-  TransactionProps,
-  CourseProps,
-} from "../../Lib/types";
 import { NonPaginatedResponse, PaginatedResponse } from "../../Lib/responses";
-import { DefaultSuccessNotification } from "../../Lib/methods";
-import StripePaymentModal from "../StripePayment";
-import FlutterwavePaymentModal from "../FlutterwavePayment";
+import { CourseProps, PlanProps, StudentProps } from "../../Lib/types";
+import { PerformRequest, usePerformRequest } from "../../Lib/usePerformRequest";
 import PaymentMethodSelectionModal from "../PaymentMethodSelection";
+import StripePaymentModal from "../StripePayment";
 
-import "./styles.scss";
+import { motion } from "framer-motion";
 import MegaLoader from "../../Components/MegaLoader";
 import { AppContext } from "../Dashboard";
-import { motion } from "framer-motion";
+import "./styles.scss";
+import FlutterwaveModal from "../FlutterwaveForm";
 
 // Note: Make sure to set REACT_APP_STRIPE_PUBLISHABLE_KEY in your .env file
 // Example: REACT_APP_STRIPE_PUBLISHABLE_KEY=pk_test_your_stripe_key_here
@@ -450,7 +437,7 @@ const PurchasePlan: React.FC = () => {
                     </Badge>
                   </Group>
                 </div>
-                <Link to="/form">Form</Link>
+
                 <Button
                   size="md"
                   color={isAlreadyEnrolled ? "gray" : Colors.PurplePrimary}
@@ -672,14 +659,13 @@ const PurchasePlan: React.FC = () => {
       />
 
       {/* Flutterwave Payment Modal */}
-      <FlutterwavePaymentModal
+      <FlutterwaveModal
         opened={flutterwaveModalOpened}
         onClose={() => setFlutterwaveModalOpened(false)}
         planDetails={plan.data}
         customerInfo={customerInfo}
         onSuccess={handleFlutterwavePaymentSuccess}
         onError={handleFlutterwavePaymentError}
-        onPaymentMethodId={handleFlutterwavePaymentMethodId}
       />
 
       {/* Payment Method Selection Modal */}
