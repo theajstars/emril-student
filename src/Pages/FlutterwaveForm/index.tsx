@@ -12,27 +12,20 @@ import {
   Title,
 } from "@mantine/core";
 import { useForm } from "@mantine/form";
-import { IconCalendar, IconCreditCard, IconLock, IconUser } from "@tabler/icons-react";
+import { IconCalendar, IconCreditCard, IconLock, IconPhone, IconUser } from "@tabler/icons-react";
 import { useContext, useState } from "react";
 import { FlutterwaveLogoSmall } from "../../Lib/data";
 import { PlanProps } from "../../Lib/types";
 import { AppContext } from "../Dashboard";
 import "./styles.scss";
+import { PerformRequest } from "../../Lib/usePerformRequest";
 
 const validateCardNumber = (value: string) => {
   const sanitized = value.replace(/\s+/g, "");
   if (!/^[0-9]{16}$/.test(sanitized)) return "Card number must be 16 digits";
   return null;
 };
-const validateExpiry = (value: string) => {
-  if (!/^(0[1-9]|1[0-2])\/(\d{2})$/.test(value)) return "Format MM/YY";
-  // Check if expired
-  const [mm, yy] = value.split("/").map(Number);
-  const now = new Date();
-  const exp = new Date(2000 + yy, mm);
-  if (exp < now) return "Card expired";
-  return null;
-};
+
 const validateCVV = (value: string) => {
   if (!/^[0-9]{3,4}$/.test(value)) return "CVV must be 3 or 4 digits";
   return null;
@@ -59,31 +52,43 @@ const FlutterwaveModal = ({
   onSuccess,
   onError,
 }: FlutterwaveModalProps) => {
-  const [loading, setLoading] = useState(false);
+  const [isLoading, setLoading] = useState(false);
+
+  const validateExpiryMonth = (value: string) => {
+    const month = parseInt(value);
+    if (!/^\d{1,2}$/.test(value)) return "Enter a valid month (1-12)";
+    if (month < 1 || month > 12) return "Month must be between 1 and 12";
+    return null;
+  };
+
+  const validateExpiryYear = (value: string) => {
+    const currentYear = new Date().getFullYear() % 100; // Get last 2 digits of year
+    const year = parseInt(value);
+    if (!/^\d{2}$/.test(value)) return "Enter a valid 2-digit year";
+    if (year < currentYear) return "Card has expired";
+    if (year > currentYear + 10) return "Year too far in the future";
+    return null;
+  };
   const cardForm = useForm({
     initialValues: {
       cardNumber: "",
       cardName: "",
-      expiry: "",
+      expiryMonth: "",
+      expiryYear: "",
+      phoneNumber: "",
       cvv: "",
     },
     validate: {
       cardNumber: validateCardNumber,
       cardName: (v) => (v.trim().length < 2 ? "Enter cardholder name" : null),
-      expiry: validateExpiry,
+
+      expiryMonth: validateExpiryMonth,
+      expiryYear: validateExpiryYear,
       cvv: validateCVV,
+      phoneNumber: (v) => (v && v.trim().length >= 7 ? null : "Enter a valid phone number"),
     },
   });
 
-  const handleSubmit = (values: typeof cardForm.values) => {
-    setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      cardForm.reset();
-      // Show success notification or animation here
-      alert("Payment submitted! (Demo only)");
-    }, 1800);
-  };
   const context = useContext(AppContext);
   const handleClose = () => {
     onClose();
@@ -94,16 +99,19 @@ const FlutterwaveModal = ({
     const { hasErrors } = cardForm.validate();
     if (!hasErrors && planDetails && planDetails.id) {
       try {
-        const { cardNumber, cardName, expiry, cvv } = cardForm.values;
+        setLoading(true);
+        const { cardNumber, cardName, expiryMonth, expiryYear, cvv, phoneNumber } = cardForm.values;
         const d = {
           planID: planDetails?.id,
           card_number: cardNumber,
           cvv,
-          // expiry_month, expiry_year
+          expiry_month: expiryMonth,
+          expiry_year: expiryYear,
           amount: planDetails.price,
-          // phone_number
+          phone_number: phoneNumber,
           cardholder_name: cardName,
         };
+        const r = await PerformRequest;
       } catch (error) {}
     }
   };
@@ -124,79 +132,95 @@ const FlutterwaveModal = ({
         >
           <div className="flutterwave-form-container">
             <Paper radius={24} p={32} shadow="xl" className="form">
-              <Center mb={16}>
+              <Center>
                 <img className="flutterwave-logo" src={FlutterwaveLogoSmall} alt="" />
               </Center>
-              <Title order={2} ta="center" mb={8} className="gradient-title">
-                Card Payment
-              </Title>
-              <Text c="dimmed" size="sm" ta="center" mb={24}>
-                Enter your card details to complete your payment securely.
+              <Text c="dimmed" size="sm" ta="center" mb={15}>
+                Checkout With Flutterwave
               </Text>
-              <form onSubmit={cardForm.onSubmit(handleSubmit)} autoComplete="off">
-                <Stack gap={18}>
+
+              <Stack gap={18}>
+                <TextInput
+                  label="Card Number"
+                  placeholder="1234 5678 9012 3456"
+                  leftSection={<IconCreditCard size={18} />}
+                  maxLength={19}
+                  {...cardForm.getInputProps("cardNumber")}
+                  onChange={(e) => {
+                    // Format as 1234 5678 9012 3456
+                    let v = e.target.value.replace(/\D/g, "").slice(0, 16);
+                    v = v.replace(/(.{4})/g, "$1 ").trim();
+                    cardForm.setFieldValue("cardNumber", v);
+                  }}
+                  inputMode="numeric"
+                  required
+                />
+                <TextInput
+                  label="Cardholder Name"
+                  placeholder="Name on card"
+                  leftSection={<IconUser size={18} />}
+                  {...cardForm.getInputProps("cardName")}
+                  required
+                />
+                <TextInput
+                  label="Phone Number"
+                  placeholder="Phone Number"
+                  leftSection={<IconPhone size={18} />}
+                  {...cardForm.getInputProps("phoneNumber")}
+                />
+                <Group grow>
                   <TextInput
-                    label="Card Number"
-                    placeholder="1234 5678 9012 3456"
-                    leftSection={<IconCreditCard size={18} />}
-                    maxLength={19}
-                    {...cardForm.getInputProps("cardNumber")}
+                    label="Expiry Month"
+                    placeholder="MM"
+                    leftSection={<IconCalendar size={18} />}
+                    maxLength={2}
+                    {...cardForm.getInputProps("expiryMonth")}
                     onChange={(e) => {
-                      // Format as 1234 5678 9012 3456
-                      let v = e.target.value.replace(/\D/g, "").slice(0, 16);
-                      v = v.replace(/(.{4})/g, "$1 ").trim();
-                      cardForm.setFieldValue("cardNumber", v);
+                      // Format as MM/YY
+                      let v = e.target.value.replace(/[^0-9]/g, "").slice(0, 2);
+                      cardForm.setFieldValue("expiryMonth", v);
                     }}
                     inputMode="numeric"
                     required
                   />
                   <TextInput
-                    label="Cardholder Name"
-                    placeholder="Name on card"
-                    leftSection={<IconUser size={18} />}
-                    {...cardForm.getInputProps("cardName")}
+                    label="Expiry Year"
+                    placeholder="YY"
+                    leftSection={<IconCalendar size={18} />}
+                    maxLength={2}
+                    {...cardForm.getInputProps("expiryYear")}
+                    onChange={(e) => {
+                      // Format as MM/YY
+                      let v = e.target.value.replace(/[^0-9]/g, "").slice(0, 2);
+                      cardForm.setFieldValue("expiryYear", v);
+                    }}
+                    inputMode="numeric"
                     required
                   />
-                  <Group grow>
-                    <TextInput
-                      label="Expiry Date"
-                      placeholder="MM/YY"
-                      leftSection={<IconCalendar size={18} />}
-                      maxLength={5}
-                      {...cardForm.getInputProps("expiry")}
-                      onChange={(e) => {
-                        // Format as MM/YY
-                        let v = e.target.value.replace(/[^0-9]/g, "").slice(0, 4);
-                        if (v.length > 2) v = v.slice(0, 2) + "/" + v.slice(2);
-                        cardForm.setFieldValue("expiry", v);
-                      }}
-                      inputMode="numeric"
-                      required
-                    />
-                    <PasswordInput
-                      label="CVV"
-                      placeholder="123"
-                      leftSection={<IconLock size={18} />}
-                      maxLength={4}
-                      {...cardForm.getInputProps("cvv")}
-                      inputMode="numeric"
-                      required
-                    />
-                  </Group>
-                  <Button
-                    type="submit"
-                    size="md"
-                    radius="md"
-                    fullWidth
-                    className="pay-now-btn"
-                    loading={loading}
-                    disabled={loading}
-                    mt={8}
-                  >
-                    {loading ? <Loader size={20} color="white" /> : "Pay Now"}
-                  </Button>
-                </Stack>
-              </form>
+                  <PasswordInput
+                    label="CVV"
+                    placeholder="123"
+                    leftSection={<IconLock size={18} />}
+                    maxLength={4}
+                    {...cardForm.getInputProps("cvv")}
+                    inputMode="numeric"
+                    required
+                  />
+                </Group>
+                <Button
+                  type="submit"
+                  size="md"
+                  radius="md"
+                  fullWidth
+                  className="pay-now-btn"
+                  loading={isLoading}
+                  onClick={InitiatePayment}
+                  disabled={isLoading}
+                  mt={8}
+                >
+                  {isLoading ? <Loader size={20} color="white" /> : "Pay Now"}
+                </Button>
+              </Stack>
             </Paper>
           </div>
         </Modal>
