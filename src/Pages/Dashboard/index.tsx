@@ -37,7 +37,7 @@ export const AppContext = createContext<AppContextProps | undefined>(undefined);
 
 const Dashboard: React.FC = () => {
   const navigate = useNavigate();
-  const globalContext = useContext(AllFatherContext);
+  const allFatherContext = useContext(AllFatherContext);
 
   const {
     data: studentProfile,
@@ -53,8 +53,8 @@ const Dashboard: React.FC = () => {
     isLoading: isLoadingPlans,
     reloadData: reloadPlans,
   } = usePerformRequest<PaginatedResponse<PlanProps[]>>({
-    method: Endpoints.GetPlans(1, 300).method,
-    route: Endpoints.GetPlans(1, 300).route,
+    method: Endpoints.GetPlans(1, 300, allFatherContext?.locationInformation?.currency).method,
+    route: Endpoints.GetPlans(1, 300, allFatherContext?.locationInformation?.currency).route,
   });
 
   const {
@@ -86,7 +86,7 @@ const Dashboard: React.FC = () => {
   };
 
   // Use theme from global context
-  const { theme, setTheme } = globalContext || {
+  const { theme, setTheme } = allFatherContext || {
     theme: "light",
     setTheme: () => {},
   };

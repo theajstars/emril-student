@@ -1,11 +1,11 @@
-import { EndpointReponseProps, ProfileTypeProps } from "../types";
-// const baseURL = "http://localhost:8080";
-const baseURL = process.env.REACT_APP_BASE_URL;
+import { CurrencyProps, EndpointReponseProps, ProfileTypeProps } from "../types";
+const baseURL = "http://localhost:8080";
+// const baseURL = process.env.REACT_APP_BASE_URL;
 export const Endpoints = {
   GetStudentLocation: (): EndpointReponseProps => {
     return {
       route: `${baseURL}/student/location`,
-      method: "GET",
+      method: "POST",
     };
   },
   GetStudentLogin: (): EndpointReponseProps => {
@@ -57,14 +57,16 @@ export const Endpoints = {
       method: "GET",
     };
   },
-  GetPlans: (page: number, limit: number): EndpointReponseProps => {
+  GetPlans: (page: number, limit: number, currency?: CurrencyProps): EndpointReponseProps => {
     return {
-      route: `${baseURL}/student/plans/filter?page=${page}&limit=${limit}`,
+      route: `${baseURL}/student/plans/filter?page=${page}&limit=${limit}&currency=${
+        currency ?? "USD"
+      }`,
       method: "POST",
     };
   },
 
-  GetSinglePlanDetails: (planID: string, currency?: string): EndpointReponseProps => {
+  GetSinglePlanDetails: (planID: string, currency?: CurrencyProps): EndpointReponseProps => {
     return {
       route: `${baseURL}/student/plan/${planID}/${currency ?? "USD"}`,
       method: "GET",

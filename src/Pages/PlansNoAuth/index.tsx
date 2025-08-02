@@ -56,8 +56,8 @@ const PlansNoAuth = () => {
   const { data: plans, isLoading: isLoadingPlans } = usePerformRequest<
     PaginatedResponse<PlanProps[]>
   >({
-    method: Endpoints.GetPlans(1, 30).method,
-    route: Endpoints.GetPlans(1, 30).route,
+    method: Endpoints.GetPlans(1, 30, allFatherContext?.locationInformation?.currency).method,
+    route: Endpoints.GetPlans(1, 30, allFatherContext?.locationInformation?.currency).route,
   });
 
   const {

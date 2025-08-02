@@ -74,8 +74,14 @@ const PurchasePlan: React.FC = () => {
   const { data: plan, isLoading: isLoadingPlan } = usePerformRequest<
     NonPaginatedResponse<PlanProps>
   >({
-    method: Endpoints.GetSinglePlanDetails(planID as string).method,
-    route: Endpoints.GetSinglePlanDetails(planID as string).route,
+    method: Endpoints.GetSinglePlanDetails(
+      planID as string,
+      allFatherContext?.locationInformation?.currency
+    ).method,
+    route: Endpoints.GetSinglePlanDetails(
+      planID as string,
+      allFatherContext?.locationInformation?.currency
+    ).route,
   });
 
   const {
