@@ -22,7 +22,8 @@ import { PerformRequest } from "../../Lib/usePerformRequest";
 import { FlutterwaveInitiatePaymentResponse, NonPaginatedResponse } from "../../Lib/responses";
 import { Endpoints } from "../../Lib/endpoints";
 import { useDisclosure } from "@mantine/hooks";
-import { DefaultSuccessNotification } from "../../Lib/methods";
+import { DefaultSuccessNotification, DefaultErrorNotification } from "../../Lib/methods";
+import { useNavigate } from "react-router-dom";
 
 const validateCardNumber = (value: string) => {
   const sanitized = value.replace(/\s+/g, "");
@@ -57,6 +58,8 @@ const FlutterwaveModal = ({
   onError,
 }: FlutterwaveModalProps) => {
   const [isLoading, setLoading] = useState(false);
+
+  const navigate = useNavigate();
 
   const validateExpiryMonth = (value: string) => {
     const month = parseInt(value);
@@ -144,8 +147,11 @@ const FlutterwaveModal = ({
             OpenCodeModal();
           } else if (r.status === HttpSuccessCodesObj.Created) {
             // SUCCESSFUL AND AUTHORIZATION NOT REQUIRED
+            DefaultSuccessNotification("Payment successful");
+            navigate("/d/courses");
           } else {
             // Payment failed lmaoo 🤣🤣🤣🤣
+            DefaultErrorNotification("Payment failed");
           }
         }
       } catch (error) {}
@@ -172,8 +178,10 @@ const FlutterwaveModal = ({
           if (r.status === HttpSuccessCodesObj.Success) {
             // Payment successful
             DefaultSuccessNotification("Payment successful");
+            navigate("/d/courses");
           } else {
             // Payment failed lmaoo 🤣🤣🤣🤣
+            DefaultErrorNotification("Payment failed");
           }
         }
       } catch (error) {}
