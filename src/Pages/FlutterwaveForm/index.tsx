@@ -21,6 +21,7 @@ import "./styles.scss";
 import { PerformRequest } from "../../Lib/usePerformRequest";
 import { FlutterwaveInitiatePaymentResponse, NonPaginatedResponse } from "../../Lib/responses";
 import { Endpoints } from "../../Lib/endpoints";
+import { useDisclosure } from "@mantine/hooks";
 
 const validateCardNumber = (value: string) => {
   const sanitized = value.replace(/\s+/g, "");
@@ -97,6 +98,7 @@ const FlutterwaveModal = ({
   };
 
   const [reference, setReference] = useState<string | undefined>(undefined);
+  const [isOtpModalOpen, { open: OpenOtpModal, close: CloseOtpModal }] = useDisclosure(false);
   // INITIATE PAYMENT MIGHT ALSO FINALIZE PAYMENT IF NO FURTHER AUTHORIZATION FROM THE CARD ISSUER IS REQUIRED
   const InitiatePayment = async () => {
     const { hasErrors } = cardForm.validate();
@@ -127,6 +129,7 @@ const FlutterwaveModal = ({
           if (r.status === HttpSuccessCodesObj.Success) {
             setReference(r?.data?.data?.transaction?.flwReference);
             // SUCCESSFUL BUT AUTHORIZATION REQUIRED (OTP SENT TO PHONE)
+            OpenOtpModal();
           } else if (r.status === HttpSuccessCodesObj.Created) {
             // SUCCESSFUL AND AUTHORIZATION NOT REQUIRED
           } else {
