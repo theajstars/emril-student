@@ -52,9 +52,9 @@ const Dashboard: React.FC = () => {
     data: plans,
     isLoading: isLoadingPlans,
     reloadData: reloadPlans,
-  } = usePerformRequest<PaginatedResponse<PlanProps[]>>({
-    method: Endpoints.GetPlans(1, 300, allFatherContext?.locationInformation?.currency).method,
-    route: Endpoints.GetPlans(1, 300, allFatherContext?.locationInformation?.currency).route,
+  } = usePerformRequest<NonPaginatedResponse<PlanProps[]>>({
+    method: Endpoints.GetPlans(allFatherContext?.locationInformation?.currency).method,
+    route: Endpoints.GetPlans(allFatherContext?.locationInformation?.currency).route,
   });
 
   const {

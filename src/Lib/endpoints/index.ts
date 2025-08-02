@@ -57,12 +57,10 @@ export const Endpoints = {
       method: "GET",
     };
   },
-  GetPlans: (page: number, limit: number, currency?: CurrencyProps): EndpointReponseProps => {
+  GetPlans: (currency?: CurrencyProps): EndpointReponseProps => {
     return {
-      route: `${baseURL}/student/plans/filter?page=${page}&limit=${limit}&currency=${
-        currency ?? "USD"
-      }`,
-      method: "POST",
+      route: `${baseURL}/student/plans/get?currency=${currency ?? "USD"}`,
+      method: "GET",
     };
   },
 
