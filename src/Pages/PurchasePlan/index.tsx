@@ -15,7 +15,7 @@ import {
   Title,
 } from "@mantine/core";
 import React, { useContext, useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { Endpoints } from "../../Lib/endpoints";
 
 import { useDisclosure } from "@mantine/hooks";
@@ -49,17 +49,18 @@ import PaymentMethodSelectionModal from "../PaymentMethodSelection";
 import StripePaymentModal from "../StripePayment";
 
 import { motion } from "framer-motion";
+import { AllFatherContext } from "../../App";
 import MegaLoader from "../../Components/MegaLoader";
 import { AppContext } from "../Dashboard";
-import "./styles.scss";
 import FlutterwaveModal from "../FlutterwaveForm";
-
+import "./styles.scss";
 // Note: Make sure to set REACT_APP_STRIPE_PUBLISHABLE_KEY in your .env file
 // Example: REACT_APP_STRIPE_PUBLISHABLE_KEY=pk_test_your_stripe_key_here
 const PurchasePlan: React.FC = () => {
   const { t } = useTranslation();
 
   const context = useContext(AppContext);
+  const allFatherContext = useContext(AllFatherContext);
   const { planID } = useParams();
   const navigate = useNavigate();
   const isRenewalPayment = false;
@@ -368,7 +369,7 @@ const PurchasePlan: React.FC = () => {
               <Group justify="space-between" mt="xl">
                 <div>
                   <Text fw={700} fz={30} c={Colors.GreenPrimary}>
-                    {getCurrencySymbol(context?.currency)}
+                    {getCurrencySymbol(allFatherContext?.locationInformation?.currency)}
                     {plan.data.price.toLocaleString()}
                     <span
                       style={{

@@ -5,11 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { Button, Divider, Modal, Paper, Text } from "@mantine/core";
 import { useDisclosure, useViewportSize } from "@mantine/hooks";
 
-import {
-  IconChevronDown,
-  IconChevronRight,
-  IconChevronUp,
-} from "@tabler/icons-react";
+import { IconChevronDown, IconChevronRight, IconChevronUp } from "@tabler/icons-react";
 
 import { motion } from "framer-motion";
 import { usePaystackPayment } from "react-paystack";
@@ -39,6 +35,7 @@ import { NonPaginatedResponse } from "../../Lib/responses";
 import { ThemeValueProps } from "../../Context/AppContext";
 import "./styles.scss";
 import { AppContext } from "../../Pages/Dashboard";
+import { AllFatherContext } from "../../App";
 
 interface MyCartSectionProps {
   totalSaved: number;
@@ -61,27 +58,23 @@ const MyCartSection = ({
   const [theme, setTheme] = useState<ThemeValueProps>("light");
   const navigate = useNavigate();
   const context = useContext(AppContext);
+  const allFatherContext = useContext(AllFatherContext);
 
   const { width: browserCurrentWidth } = useViewportSize();
   const isSmallScreen = browserCurrentWidth < 3000000;
 
-  const [isCartShowing, { open: OpenCart, close: CloseCart }] =
-    useDisclosure(false);
+  const [isCartShowing, { open: OpenCart, close: CloseCart }] = useDisclosure(false);
   const height = isSmallScreen ? (isCartShowing ? "250px" : "120px") : "250px";
 
-  const [
-    isPaymentModalOpened,
-    { open: OpenPaymentModal, close: ClosePaymentModal },
-  ] = useDisclosure(false);
+  const [isPaymentModalOpened, { open: OpenPaymentModal, close: ClosePaymentModal }] =
+    useDisclosure(false);
 
   const [couponVerificationStatus, setCouponVerificationStatus] = useState<
     "unset" | "verified" | "verifying" | "error" | "unverified"
   >("unset");
 
-  const [
-    isPaymentLoading,
-    { open: StartPaymentLoading, close: StopPaymentLoading },
-  ] = useDisclosure(false);
+  const [isPaymentLoading, { open: StartPaymentLoading, close: StopPaymentLoading }] =
+    useDisclosure(false);
 
   const initializePayment = usePaystackPayment({} as PaystackHookConfig);
   const {
@@ -103,22 +96,18 @@ const MyCartSection = ({
       planID: plan.id,
     };
 
-    const rCheckout = await PerformRequest<NonPaginatedResponse<CheckoutProps>>(
-      {
-        method: isRenewalPayment
-          ? Endpoints.GetCheckoutStudent().method
-          : Endpoints.GetCheckoutStudent().method,
-        route: isRenewalPayment
-          ? Endpoints.GetCheckoutStudent().route
-          : Endpoints.GetCheckoutStudent().route,
-        data: isRenewalPayment
-          ? checkoutPaymentForRenewals
-          : checkoutPayloadForNewPayment,
-        callback: () => {
-          StopPaymentLoading();
-        },
-      }
-    );
+    const rCheckout = await PerformRequest<NonPaginatedResponse<CheckoutProps>>({
+      method: isRenewalPayment
+        ? Endpoints.GetCheckoutStudent().method
+        : Endpoints.GetCheckoutStudent().method,
+      route: isRenewalPayment
+        ? Endpoints.GetCheckoutStudent().route
+        : Endpoints.GetCheckoutStudent().route,
+      data: isRenewalPayment ? checkoutPaymentForRenewals : checkoutPayloadForNewPayment,
+      callback: () => {
+        StopPaymentLoading();
+      },
+    });
     StopPaymentLoading();
     if (rCheckout) {
       if (rCheckout.status === HttpSuccessCodesObj.Created) {
@@ -219,19 +208,12 @@ const MyCartSection = ({
                   <div className="flex-col">
                     <Text
                       className="header"
-                      c={
-                        theme === "light"
-                          ? Colors.GreenSecondary
-                          : Colors.GreenSecondary
-                      }
+                      c={theme === "light" ? Colors.GreenSecondary : Colors.GreenSecondary}
                     >
                       Selected Plan
                     </Text>
                     <div className="flex-row align-center">
-                      <IconChevronRight
-                        size={14}
-                        color={Colors.PurplePrimary}
-                      />
+                      <IconChevronRight size={14} color={Colors.PurplePrimary} />
                       <Text fz="sm" c={Colors.PurplePrimary}>
                         {plan.name}
                       </Text>
@@ -256,16 +238,12 @@ const MyCartSection = ({
                 <Text
                   className="header"
                   mb={-5}
-                  c={
-                    theme === "light"
-                      ? Colors.PurplePrimary
-                      : Colors.BlackPrimary
-                  }
+                  c={theme === "light" ? Colors.PurplePrimary : Colors.BlackPrimary}
                 >
                   Total Cost
                 </Text>
                 <Text className="total">
-                  {getCurrencySymbol(context?.currency)}
+                  {getCurrencySymbol(allFatherContext?.locationInformation?.currency)}
                   {getFinancialValueFromNumeric(totalAmount)}
                 </Text>
                 <Button
@@ -285,7 +263,7 @@ const MyCartSection = ({
             <div className="flex-col">
               <Text c={Colors.White}>Total Cost</Text>
               <Text c={Colors.WhiteBlueTransparent} fz={35} fw={500}>
-                {getCurrencySymbol(context?.currency)}
+                {getCurrencySymbol(allFatherContext?.locationInformation?.currency)}
                 {getFinancialValueFromNumeric(totalAmount)}
               </Text>
             </div>
@@ -355,7 +333,7 @@ const MyCartSection = ({
           </Text>
 
           <Text fz={24} c={Colors.GreenPrimary} fw={500}>
-            {getCurrencySymbol(context?.currency)}
+            {getCurrencySymbol(allFatherContext?.locationInformation?.currency)}
             {getFinancialValueFromNumeric(totalAmount)}
           </Text>
           <Divider w="100%" my={10} />
@@ -374,9 +352,7 @@ const MyCartSection = ({
           )}
           <Button
             color={
-              studentProfile && studentProfile.data
-                ? Colors.GreenPrimary
-                : Colors.OrangePrimary
+              studentProfile && studentProfile.data ? Colors.GreenPrimary : Colors.OrangePrimary
             }
             fullWidth
             h={40}

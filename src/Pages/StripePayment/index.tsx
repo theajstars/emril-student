@@ -33,12 +33,7 @@ import {
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { loadStripe } from "@stripe/stripe-js";
-import {
-  Elements,
-  CardElement,
-  useStripe,
-  useElements,
-} from "@stripe/react-stripe-js";
+import { Elements, CardElement, useStripe, useElements } from "@stripe/react-stripe-js";
 import "./styles.scss";
 import {
   DefaultErrorNotification,
@@ -51,6 +46,7 @@ import { PlanProps, StudentProps } from "../../Lib/types";
 import { AppContext } from "../Dashboard";
 import MegaLoader from "../../Components/MegaLoader";
 import { useNavigate } from "react-router-dom";
+import { AllFatherContext } from "../../App";
 
 // Initialize Stripe (replace with your publishable key)
 const stripePromise = loadStripe(
@@ -96,6 +92,7 @@ const CheckoutForm: React.FC<{
   const stripe = useStripe();
   const navigate = useNavigate();
   const context = useContext(AppContext);
+  const allFatherContext = useContext(AllFatherContext);
   const elements = useElements();
   const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
@@ -189,7 +186,7 @@ const CheckoutForm: React.FC<{
           <Group justify="space-between" mb="xs">
             <Text fw={600}>{planDetails.name}</Text>
             <Text fw={600}>
-              {getCurrencySymbol(context?.currency)}
+              {getCurrencySymbol(allFatherContext?.locationInformation?.currency)}
               {planDetails.price}
             </Text>
           </Group>
@@ -205,7 +202,7 @@ const CheckoutForm: React.FC<{
               Total
             </Text>
             <Text fw={700} size="lg" c="violet">
-              {getCurrencySymbol(context?.currency)}
+              {getCurrencySymbol(allFatherContext?.locationInformation?.currency)}
               {totals.toFixed(2)}
             </Text>
           </Group>
@@ -236,9 +233,7 @@ const CheckoutForm: React.FC<{
               label="First Name"
               placeholder="John"
               value={billingInfo.firstName}
-              onChange={(e) =>
-                setBillingInfo({ ...billingInfo, firstName: e.target.value })
-              }
+              onChange={(e) => setBillingInfo({ ...billingInfo, firstName: e.target.value })}
               required
               style={{ flex: 1 }}
             />
@@ -247,9 +242,7 @@ const CheckoutForm: React.FC<{
               label="Last Name"
               placeholder="Doe"
               value={billingInfo.lastName}
-              onChange={(e) =>
-                setBillingInfo({ ...billingInfo, lastName: e.target.value })
-              }
+              onChange={(e) => setBillingInfo({ ...billingInfo, lastName: e.target.value })}
               required
               style={{ flex: 1 }}
             />
@@ -260,9 +253,7 @@ const CheckoutForm: React.FC<{
             label="Email Address"
             placeholder="john.doe@example.com"
             value={billingInfo.email}
-            onChange={(e) =>
-              setBillingInfo({ ...billingInfo, email: e.target.value })
-            }
+            onChange={(e) => setBillingInfo({ ...billingInfo, email: e.target.value })}
             leftSection={<IconMail size={16} />}
             required
           />
@@ -303,7 +294,7 @@ const CheckoutForm: React.FC<{
         >
           {loading
             ? "Processing..."
-            : `Subscribe for ${getCurrencySymbol(context?.currency)}
+            : `Subscribe for ${getCurrencySymbol(allFatherContext?.locationInformation?.currency)}
             ${totals.toFixed(2)}/month`}
         </Button>
       </Stack>
@@ -320,9 +311,9 @@ const StripePaymentModal: React.FC<StripePaymentModalProps> = ({
   onError,
 }) => {
   const { t } = useTranslation();
-  const [paymentStatus, setPaymentStatus] = useState<
-    "idle" | "processing" | "success" | "error"
-  >("idle");
+  const [paymentStatus, setPaymentStatus] = useState<"idle" | "processing" | "success" | "error">(
+    "idle"
+  );
   const [errorMessage, setErrorMessage] = useState("");
 
   const handleSuccess = () => {
@@ -369,12 +360,7 @@ const StripePaymentModal: React.FC<StripePaymentModalProps> = ({
                   </Text>
                 </div>
               </Group>
-              <ActionIcon
-                variant="subtle"
-                size="lg"
-                onClick={handleClose}
-                className="close-button"
-              >
+              <ActionIcon variant="subtle" size="lg" onClick={handleClose} className="close-button">
                 <IconX size={20} />
               </ActionIcon>
             </Group>

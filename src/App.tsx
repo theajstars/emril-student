@@ -16,7 +16,7 @@ import "@mantine/notifications/styles.css";
 import { createContext, useEffect, useState } from "react";
 import { AllFatherContextProps } from "./Context/AllFatherContext";
 import { ThemeValueProps } from "./Context/AppContext";
-import { CurrencyProps, StudentProps } from "./Lib/types";
+import { CurrencyProps, StudentProps, LocationInformationProps } from "./Lib/types";
 
 // i18n imports
 import "./Lib/i18n";
@@ -34,7 +34,7 @@ import SingleCourse from "./Pages/SingleCourse";
 import { useCountryDetection } from "./Hooks";
 import { Endpoints } from "./Lib/endpoints";
 import { NonPaginatedResponse } from "./Lib/responses";
-import { usePerformRequest } from "./Lib/usePerformRequest";
+import { PerformRequest, usePerformRequest } from "./Lib/usePerformRequest";
 import Account from "./Pages/Account";
 import CompleteResetPassword from "./Pages/Auth/CompleteResetPassword";
 import RequestResetPassword from "./Pages/Auth/RequestResetPassword";
@@ -59,6 +59,8 @@ import SingleRecording from "./Pages/SingleRecording";
 import TermsAndConditions from "./Pages/TermsAndConditions";
 import VerifyEmail from "./Pages/VerifyEmail";
 import "./styles/index.scss";
+import { getIpAddress } from "./Lib/methods";
+import { HttpSuccessCodesObj } from "./Lib/data";
 
 // Enhanced AllFatherContext with theme support
 export type EnhancedAllFatherContextProps = AllFatherContextProps & {
@@ -92,12 +94,52 @@ const mantineTheme = createMantineTheme({
   },
 });
 
-const AllFatherContext = createContext<EnhancedAllFatherContextProps | null>(
-  null
-);
+const AllFatherContext = createContext<EnhancedAllFatherContextProps | null>(null);
 
 export { AllFatherContext };
 export default function App() {
+  const [isLocationInformationLoading, setLocationInformationLoading] = useState(true);
+  const [ipAddress, setIpAddress] = useState<string | null>(null);
+  const [locationInformation, setLocationInformation] = useState<LocationInformationProps | null>(
+    null
+  );
+
+  useEffect(() => {
+    getIpAddress()
+      .then((ipAddress) => {
+        setIpAddress(ipAddress);
+        setLocationInformationLoading(false);
+      })
+      .catch((error) => {
+        setLocationInformationLoading(false);
+      });
+  }, []);
+
+  const GetLocationInformationUsingIpAddress = async () => {
+    setLocationInformationLoading(true);
+    const r = await PerformRequest<NonPaginatedResponse<LocationInformationProps>>({
+      method: Endpoints.GetStudentLocation().method,
+      route: Endpoints.GetStudentLocation().route,
+      data: {
+        ipAddress,
+      },
+      callback: () => {
+        setLocationInformationLoading(false);
+      },
+    });
+    setLocationInformationLoading(false);
+    if (r) {
+      if (r.status === HttpSuccessCodesObj.Success) {
+        setLocationInformation(r?.data?.data);
+      }
+    }
+  };
+  useEffect(() => {
+    if (ipAddress) {
+      GetLocationInformationUsingIpAddress();
+    }
+  }, [ipAddress]);
+
   const router = createBrowserRouter([
     {
       path: "/",
@@ -230,35 +272,13 @@ export default function App() {
     },
   ]);
 
-  const { country, currency } = useCountryDetection();
-
-  const getCurrencyDependingOnLocation = () => {
-    if (currency) {
-      return currency;
-    } else {
-      switch (country) {
-        case "NG":
-          return "NGN";
-        case "US":
-          return "USD";
-        case "GB":
-          return "GBP";
-        case "CA":
-          return "CAD";
-        default:
-          return "USD";
-      }
-    }
-  };
   const [theme, setTheme] = useState<ThemeValueProps>(() => {
     // Get theme from localStorage or default to light
     const savedTheme = localStorage.getItem("app-theme") as ThemeValueProps;
     return savedTheme || "light";
   });
 
-  const { data: profile } = usePerformRequest<
-    NonPaginatedResponse<StudentProps>
-  >({
+  const { data: profile } = usePerformRequest<NonPaginatedResponse<StudentProps>>({
     method: Endpoints.GetStudentProfile().method,
     route: Endpoints.GetStudentProfile().route,
   });
@@ -293,7 +313,9 @@ export default function App() {
         <AllFatherContext.Provider
           value={{
             profile: profile?.data || null,
-            currency: getCurrencyDependingOnLocation() as CurrencyProps,
+            locationInformation: locationInformation ?? null,
+            isLocationInformationLoading,
+            reloadLocationInformation: GetLocationInformationUsingIpAddress,
             logout,
             theme,
             setTheme,

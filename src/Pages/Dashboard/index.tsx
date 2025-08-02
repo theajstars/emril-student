@@ -11,58 +11,33 @@ import { AppContextProps } from "../../Context/AppContext";
 import { Endpoints } from "../../Lib/endpoints";
 import { NonPaginatedResponse, PaginatedResponse } from "../../Lib/responses";
 import {
-  CurrencyProps,
   PlanProps,
   RequiredStripeCustomerProps,
   RequiredStripePaymentMethodProps,
   StudentProps,
-  TeacherProfileProps,
 } from "../../Lib/types";
 import { usePerformRequest } from "../../Lib/usePerformRequest";
 
 import TopNav from "../../Components/TopNav";
 import { HttpSuccessCodesObj } from "../../Lib/data";
+import Account from "../Account";
 import Certificate from "../Certificate";
 import Conversations from "../Conversations";
 import CourseAssessments from "../CourseAssessments";
 import CoursePerformance from "../CoursePerformance";
+import CourseRecordings from "../CourseRecordings";
 import LessonMaterials from "../LessonMaterials";
 import PurchasePlan from "../PurchasePlan";
+import SearchPage from "../Search";
 import SingleAssessment from "../SingleAssessment";
 import SingleLessonLiveKit from "../SingleLessonLiveKit";
-import "./styles.scss";
-import Transactions from "../Account";
-import Account from "../Account";
-import CourseRecordings from "../CourseRecordings";
 import SingleRecording from "../SingleRecording";
-import SearchPage from "../Search";
-import { useCountryDetection } from "../../Hooks";
+import "./styles.scss";
 export const AppContext = createContext<AppContextProps | undefined>(undefined);
 
 const Dashboard: React.FC = () => {
   const navigate = useNavigate();
   const globalContext = useContext(AllFatherContext);
-
-  const { country, currency } = useCountryDetection();
-
-  const getCurrencyDependingOnLocation = () => {
-    if (currency) {
-      return currency;
-    } else {
-      switch (country) {
-        case "NG":
-          return "NGN";
-        case "US":
-          return "USD";
-        case "GB":
-          return "GBP";
-        case "CA":
-          return "CAD";
-        default:
-          return "USD";
-      }
-    }
-  };
 
   const {
     data: studentProfile,
@@ -128,7 +103,7 @@ const Dashboard: React.FC = () => {
         isLoadingProfile,
         reloadProfile: reloadStudentProfile,
         theme,
-        currency: getCurrencyDependingOnLocation() as CurrencyProps,
+
         setTheme,
         plans: plans?.data,
         reloadPlans: reloadPlans,
@@ -144,20 +119,11 @@ const Dashboard: React.FC = () => {
           <Route path="/course/:courseID" element={<SingleCourse />} />
           <Route path="/lesson/:lessonID" element={<SingleLessonLiveKit />} />
           <Route path="/materials/:lessonID" element={<LessonMaterials />} />
-          <Route
-            path="/performance/:courseID"
-            element={<CoursePerformance />}
-          />
+          <Route path="/performance/:courseID" element={<CoursePerformance />} />
           <Route path="/certificate/:courseID" element={<Certificate />} />
           {/* <Route path="/lesson/:lessonID" element={<SingleLesson />} /> */}
-          <Route
-            path="/assessments/:lessonID"
-            element={<CourseAssessments />}
-          />
-          <Route
-            path="/assessment/:assessmentID"
-            element={<SingleAssessment />}
-          />
+          <Route path="/assessments/:lessonID" element={<CourseAssessments />} />
+          <Route path="/assessment/:assessmentID" element={<SingleAssessment />} />
           <Route path="/purchase-plan/:planID" element={<PurchasePlan />} />
           <Route path="/conversations" element={<Conversations />} />
           <Route path="/account" element={<Account />} />

@@ -1,4 +1,5 @@
 import { notifications } from "@mantine/notifications";
+
 import { AppDomain, Colors } from "../data";
 import { CurrencyProps } from "../types";
 
@@ -17,9 +18,7 @@ export const validatePassword = (password: string) => {
   return password.length >= 8;
 };
 
-export const getFinancialValueFromNumeric = (
-  value: number | string | undefined
-) => {
+export const getFinancialValueFromNumeric = (value: number | string | undefined) => {
   if (value !== undefined) {
     return parseFloat(value.toString()).toLocaleString(undefined, {
       minimumFractionDigits: 2,
@@ -83,8 +82,7 @@ export const getHalfDate = (dateString: string | undefined) => {
 };
 export const generateRandomString = (length: number) => {
   let result = "";
-  const characters =
-    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+  const characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
   const charactersLength = characters.length;
   let counter = 0;
   while (counter < length) {
@@ -100,30 +98,21 @@ export const DefaultErrorNotification = (message?: string, title?: string) => {
     title: title ?? "Error",
   });
 };
-export const DefaultMessageNotification = (
-  message?: string,
-  title?: string
-) => {
+export const DefaultMessageNotification = (message?: string, title?: string) => {
   notifications.show({
     color: Colors.BluePrimary,
     message: message ?? "",
     title: title ?? "Notice",
   });
 };
-export const DefaultWarningNotification = (
-  message?: string,
-  title?: string
-) => {
+export const DefaultWarningNotification = (message?: string, title?: string) => {
   notifications.show({
     color: "orange",
     message: message ?? "An error occurred",
     title: title ?? "Warning",
   });
 };
-export const DefaultSuccessNotification = (
-  message?: string,
-  title?: string
-) => {
+export const DefaultSuccessNotification = (message?: string, title?: string) => {
   notifications.show({
     color: "green",
     message: message ?? "Completed!",
@@ -154,18 +143,12 @@ export const getDiscountedValue = (amount: number, percent: number) => {
   return amount - discount;
 };
 
-export const getOriginalValueFromDiscount = (
-  amount: number,
-  percent: number
-) => {
+export const getOriginalValueFromDiscount = (amount: number, percent: number) => {
   const originalAmount = amount - (percent / 100) * amount;
   return originalAmount - getDiscountedValue(originalAmount, percent);
 };
 
-export const getPaginationTotal = (
-  total: number | undefined,
-  limit: number
-) => {
+export const getPaginationTotal = (total: number | undefined, limit: number) => {
   if (total) {
     if (total <= limit) {
       return 1;
@@ -177,10 +160,7 @@ export const getPaginationTotal = (
   }
 };
 
-export const getEllipsisFromString = (
-  str: string,
-  maxLength: number
-): string => {
+export const getEllipsisFromString = (str: string, maxLength: number): string => {
   if (str.length > maxLength) {
     return str.substring(0, maxLength) + "…";
   }
@@ -188,11 +168,7 @@ export const getEllipsisFromString = (
 };
 
 export const trimString = (str: string, lowercase?: boolean) => {
-  return str
-    ? lowercase
-      ? str.toString().toLowerCase()
-      : str.toString().trim()
-    : "";
+  return str ? (lowercase ? str.toString().toLowerCase() : str.toString().trim()) : "";
 };
 
 export const maskEmail = (email: string) => {
@@ -243,6 +219,7 @@ export const getIpAddress = async () => {
     .then((data) => data.ip);
   return ipAddress;
 };
+
 export const getCurrencySymbol = (currency?: CurrencyProps) => {
   switch (currency) {
     case "NGN":

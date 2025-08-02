@@ -14,13 +14,7 @@ import {
   Alert,
 } from "@mantine/core";
 import { Grid2Props as GridProps, Grid2 as MuiGrid } from "@mui/material";
-import {
-  IconCheck,
-  IconClock,
-  IconUsers,
-  IconStar,
-  IconBook,
-} from "@tabler/icons-react";
+import { IconCheck, IconClock, IconUsers, IconStar, IconBook } from "@tabler/icons-react";
 import { motion } from "framer-motion";
 import { useEffect, useState, useRef, useContext } from "react";
 import { useTranslation } from "react-i18next";
@@ -37,18 +31,17 @@ import { DefaultErrorNotification, getCurrencySymbol } from "../../Lib/methods";
 import "./styles.scss";
 import { getEllipsisFromString } from "../../Lib/methods";
 import { AppContext } from "../Dashboard";
-
+import { AllFatherContext } from "../../App";
 const PlansNoAuth = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const coursesSectionRef = useRef<HTMLDivElement>(null);
   const context = useContext(AppContext);
+  const allFatherContext = useContext(AllFatherContext);
 
   const [selectedPlan, setSelectedPlan] = useState<string | null>("");
 
-  const [selectedCourse, setSelectedCourse] = useState<CourseProps | null>(
-    null
-  );
+  const [selectedCourse, setSelectedCourse] = useState<CourseProps | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const scrollToCourses = () => {
@@ -171,11 +164,9 @@ const PlansNoAuth = () => {
                               </Badge>
                             )}
                             <div className="price">
-                              {getCurrencySymbol(context?.currency)}
+                              {getCurrencySymbol(allFatherContext?.locationInformation?.currency)}
                               {plan.price}
-                              <span className="period">
-                                {t("plans.monthly")}
-                              </span>
+                              <span className="period">{t("plans.monthly")}</span>
                             </div>
                             <Text size="sm" c="dimmed" mt="md">
                               {plan.description}
@@ -193,38 +184,24 @@ const PlansNoAuth = () => {
                           <div className="plan-features">
                             <Stack gap="md">
                               <Group gap="sm">
-                                <IconCheck
-                                  size={20}
-                                  color={Colors.PurplePrimary}
-                                />
+                                <IconCheck size={20} color={Colors.PurplePrimary} />
                                 <Text c={Colors.PurplePrimary}>
                                   {t("home.features.expertInstructors")}
                                 </Text>
                               </Group>
 
                               <Group gap="sm">
-                                <IconCheck
-                                  size={20}
-                                  color={Colors.PurplePrimary}
-                                />
-                                <Text c={Colors.PurplePrimary}>
-                                  24/7 {t("common.help")}
-                                </Text>
+                                <IconCheck size={20} color={Colors.PurplePrimary} />
+                                <Text c={Colors.PurplePrimary}>24/7 {t("common.help")}</Text>
                               </Group>
                               <Group gap="sm">
-                                <IconCheck
-                                  size={20}
-                                  color={Colors.PurplePrimary}
-                                />
+                                <IconCheck size={20} color={Colors.PurplePrimary} />
                                 <Text c={Colors.PurplePrimary}>
                                   {t("home.features.flexibleLearning")}
                                 </Text>
                               </Group>
                               <Group gap="sm">
-                                <IconCheck
-                                  size={20}
-                                  color={Colors.PurplePrimary}
-                                />
+                                <IconCheck size={20} color={Colors.PurplePrimary} />
                                 <Text c={Colors.PurplePrimary}>
                                   {t("home.features.expertInstructorsDesc")}
                                 </Text>
@@ -236,9 +213,7 @@ const PlansNoAuth = () => {
                               fullWidth
                               size="lg"
                               color={Colors.PurplePrimary}
-                              variant={
-                                plan.id === selectedPlan ? "filled" : "light"
-                              }
+                              variant={plan.id === selectedPlan ? "filled" : "light"}
                               onClick={() => {
                                 setSelectedPlan(plan.id);
 
@@ -255,15 +230,9 @@ const PlansNoAuth = () => {
                                 fullWidth
                                 size="md"
                                 color={
-                                  studentPlans.includes(plan.id)
-                                    ? "gray"
-                                    : Colors.GreenPrimary
+                                  studentPlans.includes(plan.id) ? "gray" : Colors.GreenPrimary
                                 }
-                                variant={
-                                  studentPlans.includes(plan.id)
-                                    ? "light"
-                                    : "light"
-                                }
+                                variant={studentPlans.includes(plan.id) ? "light" : "light"}
                                 mt="md"
                                 onClick={RouteToSubsribe}
                                 disabled={studentPlans.includes(plan.id)}
@@ -322,15 +291,8 @@ const PlansNoAuth = () => {
                               </div>
                               <div className="course-content">
                                 <Title order={3}>{course.name}</Title>
-                                <Text
-                                  size="sm"
-                                  c={Colors.GrayTertiary}
-                                  lineClamp={3}
-                                >
-                                  {getEllipsisFromString(
-                                    course.description,
-                                    100
-                                  )}
+                                <Text size="sm" c={Colors.GrayTertiary} lineClamp={3}>
+                                  {getEllipsisFromString(course.description, 100)}
                                 </Text>
                               </div>
                             </Card>
@@ -377,25 +339,13 @@ const PlansNoAuth = () => {
                       {selectedCourse.name}
                     </Title>
                     <Group gap="md" className="course-modal-badges">
-                      <Badge
-                        leftSection={<IconClock size={14} />}
-                        color="blue"
-                        variant="light"
-                      >
+                      <Badge leftSection={<IconClock size={14} />} color="blue" variant="light">
                         8 weeks
                       </Badge>
-                      <Badge
-                        leftSection={<IconUsers size={14} />}
-                        color="green"
-                        variant="light"
-                      >
+                      <Badge leftSection={<IconUsers size={14} />} color="green" variant="light">
                         1.2k students
                       </Badge>
-                      <Badge
-                        leftSection={<IconStar size={14} />}
-                        color="yellow"
-                        variant="light"
-                      >
+                      <Badge leftSection={<IconStar size={14} />} color="yellow" variant="light">
                         4.8 rating
                       </Badge>
                     </Group>
@@ -447,8 +397,8 @@ const PlansNoAuth = () => {
                       title="Included in your subscription"
                     >
                       <Text size="sm">
-                        This course is included in your selected plan. Subscribe
-                        to get unlimited access to all courses in this plan.
+                        This course is included in your selected plan. Subscribe to get unlimited
+                        access to all courses in this plan.
                       </Text>
                     </Alert>
                   </div>

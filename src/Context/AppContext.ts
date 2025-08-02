@@ -25,6 +25,5 @@ export type AppContextProps =
       isLoadingPlans: boolean;
       theme: ThemeValueProps;
       setTheme: (theme: ThemeValueProps) => void;
-      currency: CurrencyProps;
     }
   | undefined;

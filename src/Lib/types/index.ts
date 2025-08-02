@@ -313,3 +313,15 @@ export interface RecordingProps {
 }
 
 export type CurrencyProps = "NGN" | "USD" | "EUR" | "GBP" | "CAD";
+
+export interface LocationInformationProps {
+  country: string;
+  name: string;
+  native: string;
+  phone: number[];
+  continent: string;
+  capital: string;
+  currency: CurrencyProps;
+  languages: string[];
+  continent_name: string;
+}
