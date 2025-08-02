@@ -1,6 +1,6 @@
 import { EndpointReponseProps, ProfileTypeProps } from "../types";
-const baseURL = "http://localhost:8080";
-// const baseURL = process.env.REACT_APP_BASE_URL;
+// const baseURL = "http://localhost:8080";
+const baseURL = process.env.REACT_APP_BASE_URL;
 export const Endpoints = {
   GetStudentLogin: (): EndpointReponseProps => {
     return {
@@ -104,9 +104,9 @@ export const Endpoints = {
       method: "POST",
     };
   },
-  GetValidateOTPWithFlutterwave: (transactionID: string): EndpointReponseProps => {
+  GetValidateCodeWithFlutterwave: (transactionID: string): EndpointReponseProps => {
     return {
-      route: `${baseURL}/student/flutterwave/validate-card-charge-otp/${transactionID}`,
+      route: `${baseURL}/student/flutterwave/validate-card-charge-code/${transactionID}`,
       method: "POST",
     };
   },
