@@ -8,11 +8,7 @@
   .hero-section {
     position: relative;
     padding: 120px 0 80px;
-    background: linear-gradient(
-      135deg,
-      var(--purple-primary) 0%,
-      var(--blue-primary) 100%
-    );
+    background: linear-gradient(135deg, var(--purple-primary) 0%, var(--blue-primary) 100%);
     color: white;
     text-align: center;
     overflow: hidden;
@@ -77,11 +73,7 @@
         left: 0;
         right: 0;
         height: 4px;
-        background: linear-gradient(
-          90deg,
-          var(--purple-primary),
-          var(--blue-primary)
-        );
+        background: linear-gradient(90deg, var(--purple-primary), var(--blue-primary));
         opacity: 0;
         transition: opacity 0.3s ease;
       }
@@ -119,7 +111,7 @@
           letter-spacing: -0.5px;
         }
         .price {
-          font-size: 3rem;
+          font-size: 2rem;
           font-weight: 900;
           color: var(--purple-primary);
           margin-bottom: 8px;
@@ -199,11 +191,7 @@
         font-size: 2.5rem;
         font-weight: 700;
         margin-bottom: 16px;
-        background: linear-gradient(
-          135deg,
-          var(--purple-primary) 0%,
-          var(--blue-primary) 100%
-        );
+        background: linear-gradient(135deg, var(--purple-primary) 0%, var(--blue-primary) 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
       }
@@ -235,11 +223,7 @@
         left: 0;
         right: 0;
         height: 4px;
-        background: linear-gradient(
-          90deg,
-          var(--purple-primary),
-          var(--blue-primary)
-        );
+        background: linear-gradient(90deg, var(--purple-primary), var(--blue-primary));
         opacity: 0;
         transition: opacity 0.3s ease;
       }

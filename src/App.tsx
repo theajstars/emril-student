@@ -330,8 +330,12 @@ export default function App() {
             }}
             position="bottom-right"
           />
-          <ScrollToTop />
-          <RouterProvider router={router} />
+          {locationInformation && (
+            <>
+              <ScrollToTop />
+              <RouterProvider router={router} />
+            </>
+          )}
           {/* <CountryDetectionExample /> */}
         </AllFatherContext.Provider>
       </LanguageProvider>

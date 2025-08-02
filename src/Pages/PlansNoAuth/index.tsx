@@ -26,7 +26,11 @@ import { Endpoints } from "../../Lib/endpoints";
 import { NonPaginatedResponse, PaginatedResponse } from "../../Lib/responses";
 import { CourseProps, PlanProps, StudentProps } from "../../Lib/types";
 import { usePerformRequest } from "../../Lib/usePerformRequest";
-import { DefaultErrorNotification, getCurrencySymbol } from "../../Lib/methods";
+import {
+  DefaultErrorNotification,
+  getCurrencySymbol,
+  getFinancialValueFromNumeric,
+} from "../../Lib/methods";
 
 import "./styles.scss";
 import { getEllipsisFromString } from "../../Lib/methods";
@@ -165,7 +169,7 @@ const PlansNoAuth = () => {
                             )}
                             <div className="price">
                               {getCurrencySymbol(allFatherContext?.locationInformation?.currency)}
-                              {plan.price}
+                              {getFinancialValueFromNumeric(plan.price)}
                               <span className="period">{t("plans.monthly")}</span>
                             </div>
                             <Text size="sm" c="dimmed" mt="md">
