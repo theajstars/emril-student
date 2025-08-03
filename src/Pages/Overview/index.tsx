@@ -41,6 +41,10 @@ import { Colors } from "../../Lib/data";
 import MegaLoader from "../../Components/MegaLoader";
 import { motion } from "framer-motion";
 
+interface LessonPropsWithCourseTitle extends LessonProps {
+  courseTitle: string;
+}
+
 const Overview: React.FC = () => {
   const [showAllUpcoming, setShowAllUpcoming] = useState(false);
   const [showAllPast, setShowAllPast] = useState(false);
@@ -48,7 +52,7 @@ const Overview: React.FC = () => {
   const { t } = useTranslation();
 
   const { data: calendar, isLoading: isLoadingCalendar } = usePerformRequest<
-    NonPaginatedResponse<LessonProps[]>
+    NonPaginatedResponse<LessonPropsWithCourseTitle[]>
   >({
     method: Endpoints.GetLessonsForCalendar().method,
     route: Endpoints.GetLessonsForCalendar().route,
@@ -59,8 +63,8 @@ const Overview: React.FC = () => {
   // Separate upcoming and past lessons
   const { upcomingLessons, pastLessons, lessonDates } = useMemo(() => {
     const now = Date.now(); // Using timestamp for comparison
-    const upcoming: LessonProps[] = [];
-    const past: LessonProps[] = [];
+    const upcoming: LessonPropsWithCourseTitle[] = [];
+    const past: LessonPropsWithCourseTitle[] = [];
     const dates: Date[] = [];
 
     lessons.forEach((lesson) => {
@@ -115,18 +119,8 @@ const Overview: React.FC = () => {
     });
   };
 
-  const renderLessonCard = (
-    lesson: LessonProps,
-    isUpcoming: boolean = true
-  ) => (
-    <Card
-      key={lesson.id}
-      shadow="sm"
-      padding="lg"
-      radius="md"
-      withBorder
-      className="lesson-card"
-    >
+  const renderLessonCard = (lesson: LessonPropsWithCourseTitle, isUpcoming: boolean = true) => (
+    <Card key={lesson.id} shadow="sm" padding="lg" radius="md" withBorder className="lesson-card">
       <Group justify="space-between" mb="xs">
         <Group>
           <Avatar size="sm" radius="xl" color={isUpcoming ? "blue" : "gray"}>
@@ -136,9 +130,16 @@ const Overview: React.FC = () => {
             <Text fw={500} size="sm">
               {lesson.title}
             </Text>
-            <Text size="xs" c="dimmed">
-              {t("overview.courseId")}: {lesson.courseID}
-            </Text>
+            <div className="flex-row align-center">
+              <Text size="xs" c="dimmed" mr={5}>
+                {t("overview.courseId")}:
+              </Text>
+              <Link to={`/d/course/${lesson.courseID}`}>
+                <Text size="xs" c="dimmed" td="underline">
+                  {lesson.courseTitle}
+                </Text>
+              </Link>
+            </div>
           </div>
         </Group>
         <Badge color={isUpcoming ? "blue" : "gray"} variant="light">
@@ -174,9 +175,7 @@ const Overview: React.FC = () => {
           variant="light"
           color={isUpcoming ? "blue" : "gray"}
           size="xs"
-          leftSection={
-            isUpcoming ? <IconPlayerPlay size={14} /> : <IconBook size={14} />
-          }
+          leftSection={isUpcoming ? <IconPlayerPlay size={14} /> : <IconBook size={14} />}
           component={Link}
           to={`/d/lesson/${lesson.id}`}
         >
@@ -317,28 +316,23 @@ const Overview: React.FC = () => {
                     renderDay={(date) => {
                       const dateObj = new Date(date);
                       const hasLesson = lessonDates.some(
-                        (lessonDate) =>
-                          lessonDate.toDateString() === dateObj.toDateString()
+                        (lessonDate) => lessonDate.toDateString() === dateObj.toDateString()
                       );
 
                       // Count lessons on this day for different styling
                       const lessonsOnDay = lessonDates.filter(
-                        (lessonDate) =>
-                          lessonDate.toDateString() === dateObj.toDateString()
+                        (lessonDate) => lessonDate.toDateString() === dateObj.toDateString()
                       ).length;
 
                       // Check if this date is selected
                       const isSelected =
-                        selectedDate &&
-                        selectedDate.toDateString() === dateObj.toDateString();
+                        selectedDate && selectedDate.toDateString() === dateObj.toDateString();
 
                       return (
                         <Tooltip
                           label={
                             hasLesson
-                              ? `${lessonsOnDay} lesson${
-                                  lessonsOnDay > 1 ? "s" : ""
-                                } on this day`
+                              ? `${lessonsOnDay} lesson${lessonsOnDay > 1 ? "s" : ""} on this day`
                               : ""
                           }
                           disabled={!hasLesson}
@@ -346,9 +340,9 @@ const Overview: React.FC = () => {
                           position="top"
                         >
                           <div
-                            className={`calendar-day-wrapper ${
-                              hasLesson ? "has-lesson" : ""
-                            } ${isSelected ? "selected" : ""}`}
+                            className={`calendar-day-wrapper ${hasLesson ? "has-lesson" : ""} ${
+                              isSelected ? "selected" : ""
+                            }`}
                             style={{
                               position: "relative",
                               width: "100%",
@@ -378,12 +372,8 @@ const Overview: React.FC = () => {
                               style={{
                                 position: "relative",
                                 fontWeight: isSelected || hasLesson ? 600 : 400,
-                                color:
-                                  isSelected || hasLesson
-                                    ? "#ffffff"
-                                    : "inherit",
-                                fontSize:
-                                  isSelected || hasLesson ? "14px" : "13px",
+                                color: isSelected || hasLesson ? "#ffffff" : "inherit",
+                                fontSize: isSelected || hasLesson ? "14px" : "13px",
                               }}
                             >
                               {dateObj.getDate()}
@@ -426,8 +416,7 @@ const Overview: React.FC = () => {
                       <Title order={3}>
                         <Group>
                           <IconCalendar size={24} />
-                          {t("overview.lessonsFor")}{" "}
-                          {formatSelectedDate(selectedDate)}
+                          {t("overview.lessonsFor")} {formatSelectedDate(selectedDate)}
                         </Group>
                       </Title>
                       <Badge color="purple" variant="filled">
@@ -465,9 +454,7 @@ const Overview: React.FC = () => {
                   {upcomingLessons.length > 0 ? (
                     <Stack gap="md">
                       {showAllUpcoming
-                        ? upcomingLessons.map((lesson) =>
-                            renderLessonCard(lesson, true)
-                          )
+                        ? upcomingLessons.map((lesson) => renderLessonCard(lesson, true))
                         : upcomingLessons
                             .slice(0, 3)
                             .map((lesson) => renderLessonCard(lesson, true))}
@@ -518,12 +505,8 @@ const Overview: React.FC = () => {
                   {pastLessons.length > 0 ? (
                     <Stack gap="md">
                       {showAllPast
-                        ? pastLessons.map((lesson) =>
-                            renderLessonCard(lesson, false)
-                          )
-                        : pastLessons
-                            .slice(0, 3)
-                            .map((lesson) => renderLessonCard(lesson, false))}
+                        ? pastLessons.map((lesson) => renderLessonCard(lesson, false))
+                        : pastLessons.slice(0, 3).map((lesson) => renderLessonCard(lesson, false))}
                       {pastLessons.length > 3 && (
                         <Button
                           variant="subtle"
