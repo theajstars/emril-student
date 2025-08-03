@@ -212,6 +212,89 @@ const PlansNoAuth = () => {
                               withCloseButton={false}
                             >
                               {/* Plan Details Modal */}
+                              {plans?.data?.find((p) => p.id === selectedPlan) && (
+                                <div className="plan-details-modal">
+                                  <div className="plan-details-header">
+                                    <div className="plan-details-title">
+                                      <Title order={2} mb="xs">
+                                        {plans.data.find((p) => p.id === selectedPlan)?.name}
+                                      </Title>
+                                      <Text size="lg" c="dimmed" mb="lg">
+                                        {plans.data.find((p) => p.id === selectedPlan)?.tag}
+                                      </Text>
+                                    </div>
+                                    <div className="plan-details-price">
+                                      <Text fz={36} fw={700} c={Colors.PurplePrimary}>
+                                        {getCurrencySymbol(
+                                          allFatherContext?.locationInformation?.currency
+                                        )}
+                                        {getFinancialValueFromNumeric(
+                                          plans.data.find((p) => p.id === selectedPlan)?.price || 0
+                                        )}
+                                      </Text>
+                                      <Text fz={16} c="dimmed">
+                                        per month
+                                      </Text>
+                                    </div>
+                                  </div>
+
+                                  <Divider my="xl" />
+
+                                  <div className="plan-details-description">
+                                    <Title order={3} mb="md">
+                                      What's Included
+                                    </Title>
+                                    <Text size="lg" lineClamp={0} mb="xl">
+                                      {plans.data.find((p) => p.id === selectedPlan)?.description}
+                                    </Text>
+                                  </div>
+
+                                  <div className="plan-details-features">
+                                    <Title order={3} mb="md">
+                                      Plan Features
+                                    </Title>
+                                    <Stack gap="md">
+                                      <Group gap="sm">
+                                        <IconCheck size={20} color={Colors.PurplePrimary} />
+                                        <Text>Access to all courses in this plan</Text>
+                                      </Group>
+                                      <Group gap="sm">
+                                        <IconCheck size={20} color={Colors.PurplePrimary} />
+                                        <Text>24/7 expert support</Text>
+                                      </Group>
+                                      <Group gap="sm">
+                                        <IconCheck size={20} color={Colors.PurplePrimary} />
+                                        <Text>Flexible learning schedule</Text>
+                                      </Group>
+                                      <Group gap="sm">
+                                        <IconCheck size={20} color={Colors.PurplePrimary} />
+                                        <Text>Certificate upon completion</Text>
+                                      </Group>
+                                      <Group gap="sm">
+                                        <IconCheck size={20} color={Colors.PurplePrimary} />
+                                        <Text>Lifetime access to course materials</Text>
+                                      </Group>
+                                    </Stack>
+                                  </div>
+
+                                  <Divider my="xl" />
+
+                                  <div className="plan-details-actions">
+                                    <Button
+                                      fullWidth
+                                      size="lg"
+                                      color={Colors.PurplePrimary}
+                                      variant="filled"
+                                      onClick={() => {
+                                        ClosePlanDetailsModal();
+                                        scrollToCourses();
+                                      }}
+                                    >
+                                      Select This Plan
+                                    </Button>
+                                  </div>
+                                </div>
+                              )}
                             </Modal>
                           </div>
                         </Card>

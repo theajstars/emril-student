@@ -652,3 +652,173 @@
     box-shadow: 0 2px 8px rgba(34, 197, 94, 0.4);
   }
 }
+
+// Plan Details Modal Styles
+.plan-details-modal {
+  .plan-details-header {
+    text-align: center;
+    margin-bottom: 24px;
+
+    .plan-details-title {
+      h2 {
+        color: var(--mantine-color-text);
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+
+      .mantine-Text-root {
+        color: var(--mantine-color-dimmed);
+        font-weight: 500;
+      }
+    }
+
+    .plan-details-price {
+      margin-top: 24px;
+
+      .mantine-Text-root:first-child {
+        color: var(--purple-primary);
+        font-weight: 700;
+        line-height: 1;
+      }
+
+      .mantine-Text-root:last-child {
+        color: var(--mantine-color-dimmed);
+        font-weight: 500;
+        margin-top: 4px;
+      }
+    }
+  }
+
+  .plan-details-description {
+    .mantine-Title-root {
+      color: var(--mantine-color-text);
+      font-weight: 700;
+    }
+
+    .mantine-Text-root {
+      color: var(--mantine-color-text);
+      line-height: 1.6;
+    }
+  }
+
+  .plan-details-features {
+    .mantine-Title-root {
+      color: var(--mantine-color-text);
+      font-weight: 700;
+    }
+
+    .mantine-Group-root {
+      .mantine-Text-root {
+        color: var(--mantine-color-text);
+        font-weight: 500;
+      }
+
+      svg {
+        color: var(--purple-primary);
+      }
+    }
+  }
+
+  .plan-details-actions {
+    .mantine-Button-root {
+      background: var(--purple-primary);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 16px 24px;
+      transition: all 0.3s ease;
+      text-transform: none;
+      letter-spacing: 0.5px;
+
+      &:hover {
+        background: var(--purple-primary-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 16px rgba(var(--purple-primary-rgb), 0.3);
+      }
+
+      &:active {
+        transform: translateY(0);
+      }
+    }
+  }
+}
+
+// Dark mode styles for plan details modal
+[data-mantine-color-scheme="dark"] .plan-details-modal {
+  .plan-details-header {
+    .plan-details-title {
+      h2 {
+        color: var(--mantine-color-white);
+      }
+
+      .mantine-Text-root {
+        color: var(--mantine-color-gray-3);
+      }
+    }
+
+    .plan-details-price {
+      .mantine-Text-root:first-child {
+        color: var(--purple-primary);
+      }
+
+      .mantine-Text-root:last-child {
+        color: var(--mantine-color-gray-3);
+      }
+    }
+  }
+
+  .plan-details-description,
+  .plan-details-features {
+    .mantine-Title-root {
+      color: var(--mantine-color-white);
+    }
+
+    .mantine-Text-root {
+      color: var(--mantine-color-gray-2);
+    }
+  }
+
+  .plan-details-features {
+    .mantine-Group-root {
+      .mantine-Text-root {
+        color: var(--mantine-color-gray-2);
+      }
+    }
+  }
+}
+
+// Modal responsive styles
+@media (max-width: 768px) {
+  .plan-details-modal {
+    .plan-details-header {
+      .plan-details-title {
+        h2 {
+          font-size: 1.5rem;
+        }
+
+        .mantine-Text-root {
+          font-size: 1rem;
+        }
+      }
+
+      .plan-details-price {
+        .mantine-Text-root:first-child {
+          font-size: 2rem;
+        }
+
+        .mantine-Text-root:last-child {
+          font-size: 0.9rem;
+        }
+      }
+    }
+
+    .plan-details-actions {
+      .mantine-Button-root {
+        padding: 14px 20px;
+        font-size: 0.9rem;
+      }
+    }
+  }
+}
