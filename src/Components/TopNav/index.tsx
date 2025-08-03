@@ -61,17 +61,9 @@ const TopNav: React.FC = () => {
         className={"link"}
         size="xs"
         fz={14}
-        c={
-          scroll.y > 40
-            ? active === link.link
-              ? Colors.PurplePrimary
-              : Colors.White
-            : active !== link.link
-            ? Colors.PurplePrimary
-            : Colors.White
-        }
-        color={scroll.y > 40 ? Colors.White : Colors.PurplePrimary}
-        variant={active === link.link ? "filled" : "subtle"}
+        c={active !== link.link ? Colors.PurplePrimary : Colors.White}
+        color={Colors.PurplePrimary}
+        variant={active === link.link ? "outline" : "subtle"}
         onClick={() => {
           setActive(link.link);
         }}
@@ -80,18 +72,6 @@ const TopNav: React.FC = () => {
       </Button>
     </Link>
   ));
-
-  // Additional navigation items for Careers and Events
-  const additionalItems = [
-    {
-      link: "/careers",
-      label: "careers",
-    },
-    {
-      link: "/events",
-      label: "events",
-    },
-  ];
 
   const { colorScheme } = useMantineColorScheme();
 
@@ -116,11 +96,7 @@ const TopNav: React.FC = () => {
               aria-label="Toggle theme"
               onClick={toggleTheme}
             >
-              {theme === "dark" ? (
-                <IconSun size={20} />
-              ) : (
-                <IconMoon size={20} />
-              )}
+              {theme === "dark" ? <IconSun size={20} /> : <IconMoon size={20} />}
             </ActionIcon>
             {/* Search icon for mobile */}
             <ActionIcon
@@ -152,9 +128,7 @@ const TopNav: React.FC = () => {
                 {RouteList.map((link) => (
                   <Menu.Item
                     key={link.label}
-                    leftSection={
-                      <link.icon size={16} style={{ marginRight: 8 }} />
-                    }
+                    leftSection={<link.icon size={16} style={{ marginRight: 8 }} />}
                     onClick={() => navigate(link.link)}
                     color={active === link.link ? "violet" : undefined}
                     style={{
@@ -194,19 +168,12 @@ const TopNav: React.FC = () => {
       initial={{ opacity: 0 }}
       animate={{
         opacity: 1,
-        backgroundColor:
-          scroll.y > 40
-            ? Colors.PurplePrimary
-            : theme === "dark"
-            ? "var(--bg-primary)"
-            : Colors.White,
+        backgroundColor: theme === "dark" ? "var(--bg-primary)" : Colors.White,
       }}
       transition={{ duration: 0.28 }}
       className="top-nav-container"
       style={{
-        backdropFilter: scroll.y > 40 ? "blur(10px)" : "none",
-        borderBottom:
-          theme === "dark" ? "1px solid var(--border-color)" : "none",
+        borderBottom: theme === "dark" ? "1px solid var(--border-color)" : "none",
       }}
     >
       <Container maxWidth="lg" className="content">
@@ -231,9 +198,7 @@ const TopNav: React.FC = () => {
 
               {/* Dark Mode Toggle */}
               <Tooltip
-                label={
-                  theme === "dark" ? t("theme.lightMode") : t("theme.darkMode")
-                }
+                label={theme === "dark" ? t("theme.lightMode") : t("theme.darkMode")}
                 position="bottom"
                 withArrow
               >
@@ -243,17 +208,13 @@ const TopNav: React.FC = () => {
                   variant="subtle"
                   size="lg"
                   radius="md"
-                  color={scroll.y > 40 ? Colors.White : Colors.PurplePrimary}
+                  color={Colors.PurplePrimary}
                   styles={{
                     root: {
                       transition: "all 0.3s ease",
                       "&:hover": {
                         backgroundColor:
-                          scroll.y > 40
-                            ? "rgba(255, 255, 255, 0.15)"
-                            : theme === "dark"
-                            ? "rgba(255, 255, 255, 0.1)"
-                            : "rgba(98, 0, 238, 0.1)",
+                          theme === "dark" ? "rgba(255, 255, 255, 0.1)" : "rgba(98, 0, 238, 0.1)",
                         transform: "scale(1.1)",
                       },
                     },
@@ -269,11 +230,7 @@ const TopNav: React.FC = () => {
                       damping: 10,
                     }}
                   >
-                    {theme === "dark" ? (
-                      <IconSun size={18} />
-                    ) : (
-                      <IconMoon size={18} />
-                    )}
+                    {theme === "dark" ? <IconSun size={18} /> : <IconMoon size={18} />}
                   </motion.div>
                 </ActionIcon>
               </Tooltip>
@@ -285,8 +242,8 @@ const TopNav: React.FC = () => {
                 className="logout-button"
                 size="xs"
                 fz={14}
-                c={scroll.y > 40 ? Colors.White : Colors.PurplePrimary}
-                color={scroll.y > 40 ? Colors.White : Colors.PurplePrimary}
+                c={Colors.PurplePrimary}
+                color={Colors.PurplePrimary}
                 variant="subtle"
                 onClick={handleLogout}
                 styles={{
@@ -294,11 +251,7 @@ const TopNav: React.FC = () => {
                     transition: "all 0.2s ease-in-out",
                     "&:hover": {
                       backgroundColor:
-                        scroll.y > 40
-                          ? "rgba(255, 255, 255, 0.1)"
-                          : theme === "dark"
-                          ? "rgba(255, 255, 255, 0.1)"
-                          : "rgba(98, 0, 238, 0.1)",
+                        theme === "dark" ? "rgba(255, 255, 255, 0.1)" : "rgba(98, 0, 238, 0.1)",
                     },
                   },
                 }}
@@ -349,27 +302,6 @@ const TopNav: React.FC = () => {
                 size="lg"
                 justify="flex-start"
                 leftSection={<link.icon size={20} />}
-                styles={{
-                  root: {
-                    textAlign: "left",
-                    padding: "1rem",
-                    borderRadius: "12px",
-                  },
-                }}
-              >
-                {t(`navigation.${link.label}`)}
-              </Button>
-            </Link>
-          ))}
-
-          {/* Additional Navigation Links */}
-          {additionalItems.map((link) => (
-            <Link to={link.link} key={link.label} onClick={toggle}>
-              <Button
-                fullWidth
-                variant={active === link.link ? "filled" : "subtle"}
-                size="lg"
-                justify="flex-start"
                 styles={{
                   root: {
                     textAlign: "left",
