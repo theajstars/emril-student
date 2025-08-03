@@ -12,6 +12,7 @@ import {
   Badge,
   Divider,
   Alert,
+  Center,
 } from "@mantine/core";
 import { Grid2Props as GridProps, Grid2 as MuiGrid } from "@mui/material";
 import { IconCheck, IconClock, IconUsers, IconStar, IconBook } from "@tabler/icons-react";
@@ -36,6 +37,7 @@ import "./styles.scss";
 import { getEllipsisFromString } from "../../Lib/methods";
 import { AppContext } from "../Dashboard";
 import { AllFatherContext } from "../../App";
+import { useDisclosure } from "@mantine/hooks";
 const PlansNoAuth = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -115,6 +117,9 @@ const PlansNoAuth = () => {
     }
   };
 
+  const [isPlanDetailsModalOpened, { open: OpenPlanDetailsModal, close: ClosePlanDetailsModal }] =
+    useDisclosure(false);
+
   return (
     <>
       <TopNav />
@@ -188,6 +193,11 @@ const PlansNoAuth = () => {
                             >
                               {plan.id === selectedPlan ? "Selected" : "Select plan"}
                             </Button>
+                            <Center mt={10} onClick={OpenPlanDetailsModal}>
+                              <Text className="pointer" c={Colors.BluePrimary}>
+                                View Details
+                              </Text>
+                            </Center>
                           </div>
                         </Card>
                       </MuiGrid>
