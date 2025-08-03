@@ -24,6 +24,7 @@ import { Endpoints } from "../../Lib/endpoints";
 import { useDisclosure } from "@mantine/hooks";
 import { DefaultSuccessNotification, DefaultErrorNotification } from "../../Lib/methods";
 import { useNavigate } from "react-router-dom";
+import { AllFatherContext } from "../../App";
 
 const validateCardNumber = (value: string) => {
   const sanitized = value.replace(/\s+/g, "");
@@ -106,6 +107,7 @@ const FlutterwaveModal = ({
   });
 
   const context = useContext(AppContext);
+  const allFatherContext = useContext(AllFatherContext);
   const handleClose = () => {
     onClose();
   };
@@ -129,6 +131,10 @@ const FlutterwaveModal = ({
           amount: planDetails.price,
           phone_number: phoneNumber,
           cardholder_name: cardName,
+          currency:
+            allFatherContext?.locationInformation?.currency ??
+            localStorage.getItem("currency") ??
+            "USD",
         };
         const r = await PerformRequest<NonPaginatedResponse<FlutterwaveInitiatePaymentResponse>>({
           method: Endpoints.GetSubscribeWithFlutterwave().method,

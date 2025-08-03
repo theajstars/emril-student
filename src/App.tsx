@@ -131,6 +131,9 @@ export default function App() {
     if (r) {
       if (r.status === HttpSuccessCodesObj.Success) {
         setLocationInformation(r?.data?.data);
+        try {
+          localStorage.setItem("currency", r?.data?.data?.currency);
+        } catch {}
       }
     }
   };
