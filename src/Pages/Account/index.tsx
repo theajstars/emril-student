@@ -52,10 +52,7 @@ import { useTranslation } from "react-i18next";
 import MegaLoader from "../../Components/MegaLoader";
 import { Colors, HttpSuccessCodesObj } from "../../Lib/data";
 import { Endpoints } from "../../Lib/endpoints";
-import {
-  DefaultErrorNotification,
-  DefaultSuccessNotification,
-} from "../../Lib/methods";
+import { DefaultErrorNotification, DefaultSuccessNotification } from "../../Lib/methods";
 import { PaginatedResponse } from "../../Lib/responses";
 import {
   PaginationProps,
@@ -82,20 +79,13 @@ const Account: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [filterType, setFilterType] = useState<string>("all");
   const [filterProvider, setFilterProvider] = useState<string>("all");
-  const [selectedTransaction, setSelectedTransaction] =
-    useState<TransactionProps | null>(null);
-  const [modalOpened, { open: openModal, close: closeModal }] =
+  const [selectedTransaction, setSelectedTransaction] = useState<TransactionProps | null>(null);
+  const [modalOpened, { open: openModal, close: closeModal }] = useDisclosure(false);
+  const [cancelModalOpened, { open: openCancelModal, close: closeCancelModal }] =
     useDisclosure(false);
-  const [
-    cancelModalOpened,
-    { open: openCancelModal, close: closeCancelModal },
-  ] = useDisclosure(false);
-  const [subscriptionToCancel, setSubscriptionToCancel] =
-    useState<SubscriptionProps | null>(null);
-  const [
-    addressModalOpened,
-    { open: openAddressModal, close: closeAddressModal },
-  ] = useDisclosure(false);
+  const [subscriptionToCancel, setSubscriptionToCancel] = useState<SubscriptionProps | null>(null);
+  const [addressModalOpened, { open: openAddressModal, close: closeAddressModal }] =
+    useDisclosure(false);
   const [
     deleteAccountModalOpened,
     { open: openDeleteAccountModal, close: closeDeleteAccountModal },
@@ -104,8 +94,7 @@ const Account: React.FC = () => {
   const [deleteAccountLoading, setDeleteAccountLoading] = useState(false);
   const [deleteConfirmation, setDeleteConfirmation] = useState("");
   const [deleteCheckboxChecked, setDeleteCheckboxChecked] = useState(false);
-  const [resendVerificationLoading, setResendVerificationLoading] =
-    useState(false);
+  const [resendVerificationLoading, setResendVerificationLoading] = useState(false);
 
   const profile = context?.profile as StudentProps;
 
@@ -142,10 +131,7 @@ const Account: React.FC = () => {
   };
 
   const DeleteAccount = async () => {
-    if (
-      deleteConfirmation !== "I confirm the deletion of my account" ||
-      !deleteCheckboxChecked
-    ) {
+    if (deleteConfirmation !== "I confirm the deletion of my account" || !deleteCheckboxChecked) {
       return;
     }
 
@@ -185,9 +171,7 @@ const Account: React.FC = () => {
       if (r.status === HttpSuccessCodesObj.Success) {
         DefaultSuccessNotification("Verification email sent successfully!");
       } else {
-        DefaultErrorNotification(
-          r.message ?? "Failed to send verification email"
-        );
+        DefaultErrorNotification(r.message ?? "Failed to send verification email");
       }
     }
   };
@@ -243,15 +227,11 @@ const Account: React.FC = () => {
     return transactions.data.filter((transaction) => {
       const matchesSearch =
         searchQuery === "" ||
-        transaction.reference
-          .toLowerCase()
-          .includes(searchQuery.toLowerCase()) ||
+        transaction.reference.toLowerCase().includes(searchQuery.toLowerCase()) ||
         transaction.id.toLowerCase().includes(searchQuery.toLowerCase());
 
-      const matchesType =
-        filterType === "all" || transaction.type === filterType;
-      const matchesProvider =
-        filterProvider === "all" || transaction.provider === filterProvider;
+      const matchesType = filterType === "all" || transaction.type === filterType;
+      const matchesProvider = filterProvider === "all" || transaction.provider === filterProvider;
 
       return matchesSearch && matchesType && matchesProvider;
     });
@@ -313,12 +293,8 @@ const Account: React.FC = () => {
   const CancelSubscription = async () => {
     setCancelling(true);
     const r = await PerformRequest({
-      method: Endpoints.GetCancelStripeSubscription(
-        subscriptionToCancel?.planID as string
-      ).method,
-      route: Endpoints.GetCancelStripeSubscription(
-        subscriptionToCancel?.planID as string
-      ).route,
+      method: Endpoints.GetCancelStripeSubscription(subscriptionToCancel?.planID as string).method,
+      route: Endpoints.GetCancelStripeSubscription(subscriptionToCancel?.planID as string).route,
       callback: () => {
         setCancelling(false);
       },
@@ -452,11 +428,7 @@ const Account: React.FC = () => {
     pdf.text("Transaction Type:", rightCol, yPosition);
     pdf.setTextColor(0, 0, 0);
     pdf.setFont("helvetica", "bold");
-    pdf.text(
-      transaction.type === "new" ? "New Purchase" : "Renewal",
-      rightCol,
-      yPosition + 8
-    );
+    pdf.text(transaction.type === "new" ? "New Purchase" : "Renewal", rightCol, yPosition + 8);
 
     yPosition += 25;
 
@@ -467,8 +439,7 @@ const Account: React.FC = () => {
     pdf.setTextColor(0, 0, 0);
     pdf.setFont("helvetica", "bold");
     pdf.text(
-      transaction.provider.charAt(0).toUpperCase() +
-        transaction.provider.slice(1),
+      transaction.provider.charAt(0).toUpperCase() + transaction.provider.slice(1),
       leftCol,
       yPosition + 8
     );
@@ -488,11 +459,7 @@ const Account: React.FC = () => {
     pdf.setTextColor(107, 114, 128);
 
     pdf.text("Thank you for choosing Emril Academy!", margin, yPosition);
-    pdf.text(
-      "For support, contact us at support@emrilacademy.com",
-      margin,
-      yPosition + 10
-    );
+    pdf.text("For support, contact us at support@emrilacademy.com", margin, yPosition + 10);
     pdf.text(
       `Receipt generated on ${dayjs().format("MMMM DD, YYYY at HH:mm")}`,
       margin,
@@ -501,45 +468,26 @@ const Account: React.FC = () => {
 
     // Footer - Page number and company info
     pdf.setFontSize(8);
-    pdf.text(
-      "Emril Academy • Premium Online Learning Platform",
-      margin,
-      pageHeight - 15
-    );
+    pdf.text("Emril Academy • Premium Online Learning Platform", margin, pageHeight - 15);
     pdf.text("Page 1 of 1", pageWidth - margin - 20, pageHeight - 15);
 
     // Save the PDF
-    const fileName = `Emril-Receipt-${transaction.reference}-${dayjs().format(
-      "YYYY-MM-DD"
-    )}.pdf`;
+    const fileName = `Emril-Receipt-${transaction.reference}-${dayjs().format("YYYY-MM-DD")}.pdf`;
     pdf.save(fileName);
 
     // Show success notification
     DefaultSuccessNotification(t("transactions.receiptDownloaded"));
   };
 
-  const TransactionCard = ({
-    transaction,
-  }: {
-    transaction: TransactionProps;
-  }) => (
+  const TransactionCard = ({ transaction }: { transaction: TransactionProps }) => (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
       whileHover={{ y: -2 }}
     >
-      <Card
-        className="transaction-card"
-        shadow="sm"
-        padding="lg"
-        radius="md"
-        withBorder
-      >
-        <Stack
-          gap="md"
-          style={{ height: "100%", justifyContent: "space-between" }}
-        >
+      <Card className="transaction-card" shadow="sm" padding="lg" radius="md" withBorder>
+        <Stack gap="md" style={{ height: "100%", justifyContent: "space-between" }}>
           <div>
             <Group justify="space-between" align="flex-start" mb="md">
               <div style={{ flex: 1 }}>
@@ -708,11 +656,7 @@ const Account: React.FC = () => {
                     {t("transactions.transactionType")}
                   </Text>
                 </Group>
-                <Badge
-                  color={getTypeColor(selectedTransaction.type)}
-                  variant="light"
-                  size="lg"
-                >
+                <Badge color={getTypeColor(selectedTransaction.type)} variant="light" size="lg">
                   {selectedTransaction.type === "new"
                     ? t("transactions.newPurchase")
                     : t("transactions.renewal")}
@@ -753,9 +697,7 @@ const Account: React.FC = () => {
                 <ActionIcon
                   variant="subtle"
                   color="violet"
-                  onClick={() =>
-                    copyToClipboard(selectedTransaction.reference, "Reference")
-                  }
+                  onClick={() => copyToClipboard(selectedTransaction.reference, "Reference")}
                 >
                   <IconCopy size={16} />
                 </ActionIcon>
@@ -796,10 +738,7 @@ const Account: React.FC = () => {
     <Container size="xl" py="xl" className="transactions-container">
       <Tabs defaultValue="transactions" variant="default">
         <Tabs.List grow>
-          <Tabs.Tab
-            value="transactions"
-            leftSection={<IconReceipt size={16} />}
-          >
+          <Tabs.Tab value="transactions" leftSection={<IconReceipt size={16} />}>
             {t("navigation.transactions")}
           </Tabs.Tab>
           <Tabs.Tab value="billing" leftSection={<IconCreditCard size={16} />}>
@@ -818,13 +757,7 @@ const Account: React.FC = () => {
             transition={{ duration: 0.6 }}
           >
             {/* Header */}
-            <Paper
-              withBorder
-              p="xl"
-              radius="md"
-              mb="xl"
-              className="transactions-header"
-            >
+            <Paper withBorder p="xl" radius="md" mb="xl" className="transactions-header">
               <Group justify="space-between" align="center" mb="lg">
                 <div>
                   <Title order={1} fw={700} mb="xs">
@@ -876,10 +809,7 @@ const Account: React.FC = () => {
                         </Text>
                         <Text size="xl" fw={700}>
                           {formatCurrency(
-                            filteredTransactions.reduce(
-                              (sum, t) => sum + t.amount,
-                              0
-                            )
+                            filteredTransactions.reduce((sum, t) => sum + t.amount, 0)
                           )}
                         </Text>
                       </div>
@@ -898,11 +828,7 @@ const Account: React.FC = () => {
                           {t("transactions.renewals")}
                         </Text>
                         <Text size="xl" fw={700}>
-                          {
-                            filteredTransactions.filter(
-                              (t) => t.type === "renewal"
-                            ).length
-                          }
+                          {filteredTransactions.filter((t) => t.type === "renewal").length}
                         </Text>
                       </div>
                     </Stack>
@@ -920,10 +846,7 @@ const Account: React.FC = () => {
                           {t("transactions.newPurchases")}
                         </Text>
                         <Text size="xl" fw={700}>
-                          {
-                            filteredTransactions.filter((t) => t.type === "new")
-                              .length
-                          }
+                          {filteredTransactions.filter((t) => t.type === "new").length}
                         </Text>
                       </div>
                     </Stack>
@@ -945,9 +868,7 @@ const Account: React.FC = () => {
                         {t("transactions.noTransactionsFound")}
                       </Text>
                       <Text c="dimmed">
-                        {searchQuery ||
-                        filterType !== "all" ||
-                        filterProvider !== "all"
+                        {searchQuery || filterType !== "all" || filterProvider !== "all"
                           ? t("transactions.tryAdjustingFilters")
                           : t("transactions.historyAppearHere")}
                       </Text>
@@ -959,10 +880,7 @@ const Account: React.FC = () => {
               <Grid gutter="lg">
                 <AnimatePresence>
                   {filteredTransactions.map((transaction, index) => (
-                    <Grid.Col
-                      key={transaction.id}
-                      span={{ base: 12, sm: 6, lg: 4 }}
-                    >
+                    <Grid.Col key={transaction.id} span={{ base: 12, sm: 6, lg: 4 }}>
                       <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -982,13 +900,7 @@ const Account: React.FC = () => {
         <Tabs.Panel value="billing" w="100%">
           {/* Billing Info and Subscriptions UI (dummy data) */}
           <div className="billing-info-container">
-            <Paper
-              withBorder
-              p="xl"
-              radius="md"
-              mb="xl"
-              className="billing-info-card"
-            >
+            <Paper withBorder p="xl" radius="md" mb="xl" className="billing-info-card">
               <Group align="flex-start" gap="xl">
                 <Avatar
                   size={80}
@@ -1004,13 +916,9 @@ const Account: React.FC = () => {
                   <Text c="dimmed">{context?.profile?.email}</Text>
 
                   <Text size="sm">
-                    Stripe Customer ID: <b>{context?.stripeProfile?.id}</b>
-                  </Text>
-                  <Text size="sm">
                     Card:{" "}
                     <b>
-                      {context?.paymentMethod?.card.brand} ••••{" "}
-                      {context?.paymentMethod?.card.last4}
+                      {context?.paymentMethod?.card.brand} •••• {context?.paymentMethod?.card.last4}
                     </b>{" "}
                     (Exp: {context?.paymentMethod?.card.exp_month}/
                     {context?.paymentMethod?.card.exp_year})
@@ -1033,13 +941,7 @@ const Account: React.FC = () => {
             <Stack gap="md">
               {/* Dummy subscription plans */}
               {subscriptions?.data?.map((sub) => (
-                <Card
-                  key={sub.id}
-                  withBorder
-                  p="lg"
-                  radius="md"
-                  className="subscription-card"
-                >
+                <Card key={sub.id} withBorder p="lg" radius="md" className="subscription-card">
                   <Group justify="space-between" align="center">
                     <div>
                       <Text fw={600} size="lg">
@@ -1047,22 +949,15 @@ const Account: React.FC = () => {
                       </Text>
                       <Text c="dimmed" size="sm">
                         {formatCurrency(
-                          context?.plans?.find((p) => p.id === sub.planID)
-                            ?.price || 0
+                          context?.plans?.find((p) => p.id === sub.planID)?.price || 0
                         )}{" "}
                         / month
                       </Text>
                       <Text size="sm">
-                        Next billing:{" "}
-                        <b>
-                          {dayjs(sub.currentPeriodEnd).format("DD/MM/YYYY")}
-                        </b>
+                        Next billing: <b>{dayjs(sub.currentPeriodEnd).format("DD/MM/YYYY")}</b>
                       </Text>
                       <Group gap="xs" mt={4}>
-                        <Badge
-                          color={sub.status === "active" ? "green" : "gray"}
-                          variant="light"
-                        >
+                        <Badge color={sub.status === "active" ? "green" : "gray"} variant="light">
                           {sub.status === "active" ? "Active" : "Canceled"}
                         </Badge>
                       </Group>
@@ -1114,13 +1009,7 @@ const Account: React.FC = () => {
             transition={{ duration: 0.6 }}
           >
             {/* Profile Header */}
-            <Paper
-              withBorder
-              p="xl"
-              radius="md"
-              mb="xl"
-              className="profile-header"
-            >
+            <Paper withBorder p="xl" radius="md" mb="xl" className="profile-header">
               <Group justify="space-between" align="center" mb="lg">
                 <div>
                   <Title order={1} fw={700} mb="xs">
@@ -1157,9 +1046,9 @@ const Account: React.FC = () => {
                   >
                     <Stack gap="sm">
                       <Text size="sm">
-                        Your email address <strong>{profile?.email}</strong> has
-                        not been verified yet. Please check your inbox and click
-                        the verification link, or resend the verification email.
+                        Your email address <strong>{profile?.email}</strong> has not been verified
+                        yet. Please check your inbox and click the verification link, or resend the
+                        verification email.
                       </Text>
                       <Group gap="sm">
                         <Button
@@ -1184,13 +1073,7 @@ const Account: React.FC = () => {
               {/* Profile Info */}
               <Grid gutter="lg">
                 <Grid.Col span={{ base: 12, md: 6 }}>
-                  <Paper
-                    withBorder
-                    p="md"
-                    radius="md"
-                    h={180}
-                    className="profile-info-card"
-                  >
+                  <Paper withBorder p="md" radius="md" h={180} className="profile-info-card">
                     <Stack gap="md">
                       <Group gap="sm">
                         <IconUser size={20} color={Colors.PurplePrimary} />
@@ -1247,13 +1130,7 @@ const Account: React.FC = () => {
                 </Grid.Col>
 
                 <Grid.Col span={{ base: 12, md: 6 }}>
-                  <Paper
-                    withBorder
-                    p="md"
-                    radius="md"
-                    h={180}
-                    className="address-info-card"
-                  >
+                  <Paper withBorder p="md" radius="md" h={180} className="address-info-card">
                     <Stack gap="md">
                       <Group gap="sm" justify="space-between">
                         <Group gap="sm">
@@ -1276,8 +1153,7 @@ const Account: React.FC = () => {
                           <>
                             <Text size="sm">{profile?.address?.street}</Text>
                             <Text size="sm">
-                              {profile?.address?.city},{" "}
-                              {profile?.address?.country}{" "}
+                              {profile?.address?.city}, {profile?.address?.country}{" "}
                               {profile?.address?.zip}
                             </Text>
                           </>
@@ -1348,11 +1224,7 @@ const Account: React.FC = () => {
                   >
                     Cancel
                   </Button>
-                  <Button
-                    type="submit"
-                    loading={loading}
-                    leftSection={<IconCheck size={16} />}
-                  >
+                  <Button type="submit" loading={loading} leftSection={<IconCheck size={16} />}>
                     Save
                   </Button>
                 </Group>
@@ -1400,22 +1272,17 @@ const Account: React.FC = () => {
               </Text>
               <Stack gap="xs">
                 <Text size="sm">
-                  • You'll lose access to all plan features at the end of your
-                  current billing period
+                  • You'll lose access to all plan features at the end of your current billing
+                  period
                 </Text>
                 <Text size="sm">
                   • Your subscription will remain active until{" "}
-                  {dayjs(subscriptionToCancel.currentPeriodEnd).format(
-                    "MMMM DD, YYYY"
-                  )}
+                  {dayjs(subscriptionToCancel.currentPeriodEnd).format("MMMM DD, YYYY")}
                 </Text>
                 <Text size="sm">
-                  • You can reactivate your subscription anytime before the end
-                  date
+                  • You can reactivate your subscription anytime before the end date
                 </Text>
-                <Text size="sm">
-                  • No refunds will be issued for the current period
-                </Text>
+                <Text size="sm">• No refunds will be issued for the current period</Text>
               </Stack>
             </Alert>
 
@@ -1427,28 +1294,20 @@ const Account: React.FC = () => {
               <Group justify="space-between" mb="xs">
                 <Text size="sm">Plan:</Text>
                 <Text size="sm" fw={600}>
-                  {
-                    context?.plans?.find(
-                      (p) => p.id === subscriptionToCancel.planID
-                    )?.name
-                  }
+                  {context?.plans?.find((p) => p.id === subscriptionToCancel.planID)?.name}
                 </Text>
               </Group>
               <Group justify="space-between" mb="xs">
                 <Text size="sm">Current Period Ends:</Text>
                 <Text size="sm" fw={600} c="red">
-                  {dayjs(subscriptionToCancel.currentPeriodEnd).format(
-                    "MMMM DD, YYYY"
-                  )}
+                  {dayjs(subscriptionToCancel.currentPeriodEnd).format("MMMM DD, YYYY")}
                 </Text>
               </Group>
               <Group justify="space-between">
                 <Text size="sm">Monthly Cost:</Text>
                 <Text size="sm" fw={600}>
                   {formatCurrency(
-                    context?.plans?.find(
-                      (p) => p.id === subscriptionToCancel.planID
-                    )?.price || 0
+                    context?.plans?.find((p) => p.id === subscriptionToCancel.planID)?.price || 0
                   )}
                 </Text>
               </Group>
@@ -1488,8 +1347,7 @@ const Account: React.FC = () => {
                 Delete Account
               </Text>
               <Text size="sm" c="dimmed">
-                Are you sure you want to delete your account? This action cannot
-                be undone.
+                Are you sure you want to delete your account? This action cannot be undone.
               </Text>
             </div>
           </Group>
@@ -1511,16 +1369,13 @@ const Account: React.FC = () => {
             </Text>
             <Stack gap="xs">
               <Text size="sm">
-                • All your personal data, including name, email, and payment
-                information, will be permanently deleted.
+                • All your personal data, including name, email, and payment information, will be
+                permanently deleted.
               </Text>
               <Text size="sm">
-                • Your account history, including transactions and
-                subscriptions, will be removed.
+                • Your account history, including transactions and subscriptions, will be removed.
               </Text>
-              <Text size="sm">
-                • No refunds will be issued for any unused services.
-              </Text>
+              <Text size="sm">• No refunds will be issued for any unused services.</Text>
               <Text size="sm">• You will be logged out immediately.</Text>
             </Stack>
           </Alert>
@@ -1530,9 +1385,7 @@ const Account: React.FC = () => {
               <Checkbox
                 label="I understand that this action cannot be undone and I confirm the deletion of my account."
                 checked={deleteCheckboxChecked}
-                onChange={(event) =>
-                  setDeleteCheckboxChecked(event.currentTarget.checked)
-                }
+                onChange={(event) => setDeleteCheckboxChecked(event.currentTarget.checked)}
                 required
               />
             </Group>
@@ -1540,9 +1393,7 @@ const Account: React.FC = () => {
               label="Type 'I confirm the deletion of my account' to confirm"
               placeholder="I confirm the deletion of my account"
               value={deleteConfirmation}
-              onChange={(event) =>
-                setDeleteConfirmation(event.currentTarget.value)
-              }
+              onChange={(event) => setDeleteConfirmation(event.currentTarget.value)}
               required
               error={
                 deleteConfirmation !== "I confirm the deletion of my account" &&
@@ -1555,11 +1406,7 @@ const Account: React.FC = () => {
           <Divider />
 
           <Group justify="flex-end" gap="md">
-            <Button
-              variant="light"
-              color="gray"
-              onClick={closeDeleteAccountModal}
-            >
+            <Button variant="light" color="gray" onClick={closeDeleteAccountModal}>
               Cancel
             </Button>
             <Button

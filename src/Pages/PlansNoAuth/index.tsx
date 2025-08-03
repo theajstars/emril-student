@@ -197,7 +197,11 @@ const PlansNoAuth = () => {
                                 setSelectedPlan(plan.id);
                                 scrollToCourses();
                                 if (studentProfile?.data) {
-                                  RouteToSubsribe();
+                                  if (studentPlans.includes(plan.id)) {
+                                    navigate(`/d/account`);
+                                  } else {
+                                    RouteToSubsribe();
+                                  }
                                 } else {
                                   navigate(`/login?redirect=/d/purchase-plan/${selectedPlan}`);
                                 }
