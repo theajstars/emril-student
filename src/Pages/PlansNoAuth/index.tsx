@@ -194,13 +194,16 @@ const PlansNoAuth = () => {
                               color={Colors.PurplePrimary}
                               variant={plan.id === selectedPlan ? "filled" : "outline"}
                               onClick={() => {
-                                setSelectedPlan(plan.id);
-                                scrollToCourses();
                                 if (studentProfile?.data) {
                                   if (studentPlans.includes(plan.id)) {
                                     navigate(`/d/account`);
                                   } else {
-                                    RouteToSubsribe();
+                                    if (selectedPlan === plan.id) {
+                                      RouteToSubsribe();
+                                    } else {
+                                      setSelectedPlan(plan.id);
+                                      scrollToCourses();
+                                    }
                                   }
                                 } else {
                                   navigate(`/login?redirect=/d/purchase-plan/${selectedPlan}`);
