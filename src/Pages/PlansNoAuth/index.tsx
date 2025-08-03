@@ -154,98 +154,40 @@ const PlansNoAuth = () => {
                       <MuiGrid key={plan.id} {...gridProps}>
                         <Card className="plan-card">
                           <div className="plan-header">
-                            <Title order={3}>{plan.name}</Title>
-                            {studentPlans.includes(plan.id) && (
-                              <Badge
-                                color="green"
-                                variant="filled"
-                                size="sm"
-                                leftSection={<IconCheck size={12} />}
-                                className="enrollment-badge"
-                                mt="xs"
-                              >
-                                {t("plans.alreadyEnrolled")}
-                              </Badge>
-                            )}
-                            <div className="price">
-                              {getCurrencySymbol(allFatherContext?.locationInformation?.currency)}
-                              {getFinancialValueFromNumeric(plan.price)}
-                              <span className="period">{t("plans.monthly")}</span>
+                            <div className="plan-title-section">
+                              <Title order={3}>{plan.name}</Title>
+                              <Text size="sm" c="dimmed">
+                                {plan.tag}
+                              </Text>
                             </div>
-                            <Text size="sm" c="dimmed" mt="md">
-                              {plan.description}
-                            </Text>
-                            <Badge
-                              color="blue"
-                              variant="light"
-                              size="sm"
-                              mt="sm"
-                              leftSection={<IconCheck size={12} />}
-                            >
-                              {t("plans.autoRenewal")}
-                            </Badge>
+                            <div className="plan-icon">
+                              <IconBook size={20} />
+                            </div>
                           </div>
-                          <div className="plan-features">
-                            <Stack gap="md">
-                              <Group gap="sm">
-                                <IconCheck size={20} color={Colors.PurplePrimary} />
-                                <Text c={Colors.PurplePrimary}>
-                                  {t("home.features.expertInstructors")}
-                                </Text>
-                              </Group>
-
-                              <Group gap="sm">
-                                <IconCheck size={20} color={Colors.PurplePrimary} />
-                                <Text c={Colors.PurplePrimary}>24/7 {t("common.help")}</Text>
-                              </Group>
-                              <Group gap="sm">
-                                <IconCheck size={20} color={Colors.PurplePrimary} />
-                                <Text c={Colors.PurplePrimary}>
-                                  {t("home.features.flexibleLearning")}
-                                </Text>
-                              </Group>
-                              <Group gap="sm">
-                                <IconCheck size={20} color={Colors.PurplePrimary} />
-                                <Text c={Colors.PurplePrimary}>
-                                  {t("home.features.expertInstructorsDesc")}
-                                </Text>
-                              </Group>
-                            </Stack>
+                          <div className="plan-price">
+                            <div className="flex-col">
+                              <Text fz={30} fw={600}>
+                                {getCurrencySymbol(allFatherContext?.locationInformation?.currency)}
+                                {getFinancialValueFromNumeric(plan.price)}
+                              </Text>
+                              <Text fz={14} fw={500} mt={-5} c={Colors.GrayPrimary}>
+                                per month
+                              </Text>
+                            </div>
                           </div>
                           <div className="plan-footer">
                             <Button
                               fullWidth
-                              size="lg"
+                              size="md"
                               color={Colors.PurplePrimary}
-                              variant={plan.id === selectedPlan ? "filled" : "light"}
+                              variant="filled"
                               onClick={() => {
                                 setSelectedPlan(plan.id);
-
                                 scrollToCourses();
                               }}
                             >
-                              {plan.id === selectedPlan
-                                ? t("plans.selected")
-                                : t("plans.selectPlan")}
+                              {plan.id === selectedPlan ? "Selected" : "Select plan"}
                             </Button>
-
-                            {plan.id === selectedPlan && (
-                              <Button
-                                fullWidth
-                                size="md"
-                                color={
-                                  studentPlans.includes(plan.id) ? "gray" : Colors.GreenPrimary
-                                }
-                                variant={studentPlans.includes(plan.id) ? "light" : "light"}
-                                mt="md"
-                                onClick={RouteToSubsribe}
-                                disabled={studentPlans.includes(plan.id)}
-                              >
-                                {studentPlans.includes(plan.id)
-                                  ? t("plans.alreadyEnrolled")
-                                  : t("plans.purchase")}
-                              </Button>
-                            )}
                           </div>
                         </Card>
                       </MuiGrid>

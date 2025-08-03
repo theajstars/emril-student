@@ -59,119 +59,74 @@
 
     .plan-card {
       height: 100%;
-      background: var(--mantine-color-body);
-      border: 1px solid var(--mantine-color-gray-3);
-      border-radius: 24px;
-      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      background: #f8f9fa;
+      border: 1px solid #e9ecef;
+      border-radius: 12px;
+      transition: all 0.3s ease;
       overflow: hidden;
       position: relative;
-
-      &::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 4px;
-        background: linear-gradient(90deg, var(--purple-primary), var(--blue-primary));
-        opacity: 0;
-        transition: opacity 0.3s ease;
-      }
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 200px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 
       &:hover {
-        transform: translateY(-12px);
-        box-shadow: 0 24px 48px rgba(0, 0, 0, 0.12);
-        border-color: transparent;
-
-        &::before {
-          opacity: 1;
-        }
-
-        .plan-header {
-          .price {
-            transform: scale(1.05);
-          }
-        }
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
       }
 
       .plan-header {
-        padding: 40px 32px;
-        text-align: center;
-        border-bottom: 1px solid var(--mantine-color-gray-3);
-        background: linear-gradient(
-          180deg,
-          rgba(var(--purple-primary-rgb), 0.05) 0%,
-          transparent 100%
-        );
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 24px;
 
-        h3,
-        .mantine-Title-root {
-          color: #1a1a1a !important;
-          font-weight: 800;
-          letter-spacing: -0.5px;
-        }
-        .price {
-          font-size: 2rem;
-          font-weight: 900;
-          color: var(--purple-primary);
-          margin-bottom: 8px;
-          transition: transform 0.3s ease;
-          display: inline-block;
-          line-height: 1;
+        .plan-title-section {
+          flex: 1;
 
-          .period {
-            font-size: 1rem;
-            font-weight: 500;
-            color: var(--mantine-color-dimmed);
-            margin-left: 4px;
+          h3,
+          .mantine-Title-root {
+            color: #1a1a1a !important;
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-bottom: 4px;
+            line-height: 1.2;
+          }
+
+          .mantine-Text-root {
+            color: #6c757d !important;
+            font-size: 0.875rem;
+            line-height: 1.4;
+            margin: 0;
           }
         }
-        .mantine-Text-root,
-        .plan-description {
-          color: #444 !important;
-          font-weight: 500;
+
+        .plan-icon {
+          color: #1a1a1a;
+          opacity: 0.7;
         }
       }
-
-      .plan-features {
-        padding: 40px 32px;
-        flex-grow: 1;
-
-        .feature {
-          display: flex;
-          align-items: center;
-          margin-bottom: 20px;
-          color: var(--mantine-color-text);
-
-          svg {
-            color: var(--purple-primary);
-            margin-right: 12px;
-            filter: drop-shadow(0 2px 4px rgba(var(--purple-primary-rgb), 0.2));
-          }
-        }
+      .plan-price {
+        margin-bottom: 20px;
       }
 
       .plan-footer {
-        padding: 32px;
-        border-top: 1px solid var(--mantine-color-gray-3);
-        text-align: center;
-        background: linear-gradient(
-          180deg,
-          transparent 0%,
-          rgba(var(--purple-primary-rgb), 0.05) 100%
-        );
-
         button {
-          transition: all 0.3s ease;
-          border-radius: 12px;
-          font-weight: 600;
-          letter-spacing: 0.5px;
-          text-transform: uppercase;
-          font-size: 0.9rem;
+          border-radius: 8px;
+          transition: all 0.2s ease;
+          text-transform: none;
+          letter-spacing: 0.3px;
 
           &:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 16px rgba(var(--purple-primary-rgb), 0.2);
+            background: var(--purple-primary-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(var(--purple-primary-rgb), 0.3);
+          }
+
+          &:active {
+            transform: translateY(0);
           }
         }
       }
@@ -324,48 +279,30 @@
 [data-mantine-color-scheme="dark"] .plans-no-auth-container {
   .plans-section {
     .plan-card {
-      background: var(--mantine-color-dark-7);
-      border-color: var(--mantine-color-dark-4);
+      background: #2d3748;
+      border-color: #4a5568;
 
       &:hover {
-        box-shadow: 0 24px 48px rgba(0, 0, 0, 0.3);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        border-color: #718096;
       }
 
       .plan-header {
-        background: linear-gradient(
-          180deg,
-          rgba(var(--purple-primary-rgb), 0.1) 0%,
-          transparent 100%
-        );
+        .plan-title-section {
+          h3,
+          .mantine-Title-root {
+            color: #f7fafc !important;
+          }
 
-        h3,
-        .mantine-Title-root {
-          color: var(--mantine-color-white) !important;
+          .mantine-Text-root {
+            color: #a0aec0 !important;
+          }
         }
 
-        .mantine-Text-root,
-        .plan-description {
-          color: var(--mantine-color-gray-3) !important;
+        .plan-icon {
+          color: #f7fafc;
+          opacity: 0.7;
         }
-      }
-
-      .plan-features {
-        .mantine-Text-root {
-          color: var(--mantine-color-gray-2) !important;
-        }
-      }
-
-      .plan-footer {
-        background: linear-gradient(
-          180deg,
-          transparent 0%,
-          rgba(var(--purple-primary-rgb), 0.1) 100%
-        );
-      }
-
-      .plan-header,
-      .plan-footer {
-        border-color: var(--mantine-color-dark-4);
       }
     }
   }
@@ -424,6 +361,35 @@
     .plans-section,
     .courses-section {
       padding: 60px 0;
+    }
+
+    .plans-section {
+      .plan-card {
+        padding: 20px;
+        min-height: 180px;
+
+        .plan-header {
+          margin-bottom: 20px;
+
+          .plan-title-section {
+            h3,
+            .mantine-Title-root {
+              font-size: 1.1rem;
+            }
+
+            .mantine-Text-root {
+              font-size: 0.8rem;
+            }
+          }
+
+          .plan-icon {
+            svg {
+              width: 18px;
+              height: 18px;
+            }
+          }
+        }
+      }
     }
 
     .courses-section {
