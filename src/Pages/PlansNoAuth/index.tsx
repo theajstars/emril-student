@@ -180,7 +180,7 @@ const PlansNoAuth = () => {
                               fullWidth
                               size="md"
                               color={Colors.PurplePrimary}
-                              variant="filled"
+                              variant={plan.id === selectedPlan ? "filled" : "outline"}
                               onClick={() => {
                                 setSelectedPlan(plan.id);
                                 scrollToCourses();
