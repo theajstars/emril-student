@@ -208,6 +208,7 @@ const PlansNoAuth = () => {
                             <Modal
                               onClose={ClosePlanDetailsModal}
                               centered
+                              size="lg"
                               opened={isPlanDetailsModalOpened}
                               withCloseButton={false}
                             >
@@ -282,7 +283,7 @@ const PlansNoAuth = () => {
                                   <div className="plan-details-actions">
                                     <Button
                                       fullWidth
-                                      size="lg"
+                                      size="md"
                                       color={Colors.PurplePrimary}
                                       variant="filled"
                                       onClick={() => {
