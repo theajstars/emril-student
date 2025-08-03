@@ -161,9 +161,16 @@ const PlansNoAuth = () => {
                           <div className="plan-header">
                             <div className="plan-title-section">
                               <Title order={3}>{plan.name}</Title>
-                              <Text size="sm" c="dimmed">
-                                {plan.tag}
-                              </Text>
+                              <div className="flex-row align-center justify-between width-100">
+                                <Text size="sm" c="dimmed">
+                                  {plan.tag}
+                                </Text>
+                                {studentProfile?.data?.enrolledPlans.includes(plan.id) && (
+                                  <Badge color="green" variant="light">
+                                    Enrolled
+                                  </Badge>
+                                )}
+                              </div>
                             </div>
                             <div className="plan-icon">
                               <IconBook size={20} />
@@ -189,9 +196,18 @@ const PlansNoAuth = () => {
                               onClick={() => {
                                 setSelectedPlan(plan.id);
                                 scrollToCourses();
+                                if (studentProfile?.data) {
+                                  RouteToSubsribe();
+                                } else {
+                                  navigate(`/login?redirect=/d/purchase-plan/${selectedPlan}`);
+                                }
                               }}
                             >
-                              {plan.id === selectedPlan ? "Selected" : "Select plan"}
+                              {studentProfile?.data?.enrolledPlans.includes(plan.id)
+                                ? "Manage"
+                                : plan.id === selectedPlan
+                                ? "Purchase"
+                                : "Select plan"}
                             </Button>
                             <Center mt={10} onClick={OpenPlanDetailsModal}>
                               <Text
