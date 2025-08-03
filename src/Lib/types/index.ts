@@ -80,19 +80,20 @@ export interface TeacherProfileProps {
 }
 
 export interface PlanProps {
-  _id: string;
-  id: string;
+  id: string; // ALSO THE STRIPE PRODUCT ID
   name: string;
-  stripePriceID: string;
-
   description: string;
+  tag: string;
   price: number;
-  thumbnail: string;
+  stripePriceID: string;
+  flutterwavePlanID?: string;
+  flutterwavePlanToken?: string;
+  duration: number;
+  thumbnail?: string;
   isActive: boolean;
   createdAt: DateTimestampProps;
-  updatedAt: number;
-  createdBy: string;
-  __v: number;
+  updatedAt: DateTimestampProps;
+  students: string[];
 }
 
 export interface CourseProps {
