@@ -194,10 +194,25 @@ const PlansNoAuth = () => {
                               {plan.id === selectedPlan ? "Selected" : "Select plan"}
                             </Button>
                             <Center mt={10} onClick={OpenPlanDetailsModal}>
-                              <Text className="pointer" c={Colors.BluePrimary}>
+                              <Text
+                                onClick={() => {
+                                  setSelectedPlan(plan.id);
+                                  OpenPlanDetailsModal();
+                                }}
+                                className="pointer"
+                                c={Colors.BluePrimary}
+                              >
                                 View Details
                               </Text>
                             </Center>
+                            <Modal
+                              onClose={ClosePlanDetailsModal}
+                              centered
+                              opened={isPlanDetailsModalOpened}
+                              withCloseButton={false}
+                            >
+                              {/* Plan Details Modal */}
+                            </Modal>
                           </div>
                         </Card>
                       </MuiGrid>
