@@ -86,8 +86,20 @@ export interface PlanProps {
   tag: string;
   price: number;
   stripePriceID: string;
-  flutterwavePlanID?: string;
-  flutterwavePlanToken?: string;
+  flutterwavePlanIds?: {
+    NGN: string;
+    USD: string;
+    EUR: string;
+    GBP: string;
+    CAD: string;
+  };
+  flutterwavePlanTokens: {
+    NGN: string;
+    USD: string;
+    EUR: string;
+    GBP: string;
+    CAD: string;
+  };
   duration: number;
   thumbnail?: string;
   isActive: boolean;
