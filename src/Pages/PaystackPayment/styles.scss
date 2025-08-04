@@ -1,0 +1,241 @@
+.paystack-payment-modal {
+  .mantine-Modal-content {
+    background: var(--mantine-color-body);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  }
+
+  .close-button {
+    color: var(--mantine-color-gray-6);
+    transition: all 0.2s ease;
+
+    &:hover {
+      color: var(--mantine-color-gray-8);
+      background: var(--mantine-color-gray-1);
+      transform: scale(1.1);
+    }
+  }
+
+  .modal-title {
+    background: linear-gradient(135deg, var(--purple-primary) 0%, var(--blue-primary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+  }
+
+  .modal-subtitle {
+    font-weight: 500;
+  }
+
+  .payment-details {
+    background: linear-gradient(
+      135deg,
+      rgba(var(--blue-primary-rgb), 0.05) 0%,
+      rgba(var(--purple-primary-rgb), 0.05) 100%
+    );
+    border: 1px solid var(--mantine-color-blue-2);
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue-primary), var(--purple-primary));
+    }
+
+    .reference-text {
+      font-family: "Courier New", monospace;
+      letter-spacing: 0.5px;
+    }
+
+    .amount-text {
+      font-size: 1.5rem;
+      font-weight: 800;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .paystack-logo-container {
+      background: rgba(11, 164, 219, 0.1);
+      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid rgba(11, 164, 219, 0.2);
+    }
+  }
+
+  .customer-info {
+    background: linear-gradient(
+      135deg,
+      rgba(var(--green-primary-rgb), 0.05) 0%,
+      rgba(var(--green-primary-rgb), 0.1) 100%
+    );
+    border: 1px solid var(--mantine-color-green-2);
+    position: relative;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--green-primary), var(--blue-primary));
+    }
+  }
+
+  .security-alert {
+    border: 1px solid var(--mantine-color-blue-3);
+    background: linear-gradient(
+      135deg,
+      rgba(var(--blue-primary-rgb), 0.05) 0%,
+      rgba(var(--blue-primary-rgb), 0.1) 100%
+    );
+    border-radius: 12px;
+
+    .mantine-Alert-icon {
+      color: var(--blue-primary);
+    }
+
+    .mantine-Alert-title {
+      color: var(--blue-primary);
+      font-weight: 600;
+    }
+  }
+
+  .payment-section {
+    .pay-button {
+      background: linear-gradient(135deg, #0ba4db 0%, #0a8bc7 100%);
+      border: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 16px 24px;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(11, 164, 219, 0.3);
+
+      &:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(11, 164, 219, 0.4);
+        background: linear-gradient(135deg, #0a8bc7 0%, #0979b3 100%);
+      }
+
+      &:active {
+        transform: translateY(0);
+      }
+
+      &:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+      }
+    }
+
+    .terms-text {
+      font-size: 0.75rem;
+      line-height: 1.4;
+      opacity: 0.8;
+    }
+  }
+
+  .mantine-Paper-root {
+    transition: all 0.3s ease;
+
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+  }
+
+  .mantine-Badge-root {
+    font-weight: 600;
+    font-size: 0.875rem;
+  }
+}
+
+// Dark mode styles
+[data-mantine-color-scheme="dark"] .paystack-payment-modal {
+  .mantine-Modal-content {
+    background: var(--mantine-color-dark-7);
+    border: 1px solid var(--mantine-color-dark-4);
+  }
+
+  .payment-details {
+    background: linear-gradient(
+      135deg,
+      rgba(var(--blue-primary-rgb), 0.1) 0%,
+      rgba(var(--purple-primary-rgb), 0.1) 100%
+    );
+    border-color: var(--mantine-color-blue-4);
+  }
+
+  .customer-info {
+    background: linear-gradient(
+      135deg,
+      rgba(var(--green-primary-rgb), 0.1) 0%,
+      rgba(var(--green-primary-rgb), 0.15) 100%
+    );
+    border-color: var(--mantine-color-green-4);
+  }
+
+  .security-alert {
+    border-color: var(--mantine-color-blue-4);
+    background: linear-gradient(
+      135deg,
+      rgba(var(--blue-primary-rgb), 0.1) 0%,
+      rgba(var(--blue-primary-rgb), 0.15) 100%
+    );
+  }
+
+  .paystack-logo-container {
+    background: rgba(11, 164, 219, 0.2);
+    border-color: rgba(11, 164, 219, 0.3);
+  }
+}
+
+// Responsive styles
+@media (max-width: 768px) {
+  .paystack-payment-modal {
+    .mantine-Container-root {
+      padding: 16px;
+    }
+
+    .modal-title {
+      font-size: 1.25rem;
+    }
+
+    .amount-text {
+      font-size: 1.25rem;
+    }
+
+    .pay-button {
+      font-size: 1rem;
+      padding: 14px 20px;
+    }
+  }
+}
+
+// Animation keyframes
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.paystack-payment-modal {
+  .mantine-Modal-content {
+    animation: fadeInUp 0.3s ease-out;
+  }
+}
