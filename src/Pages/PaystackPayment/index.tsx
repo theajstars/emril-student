@@ -9,12 +9,19 @@ import { PaystackProps } from "react-paystack/dist/types";
 
 import {
   InitializePaystackTransactionResponseProps,
+  PaymentSuccessResponseProps,
   PlanProps,
   TransactionProps,
+  ValidatePaystackTransactionResponseProps,
 } from "../../Lib/types";
 import "./styles.scss";
 import { AppContext } from "../Dashboard";
 import { AllFatherContext } from "../../App";
+import { PerformRequest } from "../../Lib/usePerformRequest";
+import { NonPaginatedResponse } from "../../Lib/responses";
+import { Endpoints } from "../../Lib/endpoints";
+import { HttpSuccessCodesObj } from "../../Lib/data";
+import { DefaultSuccessNotification } from "../../Lib/methods";
 
 interface PaystackPaymentModalProps {
   paystack?: InitializePaystackTransactionResponseProps;
@@ -44,21 +51,42 @@ const PaystackPaymentModal: React.FC<PaystackPaymentModalProps> = ({
   };
   const initializePayment = usePaystackPayment(paystackConfig);
 
+  const [isValidating, setValidating] = useState<boolean>(false);
+  const ValidatePayment = async () => {
+    setValidating(true);
+
+    const r = await PerformRequest<NonPaginatedResponse<ValidatePaystackTransactionResponseProps>>({
+      route: Endpoints.GetValidatePaystackPayment(transaction?.reference ?? "").route,
+      method: Endpoints.GetValidatePaystackPayment(transaction?.reference ?? "").method,
+      callback: () => {
+        setValidating(false);
+      },
+    });
+    setValidating(false);
+    if (r) {
+      if (r.status === HttpSuccessCodesObj.Success) {
+        DefaultSuccessNotification("Your payment was succesful!");
+      }
+    }
+  };
+
   return (
     <Modal opened={opened} onClose={onClose}>
       <div className="paystack-payment-container">
         <Text>Paystackkkkkk</Text>
         <Button
-          onClick={() =>
+          onClick={() => {
+            console.log("Paystack config", paystackConfig);
             initializePayment({
-              onSuccess: (e) => {
-                console.log("Payment successful", e);
+              onSuccess: (e: PaymentSuccessResponseProps) => {
+                if (e && e.status === "success") {
+                }
               },
               onClose: (e) => {
                 console.log("Payment closed", e);
               },
-            })
-          }
+            });
+          }}
         >
           Pay
         </Button>

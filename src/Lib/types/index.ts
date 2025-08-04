@@ -314,6 +314,7 @@ export interface RecordingProps {
 }
 
 export type CurrencyProps = "NGN" | "USD" | "EUR" | "GBP" | "CAD";
+export type PaystackCurrencyProps = "NGN" | "USD";
 
 export interface LocationInformationProps {
   country: string;
@@ -331,4 +332,93 @@ export interface InitializePaystackTransactionResponseProps {
   authorization_url: string;
   access_code: string;
   reference: string;
+}
+
+export interface PaymentSuccessResponseProps {
+  reference: string;
+  trans: string;
+  status: "success" | "failed";
+  message: "Approved";
+  transaction: string;
+  trxref: string;
+  redirecturl: string;
+}
+
+export interface ValidatePaystackTransactionResponseProps {
+  id: number;
+  domain: "test" | "live";
+  status: "success" | "failed";
+  reference: string;
+  receipt_number: string | null;
+  amount: number;
+  message: string | null;
+  gateway_response: string;
+  paid_at: "2025-08-04T21:15:13.000Z";
+  created_at: string;
+  channel: "card";
+  currency: PaystackCurrencyProps;
+  ip_address: string;
+  metadata: string;
+  log: {
+    start_time: number;
+    time_spent: number;
+    attempts: number;
+    errors: number;
+    success: boolean;
+    mobile: boolean;
+    input: [];
+    history: [
+      {
+        type: "action";
+        message: string;
+        time: number;
+      },
+      {
+        type: "success";
+        message: "Successfully paid with card";
+        time: 11;
+      }
+    ];
+  };
+  fees: 51;
+  fees_split: null;
+  authorization: {
+    authorization_code: string;
+    bin: string;
+    last4: string;
+    exp_month: string;
+    exp_year: string;
+    channel: "card";
+    card_type: "visa";
+    bank: string;
+    country_code: string;
+    brand: "visa";
+    reusable: boolean;
+    signature: string;
+    account_name: string | null;
+  };
+  customer: {
+    id: number;
+    first_name: string | null;
+    last_name: string | null;
+    email: string;
+    customer_code: string;
+    phone: string | null;
+    metadata: string | null;
+    risk_action: "default";
+    international_format_phone: null;
+  };
+  plan: null;
+  split: {};
+  order_id: string | null;
+  paidAt: string;
+  createdAt: string;
+  requested_amount: number;
+  pos_transaction_data: string | null;
+  source: string | null;
+  fees_breakdown: string | null;
+  connect: string | null;
+  transaction_date: string;
+  plan_object: {};
+  subaccount: {};
 }
