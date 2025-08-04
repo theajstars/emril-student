@@ -326,3 +326,9 @@ export interface LocationInformationProps {
   languages: string[];
   continent_name: string;
 }
+
+export interface InitializePaystackTransactionResponseProps {
+  authorization_url: string;
+  access_code: string;
+  reference: string;
+}
