@@ -226,7 +226,10 @@ const PurchasePlan: React.FC = () => {
     paystack: InitializePaystackTransactionResponseProps;
     transaction: TransactionProps;
   } | null>(null);
+
+  const [isPaystackPaymentLoading, setPaystackPaymentLoading] = useState<boolean>(false);
   const handlePaystackSelected = async () => {
+    setPaystackPaymentLoading(true);
     const r = await PerformRequest<
       NonPaginatedResponse<{
         paystack: InitializePaystackTransactionResponseProps;
@@ -242,7 +245,11 @@ const PurchasePlan: React.FC = () => {
           localStorage.getItem("currency") ??
           "NGN",
       },
+      callback: () => {
+        setPaystackPaymentLoading(false);
+      },
     });
+    setPaystackPaymentLoading(false);
     if (r) {
       if (r.status === HttpSuccessCodesObj.Created) {
         setPaystackConfig(r.data?.data);
@@ -281,410 +288,440 @@ const PurchasePlan: React.FC = () => {
   }
 
   return (
-    <div className="purchase-plan-container">
-      <Container size="md" py="xl">
-        {/* Email Verification Alert */}
-        {context?.profile && !context.profile.isEmailVerified && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            style={{ marginBottom: "2rem" }}
-          >
-            <Paper shadow="md" withBorder p="xl" radius="lg" className="email-verification-alert">
-              <Stack gap="lg">
-                <Group gap="md" align="center">
-                  <div className="verification-icon">
-                    <IconMail size={24} />
-                  </div>
-                  <div>
-                    <Title order={3} className="verification-title">
-                      Email Verification Required
-                    </Title>
-                    <Text size="sm" c="dimmed">
-                      Please verify your email address to continue with your purchase
-                    </Text>
-                  </div>
-                </Group>
-
-                <Alert
-                  icon={<IconAlertCircle size={16} />}
-                  color="orange"
-                  variant="light"
-                  title="Verification Required"
+    <>
+      {isPaystackPaymentLoading ? (
+        <MegaLoader />
+      ) : (
+        <>
+          <div className="purchase-plan-container">
+            <Container size="md" py="xl">
+              {/* Email Verification Alert */}
+              {context?.profile && !context.profile.isEmailVerified && (
+                <motion.div
+                  initial={{ opacity: 0, y: -20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4 }}
+                  style={{ marginBottom: "2rem" }}
                 >
-                  <Text size="sm" mb="md">
-                    Your email address <strong>{context.profile.email}</strong> needs to be verified
-                    before you can make a purchase. Please check your inbox and click the
-                    verification link.
-                  </Text>
-
-                  <Group gap="sm">
-                    <Button
-                      size="sm"
-                      variant="filled"
-                      color="orange"
-                      loading={resendVerificationLoading}
-                      onClick={ResendVerificationEmail}
-                      leftSection={<IconRefresh size={14} />}
-                    >
-                      Resend Verification Email
-                    </Button>
-                    <Text size="xs" c="dimmed">
-                      Check your spam folder if you don't receive the email
-                    </Text>
-                  </Group>
-                </Alert>
-
-                <Group gap="sm" justify="center">
-                  <Text size="sm" c="dimmed">
-                    Already verified?
-                  </Text>
-                  <Button
-                    variant="subtle"
-                    size="sm"
-                    loading={context?.isLoadingProfile}
-                    onClick={() => context?.reloadProfile()}
-                    leftSection={<IconRefresh size={14} />}
+                  <Paper
+                    shadow="md"
+                    withBorder
+                    p="xl"
+                    radius="lg"
+                    className="email-verification-alert"
                   >
-                    Refresh Page
-                  </Button>
-                </Group>
-              </Stack>
-            </Paper>
-          </motion.div>
-        )}
+                    <Stack gap="lg">
+                      <Group gap="md" align="center">
+                        <div className="verification-icon">
+                          <IconMail size={24} />
+                        </div>
+                        <div>
+                          <Title order={3} className="verification-title">
+                            Email Verification Required
+                          </Title>
+                          <Text size="sm" c="dimmed">
+                            Please verify your email address to continue with your purchase
+                          </Text>
+                        </div>
+                      </Group>
 
-        {/* Enrollment Status Alert */}
-        {isAlreadyEnrolled && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            style={{ marginBottom: "2rem" }}
-          >
-            <Paper shadow="md" withBorder p="xl" radius="lg" className="enrollment-status-alert">
-              <Stack gap="lg">
-                <Group gap="md" align="center">
-                  <div className="enrollment-icon">
-                    <IconCheck size={24} color={Colors.GreenPrimary} />
-                  </div>
-                  <div>
-                    <Title order={3} className="enrollment-title">
-                      Already Enrolled
-                    </Title>
-                    <Text size="sm" c="dimmed">
-                      You are already enrolled in this plan and have access to all its courses
-                    </Text>
-                  </div>
-                </Group>
+                      <Alert
+                        icon={<IconAlertCircle size={16} />}
+                        color="orange"
+                        variant="light"
+                        title="Verification Required"
+                      >
+                        <Text size="sm" mb="md">
+                          Your email address <strong>{context.profile.email}</strong> needs to be
+                          verified before you can make a purchase. Please check your inbox and click
+                          the verification link.
+                        </Text>
 
-                <Alert
-                  icon={<IconCheck size={16} />}
-                  color="green"
-                  variant="light"
-                  title="Active Subscription"
-                >
-                  <Text size="sm" mb="md">
-                    You have an active subscription to <strong>{plan.data.name}</strong>. You can
-                    access all courses in this plan from your dashboard.
-                  </Text>
+                        <Group gap="sm">
+                          <Button
+                            size="sm"
+                            variant="filled"
+                            color="orange"
+                            loading={resendVerificationLoading}
+                            onClick={ResendVerificationEmail}
+                            leftSection={<IconRefresh size={14} />}
+                          >
+                            Resend Verification Email
+                          </Button>
+                          <Text size="xs" c="dimmed">
+                            Check your spam folder if you don't receive the email
+                          </Text>
+                        </Group>
+                      </Alert>
 
-                  <Group gap="sm">
-                    <Button
-                      size="sm"
-                      variant="filled"
-                      color="green"
-                      onClick={() => navigate("/d/courses")}
-                      leftSection={<IconBook size={14} />}
-                    >
-                      View My Courses
-                    </Button>
-                    <Text size="xs" c="dimmed">
-                      Access your enrolled courses and continue learning
-                    </Text>
-                  </Group>
-                </Alert>
-              </Stack>
-            </Paper>
-          </motion.div>
-        )}
-
-        <Paper shadow="xs" withBorder p="xl" radius="md">
-          <Stack gap="xl">
-            <Stack gap="md">
-              <div className="flex-row align-center">
-                <IconChevronRight color={Colors.PurplePrimary} />
-                <Text fw={600} size="xl" c={Colors.PurplePrimary}>
-                  {plan.data.name}
-                </Text>
-              </div>
-              <Text c="dimmed">{plan.data.description}</Text>
-
-              <Group justify="space-between" mt="xl">
-                <div>
-                  <Text fw={700} fz={30} c={Colors.GreenPrimary}>
-                    {getCurrencySymbol(allFatherContext?.locationInformation?.currency)}
-                    {plan.data.price.toLocaleString()}
-                    <span
-                      style={{
-                        fontSize: "1rem",
-                        color: "var(--mantine-color-dimmed)",
-                      }}
-                    >
-                      {t("plans.monthly")}
-                    </span>
-                  </Text>
-                  <Text size="sm" c="dimmed" mt={4}>
-                    {t("plans.subscriptionInfo")}
-                  </Text>
-                  <Group gap="xs" mt={8}>
-                    <Badge
-                      color="blue"
-                      variant="light"
-                      size="sm"
-                      leftSection={<IconCheck size={12} />}
-                    >
-                      {t("plans.autoRenewal")}
-                    </Badge>
-                    <Badge
-                      color="green"
-                      variant="light"
-                      size="sm"
-                      leftSection={<IconCheck size={12} />}
-                    >
-                      {t("plans.cancelAnytime")}
-                    </Badge>
-                  </Group>
-                </div>
-
-                <Button
-                  size="md"
-                  color={isAlreadyEnrolled ? "gray" : Colors.PurplePrimary}
-                  onClick={handlePurchaseClick}
-                  loading={isPaymentLoading}
-                  disabled={
-                    isPaymentLoading ||
-                    (context?.profile && !context.profile.isEmailVerified) ||
-                    isAlreadyEnrolled
-                  }
-                  leftSection={<IconCreditCard size={18} />}
-                >
-                  {context?.profile && !context.profile.isEmailVerified
-                    ? "Email Verification Required"
-                    : isAlreadyEnrolled
-                    ? t("plans.alreadyEnrolled")
-                    : t("plans.purchase")}
-                </Button>
-              </Group>
-            </Stack>
-          </Stack>
-        </Paper>
-      </Container>
-
-      {/* Courses Section */}
-      {courses?.data && courses.data.length > 0 && (
-        <Container size="lg" py="xl">
-          <div className="courses-section">
-            <div className="section-header">
-              <Title order={2} className="section-title">
-                {t("courses.coursesInPlan")}
-              </Title>
-              <Text className="section-subtitle">Explore the courses included in this plan</Text>
-            </div>
-
-            {isLoadingCourses ? (
-              <div className="courses-loader">
-                <MegaLoader size={50} />
-              </div>
-            ) : (
-              <SimpleGrid cols={{ base: 1, md: 2, lg: 3 }} spacing="lg" className="courses-grid">
-                {courses.data.map((course) => (
-                  <Card
-                    key={course.id}
-                    className="course-card"
-                    onClick={() => {
-                      setSelectedCourse(course);
-                      setIsCourseModalOpen(true);
-                    }}
-                    style={{ cursor: "pointer" }}
-                  >
-                    <div className="course-image">
-                      <Image
-                        src={course.thumbnail || course.images[0] || "https://placehold.co/600x400"}
-                        alt={course.name}
-                      />
-                    </div>
-                    <div className="course-content">
-                      <Title order={3} className="course-title">
-                        {course.name}
-                      </Title>
-                      <Text className="course-description">
-                        {getEllipsisFromString(course.description, 120)}
-                      </Text>
-                      <Group gap="sm" className="course-badges">
-                        <Badge
-                          leftSection={<IconClock size={12} />}
-                          color="blue"
-                          variant="light"
+                      <Group gap="sm" justify="center">
+                        <Text size="sm" c="dimmed">
+                          Already verified?
+                        </Text>
+                        <Button
+                          variant="subtle"
                           size="sm"
+                          loading={context?.isLoadingProfile}
+                          onClick={() => context?.reloadProfile()}
+                          leftSection={<IconRefresh size={14} />}
                         >
+                          Refresh Page
+                        </Button>
+                      </Group>
+                    </Stack>
+                  </Paper>
+                </motion.div>
+              )}
+
+              {/* Enrollment Status Alert */}
+              {isAlreadyEnrolled && (
+                <motion.div
+                  initial={{ opacity: 0, y: -20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4 }}
+                  style={{ marginBottom: "2rem" }}
+                >
+                  <Paper
+                    shadow="md"
+                    withBorder
+                    p="xl"
+                    radius="lg"
+                    className="enrollment-status-alert"
+                  >
+                    <Stack gap="lg">
+                      <Group gap="md" align="center">
+                        <div className="enrollment-icon">
+                          <IconCheck size={24} color={Colors.GreenPrimary} />
+                        </div>
+                        <div>
+                          <Title order={3} className="enrollment-title">
+                            Already Enrolled
+                          </Title>
+                          <Text size="sm" c="dimmed">
+                            You are already enrolled in this plan and have access to all its courses
+                          </Text>
+                        </div>
+                      </Group>
+
+                      <Alert
+                        icon={<IconCheck size={16} />}
+                        color="green"
+                        variant="light"
+                        title="Active Subscription"
+                      >
+                        <Text size="sm" mb="md">
+                          You have an active subscription to <strong>{plan.data.name}</strong>. You
+                          can access all courses in this plan from your dashboard.
+                        </Text>
+
+                        <Group gap="sm">
+                          <Button
+                            size="sm"
+                            variant="filled"
+                            color="green"
+                            onClick={() => navigate("/d/courses")}
+                            leftSection={<IconBook size={14} />}
+                          >
+                            View My Courses
+                          </Button>
+                          <Text size="xs" c="dimmed">
+                            Access your enrolled courses and continue learning
+                          </Text>
+                        </Group>
+                      </Alert>
+                    </Stack>
+                  </Paper>
+                </motion.div>
+              )}
+
+              <Paper shadow="xs" withBorder p="xl" radius="md">
+                <Stack gap="xl">
+                  <Stack gap="md">
+                    <div className="flex-row align-center">
+                      <IconChevronRight color={Colors.PurplePrimary} />
+                      <Text fw={600} size="xl" c={Colors.PurplePrimary}>
+                        {plan.data.name}
+                      </Text>
+                    </div>
+                    <Text c="dimmed">{plan.data.description}</Text>
+
+                    <Group justify="space-between" mt="xl">
+                      <div>
+                        <Text fw={700} fz={30} c={Colors.GreenPrimary}>
+                          {getCurrencySymbol(allFatherContext?.locationInformation?.currency)}
+                          {plan.data.price.toLocaleString()}
+                          <span
+                            style={{
+                              fontSize: "1rem",
+                              color: "var(--mantine-color-dimmed)",
+                            }}
+                          >
+                            {t("plans.monthly")}
+                          </span>
+                        </Text>
+                        <Text size="sm" c="dimmed" mt={4}>
+                          {t("plans.subscriptionInfo")}
+                        </Text>
+                        <Group gap="xs" mt={8}>
+                          <Badge
+                            color="blue"
+                            variant="light"
+                            size="sm"
+                            leftSection={<IconCheck size={12} />}
+                          >
+                            {t("plans.autoRenewal")}
+                          </Badge>
+                          <Badge
+                            color="green"
+                            variant="light"
+                            size="sm"
+                            leftSection={<IconCheck size={12} />}
+                          >
+                            {t("plans.cancelAnytime")}
+                          </Badge>
+                        </Group>
+                      </div>
+
+                      <Button
+                        size="md"
+                        color={isAlreadyEnrolled ? "gray" : Colors.PurplePrimary}
+                        onClick={handlePurchaseClick}
+                        loading={isPaymentLoading}
+                        disabled={
+                          isPaymentLoading ||
+                          (context?.profile && !context.profile.isEmailVerified) ||
+                          isAlreadyEnrolled
+                        }
+                        leftSection={<IconCreditCard size={18} />}
+                      >
+                        {context?.profile && !context.profile.isEmailVerified
+                          ? "Email Verification Required"
+                          : isAlreadyEnrolled
+                          ? t("plans.alreadyEnrolled")
+                          : t("plans.purchase")}
+                      </Button>
+                    </Group>
+                  </Stack>
+                </Stack>
+              </Paper>
+            </Container>
+
+            {/* Courses Section */}
+            {courses?.data && courses.data.length > 0 && (
+              <Container size="lg" py="xl">
+                <div className="courses-section">
+                  <div className="section-header">
+                    <Title order={2} className="section-title">
+                      {t("courses.coursesInPlan")}
+                    </Title>
+                    <Text className="section-subtitle">
+                      Explore the courses included in this plan
+                    </Text>
+                  </div>
+
+                  {isLoadingCourses ? (
+                    <div className="courses-loader">
+                      <MegaLoader size={50} />
+                    </div>
+                  ) : (
+                    <SimpleGrid
+                      cols={{ base: 1, md: 2, lg: 3 }}
+                      spacing="lg"
+                      className="courses-grid"
+                    >
+                      {courses.data.map((course) => (
+                        <Card
+                          key={course.id}
+                          className="course-card"
+                          onClick={() => {
+                            setSelectedCourse(course);
+                            setIsCourseModalOpen(true);
+                          }}
+                          style={{ cursor: "pointer" }}
+                        >
+                          <div className="course-image">
+                            <Image
+                              src={
+                                course.thumbnail ||
+                                course.images[0] ||
+                                "https://placehold.co/600x400"
+                              }
+                              alt={course.name}
+                            />
+                          </div>
+                          <div className="course-content">
+                            <Title order={3} className="course-title">
+                              {course.name}
+                            </Title>
+                            <Text className="course-description">
+                              {getEllipsisFromString(course.description, 120)}
+                            </Text>
+                            <Group gap="sm" className="course-badges">
+                              <Badge
+                                leftSection={<IconClock size={12} />}
+                                color="blue"
+                                variant="light"
+                                size="sm"
+                              >
+                                8 weeks
+                              </Badge>
+                              <Badge
+                                leftSection={<IconUsers size={12} />}
+                                color="green"
+                                variant="light"
+                                size="sm"
+                              >
+                                1.2k
+                              </Badge>
+                            </Group>
+                          </div>
+                        </Card>
+                      ))}
+                    </SimpleGrid>
+                  )}
+                </div>
+              </Container>
+            )}
+
+            {/* Course Details Modal */}
+            <Modal
+              opened={isCourseModalOpen}
+              onClose={() => setIsCourseModalOpen(false)}
+              size="lg"
+              centered
+              classNames={{
+                header: "course-modal-header",
+                body: "course-modal-body",
+                content: "course-modal-content",
+              }}
+            >
+              {selectedCourse && (
+                <div className="course-modal">
+                  <div className="course-modal-hero">
+                    <Image
+                      src={
+                        selectedCourse.thumbnail ||
+                        selectedCourse.images[0] ||
+                        "https://placehold.co/800x400"
+                      }
+                      alt={selectedCourse.name}
+                      className="course-modal-image"
+                    />
+                    <div className="course-modal-overlay">
+                      <Title order={1} className="course-modal-title">
+                        {selectedCourse.name}
+                      </Title>
+                      <Group gap="md" className="course-modal-badges">
+                        <Badge leftSection={<IconClock size={14} />} color="blue" variant="light">
                           8 weeks
                         </Badge>
-                        <Badge
-                          leftSection={<IconUsers size={12} />}
-                          color="green"
-                          variant="light"
-                          size="sm"
-                        >
-                          1.2k
+                        <Badge leftSection={<IconUsers size={14} />} color="green" variant="light">
+                          1.2k students
+                        </Badge>
+                        <Badge leftSection={<IconStar size={14} />} color="yellow" variant="light">
+                          4.8 rating
                         </Badge>
                       </Group>
                     </div>
-                  </Card>
-                ))}
-              </SimpleGrid>
-            )}
+                  </div>
+
+                  <div className="course-modal-content-wrapper">
+                    <div className="course-modal-description">
+                      <Title order={3} mb="md">
+                        About This Course
+                      </Title>
+                      <Text size="lg" lineClamp={0}>
+                        {selectedCourse.description}
+                      </Text>
+                    </div>
+
+                    <Divider my="xl" />
+
+                    <div className="course-modal-features">
+                      <Title order={3} mb="md">
+                        What You'll Learn
+                      </Title>
+                      <Stack gap="md">
+                        <Group gap="sm">
+                          <IconCheck size={20} color={Colors.PurplePrimary} />
+                          <Text>Master the fundamentals of the subject</Text>
+                        </Group>
+                        <Group gap="sm">
+                          <IconCheck size={20} color={Colors.PurplePrimary} />
+                          <Text>Build real-world projects</Text>
+                        </Group>
+                        <Group gap="sm">
+                          <IconCheck size={20} color={Colors.PurplePrimary} />
+                          <Text>Access to expert support</Text>
+                        </Group>
+                      </Stack>
+                    </div>
+
+                    <Divider my="xl" />
+
+                    <div className="course-modal-subscription">
+                      <Title order={3} mb="md">
+                        Subscription Access
+                      </Title>
+                      <Alert
+                        icon={<IconCheck size={16} />}
+                        color="blue"
+                        variant="light"
+                        title="Included in your subscription"
+                      >
+                        <Text size="sm">
+                          This course is included in your selected plan. Subscribe to get unlimited
+                          access to all courses in this plan.
+                        </Text>
+                      </Alert>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </Modal>
+
+            {/* Stripe Payment Modal */}
+            <StripePaymentModal
+              opened={stripeModalOpened}
+              onClose={() => setStripeModalOpened(false)}
+              planDetails={plan.data}
+              customerInfo={customerInfo}
+              onSuccess={handleStripePaymentSuccess}
+              onError={handleStripePaymentError}
+            />
+
+            {/* Flutterwave Payment Modal */}
+            <FlutterwaveModal
+              opened={flutterwaveModalOpened}
+              onClose={() => setFlutterwaveModalOpened(false)}
+              planDetails={plan.data}
+              customerInfo={customerInfo}
+              onSuccess={handleFlutterwavePaymentSuccess}
+              onError={handleFlutterwavePaymentError}
+            />
+
+            {/* Payment Method Selection Modal */}
+            <PaymentMethodSelectionModal
+              opened={paymentMethodModalOpened}
+              onClose={() => setPaymentMethodModalOpened(false)}
+              planDetails={plan.data}
+              customerInfo={customerInfo}
+              onStripeSelected={handleStripeSelected}
+              onFlutterwaveSelected={handleFlutterwaveSelected}
+              onPaystackSelected={handlePaystackSelected}
+            />
+
+            {/* Paystack Payment Modal */}
+            <PaystackPaymentModal
+              paystack={paystackConfig?.paystack}
+              transaction={paystackConfig?.transaction}
+              opened={paystackModalOpened}
+              onClose={() => setPaystackModalOpened(false)}
+            />
           </div>
-        </Container>
+        </>
       )}
-
-      {/* Course Details Modal */}
-      <Modal
-        opened={isCourseModalOpen}
-        onClose={() => setIsCourseModalOpen(false)}
-        size="lg"
-        centered
-        classNames={{
-          header: "course-modal-header",
-          body: "course-modal-body",
-          content: "course-modal-content",
-        }}
-      >
-        {selectedCourse && (
-          <div className="course-modal">
-            <div className="course-modal-hero">
-              <Image
-                src={
-                  selectedCourse.thumbnail ||
-                  selectedCourse.images[0] ||
-                  "https://placehold.co/800x400"
-                }
-                alt={selectedCourse.name}
-                className="course-modal-image"
-              />
-              <div className="course-modal-overlay">
-                <Title order={1} className="course-modal-title">
-                  {selectedCourse.name}
-                </Title>
-                <Group gap="md" className="course-modal-badges">
-                  <Badge leftSection={<IconClock size={14} />} color="blue" variant="light">
-                    8 weeks
-                  </Badge>
-                  <Badge leftSection={<IconUsers size={14} />} color="green" variant="light">
-                    1.2k students
-                  </Badge>
-                  <Badge leftSection={<IconStar size={14} />} color="yellow" variant="light">
-                    4.8 rating
-                  </Badge>
-                </Group>
-              </div>
-            </div>
-
-            <div className="course-modal-content-wrapper">
-              <div className="course-modal-description">
-                <Title order={3} mb="md">
-                  About This Course
-                </Title>
-                <Text size="lg" lineClamp={0}>
-                  {selectedCourse.description}
-                </Text>
-              </div>
-
-              <Divider my="xl" />
-
-              <div className="course-modal-features">
-                <Title order={3} mb="md">
-                  What You'll Learn
-                </Title>
-                <Stack gap="md">
-                  <Group gap="sm">
-                    <IconCheck size={20} color={Colors.PurplePrimary} />
-                    <Text>Master the fundamentals of the subject</Text>
-                  </Group>
-                  <Group gap="sm">
-                    <IconCheck size={20} color={Colors.PurplePrimary} />
-                    <Text>Build real-world projects</Text>
-                  </Group>
-                  <Group gap="sm">
-                    <IconCheck size={20} color={Colors.PurplePrimary} />
-                    <Text>Access to expert support</Text>
-                  </Group>
-                </Stack>
-              </div>
-
-              <Divider my="xl" />
-
-              <div className="course-modal-subscription">
-                <Title order={3} mb="md">
-                  Subscription Access
-                </Title>
-                <Alert
-                  icon={<IconCheck size={16} />}
-                  color="blue"
-                  variant="light"
-                  title="Included in your subscription"
-                >
-                  <Text size="sm">
-                    This course is included in your selected plan. Subscribe to get unlimited access
-                    to all courses in this plan.
-                  </Text>
-                </Alert>
-              </div>
-            </div>
-          </div>
-        )}
-      </Modal>
-
-      {/* Stripe Payment Modal */}
-      <StripePaymentModal
-        opened={stripeModalOpened}
-        onClose={() => setStripeModalOpened(false)}
-        planDetails={plan.data}
-        customerInfo={customerInfo}
-        onSuccess={handleStripePaymentSuccess}
-        onError={handleStripePaymentError}
-      />
-
-      {/* Flutterwave Payment Modal */}
-      <FlutterwaveModal
-        opened={flutterwaveModalOpened}
-        onClose={() => setFlutterwaveModalOpened(false)}
-        planDetails={plan.data}
-        customerInfo={customerInfo}
-        onSuccess={handleFlutterwavePaymentSuccess}
-        onError={handleFlutterwavePaymentError}
-      />
-
-      {/* Payment Method Selection Modal */}
-      <PaymentMethodSelectionModal
-        opened={paymentMethodModalOpened}
-        onClose={() => setPaymentMethodModalOpened(false)}
-        planDetails={plan.data}
-        customerInfo={customerInfo}
-        onStripeSelected={handleStripeSelected}
-        onFlutterwaveSelected={handleFlutterwaveSelected}
-        onPaystackSelected={handlePaystackSelected}
-      />
-
-      {/* Paystack Payment Modal */}
-      <PaystackPaymentModal
-        paystack={paystackConfig?.paystack}
-        transaction={paystackConfig?.transaction}
-        opened={paystackModalOpened}
-        onClose={() => setPaystackModalOpened(false)}
-      />
-    </div>
+    </>
   );
 };
 
