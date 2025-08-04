@@ -2,7 +2,7 @@ import LogoSmall from "../../Assets/IMG/LogoSmall.png";
 import { ProfileTypeProps } from "../types";
 import FlutterwaveLogoFull from "../../Assets/IMG/flutterwave-full.svg";
 import FlutterwaveLogoSmall from "../../Assets/IMG/flutterwave-small.svg";
-
+import PaystackLogo from "../../Assets/IMG/paystack.png";
 export const AppName = "Emril Academy";
 export const ContactInformation = {
   email: "info@emrilacademy.com",
@@ -32,7 +32,7 @@ export const Colors = {
   Transparent: "var(--transparent)",
 };
 export const ValidIDLength = 32;
-export { LogoSmall, FlutterwaveLogoFull, FlutterwaveLogoSmall };
+export { LogoSmall, FlutterwaveLogoFull, FlutterwaveLogoSmall, PaystackLogo };
 
 export const HttpSuccessCodes: number[] = [200, 201];
 export const HttpErrorCodes: number[] = [400, 401, 402, 403, 404, 409, 500];

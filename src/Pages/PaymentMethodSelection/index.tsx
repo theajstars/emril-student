@@ -24,7 +24,7 @@ import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import "./styles.scss";
 import { PlanProps } from "../../Lib/types";
-import { Colors, FlutterwaveLogoSmall } from "../../Lib/data";
+import { Colors, FlutterwaveLogoSmall, PaystackLogo } from "../../Lib/data";
 
 interface PaymentMethodSelectionModalProps {
   opened: boolean;
@@ -37,6 +37,7 @@ interface PaymentMethodSelectionModalProps {
   };
   onStripeSelected?: () => void;
   onFlutterwaveSelected?: () => void;
+  onPaystackSelected?: () => void;
 }
 
 const PaymentMethodSelectionModal: React.FC<PaymentMethodSelectionModalProps> = ({
@@ -46,11 +47,14 @@ const PaymentMethodSelectionModal: React.FC<PaymentMethodSelectionModalProps> = 
   customerInfo,
   onStripeSelected,
   onFlutterwaveSelected,
+  onPaystackSelected,
 }) => {
   const { t } = useTranslation();
-  const [selectedMethod, setSelectedMethod] = useState<"stripe" | "flutterwave" | null>(null);
+  const [selectedMethod, setSelectedMethod] = useState<
+    "stripe" | "flutterwave" | "paystack" | null
+  >(null);
 
-  const handleMethodSelect = (method: "stripe" | "flutterwave") => {
+  const handleMethodSelect = (method: "stripe" | "flutterwave" | "paystack") => {
     setSelectedMethod(method);
   };
 
@@ -59,6 +63,8 @@ const PaymentMethodSelectionModal: React.FC<PaymentMethodSelectionModalProps> = 
       onStripeSelected?.();
     } else if (selectedMethod === "flutterwave") {
       onFlutterwaveSelected?.();
+    } else if (selectedMethod === "paystack") {
+      onPaystackSelected?.();
     }
     onClose();
   };
@@ -101,15 +107,10 @@ const PaymentMethodSelectionModal: React.FC<PaymentMethodSelectionModalProps> = 
             Select Payment Method
           </Title>
 
-          {/* Stripe Option */}
-          <div className="flex-row align-center justify-between width-100">
-            <motion.div
-              style={{
-                width: "48%",
-              }}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-            >
+          {/* Payment Options */}
+          <div className="payment-methods-grid">
+            {/* Stripe Option */}
+            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
               <Card
                 shadow="sm"
                 p="lg"
@@ -139,13 +140,7 @@ const PaymentMethodSelectionModal: React.FC<PaymentMethodSelectionModalProps> = 
             </motion.div>
 
             {/* Flutterwave Option */}
-            <motion.div
-              style={{
-                width: "48%",
-              }}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-            >
+            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
               <Card
                 shadow="sm"
                 p="lg"
@@ -159,7 +154,7 @@ const PaymentMethodSelectionModal: React.FC<PaymentMethodSelectionModalProps> = 
               >
                 <Group justify="space-between" align="center">
                   <Group gap="md">
-                    <img src={FlutterwaveLogoSmall} className="flutterwave-logo" alt="" />
+                    <img src={FlutterwaveLogoSmall} className="payment-logo" alt="" />
                     <div>
                       <Text fw={600} size="lg">
                         {t("plans.flutterwave")}
@@ -170,6 +165,36 @@ const PaymentMethodSelectionModal: React.FC<PaymentMethodSelectionModalProps> = 
                     </div>
                   </Group>
                   {selectedMethod === "flutterwave" && (
+                    <IconCheck size={20} color={Colors.GreenPrimary} />
+                  )}
+                </Group>
+              </Card>
+            </motion.div>
+
+            {/* Paystack Option */}
+            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+              <Card
+                shadow="sm"
+                p="lg"
+                radius="md"
+                withBorder
+                className={`payment-method-card ${selectedMethod === "paystack" ? "selected" : ""}`}
+                onClick={() => handleMethodSelect("paystack")}
+                style={{ cursor: "pointer" }}
+              >
+                <Group justify="space-between" align="center">
+                  <Group gap="md">
+                    <img src={PaystackLogo} className="payment-logo" alt="" />
+                    <div>
+                      <Text fw={600} size="lg">
+                        Paystack
+                      </Text>
+                      <Text size="sm" c="dimmed">
+                        Pay with Paystack
+                      </Text>
+                    </div>
+                  </Group>
+                  {selectedMethod === "paystack" && (
                     <IconCheck size={20} color={Colors.GreenPrimary} />
                   )}
                 </Group>
@@ -190,6 +215,8 @@ const PaymentMethodSelectionModal: React.FC<PaymentMethodSelectionModalProps> = 
             ? t("plans.continueWithStripe")
             : selectedMethod === "flutterwave"
             ? t("plans.continueWithFlutterwave")
+            : selectedMethod === "paystack"
+            ? "Continue with Paystack"
             : t("plans.continueWithPayment")}
         </Button>
       </Container>

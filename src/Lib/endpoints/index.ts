@@ -1,6 +1,6 @@
 import { CurrencyProps, EndpointReponseProps, ProfileTypeProps } from "../types";
-// const baseURL = "http://localhost:8080";
-const baseURL = process.env.REACT_APP_BASE_URL;
+const baseURL = "http://localhost:8080";
+// const baseURL = process.env.REACT_APP_BASE_URL;
 export const Endpoints = {
   GetStudentLocation: (): EndpointReponseProps => {
     return {
@@ -126,6 +126,13 @@ export const Endpoints = {
     return {
       route: `${baseURL}/student/stripe/${planID}`,
       method: "DELETE",
+    };
+  },
+
+  GetInitializePaystackPayment: (): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/paystack/subscription/initialize`,
+      method: "POST",
     };
   },
 

@@ -43,10 +43,17 @@ import {
   getEllipsisFromString,
 } from "../../Lib/methods";
 import { NonPaginatedResponse, PaginatedResponse } from "../../Lib/responses";
-import { CourseProps, PlanProps, StudentProps } from "../../Lib/types";
+import {
+  CourseProps,
+  InitializePaystackTransactionResponseProps,
+  PlanProps,
+  StudentProps,
+  TransactionProps,
+} from "../../Lib/types";
 import { PerformRequest, usePerformRequest } from "../../Lib/usePerformRequest";
 import PaymentMethodSelectionModal from "../PaymentMethodSelection";
 import StripePaymentModal from "../StripePayment";
+import PaystackPaymentModal from "../PaystackPayment";
 
 import { motion } from "framer-motion";
 import { AllFatherContext } from "../../App";
@@ -66,6 +73,7 @@ const PurchasePlan: React.FC = () => {
   const isRenewalPayment = false;
   const [stripeModalOpened, setStripeModalOpened] = useState(false);
   const [flutterwaveModalOpened, setFlutterwaveModalOpened] = useState(false);
+  const [paystackModalOpened, setPaystackModalOpened] = useState(false);
   const [paymentMethodModalOpened, setPaymentMethodModalOpened] = useState(false);
   const [selectedCourse, setSelectedCourse] = useState<CourseProps | null>(null);
   const [isCourseModalOpen, setIsCourseModalOpen] = useState(false);
@@ -186,6 +194,14 @@ const PurchasePlan: React.FC = () => {
     handlePaymentError(error);
   };
 
+  const handlePaystackPaymentSuccess = async () => {
+    StartPaymentLoading();
+  };
+
+  const handlePaystackPaymentError = (error: string) => {
+    handlePaymentError(error);
+  };
+
   const handleFlutterwavePaymentMethodId = (paymentMethodId: string, transactionDetails: any) => {
     console.log("Payment Method ID received:", paymentMethodId);
     console.log("Full transaction details:", transactionDetails);
@@ -204,6 +220,39 @@ const PurchasePlan: React.FC = () => {
 
   const handleFlutterwaveSelected = () => {
     setFlutterwaveModalOpened(true);
+  };
+
+  const [paystackConfig, setPaystackConfig] = useState<{
+    paystack: InitializePaystackTransactionResponseProps;
+    transaction: TransactionProps;
+  } | null>(null);
+  const handlePaystackSelected = async () => {
+    const r = await PerformRequest<
+      NonPaginatedResponse<{
+        paystack: InitializePaystackTransactionResponseProps;
+        transaction: TransactionProps;
+      }>
+    >({
+      method: Endpoints.GetInitializePaystackPayment().method,
+      route: Endpoints.GetInitializePaystackPayment().route,
+      data: {
+        planID: planID,
+        currency:
+          allFatherContext?.locationInformation?.currency ??
+          localStorage.getItem("currency") ??
+          "NGN",
+      },
+    });
+    if (r) {
+      if (r.status === HttpSuccessCodesObj.Created) {
+        setPaystackConfig(r.data?.data);
+        setTimeout(() => {
+          setPaystackModalOpened(true);
+        }, 1000);
+      } else {
+        DefaultErrorNotification(r.message ?? "Failed to initialize paystack payment");
+      }
+    }
   };
 
   if (isLoadingPlan || isLoadingProfile) {
@@ -625,6 +674,15 @@ const PurchasePlan: React.FC = () => {
         customerInfo={customerInfo}
         onStripeSelected={handleStripeSelected}
         onFlutterwaveSelected={handleFlutterwaveSelected}
+        onPaystackSelected={handlePaystackSelected}
+      />
+
+      {/* Paystack Payment Modal */}
+      <PaystackPaymentModal
+        paystack={paystackConfig?.paystack}
+        transaction={paystackConfig?.transaction}
+        opened={paystackModalOpened}
+        onClose={() => setPaystackModalOpened(false)}
       />
     </div>
   );
