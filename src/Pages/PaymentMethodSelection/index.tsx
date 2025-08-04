@@ -11,6 +11,7 @@ import {
   Card,
   Alert,
   Divider,
+  ScrollArea,
 } from "@mantine/core";
 import {
   IconX,
@@ -88,120 +89,124 @@ const PaymentMethodSelectionModal: React.FC<PaymentMethodSelectionModalProps> = 
       }}
     >
       <Container size="sm" py="xl">
-        {/* Header */}
-        <Group justify="space-between" align="center" mb="xl">
-          <div>
-            <Title order={3}>{t("plans.choosePaymentMethod")}</Title>
-            <Text c="dimmed" size="sm">
-              {t("plans.selectPaymentProvider")}
-            </Text>
-          </div>
-          <ActionIcon variant="subtle" size="lg" onClick={handleClose} className="close-button">
-            <IconX size={20} />
-          </ActionIcon>
-        </Group>
+        <ScrollArea h={400}>
+          {/* Header */}
+          <Group justify="space-between" align="center" mb="xl">
+            <div>
+              <Title order={3}>{t("plans.choosePaymentMethod")}</Title>
+              <Text c="dimmed" size="sm">
+                {t("plans.selectPaymentProvider")}
+              </Text>
+            </div>
+            <ActionIcon variant="subtle" size="lg" onClick={handleClose} className="close-button">
+              <IconX size={20} />
+            </ActionIcon>
+          </Group>
 
-        {/* Payment Methods */}
-        <Stack gap="md" mb="xl">
-          <Title order={4} mb="md">
-            Select Payment Method
-          </Title>
+          {/* Payment Methods */}
+          <Stack gap="md" mb="xl">
+            <Title order={4} mb="md">
+              Select Payment Method
+            </Title>
 
-          {/* Payment Options */}
-          <div className="payment-methods-grid">
-            {/* Stripe Option */}
-            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-              <Card
-                shadow="sm"
-                p="lg"
-                radius="md"
-                withBorder
-                className={`payment-method-card ${selectedMethod === "stripe" ? "selected" : ""}`}
-                onClick={() => handleMethodSelect("stripe")}
-                style={{ cursor: "pointer" }}
-              >
-                <Group justify="space-between" align="center">
-                  <Group gap="md">
-                    <IconBrandStripe size={32} color="#6772e5" />
-                    <div>
-                      <Text fw={600} size="lg">
-                        {t("plans.stripe")}
-                      </Text>
-                      <Text size="sm" c="dimmed">
-                        {t("plans.stripeDescription")}
-                      </Text>
-                    </div>
+            {/* Payment Options */}
+            <div className="payment-methods-grid">
+              {/* Stripe Option */}
+              <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                <Card
+                  shadow="sm"
+                  p="lg"
+                  radius="md"
+                  withBorder
+                  className={`payment-method-card ${selectedMethod === "stripe" ? "selected" : ""}`}
+                  onClick={() => handleMethodSelect("stripe")}
+                  style={{ cursor: "pointer" }}
+                >
+                  <Group justify="space-between" align="center">
+                    <Group gap="md">
+                      <IconBrandStripe size={32} color="#6772e5" />
+                      <div>
+                        <Text fw={600} size="lg">
+                          {t("plans.stripe")}
+                        </Text>
+                        <Text size="sm" c="dimmed">
+                          {t("plans.stripeDescription")}
+                        </Text>
+                      </div>
+                    </Group>
+                    {selectedMethod === "stripe" && (
+                      <IconCheck size={20} color={Colors.GreenPrimary} />
+                    )}
                   </Group>
-                  {selectedMethod === "stripe" && (
-                    <IconCheck size={20} color={Colors.GreenPrimary} />
-                  )}
-                </Group>
-              </Card>
-            </motion.div>
+                </Card>
+              </motion.div>
 
-            {/* Flutterwave Option */}
-            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-              <Card
-                shadow="sm"
-                p="lg"
-                radius="md"
-                withBorder
-                className={`payment-method-card ${
-                  selectedMethod === "flutterwave" ? "selected" : ""
-                }`}
-                onClick={() => handleMethodSelect("flutterwave")}
-                style={{ cursor: "pointer" }}
-              >
-                <Group justify="space-between" align="center">
-                  <Group gap="md">
-                    <img src={FlutterwaveLogoSmall} className="payment-logo" alt="" />
-                    <div>
-                      <Text fw={600} size="lg">
-                        {t("plans.flutterwave")}
-                      </Text>
-                      <Text size="sm" c="dimmed">
-                        {t("plans.flutterwaveDescription")}
-                      </Text>
-                    </div>
+              {/* Flutterwave Option */}
+              <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                <Card
+                  shadow="sm"
+                  p="lg"
+                  radius="md"
+                  withBorder
+                  className={`payment-method-card ${
+                    selectedMethod === "flutterwave" ? "selected" : ""
+                  }`}
+                  onClick={() => handleMethodSelect("flutterwave")}
+                  style={{ cursor: "pointer" }}
+                >
+                  <Group justify="space-between" align="center">
+                    <Group gap="md">
+                      <img src={FlutterwaveLogoSmall} className="payment-logo" alt="" />
+                      <div>
+                        <Text fw={600} size="lg">
+                          {t("plans.flutterwave")}
+                        </Text>
+                        <Text size="sm" c="dimmed">
+                          {t("plans.flutterwaveDescription")}
+                        </Text>
+                      </div>
+                    </Group>
+                    {selectedMethod === "flutterwave" && (
+                      <IconCheck size={20} color={Colors.GreenPrimary} />
+                    )}
                   </Group>
-                  {selectedMethod === "flutterwave" && (
-                    <IconCheck size={20} color={Colors.GreenPrimary} />
-                  )}
-                </Group>
-              </Card>
-            </motion.div>
+                </Card>
+              </motion.div>
 
-            {/* Paystack Option */}
-            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-              <Card
-                shadow="sm"
-                p="lg"
-                radius="md"
-                withBorder
-                className={`payment-method-card ${selectedMethod === "paystack" ? "selected" : ""}`}
-                onClick={() => handleMethodSelect("paystack")}
-                style={{ cursor: "pointer" }}
-              >
-                <Group justify="space-between" align="center">
-                  <Group gap="md">
-                    <img src={PaystackLogo} className="payment-logo" alt="" />
-                    <div>
-                      <Text fw={600} size="lg">
-                        Paystack
-                      </Text>
-                      <Text size="sm" c="dimmed">
-                        Pay with Paystack
-                      </Text>
-                    </div>
+              {/* Paystack Option */}
+              <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                <Card
+                  shadow="sm"
+                  p="lg"
+                  radius="md"
+                  withBorder
+                  className={`payment-method-card ${
+                    selectedMethod === "paystack" ? "selected" : ""
+                  }`}
+                  onClick={() => handleMethodSelect("paystack")}
+                  style={{ cursor: "pointer" }}
+                >
+                  <Group justify="space-between" align="center">
+                    <Group gap="md">
+                      <img src={PaystackLogo} className="payment-logo" alt="" />
+                      <div>
+                        <Text fw={600} size="lg">
+                          Paystack
+                        </Text>
+                        <Text size="sm" c="dimmed">
+                          Pay with Paystack
+                        </Text>
+                      </div>
+                    </Group>
+                    {selectedMethod === "paystack" && (
+                      <IconCheck size={20} color={Colors.GreenPrimary} />
+                    )}
                   </Group>
-                  {selectedMethod === "paystack" && (
-                    <IconCheck size={20} color={Colors.GreenPrimary} />
-                  )}
-                </Group>
-              </Card>
-            </motion.div>
-          </div>
-        </Stack>
+                </Card>
+              </motion.div>
+            </div>
+          </Stack>
+        </ScrollArea>
 
         {/* Continue Button */}
         <Button

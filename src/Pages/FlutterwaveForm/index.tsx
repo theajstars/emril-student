@@ -10,6 +10,7 @@ import {
   Text,
   TextInput,
   Title,
+  ScrollArea,
 } from "@mantine/core";
 import { useForm } from "@mantine/form";
 import { IconCalendar, IconCreditCard, IconLock, IconPhone, IconUser } from "@tabler/icons-react";
@@ -212,95 +213,97 @@ const FlutterwaveModal = ({
           >
             <div className="flutterwave-form-container">
               <Paper radius={24} p={32} shadow="xl" className="form">
-                <Center>
-                  <img className="flutterwave-logo" src={FlutterwaveLogoSmall} alt="" />
-                </Center>
-                <Text c="dimmed" size="sm" ta="center" mb={15}>
-                  Checkout With Flutterwave
-                </Text>
+                <ScrollArea h={400}>
+                  <Center>
+                    <img className="flutterwave-logo" src={FlutterwaveLogoSmall} alt="" />
+                  </Center>
+                  <Text c="dimmed" size="sm" ta="center" mb={15}>
+                    Checkout With Flutterwave
+                  </Text>
 
-                <Stack gap={18}>
-                  <TextInput
-                    label="Card Number"
-                    placeholder="1234 5678 9012 3456"
-                    leftSection={<IconCreditCard size={18} />}
-                    maxLength={19}
-                    {...cardForm.getInputProps("cardNumber")}
-                    onChange={(e) => {
-                      // Format as 1234 5678 9012 3456
-                      let v = e.target.value.replace(/\D/g, "").slice(0, 16);
-                      v = v.replace(/(.{4})/g, "$1 ").trim();
-                      cardForm.setFieldValue("cardNumber", v);
-                    }}
-                    inputMode="numeric"
-                    required
-                  />
-                  <TextInput
-                    label="Cardholder Name"
-                    placeholder="Name on card"
-                    leftSection={<IconUser size={18} />}
-                    {...cardForm.getInputProps("cardName")}
-                    required
-                  />
-                  <TextInput
-                    label="Phone Number"
-                    placeholder="Phone Number"
-                    leftSection={<IconPhone size={18} />}
-                    {...cardForm.getInputProps("phoneNumber")}
-                  />
-                  <Group grow>
+                  <Stack gap={18}>
                     <TextInput
-                      label="Expiry Month"
-                      placeholder="MM"
-                      leftSection={<IconCalendar size={18} />}
-                      maxLength={2}
-                      {...cardForm.getInputProps("expiryMonth")}
+                      label="Card Number"
+                      placeholder="1234 5678 9012 3456"
+                      leftSection={<IconCreditCard size={18} />}
+                      maxLength={19}
+                      {...cardForm.getInputProps("cardNumber")}
                       onChange={(e) => {
-                        // Format as MM/YY
-                        let v = e.target.value.replace(/[^0-9]/g, "").slice(0, 2);
-                        cardForm.setFieldValue("expiryMonth", v);
+                        // Format as 1234 5678 9012 3456
+                        let v = e.target.value.replace(/\D/g, "").slice(0, 16);
+                        v = v.replace(/(.{4})/g, "$1 ").trim();
+                        cardForm.setFieldValue("cardNumber", v);
                       }}
                       inputMode="numeric"
                       required
                     />
                     <TextInput
-                      label="Expiry Year"
-                      placeholder="YY"
-                      leftSection={<IconCalendar size={18} />}
-                      maxLength={2}
-                      {...cardForm.getInputProps("expiryYear")}
-                      onChange={(e) => {
-                        // Format as MM/YY
-                        let v = e.target.value.replace(/[^0-9]/g, "").slice(0, 2);
-                        cardForm.setFieldValue("expiryYear", v);
-                      }}
-                      inputMode="numeric"
+                      label="Cardholder Name"
+                      placeholder="Name on card"
+                      leftSection={<IconUser size={18} />}
+                      {...cardForm.getInputProps("cardName")}
                       required
                     />
-                    <PasswordInput
-                      label="CVV"
-                      placeholder="123"
-                      leftSection={<IconLock size={18} />}
-                      maxLength={4}
-                      {...cardForm.getInputProps("cvv")}
-                      inputMode="numeric"
-                      required
+                    <TextInput
+                      label="Phone Number"
+                      placeholder="Phone Number"
+                      leftSection={<IconPhone size={18} />}
+                      {...cardForm.getInputProps("phoneNumber")}
                     />
-                  </Group>
-                  <Button
-                    type="submit"
-                    size="md"
-                    radius="md"
-                    fullWidth
-                    className="pay-now-btn"
-                    loading={isLoading}
-                    onClick={InitiatePayment}
-                    disabled={isLoading}
-                    mt={8}
-                  >
-                    {isLoading ? <Loader size={20} color="white" /> : "Pay Now"}
-                  </Button>
-                </Stack>
+                    <Group grow>
+                      <TextInput
+                        label="Expiry Month"
+                        placeholder="MM"
+                        leftSection={<IconCalendar size={18} />}
+                        maxLength={2}
+                        {...cardForm.getInputProps("expiryMonth")}
+                        onChange={(e) => {
+                          // Format as MM/YY
+                          let v = e.target.value.replace(/[^0-9]/g, "").slice(0, 2);
+                          cardForm.setFieldValue("expiryMonth", v);
+                        }}
+                        inputMode="numeric"
+                        required
+                      />
+                      <TextInput
+                        label="Expiry Year"
+                        placeholder="YY"
+                        leftSection={<IconCalendar size={18} />}
+                        maxLength={2}
+                        {...cardForm.getInputProps("expiryYear")}
+                        onChange={(e) => {
+                          // Format as MM/YY
+                          let v = e.target.value.replace(/[^0-9]/g, "").slice(0, 2);
+                          cardForm.setFieldValue("expiryYear", v);
+                        }}
+                        inputMode="numeric"
+                        required
+                      />
+                      <PasswordInput
+                        label="CVV"
+                        placeholder="123"
+                        leftSection={<IconLock size={18} />}
+                        maxLength={4}
+                        {...cardForm.getInputProps("cvv")}
+                        inputMode="numeric"
+                        required
+                      />
+                    </Group>
+                  </Stack>
+                </ScrollArea>
+                <Button
+                  type="submit"
+                  size="md"
+                  radius="md"
+                  fullWidth
+                  className="pay-now-btn"
+                  loading={isLoading}
+                  onClick={InitiatePayment}
+                  disabled={isLoading}
+                  mt={8}
+                >
+                  {isLoading ? <Loader size={20} color="white" /> : "Pay Now"}
+                </Button>
               </Paper>
             </div>
           </Modal>
