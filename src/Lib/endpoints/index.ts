@@ -97,13 +97,6 @@ export const Endpoints = {
     };
   },
 
-  GetCheckoutStudent: (): EndpointReponseProps => {
-    return {
-      route: `${baseURL}/student/p/checkout`,
-      method: "POST",
-    };
-  },
-
   GetSubscribeWithFlutterwave: (): EndpointReponseProps => {
     return {
       route: `${baseURL}/student/flutterwave/subscribe`,
@@ -136,15 +129,6 @@ export const Endpoints = {
     };
   },
 
-  GetStudentCreateTransctionRecord: (
-    reference: string,
-    checkoutID: string
-  ): EndpointReponseProps => {
-    return {
-      route: `${baseURL}/student/p/record/${reference}/${checkoutID}`,
-      method: "POST",
-    };
-  },
   GetTransactions: (page: number, limit: number): EndpointReponseProps => {
     return {
       route: `${baseURL}/student/p/transactions?page=${page}&limit=${limit}`,
