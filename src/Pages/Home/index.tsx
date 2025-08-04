@@ -57,9 +57,7 @@ const Home: React.FC = () => {
 
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const [expanded, setExpanded] = useState<number | null>(null);
-  const [testimonialExpanded, setTestimonialExpanded] = useState<number | null>(
-    null
-  );
+  const [testimonialExpanded, setTestimonialExpanded] = useState<number | null>(null);
   const [isSticky, setIsSticky] = useState(false);
   const [loading, setLoading] = useState(true);
   const context = useContext(AllFatherContext);
@@ -237,19 +235,15 @@ const Home: React.FC = () => {
             <Group justify="space-between" align="center" h={80}>
               {/* Logo */}
               <Group gap="md">
-                <img
-                  className="logo"
-                  src={LogoSmall}
-                  alt={t("common.logoAlt")}
-                />
+                <img className="logo" src={LogoSmall} alt={t("common.logoAlt")} />
               </Group>
 
               {/* Desktop Navigation */}
               {!isMobile && (
                 <Group gap="xl" className="nav-desktop">
-                  <Text component="a" href="#courses" className="nav-link">
-                    {t("navigation.courses")}
-                  </Text>
+                  <Link to="/plans">
+                    <Text className="nav-link">{t("navigation.plans")}</Text>
+                  </Link>
                   <Text component="a" href="#about" className="nav-link">
                     {t("navigation.about")}
                   </Text>
@@ -267,22 +261,13 @@ const Home: React.FC = () => {
 
               {/* Header Actions */}
               <Group gap="md" className="header-actions">
-                <Group
-                  gap="md"
-                  className="language-switcher"
-                  style={{ marginLeft: "auto" }}
-                >
+                <Group gap="md" className="language-switcher" style={{ marginLeft: "auto" }}>
                   <LanguageSelector />
                 </Group>
 
                 {context && context?.profile && context?.profile?.id ? (
                   <Link to="/d">
-                    <Button
-                      variant="outline"
-                      radius="xl"
-                      size="sm"
-                      onClick={() => navigate("/d")}
-                    >
+                    <Button variant="outline" radius="xl" size="sm" onClick={() => navigate("/d")}>
                       {t("home.hero.goToDashboard")}
                     </Button>
                   </Link>
@@ -295,11 +280,7 @@ const Home: React.FC = () => {
                     </Link>
 
                     <Link to="/sign-up">
-                      <Button
-                        radius="xl"
-                        size="sm"
-                        onClick={() => navigate("/sign-up")}
-                      >
+                      <Button radius="xl" size="sm" onClick={() => navigate("/sign-up")}>
                         {t("home.hero.getStarted")}
                       </Button>
                     </Link>
@@ -346,18 +327,14 @@ const Home: React.FC = () => {
                   objectFit: "contain",
                 }}
               />
-              <ActionIcon
-                variant="subtle"
-                size="lg"
-                onClick={() => setMobileMenuOpened(false)}
-              >
+              <ActionIcon variant="subtle" size="lg" onClick={() => setMobileMenuOpened(false)}>
                 <IconX size={24} />
               </ActionIcon>
             </Group>
             <Stack gap="xl" mt={60} className="mobile-nav">
-              <Text component="a" href="#courses" className="mobile-nav-link">
-                {t("navigation.courses")}
-              </Text>
+              <Link to="/plans">
+                <Text className="mobile-nav-link">{t("navigation.plans")}</Text>
+              </Link>
               <Text component="a" href="#about" className="mobile-nav-link">
                 {t("navigation.about")}
               </Text>
@@ -452,9 +429,7 @@ const Home: React.FC = () => {
                           style={{ letterSpacing: "-0.03em" }}
                         >
                           {t("home.hero.title")}
-                          <div className="gradient-text">
-                            {t("home.hero.liveLearning")}
-                          </div>
+                          <div className="gradient-text">{t("home.hero.liveLearning")}</div>
                         </Text>
                       </motion.div>
                       <motion.div
@@ -462,12 +437,7 @@ const Home: React.FC = () => {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8, delay: 0.35 }}
                       >
-                        <Text
-                          size="lg"
-                          c="dimmed"
-                          mt="md"
-                          className="hero-subtitle"
-                        >
+                        <Text size="lg" c="dimmed" mt="md" className="hero-subtitle">
                           {t("home.hero.description")}
                         </Text>
                       </motion.div>
@@ -567,12 +537,7 @@ const Home: React.FC = () => {
               >
                 {t("home.features.title")}
               </Text>
-              <Text
-                ta="center"
-                size="lg"
-                c="dimmed"
-                className="section-subtitle"
-              >
+              <Text ta="center" size="lg" c="dimmed" className="section-subtitle">
                 {t("home.features.description")}
               </Text>
             </motion.div>
@@ -589,10 +554,7 @@ const Home: React.FC = () => {
                     <Card className="feature-card" radius="lg" withBorder>
                       <Stack gap="md" align="center" ta="center">
                         <div className="feature-icon">
-                          <feature.icon
-                            size={32}
-                            color={theme.colors.blue[6]}
-                          />
+                          <feature.icon size={32} color={theme.colors.blue[6]} />
                         </div>
                         <div>
                           <Text size="lg" fw={600} mb="xs">
@@ -623,21 +585,10 @@ const Home: React.FC = () => {
               viewport={{ once: true }}
               className="section-header"
             >
-              <Text
-                ta="center"
-                size="2.5rem"
-                fw={700}
-                className="section-title"
-              >
+              <Text ta="center" size="2.5rem" fw={700} className="section-title">
                 {t("home.about.title")}
               </Text>
-              <Text
-                ta="center"
-                size="lg"
-                c="dimmed"
-                mt="md"
-                className="section-subtitle"
-              >
+              <Text ta="center" size="lg" c="dimmed" mt="md" className="section-subtitle">
                 {t("home.about.subtitle")}
               </Text>
             </motion.div>
@@ -649,12 +600,7 @@ const Home: React.FC = () => {
                   transition={{ duration: 0.7, delay: 0.1 }}
                   viewport={{ once: true }}
                 >
-                  <Card
-                    className="about-card"
-                    radius="xl"
-                    shadow="xl"
-                    withBorder
-                  >
+                  <Card className="about-card" radius="xl" shadow="xl" withBorder>
                     <Stack gap="md">
                       <Text size="xl" fw={800} className="about-card-title">
                         {t("home.about.visionTitle")}
@@ -664,13 +610,7 @@ const Home: React.FC = () => {
                       </Text>
                     </Stack>
                   </Card>
-                  <Card
-                    className="about-card"
-                    radius="xl"
-                    shadow="xl"
-                    withBorder
-                    mt="xl"
-                  >
+                  <Card className="about-card" radius="xl" shadow="xl" withBorder mt="xl">
                     <Stack gap="md">
                       <Text size="xl" fw={800} className="about-card-title">
                         {t("home.about.missionTitle")}
@@ -689,12 +629,7 @@ const Home: React.FC = () => {
                   transition={{ duration: 0.7, delay: 0.2 }}
                   viewport={{ once: true }}
                 >
-                  <Card
-                    className="about-card"
-                    radius="xl"
-                    shadow="xl"
-                    withBorder
-                  >
+                  <Card className="about-card" radius="xl" shadow="xl" withBorder>
                     <Stack gap="md">
                       <Text size="xl" fw={800} className="about-card-title">
                         {t("home.about.historyTitle")}
@@ -704,13 +639,7 @@ const Home: React.FC = () => {
                       </Text>
                     </Stack>
                   </Card>
-                  <Card
-                    className="about-card"
-                    radius="xl"
-                    shadow="xl"
-                    withBorder
-                    mt="xl"
-                  >
+                  <Card className="about-card" radius="xl" shadow="xl" withBorder mt="xl">
                     <Stack gap="md">
                       <Text size="xl" fw={800} className="about-card-title">
                         {t("home.about.valuesTitle")}
@@ -736,21 +665,10 @@ const Home: React.FC = () => {
               viewport={{ once: true }}
               className="section-header"
             >
-              <Text
-                ta="center"
-                size="2.5rem"
-                fw={700}
-                className="section-title"
-              >
+              <Text ta="center" size="2.5rem" fw={700} className="section-title">
                 {t("home.howItWorks.title")}
               </Text>
-              <Text
-                ta="center"
-                size="lg"
-                c="dimmed"
-                mt="md"
-                className="section-subtitle"
-              >
+              <Text ta="center" size="lg" c="dimmed" mt="md" className="section-subtitle">
                 {t("home.howItWorks.subtitle")}
               </Text>
             </motion.div>
@@ -779,12 +697,7 @@ const Home: React.FC = () => {
                     transition={{ duration: 0.5, delay: idx * 0.1 }}
                     viewport={{ once: true }}
                   >
-                    <Card
-                      className="how-it-works-card"
-                      radius="lg"
-                      shadow="md"
-                      withBorder
-                    >
+                    <Card className="how-it-works-card" radius="lg" shadow="md" withBorder>
                       <div className="how-it-works-step">{idx + 1}</div>
                       <Stack gap="md" align="center" ta="center">
                         <div className="how-it-works-icon">{step.icon}</div>
@@ -813,21 +726,10 @@ const Home: React.FC = () => {
               viewport={{ once: true }}
               className="section-header"
             >
-              <Text
-                ta="center"
-                size="2.5rem"
-                fw={700}
-                className="section-title"
-              >
+              <Text ta="center" size="2.5rem" fw={700} className="section-title">
                 {t("home.testimonials.title")}
               </Text>
-              <Text
-                ta="center"
-                size="lg"
-                c="dimmed"
-                mt="md"
-                className="section-subtitle"
-              >
+              <Text ta="center" size="lg" c="dimmed" mt="md" className="section-subtitle">
                 {t("home.testimonials.subtitle")}
               </Text>
             </motion.div>
@@ -836,10 +738,7 @@ const Home: React.FC = () => {
                 const isLong = testimonial.text.length > 180;
                 const isExpanded = testimonialExpanded === idx;
                 return (
-                  <Grid.Col
-                    key={testimonial.name}
-                    span={{ base: 12, sm: 6, md: 4 }}
-                  >
+                  <Grid.Col key={testimonial.name} span={{ base: 12, sm: 6, md: 4 }}>
                     <motion.div
                       initial={{ opacity: 0, y: 30 }}
                       whileInView={{ opacity: 1, y: 0 }}
@@ -847,19 +746,13 @@ const Home: React.FC = () => {
                       viewport={{ once: true }}
                     >
                       <Card
-                        className={`testimonial-card-dark${
-                          isExpanded ? " expanded" : ""
-                        }`}
+                        className={`testimonial-card-dark${isExpanded ? " expanded" : ""}`}
                         radius="lg"
                         shadow="md"
                         withBorder
                       >
                         <Stack gap="md" align="center" ta="center">
-                          <Avatar
-                            src={testimonial.avatar}
-                            size={70}
-                            radius="xl"
-                          />
+                          <Avatar src={testimonial.avatar} size={70} radius="xl" />
                           <Text size="lg" fw={700} mt="sm" c="white">
                             {testimonial.name}
                           </Text>
@@ -903,14 +796,10 @@ const Home: React.FC = () => {
                               variant="subtle"
                               size="xs"
                               mt={-8}
-                              onClick={() =>
-                                setTestimonialExpanded(isExpanded ? null : idx)
-                              }
+                              onClick={() => setTestimonialExpanded(isExpanded ? null : idx)}
                               style={{ color: "#a78bfa" }}
                             >
-                              {isExpanded
-                                ? t("common.showLess")
-                                : t("common.readMore")}
+                              {isExpanded ? t("common.showLess") : t("common.readMore")}
                             </Button>
                           )}
                         </Stack>
@@ -934,21 +823,10 @@ const Home: React.FC = () => {
                 viewport={{ once: true }}
                 className="section-header"
               >
-                <Text
-                  ta="center"
-                  size="2.5rem"
-                  fw={700}
-                  className="section-title"
-                >
+                <Text ta="center" size="2.5rem" fw={700} className="section-title">
                   {t("home.teachers.title")}
                 </Text>
-                <Text
-                  ta="center"
-                  size="lg"
-                  c="dimmed"
-                  mt="md"
-                  className="section-subtitle"
-                >
+                <Text ta="center" size="lg" c="dimmed" mt="md" className="section-subtitle">
                   {t("home.teachers.subtitle")}
                 </Text>
               </motion.div>
@@ -957,10 +835,7 @@ const Home: React.FC = () => {
                   const isLong = profile.description.length > 180;
                   const isExpanded = expanded === idx;
                   return (
-                    <Grid.Col
-                      key={profile.name}
-                      span={{ base: 12, sm: 6, lg: 3 }}
-                    >
+                    <Grid.Col key={profile.name} span={{ base: 12, sm: 6, lg: 3 }}>
                       <motion.div
                         initial={{ opacity: 0, y: 30 }}
                         whileInView={{ opacity: 1, y: 0 }}
@@ -968,19 +843,13 @@ const Home: React.FC = () => {
                         viewport={{ once: true }}
                       >
                         <Card
-                          className={`teacher-card-dark${
-                            isExpanded ? " expanded" : ""
-                          }`}
+                          className={`teacher-card-dark${isExpanded ? " expanded" : ""}`}
                           radius="lg"
                           shadow="md"
                           withBorder
                         >
                           <Stack gap="md" align="center" ta="center">
-                            <Avatar
-                              src={profile.avatar}
-                              size={80}
-                              radius="xl"
-                            />
+                            <Avatar src={profile.avatar} size={80} radius="xl" />
                             <Text size="lg" fw={700} mt="sm" c="white">
                               {profile.name}
                             </Text>
@@ -1008,14 +877,10 @@ const Home: React.FC = () => {
                                 variant="subtle"
                                 size="xs"
                                 mt={-8}
-                                onClick={() =>
-                                  setExpanded(isExpanded ? null : idx)
-                                }
+                                onClick={() => setExpanded(isExpanded ? null : idx)}
                                 style={{ color: "#a78bfa" }}
                               >
-                                {isExpanded
-                                  ? t("common.showLess")
-                                  : t("common.readMore")}
+                                {isExpanded ? t("common.showLess") : t("common.readMore")}
                               </Button>
                             )}
                           </Stack>
@@ -1042,21 +907,10 @@ const Home: React.FC = () => {
               viewport={{ once: true }}
               className="section-header"
             >
-              <Text
-                ta="center"
-                size="2.5rem"
-                fw={700}
-                className="section-title"
-              >
+              <Text ta="center" size="2.5rem" fw={700} className="section-title">
                 {t("home.careerPaths.title")}
               </Text>
-              <Text
-                ta="center"
-                size="lg"
-                c="dimmed"
-                mt="md"
-                className="section-subtitle"
-              >
+              <Text ta="center" size="lg" c="dimmed" mt="md" className="section-subtitle">
                 {t("home.careerPaths.subtitle")}
               </Text>
             </motion.div>
@@ -1115,12 +969,7 @@ const Home: React.FC = () => {
                       }}
                     >
                       <div style={{ marginBottom: 24 }}>{path.icon}</div>
-                      <Text
-                        size="xl"
-                        fw={800}
-                        mb="xs"
-                        style={{ letterSpacing: "-0.01em" }}
-                      >
+                      <Text size="xl" fw={800} mb="xs" style={{ letterSpacing: "-0.01em" }}>
                         {path.title}
                       </Text>
                       <Text size="sm" c="white" lh={1.6} ta="center">
@@ -1143,49 +992,31 @@ const Home: React.FC = () => {
                 {/* Company Info */}
                 <Grid.Col span={{ base: 12, md: 4 }}>
                   <Group gap="md" align="center" mb="lg">
-                    <img
-                      src={LogoSmall}
-                      alt="Emril Academy Logo"
-                      className="footer-logo"
-                    />
+                    <img src={LogoSmall} alt="Emril Academy Logo" className="footer-logo" />
                     <Text fw={700} size="xl" className="footer-title">
                       Emril Academy
                     </Text>
                   </Group>
-                  <Text
-                    size="sm"
-                    c="dimmed"
-                    mb="lg"
-                    className="footer-description"
-                  >
+                  <Text size="sm" c="dimmed" mb="lg" className="footer-description">
                     {t("footer.tagline")}
                   </Text>
 
                   {/* Contact Info */}
                   <Stack gap="sm">
                     <Group gap="sm">
-                      <IconPhone
-                        size={16}
-                        color="var(--mantine-color-violet-6)"
-                      />
+                      <IconPhone size={16} color="var(--mantine-color-violet-6)" />
                       <Text size="sm" c="dimmed">
                         +44 7849 389090
                       </Text>
                     </Group>
                     <Group gap="sm">
-                      <IconMail
-                        size={16}
-                        color="var(--mantine-color-violet-6)"
-                      />
+                      <IconMail size={16} color="var(--mantine-color-violet-6)" />
                       <Text size="sm" c="dimmed">
                         hello@emrilacademy.com
                       </Text>
                     </Group>
                     <Group gap="sm">
-                      <IconMapPin
-                        size={16}
-                        color="var(--mantine-color-violet-6)"
-                      />
+                      <IconMapPin size={16} color="var(--mantine-color-violet-6)" />
                       <Text size="sm" c="dimmed">
                         {AppLocation}
                       </Text>
@@ -1229,11 +1060,7 @@ const Home: React.FC = () => {
                     <Text component="a" href="/login" className="footer-link">
                       Student Portal
                     </Text>
-                    <Text
-                      component="a"
-                      href="#testimonials"
-                      className="footer-link"
-                    >
+                    <Text component="a" href="#testimonials" className="footer-link">
                       {t("navigation.testimonials")}
                     </Text>
                   </Stack>
@@ -1329,10 +1156,7 @@ const Home: React.FC = () => {
                   </Group>
 
                   {/* Newsletter Signup */}
-                  <div
-                    className="newsletter-signup"
-                    style={{ marginTop: "1.5rem" }}
-                  >
+                  <div className="newsletter-signup" style={{ marginTop: "1.5rem" }}>
                     <Text size="sm" fw={500} mb="xs">
                       Stay Updated
                     </Text>

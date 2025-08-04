@@ -47,6 +47,7 @@ import { AppContext } from "../Dashboard";
 import MegaLoader from "../../Components/MegaLoader";
 import { useNavigate } from "react-router-dom";
 import { AllFatherContext } from "../../App";
+import { HttpSuccessCodes, HttpSuccessCodesObj } from "../../Lib/data";
 
 // Initialize Stripe (replace with your publishable key)
 const stripePromise = loadStripe(
@@ -157,8 +158,12 @@ const CheckoutForm: React.FC<{
             },
           });
           setLoading(false);
-          DefaultSuccessNotification("Payment successful");
-          navigate("/d/courses");
+          if (r) {
+            if (r.status === HttpSuccessCodesObj.Created) {
+              DefaultSuccessNotification("Payment successful");
+              navigate("/d/courses");
+            }
+          }
         };
 
         await SubscribeToPlan();

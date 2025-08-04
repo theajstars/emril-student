@@ -104,16 +104,16 @@ const PlansNoAuth = () => {
     },
   };
 
-  const RouteToSubsribe = () => {
+  const RouteToSubsribe = (planID?: string) => {
     if (studentProfile?.data) {
       // Check if student is already enrolled in this plan
       if (studentPlans.includes(selectedPlan!)) {
         DefaultErrorNotification("You are already enrolled in this plan!");
         return;
       }
-      navigate(`/d/purchase-plan/${selectedPlan}`);
+      navigate(`/d/purchase-plan/${planID}`);
     } else {
-      navigate(`/login?redirect=/d/purchase-plan/${selectedPlan}`);
+      navigate(`/login?redirect=/d/purchase-plan/${planID}`);
     }
   };
 
@@ -199,14 +199,14 @@ const PlansNoAuth = () => {
                                     navigate(`/d/account`);
                                   } else {
                                     if (selectedPlan === plan.id) {
-                                      RouteToSubsribe();
+                                      RouteToSubsribe(plan.id);
                                     } else {
                                       setSelectedPlan(plan.id);
                                       scrollToCourses();
                                     }
                                   }
                                 } else {
-                                  navigate(`/login?redirect=/d/purchase-plan/${selectedPlan}`);
+                                  navigate(`/login?redirect=/d/purchase-plan/${plan.id}`);
                                 }
                               }}
                             >
