@@ -45,13 +45,19 @@ import { PerformRequest } from "../../Lib/usePerformRequest";
 import { NonPaginatedResponse } from "../../Lib/responses";
 import { Endpoints } from "../../Lib/endpoints";
 import { HttpSuccessCodesObj, Colors, PaystackLogo } from "../../Lib/data";
-import { DefaultSuccessNotification, getCurrencySymbol } from "../../Lib/methods";
+import {
+  DefaultErrorNotification,
+  DefaultSuccessNotification,
+  getCurrencySymbol,
+} from "../../Lib/methods";
 
 interface PaystackPaymentModalProps {
   paystack?: InitializePaystackTransactionResponseProps;
   transaction?: TransactionProps;
   opened: boolean;
   onClose: () => void;
+  onSuccess: () => void;
+  onFailure: () => void;
 }
 
 const PaystackPaymentModal: React.FC<PaystackPaymentModalProps> = ({
@@ -59,6 +65,8 @@ const PaystackPaymentModal: React.FC<PaystackPaymentModalProps> = ({
   transaction,
   opened,
   onClose,
+  onSuccess,
+  onFailure,
 }) => {
   const { t } = useTranslation();
 
@@ -90,7 +98,14 @@ const PaystackPaymentModal: React.FC<PaystackPaymentModalProps> = ({
     if (r) {
       if (r.status === HttpSuccessCodesObj.Success) {
         DefaultSuccessNotification("Your payment was succesful!");
+        onSuccess();
+      } else {
+        DefaultErrorNotification("Your payment could not be completed!");
+        onFailure();
       }
+    } else {
+      DefaultErrorNotification("Your payment could not be completed!");
+      onFailure();
     }
   };
 

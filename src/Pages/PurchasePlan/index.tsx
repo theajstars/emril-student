@@ -195,12 +195,10 @@ const PurchasePlan: React.FC = () => {
   };
 
   const handlePaystackPaymentSuccess = async () => {
-    StartPaymentLoading();
+    navigate("/d/courses");
   };
 
-  const handlePaystackPaymentError = (error: string) => {
-    handlePaymentError(error);
-  };
+  const handlePaystackPaymentError = () => {};
 
   const handleFlutterwavePaymentMethodId = (paymentMethodId: string, transactionDetails: any) => {
     console.log("Payment Method ID received:", paymentMethodId);
@@ -716,6 +714,8 @@ const PurchasePlan: React.FC = () => {
               transaction={paystackConfig?.transaction}
               opened={paystackModalOpened}
               onClose={() => setPaystackModalOpened(false)}
+              onSuccess={handlePaystackPaymentSuccess}
+              onFailure={handlePaystackPaymentError}
             />
           </div>
         </>
