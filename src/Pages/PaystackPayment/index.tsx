@@ -42,8 +42,8 @@ import { AllFatherContext } from "../../App";
 import { PerformRequest } from "../../Lib/usePerformRequest";
 import { NonPaginatedResponse } from "../../Lib/responses";
 import { Endpoints } from "../../Lib/endpoints";
-import { HttpSuccessCodesObj, Colors } from "../../Lib/data";
-import { DefaultSuccessNotification } from "../../Lib/methods";
+import { HttpSuccessCodesObj, Colors, PaystackLogo } from "../../Lib/data";
+import { DefaultSuccessNotification, getCurrencySymbol } from "../../Lib/methods";
 
 interface PaystackPaymentModalProps {
   paystack?: InitializePaystackTransactionResponseProps;
@@ -96,7 +96,7 @@ const PaystackPaymentModal: React.FC<PaystackPaymentModalProps> = ({
     <Modal
       opened={opened}
       onClose={onClose}
-      size="md"
+      size="lg"
       centered
       withCloseButton={false}
       className="paystack-payment-modal"
@@ -110,9 +110,7 @@ const PaystackPaymentModal: React.FC<PaystackPaymentModalProps> = ({
           {/* Header */}
           <Group justify="space-between" align="center" mb="xl">
             <div>
-              <Title order={3} className="modal-title">
-                Complete Payment
-              </Title>
+              <img src={PaystackLogo} className="paystack-logo" />
               <Text c="dimmed" size="sm" className="modal-subtitle">
                 Secure payment powered by Paystack
               </Text>
@@ -131,7 +129,7 @@ const PaystackPaymentModal: React.FC<PaystackPaymentModalProps> = ({
                     <Text size="sm" c="dimmed" mb={4}>
                       Payment Reference
                     </Text>
-                    <Text fw={600} size="lg" className="reference-text">
+                    <Text fw={600} size="sm" className="reference-text">
                       {transaction.reference}
                     </Text>
                   </div>
@@ -145,7 +143,8 @@ const PaystackPaymentModal: React.FC<PaystackPaymentModalProps> = ({
                       Amount
                     </Text>
                     <Text fw={700} size="xl" c={Colors.GreenPrimary} className="amount-text">
-                      {transaction.currency} {(transaction.amount / 100).toLocaleString()}
+                      {getCurrencySymbol(transaction.currency)}
+                      {(transaction.amount / 100).toLocaleString()}
                     </Text>
                   </div>
                 </Group>
@@ -196,7 +195,7 @@ const PaystackPaymentModal: React.FC<PaystackPaymentModalProps> = ({
         <Stack gap="md" className="payment-section">
           <Button
             fullWidth
-            size="lg"
+            size="md"
             onClick={() => {
               console.log("Paystack config", paystackConfig);
               initializePayment({
@@ -211,7 +210,6 @@ const PaystackPaymentModal: React.FC<PaystackPaymentModalProps> = ({
               });
             }}
             leftSection={<IconCreditCard size={18} />}
-            className="pay-button"
             loading={isValidating}
           >
             {isValidating ? "Processing Payment..." : "Pay with Paystack"}
