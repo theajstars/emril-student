@@ -66,7 +66,7 @@ const PaystackPaymentModal: React.FC<PaystackPaymentModalProps> = ({
   const allFatherContext = useContext(AllFatherContext);
 
   const paystackConfig: PaystackProps = {
-    publicKey: process.env.REACT_APP_PAYSTACK_PUBLIC_TEST ?? "",
+    publicKey: process.env.REACT_APP_PAYSTACK_PUBLIC_LIVE ?? "",
     email: context?.profile?.email ?? "",
     amount: transaction?.amount ?? 0,
     currency:
