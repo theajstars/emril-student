@@ -85,9 +85,16 @@ export interface PlanProps {
   description: string;
   tag: string;
   price: number;
+
   stripePriceID: string;
+
   flutterwavePlanIds?: { currency: CurrencyProps; id: string }[];
   flutterwavePlanTokens?: { currency: CurrencyProps; token: string }[];
+
+  paystackPlanCodes: {
+    currency: PaystackCurrencyProps;
+    code: string;
+  }[];
   duration: number;
   thumbnail?: string;
   isActive: boolean;
@@ -95,7 +102,6 @@ export interface PlanProps {
   updatedAt: DateTimestampProps;
   students: string[];
 }
-
 export interface CourseProps {
   id: string;
   name: string;
