@@ -312,7 +312,12 @@ export const Endpoints = {
       method: "GET",
     };
   },
-
+  GetStudentLifeHistory: (studentID: string): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/admin/student/life-history/${studentID}`,
+      method: "GET",
+    };
+  },
   GetUploadFile: (): EndpointReponseProps => {
     return {
       route: `${baseURL}/file/upload`,
