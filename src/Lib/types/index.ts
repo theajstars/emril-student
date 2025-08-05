@@ -318,6 +318,7 @@ export interface RecordingProps {
   createdAt: DateTimestampProps;
   lastUpdatedAt: DateTimestampProps;
 }
+export type PaymentProvider = "stripe" | "paystack" | "flutterwave";
 
 export type CurrencyProps = "NGN" | "USD" | "EUR" | "GBP" | "CAD";
 export type PaystackCurrencyProps = "NGN" | "USD";
@@ -427,4 +428,108 @@ export interface ValidatePaystackTransactionResponseProps {
   transaction_date: string;
   plan_object: {};
   subaccount: {};
+}
+
+export interface StudentLifeHistoryData {
+  student: {
+    id: string;
+    name: string;
+    email: string;
+    login_method: "email_and_password" | "google" | "apple";
+    isEmailVerified: boolean;
+    isPhoneVerified: boolean;
+    isActive: boolean;
+    isAccountDeleted: boolean;
+    isAccountSuspended: boolean;
+    address: {
+      country: string;
+      city: string;
+      zip: string;
+      street: string;
+      _id?: string;
+    };
+    createdAt: number;
+    updatedAt: number;
+  };
+  statistics: {
+    totalSubscriptions: number;
+    activeSubscriptions: number;
+    totalTransactions: number;
+    successfulTransactions: number;
+    totalSpent: number;
+    totalAssessmentsTaken: number;
+    averageScore: number;
+    totalPlansEnrolled: number;
+    totalCoursesEnrolled: number;
+    totalBatchesJoined: number;
+  };
+  subscriptions: Array<{
+    id: string;
+    planID: string;
+    status: "active" | "canceled" | "past_due" | "unpaid" | "inactive";
+    provider: PaymentProvider;
+    currentPeriodStart: number;
+    currentPeriodEnd: number;
+    cancelAtPeriodEnd: boolean;
+    createdAt: number;
+    updatedAt: number;
+    expiresAt: number;
+    transactionIDs: string[];
+  }>;
+  transactions: Array<{
+    id: string;
+    planID: string;
+    reference: string;
+    type: "renewal" | "new";
+    amount: number;
+    provider: PaymentProvider;
+    status: "pending" | "success" | "failed" | "successful";
+    currency: CurrencyProps;
+    createdAt: number;
+    updatedAt: number;
+  }>;
+  assessments: Array<{
+    id: string;
+    lessonID: string;
+    title: string;
+    courseID: string;
+    questions: Array<{
+      id: string;
+      title: string;
+      options: Array<{
+        label: string;
+        value: string;
+      }>;
+      answer: string[] | null;
+      type: "single" | "multiple";
+    }>;
+    studentAttempt: {
+      scores: number[];
+    } | null;
+    createdAt: number;
+    createdBy: string;
+    updatedAt: number;
+    updatedBy: string;
+    isActive: boolean;
+  }>;
+  attempts: Array<{
+    id: string;
+    assessmentID: string;
+    date: number;
+    score: number;
+  }>;
+  enrolledPlans: Array<{
+    id: string;
+    name: string;
+  }>;
+  courses: Array<{
+    id: string;
+    name: string;
+    planID: string;
+  }>;
+  batches: Array<{
+    id: string;
+    courseID: string;
+    teacherID?: string;
+  }>;
 }
