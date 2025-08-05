@@ -105,7 +105,7 @@ const PaystackPaymentModal: React.FC<PaystackPaymentModalProps> = ({
         opacity: 0.6,
       }}
     >
-      <Container size="sm" py="xl">
+      <Container size="md" py="xl">
         <ScrollArea h={500}>
           {/* Header */}
           <Group justify="space-between" align="center" mb="xl">
