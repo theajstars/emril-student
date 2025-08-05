@@ -61,7 +61,7 @@ import VerifyEmail from "./Pages/VerifyEmail";
 import "./styles/index.scss";
 import { getIpAddress } from "./Lib/methods";
 import { HttpSuccessCodesObj } from "./Lib/data";
-
+import Test from "./Pages/Test";
 // Enhanced AllFatherContext with theme support
 export type EnhancedAllFatherContextProps = AllFatherContextProps & {
   theme: ThemeValueProps;
@@ -148,7 +148,10 @@ export default function App() {
       path: "/",
       element: <Home />,
     },
-
+    {
+      path: "/test",
+      element: <Test />,
+    },
     {
       path: "/search",
       element: <SearchPage />,
