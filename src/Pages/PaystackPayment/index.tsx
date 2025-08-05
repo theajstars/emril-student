@@ -14,6 +14,8 @@ import {
   Divider,
   Badge,
   ScrollArea,
+  Loader,
+  Center,
 } from "@mantine/core";
 import {
   IconX,
@@ -105,121 +107,127 @@ const PaystackPaymentModal: React.FC<PaystackPaymentModalProps> = ({
         opacity: 0.6,
       }}
     >
-      <Container size="md" py="xl">
-        <ScrollArea h={500}>
-          {/* Header */}
-          <Group justify="space-between" align="center" mb="xl">
-            <div>
-              <img src={PaystackLogo} className="paystack-logo" />
-              <Text c="dimmed" size="sm" className="modal-subtitle">
-                Secure payment powered by Paystack
+      {paystackConfig && paystackConfig.reference ? (
+        <Container size="md" py="xl">
+          <ScrollArea h={500}>
+            {/* Header */}
+            <Group justify="space-between" align="center" mb="xl">
+              <div>
+                <img src={PaystackLogo} className="paystack-logo" />
+                <Text c="dimmed" size="sm" className="modal-subtitle">
+                  Secure payment powered by Paystack
+                </Text>
+              </div>
+              <ActionIcon variant="subtle" size="lg" onClick={onClose} className="close-button">
+                <IconX size={20} />
+              </ActionIcon>
+            </Group>
+
+            {/* Payment Details */}
+            {transaction && (
+              <Paper shadow="sm" p="lg" radius="md" withBorder mb="xl" className="payment-details">
+                <Stack gap="md">
+                  <Group justify="space-between" align="center">
+                    <div>
+                      <Text size="sm" c="dimmed" mb={4}>
+                        Payment Reference
+                      </Text>
+                      <Text fw={600} size="sm" className="reference-text">
+                        {transaction.reference}
+                      </Text>
+                    </div>
+                  </Group>
+
+                  <Divider />
+
+                  <Group justify="space-between" align="center">
+                    <div>
+                      <Text size="sm" c="dimmed" mb={4}>
+                        Amount
+                      </Text>
+                      <Text fw={700} size="xl" c={Colors.GreenPrimary} className="amount-text">
+                        {getCurrencySymbol(transaction.currency)}
+                        {(transaction.amount / 100).toLocaleString()}
+                      </Text>
+                    </div>
+                  </Group>
+                </Stack>
+              </Paper>
+            )}
+
+            {/* Customer Information */}
+            {context?.profile && (
+              <Paper shadow="sm" p="lg" radius="md" withBorder mb="xl" className="customer-info">
+                <Stack gap="md">
+                  <div className="flex-col">
+                    <div>
+                      <Text size="sm" c="dimmed" mb={4}>
+                        Name
+                      </Text>
+                      <Text fw={600}>{context.profile.name || "Student"}</Text>
+                    </div>
+                    <Divider my={5} color={Colors.GrayTertiary} />
+                    <div>
+                      <Text size="sm" c="dimmed" mb={4}>
+                        Email
+                      </Text>
+                      <Text fw={600}>{context.profile.email}</Text>
+                    </div>
+                  </div>
+                </Stack>
+              </Paper>
+            )}
+
+            {/* Security Notice */}
+            <Alert
+              icon={<IconShield size={16} />}
+              color="blue"
+              variant="light"
+              title="Secure Payment"
+              mb="xl"
+              className="security-alert"
+            >
+              <Text size="sm">
+                Your payment is processed securely by Paystack. We never store your payment
+                information. All transactions are encrypted and protected.
               </Text>
-            </div>
-            <ActionIcon variant="subtle" size="lg" onClick={onClose} className="close-button">
-              <IconX size={20} />
-            </ActionIcon>
-          </Group>
+            </Alert>
+          </ScrollArea>
 
-          {/* Payment Details */}
-          {transaction && (
-            <Paper shadow="sm" p="lg" radius="md" withBorder mb="xl" className="payment-details">
-              <Stack gap="md">
-                <Group justify="space-between" align="center">
-                  <div>
-                    <Text size="sm" c="dimmed" mb={4}>
-                      Payment Reference
-                    </Text>
-                    <Text fw={600} size="sm" className="reference-text">
-                      {transaction.reference}
-                    </Text>
-                  </div>
-                </Group>
+          {/* Payment Button */}
+          <Stack gap="md" className="payment-section">
+            <Button
+              fullWidth
+              size="md"
+              onClick={() => {
+                console.log("Paystack config", paystackConfig);
+                initializePayment({
+                  onSuccess: (e: PaymentSuccessResponseProps) => {
+                    if (e && e.status === "success") {
+                      ValidatePayment();
+                    }
+                  },
+                  onClose: (e) => {
+                    console.log("Payment closed", e);
+                  },
+                });
+              }}
+              leftSection={<IconCreditCard size={18} />}
+              loading={isValidating}
+            >
+              {isValidating ? "Processing Payment..." : "Pay with Paystack"}
+            </Button>
 
-                <Divider />
-
-                <Group justify="space-between" align="center">
-                  <div>
-                    <Text size="sm" c="dimmed" mb={4}>
-                      Amount
-                    </Text>
-                    <Text fw={700} size="xl" c={Colors.GreenPrimary} className="amount-text">
-                      {getCurrencySymbol(transaction.currency)}
-                      {(transaction.amount / 100).toLocaleString()}
-                    </Text>
-                  </div>
-                </Group>
-              </Stack>
-            </Paper>
-          )}
-
-          {/* Customer Information */}
-          {context?.profile && (
-            <Paper shadow="sm" p="lg" radius="md" withBorder mb="xl" className="customer-info">
-              <Stack gap="md">
-                <div className="flex-col">
-                  <div>
-                    <Text size="sm" c="dimmed" mb={4}>
-                      Name
-                    </Text>
-                    <Text fw={600}>{context.profile.name || "Student"}</Text>
-                  </div>
-                  <Divider my={5} color={Colors.GrayTertiary} />
-                  <div>
-                    <Text size="sm" c="dimmed" mb={4}>
-                      Email
-                    </Text>
-                    <Text fw={600}>{context.profile.email}</Text>
-                  </div>
-                </div>
-              </Stack>
-            </Paper>
-          )}
-
-          {/* Security Notice */}
-          <Alert
-            icon={<IconShield size={16} />}
-            color="blue"
-            variant="light"
-            title="Secure Payment"
-            mb="xl"
-            className="security-alert"
-          >
-            <Text size="sm">
-              Your payment is processed securely by Paystack. We never store your payment
-              information. All transactions are encrypted and protected.
+            <Text size="xs" c="dimmed" ta="center" className="terms-text">
+              By clicking "Pay with Paystack", you agree to our terms of service and privacy policy
             </Text>
-          </Alert>
-        </ScrollArea>
-
-        {/* Payment Button */}
-        <Stack gap="md" className="payment-section">
-          <Button
-            fullWidth
-            size="md"
-            onClick={() => {
-              console.log("Paystack config", paystackConfig);
-              initializePayment({
-                onSuccess: (e: PaymentSuccessResponseProps) => {
-                  if (e && e.status === "success") {
-                    ValidatePayment();
-                  }
-                },
-                onClose: (e) => {
-                  console.log("Payment closed", e);
-                },
-              });
-            }}
-            leftSection={<IconCreditCard size={18} />}
-            loading={isValidating}
-          >
-            {isValidating ? "Processing Payment..." : "Pay with Paystack"}
-          </Button>
-
-          <Text size="xs" c="dimmed" ta="center" className="terms-text">
-            By clicking "Pay with Paystack", you agree to our terms of service and privacy policy
-          </Text>
-        </Stack>
-      </Container>
+          </Stack>
+        </Container>
+      ) : (
+        <Center>
+          <Loader />
+        </Center>
+      )}
     </Modal>
   );
 };

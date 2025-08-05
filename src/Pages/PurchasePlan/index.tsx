@@ -253,9 +253,8 @@ const PurchasePlan: React.FC = () => {
     if (r) {
       if (r.status === HttpSuccessCodesObj.Created) {
         setPaystackConfig(r.data?.data);
-        setTimeout(() => {
-          setPaystackModalOpened(true);
-        }, 1000);
+
+        setPaystackModalOpened(true);
       } else {
         DefaultErrorNotification(r.message ?? "Failed to initialize paystack payment");
       }
