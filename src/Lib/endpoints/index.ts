@@ -118,7 +118,7 @@ export const Endpoints = {
   },
   GetSubscriptions: (): EndpointReponseProps => {
     return {
-      route: `${baseURL}/student/subscriptions`,
+      route: `${baseURL}/student/p/subscriptions`,
       method: "GET",
     };
   },

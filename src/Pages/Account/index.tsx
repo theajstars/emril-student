@@ -53,12 +53,14 @@ import MegaLoader from "../../Components/MegaLoader";
 import { Colors, HttpSuccessCodesObj } from "../../Lib/data";
 import { Endpoints } from "../../Lib/endpoints";
 import { DefaultErrorNotification, DefaultSuccessNotification } from "../../Lib/methods";
-import { PaginatedResponse } from "../../Lib/responses";
+import { NonPaginatedResponse, PaginatedResponse } from "../../Lib/responses";
 import {
   PaginationProps,
   SubscriptionProps,
   TransactionProps,
   StudentProps,
+  PlanProps,
+  CurrencyProps,
 } from "../../Lib/types";
 import { PerformRequest, usePerformRequest } from "../../Lib/usePerformRequest";
 import "./styles.scss";
@@ -83,7 +85,14 @@ const Account: React.FC = () => {
   const [modalOpened, { open: openModal, close: closeModal }] = useDisclosure(false);
   const [cancelModalOpened, { open: openCancelModal, close: closeCancelModal }] =
     useDisclosure(false);
-  const [subscriptionToCancel, setSubscriptionToCancel] = useState<SubscriptionProps | null>(null);
+  const [subscriptionToCancel, setSubscriptionToCancel] = useState<
+    | (SubscriptionProps & {
+        planName: string;
+        price: number;
+        currency: CurrencyProps;
+      })
+    | null
+  >(null);
   const [addressModalOpened, { open: openAddressModal, close: closeAddressModal }] =
     useDisclosure(false);
   const [
@@ -215,7 +224,15 @@ const Account: React.FC = () => {
     data: subscriptions,
     isLoading: isLoadingSubscriptions,
     reloadData: reloadSubscriptions,
-  } = usePerformRequest<PaginatedResponse<SubscriptionProps[]>>({
+  } = usePerformRequest<
+    NonPaginatedResponse<
+      (SubscriptionProps & {
+        planName: string;
+        price: number;
+        currency: CurrencyProps;
+      })[]
+    >
+  >({
     method: Endpoints.GetSubscriptions().method,
     route: Endpoints.GetSubscriptions().route,
   });
@@ -267,10 +284,10 @@ const Account: React.FC = () => {
     return type === "new" ? "green" : "orange";
   };
 
-  const formatCurrency = (amount: number) => {
+  const formatCurrency = (amount: number, currency?: CurrencyProps) => {
     return new Intl.NumberFormat("en-US", {
       style: "currency",
-      currency: "USD",
+      currency: currency ?? "USD",
     }).format(amount);
   };
 
@@ -284,7 +301,13 @@ const Account: React.FC = () => {
     openModal();
   };
 
-  const handleCancelSubscription = (subscription: SubscriptionProps) => {
+  const handleCancelSubscription = (
+    subscription: SubscriptionProps & {
+      planName: string;
+      price: number;
+      currency: CurrencyProps;
+    }
+  ) => {
     setSubscriptionToCancel(subscription);
     openCancelModal();
   };
@@ -368,7 +391,7 @@ const Account: React.FC = () => {
     pdf.setTextColor(0, 0, 0);
     pdf.setFontSize(28);
     pdf.setFont("helvetica", "bold");
-    pdf.text(formatCurrency(transaction.amount), margin, yPosition);
+    pdf.text(formatCurrency(transaction.amount, transaction.currency), margin, yPosition);
 
     yPosition += 25;
 
@@ -514,7 +537,7 @@ const Account: React.FC = () => {
                 </Group>
 
                 <Text size="lg" fw={600} c="dark.8" mb="xs">
-                  {formatCurrency(transaction.amount)}
+                  {formatCurrency(transaction.amount, transaction.currency)}
                 </Text>
 
                 <Text size="sm" c="dimmed" mb="xs">
@@ -605,7 +628,7 @@ const Account: React.FC = () => {
                     {t("transactions.paymentSuccessful")}
                   </Text>
                   <Text size="2xl" fw={900} c="dark.8">
-                    {formatCurrency(selectedTransaction.amount)}
+                    {formatCurrency(selectedTransaction.amount, selectedTransaction.currency)}
                   </Text>
                 </div>
               </Stack>
@@ -809,7 +832,8 @@ const Account: React.FC = () => {
                         </Text>
                         <Text size="xl" fw={700}>
                           {formatCurrency(
-                            filteredTransactions.reduce((sum, t) => sum + t.amount, 0)
+                            filteredTransactions.reduce((sum, t) => sum + t.amount, 0),
+                            filteredTransactions[0]?.currency
                           )}
                         </Text>
                       </div>
@@ -937,13 +961,10 @@ const Account: React.FC = () => {
                   <Group justify="space-between" align="center">
                     <div>
                       <Text fw={600} size="lg">
-                        {context?.plans?.find((p) => p.id === sub.planID)?.name}
+                        {sub.planName}
                       </Text>
                       <Text c="dimmed" size="sm">
-                        {formatCurrency(
-                          context?.plans?.find((p) => p.id === sub.planID)?.price || 0
-                        )}{" "}
-                        / month
+                        {formatCurrency(sub.price || 0, sub.currency)} / month
                       </Text>
                       <Text size="sm">
                         Next billing: <b>{dayjs(sub.currentPeriodEnd).format("DD/MM/YYYY")}</b>
@@ -1291,16 +1312,20 @@ const Account: React.FC = () => {
               </Group>
               <Group justify="space-between" mb="xs">
                 <Text size="sm">Current Period Ends:</Text>
-                <Text size="sm" fw={600} c="red">
+                <Text
+                  size="sm"
+                  fw={600}
+                  c={
+                    dayjs(subscriptionToCancel.currentPeriodEnd).isBefore(dayjs()) ? "red" : "green"
+                  }
+                >
                   {dayjs(subscriptionToCancel.currentPeriodEnd).format("MMMM DD, YYYY")}
                 </Text>
               </Group>
               <Group justify="space-between">
                 <Text size="sm">Monthly Cost:</Text>
                 <Text size="sm" fw={600}>
-                  {formatCurrency(
-                    context?.plans?.find((p) => p.id === subscriptionToCancel.planID)?.price || 0
-                  )}
+                  {formatCurrency(subscriptionToCancel.price, subscriptionToCancel.currency)}
                 </Text>
               </Group>
             </Paper>
