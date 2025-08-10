@@ -216,8 +216,8 @@ const Account: React.FC = () => {
     isLoading: isLoadingSubscriptions,
     reloadData: reloadSubscriptions,
   } = usePerformRequest<PaginatedResponse<SubscriptionProps[]>>({
-    method: Endpoints.GetStripeSubscriptions().method,
-    route: Endpoints.GetStripeSubscriptions().route,
+    method: Endpoints.GetSubscriptions().method,
+    route: Endpoints.GetSubscriptions().route,
   });
 
   // Filter and search transactions
@@ -923,14 +923,6 @@ const Account: React.FC = () => {
                     (Exp: {context?.paymentMethod?.card.exp_month}/
                     {context?.paymentMethod?.card.exp_year})
                   </Text>
-                  <Group gap="xs">
-                    <Badge color="green" variant="light">
-                      Active
-                    </Badge>
-                    <Badge color="blue" variant="light">
-                      Stripe
-                    </Badge>
-                  </Group>
                 </Stack>
               </Group>
             </Paper>

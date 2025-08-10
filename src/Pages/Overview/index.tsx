@@ -132,7 +132,7 @@ const Overview: React.FC = () => {
             </Text>
             <div className="flex-row align-center">
               <Text size="xs" c="dimmed" mr={5}>
-                {t("overview.courseId")}:
+                {t("overview.courseTitle")}:
               </Text>
               <Link to={`/d/course/${lesson.courseID}`}>
                 <Text size="xs" c="dimmed" td="underline">

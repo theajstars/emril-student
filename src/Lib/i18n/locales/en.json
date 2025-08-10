@@ -61,8 +61,10 @@
     "review": "Review",
     "viewCourse": "View Course",
     "courseId": "Course ID",
+    "courseTitle": "Course Title",
     "upcoming": "Upcoming",
     "completed": "Completed",
+
     "conversations": "Conversations"
   },
   "courses": {

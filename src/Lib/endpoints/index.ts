@@ -116,9 +116,9 @@ export const Endpoints = {
       method: "POST",
     };
   },
-  GetStripeSubscriptions: (): EndpointReponseProps => {
+  GetSubscriptions: (): EndpointReponseProps => {
     return {
-      route: `${baseURL}/student/stripe/subscriptions`,
+      route: `${baseURL}/student/subscriptions`,
       method: "GET",
     };
   },
