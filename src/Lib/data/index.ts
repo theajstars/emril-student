@@ -71,4 +71,4 @@ export const YesOrNoList = [
 ];
 
 export const AppDomain = "emril.com";
-export const AppLocation = "London, United Kingdom";
+export const AppLocation = "10 Adeyemi Odukomaya, Magodo, Lagos, Nigeria";

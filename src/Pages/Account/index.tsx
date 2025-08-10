@@ -832,7 +832,7 @@ const Account: React.FC = () => {
                         </Text>
                         <Text size="xl" fw={700}>
                           {formatCurrency(
-                            filteredTransactions.reduce((sum, t) => sum + t.amount, 0),
+                            filteredTransactions.reduce((sum, t) => sum + t.amount, 0) / 100,
                             filteredTransactions[0]?.currency
                           )}
                         </Text>
