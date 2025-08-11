@@ -42,7 +42,8 @@ import React, { useContext, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
 import { AllFatherContext } from "../../App";
-import JumboStudents from "../../Assets/IMG/jumbo-students.jpg";
+import JumboStudents from "../../Assets/IMG/jumbo-students-2.jpg";
+// import JumboStudents from "../../Assets/IMG/jumbo-students.jpg";
 import { AppDomain, AppLocation, LogoSmall } from "../../Lib/data";
 import LanguageSelector from "../../Lib/i18n/LanguageSelector";
 
