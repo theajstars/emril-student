@@ -70,5 +70,5 @@ export const YesOrNoList = [
   { label: "No", value: "no", alternativeLabel: "Inactive" },
 ];
 
-export const AppDomain = "emril.com";
+export const AppDomain = "emrilacademy.com";
 export const AppLocation = "10 Adeyemi Odukomaya, Magodo, Lagos, Nigeria";
