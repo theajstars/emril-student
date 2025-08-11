@@ -67,13 +67,11 @@ const Login: React.FC = () => {
     },
     validate: {
       email: (value) => (validateEmail(value) ? null : t("auth.email")),
-      password: (value) =>
-        value && value.length >= 6 ? null : t("auth.password"),
+      password: (value) => (value && value.length >= 6 ? null : t("auth.password")),
     },
   });
 
-  const [isKeepTeacherLoggedIn, setKeepTeacherLoggedIn] =
-    useState<boolean>(false);
+  const [isKeepTeacherLoggedIn, setKeepTeacherLoggedIn] = useState<boolean>(false);
   const [isLoggingIn, setLoggingIn] = useState<boolean>(false);
   const [showPassword, setShowPassword] = useState<boolean>(false);
   const [isAccountSuspended, setIsAccountSuspended] = useState<boolean>(false);
@@ -89,8 +87,8 @@ const Login: React.FC = () => {
       const ipAddress = await getIpAddress();
 
       const r = await PerformRequest<NonPaginatedResponse<LoginResponse>>({
-        method: Endpoints.GetStudentLogin().method,
-        route: Endpoints.GetStudentLogin().route,
+        method: Endpoints.GetStudentLoginWithEmailAndPassword().method,
+        route: Endpoints.GetStudentLoginWithEmailAndPassword().route,
         data: {
           email: parseString(email, true),
           password: password,
@@ -185,8 +183,8 @@ const Login: React.FC = () => {
                   >
                     <Stack gap="xs">
                       <Text size="sm">
-                        Your account has been suspended. Please contact the
-                        administrator for assistance.
+                        Your account has been suspended. Please contact the administrator for
+                        assistance.
                       </Text>
                       <Group gap="xs" mt="xs">
                         <IconMailAlert size={14} />
@@ -275,11 +273,7 @@ const Login: React.FC = () => {
                     loading={isLoggingIn}
                     className="login-button"
                     rightSection={
-                      isLoggingIn ? (
-                        <IconCheck size={16} />
-                      ) : (
-                        <IconArrowRight size={16} />
-                      )
+                      isLoggingIn ? <IconCheck size={16} /> : <IconArrowRight size={16} />
                     }
                   >
                     {isLoggingIn ? t("auth.login") : t("auth.signIn")}
@@ -290,13 +284,7 @@ const Login: React.FC = () => {
               {/* Sign Up Link */}
               <Text ta="center" mt="lg" className="signup-text">
                 {t("auth.dontHaveAccount")} &nbsp;
-                <Text
-                  component={Link}
-                  to="/sign-up"
-                  className="signup-link"
-                  span
-                  fw={600}
-                >
+                <Text component={Link} to="/sign-up" className="signup-link" span fw={600}>
                   {t("auth.signUp")}
                 </Text>
               </Text>

@@ -8,9 +8,21 @@ export const Endpoints = {
       method: "POST",
     };
   },
-  GetStudentLogin: (): EndpointReponseProps => {
+  GetStudentLoginWithEmailAndPassword: (): EndpointReponseProps => {
     return {
       route: `${baseURL}/student/auth/login`,
+      method: "POST",
+    };
+  },
+  GetStudentLoginWithOtpSend: (): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/auth/login/otp/send`,
+      method: "POST",
+    };
+  },
+  GetStudentLoginWithOtpValidate: (tokenID: string): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/auth/login/otp/validate/${tokenID}`,
       method: "POST",
     };
   },
