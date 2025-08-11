@@ -12,6 +12,7 @@ import {
   Container,
   Title,
   Alert,
+  Center,
 } from "@mantine/core";
 import { useForm } from "@mantine/form";
 import { motion } from "framer-motion";
@@ -38,6 +39,7 @@ import {
 import { Endpoints } from "../../Lib/endpoints";
 import {
   DefaultErrorNotification,
+  DefaultSuccessNotification,
   getBrowser,
   getDevice,
   getIpAddress,
@@ -78,6 +80,7 @@ const Login: React.FC = () => {
   });
 
   const [isOtpSent, setIsOtpSent] = useState<boolean>(false);
+  const [isRequestingOtp, setRequestingOtp] = useState<boolean>(false);
   const otpForm = useForm<OtpFormProps>({
     initialValues: {
       otp: "",
@@ -90,6 +93,9 @@ const Login: React.FC = () => {
     },
   });
 
+  const [currentLoginScreen, setCurrentLoginScreen] = useState<"emailAndPassword" | "otp">("otp");
+
+  const [otpTokenID, setOtpTokenID] = useState<string | null>(null);
   const [isKeepStudentLoggedIn, setKeepStudentLoggedIn] = useState<boolean>(false);
   const [isLoggingIn, setLoggingIn] = useState<boolean>(false);
   const [showPassword, setShowPassword] = useState<boolean>(false);
@@ -141,10 +147,58 @@ const Login: React.FC = () => {
     }
   };
 
-  const LoginStudentWithOtpSend = async () => {
-    const { hasErrors: formHasErrors } = emailAndPasswordForm.validate();
+  const RequestOtp = async () => {
+    const { hasErrors: formHasErrors } = otpForm.validate();
     if (!formHasErrors) {
-      const { email } = emailAndPasswordForm.values;
+      const { email } = otpForm.values;
+      setRequestingOtp(true);
+      const r = await PerformRequest<NonPaginatedResponse<{ tokenID: string }>>({
+        method: Endpoints.GetStudentLoginWithOtpSend().method,
+        route: Endpoints.GetStudentLoginWithOtpSend().route,
+        data: {
+          email: email,
+        },
+        callback: () => {
+          setRequestingOtp(false);
+        },
+      });
+      setRequestingOtp(false);
+      if (r) {
+        if (r.status === HttpSuccessCodesObj.Created) {
+          setIsOtpSent(true);
+          setOtpTokenID(r?.data?.data?.tokenID);
+          DefaultSuccessNotification(t("auth.otpSent"));
+        } else {
+          DefaultErrorNotification(r.message);
+        }
+      }
+    }
+  };
+  const ValidateOtpAndLogin = async () => {
+    const { hasErrors: formHasErrors } = otpForm.validate();
+    if (!formHasErrors) {
+      const { email } = otpForm.values;
+      setRequestingOtp(true);
+      const r = await PerformRequest<NonPaginatedResponse<{ tokenID: string }>>({
+        method: Endpoints.GetStudentLoginWithOtpSend().method,
+        route: Endpoints.GetStudentLoginWithOtpSend().route,
+        data: {
+          email: email,
+        },
+        callback: () => {
+          setRequestingOtp(false);
+        },
+      });
+      setRequestingOtp(false);
+      if (r) {
+        if (r.status === HttpSuccessCodesObj.Created) {
+          setIsOtpSent(true);
+          setOtpTokenID(r?.data?.data?.tokenID);
+          DefaultSuccessNotification(t("auth.otpSent"));
+        } else {
+          DefaultErrorNotification(r.message);
+        }
+      }
     }
   };
 
@@ -185,137 +239,221 @@ const Login: React.FC = () => {
           </motion.div>
 
           {/* Login Form */}
+
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
           >
-            <Paper className="login-form" radius="lg" p="xl" withBorder>
-              {/* Account Suspended Alert */}
-              {isAccountSuspended && (
-                <motion.div
-                  initial={{ opacity: 0, y: -20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4 }}
-                  style={{ marginBottom: "1rem" }}
+            {currentLoginScreen === "emailAndPassword" && (
+              <Paper className="login-form" radius="lg" p="xl" withBorder>
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    LoginStudentWithEmailAndPassword();
+                  }}
                 >
-                  <Alert
-                    icon={<IconAlertCircle size="1rem" />}
-                    title="Account Suspended"
-                    color="red"
-                    variant="light"
-                    withCloseButton
-                    onClose={() => setIsAccountSuspended(false)}
-                  >
-                    <Stack gap="xs">
-                      <Text size="sm">
-                        Your account has been suspended. Please contact the administrator for
-                        assistance.
-                      </Text>
-                      <Group gap="xs" mt="xs">
-                        <IconMailAlert size={14} />
-                        <Text size="sm" fw={500}>
-                          {ContactInformation.email}
-                        </Text>
-                      </Group>
-                    </Stack>
-                  </Alert>
-                </motion.div>
-              )}
-
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  LoginStudentWithEmailAndPassword();
-                }}
-              >
-                <Stack gap="lg">
-                  {/* Email Input */}
-                  <TextInput
-                    leftSection={<IconMail size={16} />}
-                    label={t("auth.email")}
-                    placeholder={t("auth.email")}
-                    size="md"
-                    radius="md"
-                    variant="filled"
-                    {...emailAndPasswordForm.getInputProps("email")}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter") {
-                        LoginStudentWithEmailAndPassword();
-                      }
-                    }}
-                    classNames={{
-                      input: "form-input",
-                      label: "form-label",
-                    }}
-                  />
-
-                  {/* Password Input */}
-                  <PasswordInput
-                    leftSection={<IconLock size={16} />}
-                    label={t("auth.password")}
-                    placeholder={t("auth.password")}
-                    size="md"
-                    radius="md"
-                    variant="filled"
-                    visible={showPassword}
-                    onVisibilityChange={setShowPassword}
-                    {...emailAndPasswordForm.getInputProps("password")}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter") {
-                        LoginStudentWithEmailAndPassword();
-                      }
-                    }}
-                    classNames={{
-                      input: "form-input",
-                      label: "form-label",
-                      visibilityToggle: "password-toggle",
-                    }}
-                  />
-
-                  {/* Remember Me & Forgot Password */}
-                  <Group justify="space-between" align="center">
-                    <Checkbox
-                      checked={isKeepStudentLoggedIn}
-                      onChange={(e) => setKeepStudentLoggedIn(e.target.checked)}
-                      label={t("auth.rememberMe")}
+                  <Stack gap="lg">
+                    {/* Email Input */}
+                    <TextInput
+                      leftSection={<IconMail size={16} />}
+                      label={t("auth.email")}
+                      placeholder={t("auth.email")}
+                      size="md"
+                      radius="md"
+                      variant="filled"
+                      {...emailAndPasswordForm.getInputProps("email")}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") {
+                          LoginStudentWithEmailAndPassword();
+                        }
+                      }}
+                      classNames={{
+                        input: "form-input",
+                        label: "form-label",
+                      }}
                     />
-                    <Text
-                      component={Link}
-                      to="/forgot-password"
-                      className="forgot-password-link"
-                      size="sm"
+
+                    {/* Password Input */}
+                    <PasswordInput
+                      leftSection={<IconLock size={16} />}
+                      label={t("auth.password")}
+                      placeholder={t("auth.password")}
+                      size="md"
+                      radius="md"
+                      variant="filled"
+                      visible={showPassword}
+                      onVisibilityChange={setShowPassword}
+                      {...emailAndPasswordForm.getInputProps("password")}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") {
+                          LoginStudentWithEmailAndPassword();
+                        }
+                      }}
+                      classNames={{
+                        input: "form-input",
+                        label: "form-label",
+                        visibilityToggle: "password-toggle",
+                      }}
+                    />
+
+                    {/* Remember Me & Forgot Password */}
+                    <Group justify="space-between" align="center">
+                      <Checkbox
+                        checked={isKeepStudentLoggedIn}
+                        onChange={(e) => setKeepStudentLoggedIn(e.target.checked)}
+                        label={t("auth.rememberMe")}
+                      />
+                      <Text
+                        component={Link}
+                        to="/forgot-password"
+                        className="forgot-password-link"
+                        size="sm"
+                      >
+                        {t("auth.forgotPassword")}
+                      </Text>
+                    </Group>
+                    <Center>
+                      <Text
+                        onClick={() => setCurrentLoginScreen("otp")}
+                        className="pointer"
+                        size="sm"
+                      >
+                        {t("auth.useOtp")}
+                      </Text>
+                    </Center>
+                    {/* Login Button */}
+                    <Button
+                      type="submit"
+                      fullWidth
+                      size="md"
+                      radius="md"
+                      loading={isLoggingIn}
+                      className="login-button"
+                      rightSection={
+                        isLoggingIn ? <IconCheck size={16} /> : <IconArrowRight size={16} />
+                      }
                     >
-                      {t("auth.forgotPassword")}
+                      {isLoggingIn ? t("auth.login") : t("auth.signIn")}
+                    </Button>
+                  </Stack>
+                </form>
+
+                {/* Sign Up Link */}
+                <Text ta="center" mt="lg" className="signup-text">
+                  {t("auth.dontHaveAccount")} &nbsp;
+                  <Text component={Link} to="/sign-up" className="signup-link" span fw={600}>
+                    {t("auth.signUp")}
+                  </Text>
+                </Text>
+              </Paper>
+            )}
+            {currentLoginScreen === "otp" && (
+              <Paper className="login-form" radius="lg" p="xl" withBorder>
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    RequestOtp();
+                  }}
+                >
+                  <Stack gap="lg">
+                    {/* Email Input */}
+                    <TextInput
+                      leftSection={<IconMail size={16} />}
+                      label={t("auth.email")}
+                      placeholder={t("auth.email")}
+                      size="md"
+                      radius="md"
+                      disabled={isOtpSent}
+                      variant="filled"
+                      {...otpForm.getInputProps("email")}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") {
+                          RequestOtp();
+                        }
+                      }}
+                      classNames={{
+                        input: "form-input",
+                        label: "form-label",
+                      }}
+                    />
+
+                    {/* Password Input */}
+
+                    {/* Remember Me & Forgot Password */}
+                    <Group justify="space-between" align="center">
+                      <Checkbox
+                        checked={isKeepStudentLoggedIn}
+                        onChange={(e) => setKeepStudentLoggedIn(e.target.checked)}
+                        label={t("auth.rememberMe")}
+                      />
+                      <Text
+                        onClick={() => setCurrentLoginScreen("emailAndPassword")}
+                        className="pointer"
+                        size="sm"
+                      >
+                        {t("auth.usePassword")}
+                      </Text>
+                    </Group>
+
+                    {/* Login Button */}
+                    <Button
+                      type="submit"
+                      fullWidth
+                      size="md"
+                      radius="md"
+                      loading={isRequestingOtp}
+                      className="login-button"
+                      rightSection={
+                        isRequestingOtp ? <IconCheck size={16} /> : <IconArrowRight size={16} />
+                      }
+                    >
+                      {t("auth.requestOtp")}
+                    </Button>
+                  </Stack>
+                </form>
+
+                {/* Sign Up Link */}
+                <Text ta="center" mt="lg" className="signup-text">
+                  {t("auth.dontHaveAccount")} &nbsp;
+                  <Text component={Link} to="/sign-up" className="signup-link" span fw={600}>
+                    {t("auth.signUp")}
+                  </Text>
+                </Text>
+              </Paper>
+            )}
+          </motion.div>
+          {/* Account Suspended Alert */}
+          {isAccountSuspended && (
+            <motion.div
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4 }}
+              style={{ marginBottom: "1rem" }}
+            >
+              <Alert
+                icon={<IconAlertCircle size="1rem" />}
+                title="Account Suspended"
+                color="red"
+                variant="light"
+                withCloseButton
+                onClose={() => setIsAccountSuspended(false)}
+              >
+                <Stack gap="xs">
+                  <Text size="sm">
+                    Your account has been suspended. Please contact the administrator for
+                    assistance.
+                  </Text>
+                  <Group gap="xs" mt="xs">
+                    <IconMailAlert size={14} />
+                    <Text size="sm" fw={500}>
+                      {ContactInformation.email}
                     </Text>
                   </Group>
-
-                  {/* Login Button */}
-                  <Button
-                    type="submit"
-                    fullWidth
-                    size="md"
-                    radius="md"
-                    loading={isLoggingIn}
-                    className="login-button"
-                    rightSection={
-                      isLoggingIn ? <IconCheck size={16} /> : <IconArrowRight size={16} />
-                    }
-                  >
-                    {isLoggingIn ? t("auth.login") : t("auth.signIn")}
-                  </Button>
                 </Stack>
-              </form>
-
-              {/* Sign Up Link */}
-              <Text ta="center" mt="lg" className="signup-text">
-                {t("auth.dontHaveAccount")} &nbsp;
-                <Text component={Link} to="/sign-up" className="signup-link" span fw={600}>
-                  {t("auth.signUp")}
-                </Text>
-              </Text>
-            </Paper>
-          </motion.div>
+              </Alert>
+            </motion.div>
+          )}
         </motion.div>
       </Container>
     </div>
