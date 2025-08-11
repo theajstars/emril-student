@@ -256,7 +256,7 @@ const CheckoutForm: React.FC<{
           <TextInput
             disabled
             label="Email Address"
-            placeholder="john.doe@example.com"
+            placeholder="Enter email..."
             value={billingInfo.email}
             onChange={(e) => setBillingInfo({ ...billingInfo, email: e.target.value })}
             leftSection={<IconMail size={16} />}

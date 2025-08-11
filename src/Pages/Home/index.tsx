@@ -43,7 +43,7 @@ import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
 import { AllFatherContext } from "../../App";
 import JumboStudents from "../../Assets/IMG/jumbo-students.jpg";
-import { AppLocation, LogoSmall } from "../../Lib/data";
+import { AppDomain, AppLocation, LogoSmall } from "../../Lib/data";
 import LanguageSelector from "../../Lib/i18n/LanguageSelector";
 
 import "./styles.scss";
@@ -1012,7 +1012,7 @@ const Home: React.FC = () => {
                     <Group gap="sm">
                       <IconMail size={16} color="var(--mantine-color-violet-6)" />
                       <Text size="sm" c="dimmed">
-                        hello@emrilacademy.com
+                        info@{AppDomain}
                       </Text>
                     </Group>
                     <Group gap="sm">

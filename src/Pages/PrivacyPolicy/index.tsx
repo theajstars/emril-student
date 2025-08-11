@@ -52,6 +52,7 @@ import { useTranslation } from "react-i18next";
 import { useWindowScroll } from "@mantine/hooks";
 import dayjs from "dayjs";
 import "./styles.scss";
+import { AppDomain } from "../../Lib/data";
 
 const PrivacyPolicy: React.FC = () => {
   const { t } = useTranslation();
@@ -78,8 +79,7 @@ const PrivacyPolicy: React.FC = () => {
   useEffect(() => {
     const handleScroll = () => {
       const scrollPosition = window.scrollY + 200;
-      const documentHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
+      const documentHeight = document.documentElement.scrollHeight - window.innerHeight;
       const progress = (window.scrollY / documentHeight) * 100;
       setReadingProgress(Math.min(progress, 100));
 
@@ -87,10 +87,7 @@ const PrivacyPolicy: React.FC = () => {
         const element = document.getElementById(section.id);
         if (element) {
           const { offsetTop, offsetHeight } = element;
-          if (
-            scrollPosition >= offsetTop &&
-            scrollPosition < offsetTop + offsetHeight
-          ) {
+          if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
             setActiveSection(section.id);
             break;
           }
@@ -138,11 +135,7 @@ const PrivacyPolicy: React.FC = () => {
               >
                 Go Back
               </Button>
-              <Badge
-                variant="gradient"
-                gradient={{ from: "violet", to: "blue" }}
-                size="lg"
-              >
+              <Badge variant="gradient" gradient={{ from: "violet", to: "blue" }} size="lg">
                 GDPR Compliant • Last Updated: {dayjs().format("MMM DD, YYYY")}
               </Badge>
             </Group>
@@ -166,8 +159,8 @@ const PrivacyPolicy: React.FC = () => {
                 Privacy Policy
               </Title>
               <Text size="xl" c="white" maw={700} className="hero-subtitle">
-                Your privacy is our priority. Learn how we collect, use, and
-                protect your personal information at Emril Academy.
+                Your privacy is our priority. Learn how we collect, use, and protect your personal
+                information at Emril Academy.
               </Text>
               <Group gap="md" mt="md">
                 <Badge variant="light" color="white" size="lg">
@@ -205,18 +198,14 @@ const PrivacyPolicy: React.FC = () => {
                     transition={{ duration: 0.3, delay: index * 0.05 }}
                   >
                     <Button
-                      variant={
-                        activeSection === section.id ? "light" : "subtle"
-                      }
+                      variant={activeSection === section.id ? "light" : "subtle"}
                       color="violet"
                       justify="flex-start"
                       leftSection={<section.icon size={16} />}
                       onClick={() => scrollToSection(section.id)}
                       size="sm"
                       fullWidth
-                      className={`nav-button ${
-                        activeSection === section.id ? "active" : ""
-                      }`}
+                      className={`nav-button ${activeSection === section.id ? "active" : ""}`}
                     >
                       {section.title}
                     </Button>
@@ -258,19 +247,9 @@ const PrivacyPolicy: React.FC = () => {
             >
               {/* Privacy Overview */}
               <section id="overview" className="privacy-section">
-                <Card
-                  withBorder
-                  p="xl"
-                  radius="md"
-                  mb="xl"
-                  className="intro-card"
-                >
+                <Card withBorder p="xl" radius="md" mb="xl" className="intro-card">
                   <Group gap="md" mb="lg">
-                    <ThemeIcon
-                      variant="gradient"
-                      gradient={{ from: "blue", to: "cyan" }}
-                      size="xl"
-                    >
+                    <ThemeIcon variant="gradient" gradient={{ from: "blue", to: "cyan" }} size="xl">
                       <IconInfoCircle size={24} />
                     </ThemeIcon>
                     <div>
@@ -283,93 +262,57 @@ const PrivacyPolicy: React.FC = () => {
 
                   <Stack gap="lg">
                     <Text size="lg" fw={500} c="dark.7">
-                      Welcome to Emril Academy's Privacy Policy. We believe in
-                      transparency, security, and your right to control your
-                      personal information.
+                      Welcome to Emril Academy's Privacy Policy. We believe in transparency,
+                      security, and your right to control your personal information.
                     </Text>
 
                     <div className="overview-grid">
-                      <Card
-                        withBorder
-                        p="md"
-                        radius="md"
-                        className="overview-item"
-                      >
+                      <Card withBorder p="md" radius="md" className="overview-item">
                         <Group gap="sm" mb="xs">
-                          <IconDatabase
-                            size={20}
-                            color="var(--mantine-color-blue-6)"
-                          />
+                          <IconDatabase size={20} color="var(--mantine-color-blue-6)" />
                           <Text fw={600} size="sm">
                             Data Minimization
                           </Text>
                         </Group>
                         <Text size="xs" c="dimmed">
-                          We only collect data necessary for providing our
-                          educational services.
+                          We only collect data necessary for providing our educational services.
                         </Text>
                       </Card>
 
-                      <Card
-                        withBorder
-                        p="md"
-                        radius="md"
-                        className="overview-item"
-                      >
+                      <Card withBorder p="md" radius="md" className="overview-item">
                         <Group gap="sm" mb="xs">
-                          <IconShield
-                            size={20}
-                            color="var(--mantine-color-green-6)"
-                          />
+                          <IconShield size={20} color="var(--mantine-color-green-6)" />
                           <Text fw={600} size="sm">
                             Security First
                           </Text>
                         </Group>
                         <Text size="xs" c="dimmed">
-                          Your data is protected with industry-standard
-                          encryption and security measures.
+                          Your data is protected with industry-standard encryption and security
+                          measures.
                         </Text>
                       </Card>
 
-                      <Card
-                        withBorder
-                        p="md"
-                        radius="md"
-                        className="overview-item"
-                      >
+                      <Card withBorder p="md" radius="md" className="overview-item">
                         <Group gap="sm" mb="xs">
-                          <IconUserCheck
-                            size={20}
-                            color="var(--mantine-color-violet-6)"
-                          />
+                          <IconUserCheck size={20} color="var(--mantine-color-violet-6)" />
                           <Text fw={600} size="sm">
                             Your Rights
                           </Text>
                         </Group>
                         <Text size="xs" c="dimmed">
-                          Full control over your data with rights to access,
-                          update, or delete.
+                          Full control over your data with rights to access, update, or delete.
                         </Text>
                       </Card>
 
-                      <Card
-                        withBorder
-                        p="md"
-                        radius="md"
-                        className="overview-item"
-                      >
+                      <Card withBorder p="md" radius="md" className="overview-item">
                         <Group gap="sm" mb="xs">
-                          <IconEye
-                            size={20}
-                            color="var(--mantine-color-orange-6)"
-                          />
+                          <IconEye size={20} color="var(--mantine-color-orange-6)" />
                           <Text fw={600} size="sm">
                             Transparency
                           </Text>
                         </Group>
                         <Text size="xs" c="dimmed">
-                          Clear, understandable information about how we handle
-                          your data.
+                          Clear, understandable information about how we handle your data.
                         </Text>
                       </Card>
                     </div>
@@ -380,10 +323,9 @@ const PrivacyPolicy: React.FC = () => {
                       color="blue"
                       className="notice-alert"
                     >
-                      This policy applies to all Emril Academy services,
-                      including our website, mobile applications, and
-                      educational platform. By using our services, you consent
-                      to the practices described in this policy.
+                      This policy applies to all Emril Academy services, including our website,
+                      mobile applications, and educational platform. By using our services, you
+                      consent to the practices described in this policy.
                     </Alert>
                   </Stack>
                 </Card>
@@ -406,22 +348,13 @@ const PrivacyPolicy: React.FC = () => {
                   <Stack gap="lg">
                     <Tabs defaultValue="personal" className="data-tabs">
                       <Tabs.List>
-                        <Tabs.Tab
-                          value="personal"
-                          leftSection={<IconUserCheck size={16} />}
-                        >
+                        <Tabs.Tab value="personal" leftSection={<IconUserCheck size={16} />}>
                           Personal Information
                         </Tabs.Tab>
-                        <Tabs.Tab
-                          value="educational"
-                          leftSection={<IconBook size={16} />}
-                        >
+                        <Tabs.Tab value="educational" leftSection={<IconBook size={16} />}>
                           Educational Data
                         </Tabs.Tab>
-                        <Tabs.Tab
-                          value="technical"
-                          leftSection={<IconSettings size={16} />}
-                        >
+                        <Tabs.Tab value="technical" leftSection={<IconSettings size={16} />}>
                           Technical Data
                         </Tabs.Tab>
                       </Tabs.List>
@@ -429,8 +362,7 @@ const PrivacyPolicy: React.FC = () => {
                       <Tabs.Panel value="personal" pt="md">
                         <Stack gap="md">
                           <Text>
-                            Information you provide when creating an account or
-                            using our services:
+                            Information you provide when creating an account or using our services:
                           </Text>
                           <List
                             spacing="sm"
@@ -442,12 +374,8 @@ const PrivacyPolicy: React.FC = () => {
                             }
                           >
                             <List.Item>Full name and email address</List.Item>
-                            <List.Item>
-                              Profile information and preferences
-                            </List.Item>
-                            <List.Item>
-                              Payment and billing information
-                            </List.Item>
+                            <List.Item>Profile information and preferences</List.Item>
+                            <List.Item>Payment and billing information</List.Item>
                             <List.Item>Communication preferences</List.Item>
                             <List.Item>Support and feedback messages</List.Item>
                           </List>
@@ -466,30 +394,18 @@ const PrivacyPolicy: React.FC = () => {
                               </ThemeIcon>
                             }
                           >
-                            <List.Item>
-                              Course enrollment and progress data
-                            </List.Item>
-                            <List.Item>
-                              Assessment scores and completion rates
-                            </List.Item>
-                            <List.Item>
-                              Discussion forum posts and interactions
-                            </List.Item>
-                            <List.Item>
-                              Assignment submissions and project work
-                            </List.Item>
-                            <List.Item>
-                              Learning preferences and recommendations
-                            </List.Item>
+                            <List.Item>Course enrollment and progress data</List.Item>
+                            <List.Item>Assessment scores and completion rates</List.Item>
+                            <List.Item>Discussion forum posts and interactions</List.Item>
+                            <List.Item>Assignment submissions and project work</List.Item>
+                            <List.Item>Learning preferences and recommendations</List.Item>
                           </List>
                         </Stack>
                       </Tabs.Panel>
 
                       <Tabs.Panel value="technical" pt="md">
                         <Stack gap="md">
-                          <Text>
-                            Automatically collected technical information:
-                          </Text>
+                          <Text>Automatically collected technical information:</Text>
                           <List
                             spacing="sm"
                             size="sm"
@@ -499,32 +415,20 @@ const PrivacyPolicy: React.FC = () => {
                               </ThemeIcon>
                             }
                           >
-                            <List.Item>
-                              Device information and browser type
-                            </List.Item>
-                            <List.Item>
-                              IP address and geographic location
-                            </List.Item>
-                            <List.Item>
-                              Usage patterns and session data
-                            </List.Item>
+                            <List.Item>Device information and browser type</List.Item>
+                            <List.Item>IP address and geographic location</List.Item>
+                            <List.Item>Usage patterns and session data</List.Item>
                             <List.Item>Performance and error logs</List.Item>
-                            <List.Item>
-                              Cookie and tracking preferences
-                            </List.Item>
+                            <List.Item>Cookie and tracking preferences</List.Item>
                           </List>
                         </Stack>
                       </Tabs.Panel>
                     </Tabs>
 
-                    <Alert
-                      icon={<IconLock size="1rem" />}
-                      title="Data Security"
-                      color="green"
-                    >
-                      All personal information is encrypted during transmission
-                      and storage. We never collect sensitive information unless
-                      absolutely necessary for our services.
+                    <Alert icon={<IconLock size="1rem" />} title="Data Security" color="green">
+                      All personal information is encrypted during transmission and storage. We
+                      never collect sensitive information unless absolutely necessary for our
+                      services.
                     </Alert>
                   </Stack>
                 </Card>
@@ -546,39 +450,28 @@ const PrivacyPolicy: React.FC = () => {
 
                   <Stack gap="lg">
                     <div className="usage-timeline">
-                      <Timeline
-                        active={-1}
-                        bulletSize={24}
-                        lineWidth={2}
-                        color="violet"
-                      >
+                      <Timeline active={-1} bulletSize={24} lineWidth={2} color="violet">
                         <Timeline.Item
                           bullet={<IconUserCheck size={12} />}
                           title="Account Management"
                         >
                           <Text size="sm" c="dimmed" mb="xs">
-                            Creating and maintaining your account,
-                            authentication, and profile management.
+                            Creating and maintaining your account, authentication, and profile
+                            management.
                           </Text>
                         </Timeline.Item>
 
-                        <Timeline.Item
-                          bullet={<IconBook size={12} />}
-                          title="Educational Services"
-                        >
+                        <Timeline.Item bullet={<IconBook size={12} />} title="Educational Services">
                           <Text size="sm" c="dimmed" mb="xs">
-                            Delivering courses, tracking progress, providing
-                            personalized learning experiences.
+                            Delivering courses, tracking progress, providing personalized learning
+                            experiences.
                           </Text>
                         </Timeline.Item>
 
-                        <Timeline.Item
-                          bullet={<IconMail size={12} />}
-                          title="Communications"
-                        >
+                        <Timeline.Item bullet={<IconMail size={12} />} title="Communications">
                           <Text size="sm" c="dimmed" mb="xs">
-                            Sending course updates, announcements, and important
-                            service information.
+                            Sending course updates, announcements, and important service
+                            information.
                           </Text>
                         </Timeline.Item>
 
@@ -587,8 +480,8 @@ const PrivacyPolicy: React.FC = () => {
                           title="Security & Fraud Prevention"
                         >
                           <Text size="sm" c="dimmed" mb="xs">
-                            Protecting your account, preventing unauthorized
-                            access, and maintaining platform security.
+                            Protecting your account, preventing unauthorized access, and maintaining
+                            platform security.
                           </Text>
                         </Timeline.Item>
 
@@ -597,74 +490,47 @@ const PrivacyPolicy: React.FC = () => {
                           title="Service Improvement"
                         >
                           <Text size="sm" c="dimmed" mb="xs">
-                            Analyzing usage patterns to improve our platform and
-                            develop new features.
+                            Analyzing usage patterns to improve our platform and develop new
+                            features.
                           </Text>
                         </Timeline.Item>
                       </Timeline>
                     </div>
 
                     <div className="purpose-grid">
-                      <Card
-                        withBorder
-                        p="md"
-                        radius="md"
-                        className="purpose-card"
-                      >
+                      <Card withBorder p="md" radius="md" className="purpose-card">
                         <Group gap="sm" mb="sm">
-                          <IconFingerprint
-                            size={20}
-                            color="var(--mantine-color-violet-6)"
-                          />
+                          <IconFingerprint size={20} color="var(--mantine-color-violet-6)" />
                           <Text fw={600} size="sm">
                             Personalization
                           </Text>
                         </Group>
                         <Text size="xs" c="dimmed">
-                          Customizing your learning experience based on
-                          preferences and progress.
+                          Customizing your learning experience based on preferences and progress.
                         </Text>
                       </Card>
 
-                      <Card
-                        withBorder
-                        p="md"
-                        radius="md"
-                        className="purpose-card"
-                      >
+                      <Card withBorder p="md" radius="md" className="purpose-card">
                         <Group gap="sm" mb="sm">
-                          <IconBell
-                            size={20}
-                            color="var(--mantine-color-blue-6)"
-                          />
+                          <IconBell size={20} color="var(--mantine-color-blue-6)" />
                           <Text fw={600} size="sm">
                             Notifications
                           </Text>
                         </Group>
                         <Text size="xs" c="dimmed">
-                          Sending relevant updates about courses, deadlines, and
-                          platform news.
+                          Sending relevant updates about courses, deadlines, and platform news.
                         </Text>
                       </Card>
 
-                      <Card
-                        withBorder
-                        p="md"
-                        radius="md"
-                        className="purpose-card"
-                      >
+                      <Card withBorder p="md" radius="md" className="purpose-card">
                         <Group gap="sm" mb="sm">
-                          <IconDatabase
-                            size={20}
-                            color="var(--mantine-color-green-6)"
-                          />
+                          <IconDatabase size={20} color="var(--mantine-color-green-6)" />
                           <Text fw={600} size="sm">
                             Analytics
                           </Text>
                         </Group>
                         <Text size="xs" c="dimmed">
-                          Understanding platform usage to improve performance
-                          and user experience.
+                          Understanding platform usage to improve performance and user experience.
                         </Text>
                       </Card>
                     </div>
@@ -674,13 +540,7 @@ const PrivacyPolicy: React.FC = () => {
 
               {/* Your Rights */}
               <section id="rights" className="privacy-section">
-                <Card
-                  withBorder
-                  p="xl"
-                  radius="md"
-                  mb="xl"
-                  className="rights-card"
-                >
+                <Card withBorder p="xl" radius="md" mb="xl" className="rights-card">
                   <Group gap="md" mb="lg">
                     <ThemeIcon
                       variant="gradient"
@@ -694,17 +554,12 @@ const PrivacyPolicy: React.FC = () => {
 
                   <Stack gap="lg">
                     <Text size="lg" fw={500}>
-                      Under GDPR and other privacy laws, you have comprehensive
-                      rights regarding your personal data:
+                      Under GDPR and other privacy laws, you have comprehensive rights regarding
+                      your personal data:
                     </Text>
 
                     <div className="rights-grid">
-                      <Card
-                        withBorder
-                        p="lg"
-                        radius="md"
-                        className="right-item"
-                      >
+                      <Card withBorder p="lg" radius="md" className="right-item">
                         <Group gap="md" mb="md">
                           <ThemeIcon variant="light" color="blue" size="lg">
                             <IconEye size={20} />
@@ -717,18 +572,12 @@ const PrivacyPolicy: React.FC = () => {
                           </div>
                         </Group>
                         <Text size="sm">
-                          You can request access to all personal information we
-                          hold about you, including how it's being used and who
-                          it's shared with.
+                          You can request access to all personal information we hold about you,
+                          including how it's being used and who it's shared with.
                         </Text>
                       </Card>
 
-                      <Card
-                        withBorder
-                        p="lg"
-                        radius="md"
-                        className="right-item"
-                      >
+                      <Card withBorder p="lg" radius="md" className="right-item">
                         <Group gap="md" mb="md">
                           <ThemeIcon variant="light" color="green" size="lg">
                             <IconSettings size={20} />
@@ -741,17 +590,12 @@ const PrivacyPolicy: React.FC = () => {
                           </div>
                         </Group>
                         <Text size="sm">
-                          You can request corrections to any inaccurate or
-                          incomplete personal information we hold about you.
+                          You can request corrections to any inaccurate or incomplete personal
+                          information we hold about you.
                         </Text>
                       </Card>
 
-                      <Card
-                        withBorder
-                        p="lg"
-                        radius="md"
-                        className="right-item"
-                      >
+                      <Card withBorder p="lg" radius="md" className="right-item">
                         <Group gap="md" mb="md">
                           <ThemeIcon variant="light" color="red" size="lg">
                             <IconTrash size={20} />
@@ -764,17 +608,12 @@ const PrivacyPolicy: React.FC = () => {
                           </div>
                         </Group>
                         <Text size="sm">
-                          Request deletion of your personal data when it's no
-                          longer necessary for the purposes it was collected.
+                          Request deletion of your personal data when it's no longer necessary for
+                          the purposes it was collected.
                         </Text>
                       </Card>
 
-                      <Card
-                        withBorder
-                        p="lg"
-                        radius="md"
-                        className="right-item"
-                      >
+                      <Card withBorder p="lg" radius="md" className="right-item">
                         <Group gap="md" mb="md">
                           <ThemeIcon variant="light" color="violet" size="lg">
                             <IconDownload size={20} />
@@ -787,8 +626,8 @@ const PrivacyPolicy: React.FC = () => {
                           </div>
                         </Group>
                         <Text size="sm">
-                          Receive your personal data in a structured, commonly
-                          used format that you can transfer to another service.
+                          Receive your personal data in a structured, commonly used format that you
+                          can transfer to another service.
                         </Text>
                       </Card>
                     </div>
@@ -798,9 +637,8 @@ const PrivacyPolicy: React.FC = () => {
                       title="Exercise Your Rights"
                       color="violet"
                     >
-                      To exercise any of these rights, contact us at
-                      privacy@emrilacademy.com. We'll respond within 30 days and
-                      verify your identity before processing requests.
+                      To exercise any of these rights, contact us at info@{AppDomain}. We'll respond
+                      within 30 days and verify your identity before processing requests.
                     </Alert>
                   </Stack>
                 </Card>
@@ -808,13 +646,7 @@ const PrivacyPolicy: React.FC = () => {
 
               {/* Contact Information */}
               <section id="contact" className="privacy-section">
-                <Card
-                  withBorder
-                  p="xl"
-                  radius="md"
-                  mb="xl"
-                  className="contact-card"
-                >
+                <Card withBorder p="xl" radius="md" mb="xl" className="contact-card">
                   <Group gap="md" mb="lg">
                     <ThemeIcon
                       variant="gradient"
@@ -828,18 +660,12 @@ const PrivacyPolicy: React.FC = () => {
 
                   <Stack gap="lg">
                     <Text>
-                      Have questions about this privacy policy or how we handle
-                      your data? We're here to help and ensure your privacy
-                      rights are protected.
+                      Have questions about this privacy policy or how we handle your data? We're
+                      here to help and ensure your privacy rights are protected.
                     </Text>
 
                     <div className="contact-options">
-                      <Card
-                        withBorder
-                        p="lg"
-                        radius="md"
-                        className="contact-option"
-                      >
+                      <Card withBorder p="lg" radius="md" className="contact-option">
                         <Group gap="md">
                           <ThemeIcon variant="light" color="blue" size="xl">
                             <IconMail size={24} />
@@ -852,18 +678,13 @@ const PrivacyPolicy: React.FC = () => {
                               For privacy-related inquiries and requests
                             </Text>
                             <Text fw={500} c="blue">
-                              privacy@emrilacademy.com
+                              info@{AppDomain}
                             </Text>
                           </div>
                         </Group>
                       </Card>
 
-                      <Card
-                        withBorder
-                        p="lg"
-                        radius="md"
-                        className="contact-option"
-                      >
+                      <Card withBorder p="lg" radius="md" className="contact-option">
                         <Group gap="md">
                           <ThemeIcon variant="light" color="green" size="xl">
                             <IconUserCheck size={24} />
@@ -876,7 +697,7 @@ const PrivacyPolicy: React.FC = () => {
                               Access, correct, or delete your data
                             </Text>
                             <Text fw={500} c="green">
-                              rights@emrilacademy.com
+                              info@{AppDomain}
                             </Text>
                           </div>
                         </Group>
@@ -888,14 +709,12 @@ const PrivacyPolicy: React.FC = () => {
                       title="Response Time"
                       color="orange"
                     >
-                      We aim to respond to all privacy inquiries within 30 days.
-                      For urgent security concerns, contact us immediately at
-                      security@emrilacademy.com.
+                      We aim to respond to all privacy inquiries within 30 days. For urgent security
+                      concerns, contact us immediately at info@{AppDomain}.
                     </Alert>
 
                     <Text size="sm" c="dimmed" ta="center">
-                      This Privacy Policy is effective as of{" "}
-                      {dayjs().format("MMMM DD, YYYY")}
+                      This Privacy Policy is effective as of {dayjs().format("MMMM DD, YYYY")}
                       and was last updated on {dayjs().format("MMMM DD, YYYY")}.
                     </Text>
                   </Stack>
