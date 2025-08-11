@@ -190,6 +190,8 @@
     "signIn": "Sign In",
     "usePassword": "Use Password",
     "useOtp": "Use OTP",
+    "otp": "OTP",
+    "otpLabel": "Enter the code sent to your email",
     "otpSent": "OTP sent to your email",
     "requestOtp": "Request OTP",
     "signUp": "Sign Up",

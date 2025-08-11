@@ -13,6 +13,7 @@ import {
   Title,
   Alert,
   Center,
+  PinInput,
 } from "@mantine/core";
 import { useForm } from "@mantine/form";
 import { motion } from "framer-motion";
@@ -81,6 +82,7 @@ const Login: React.FC = () => {
 
   const [isOtpSent, setIsOtpSent] = useState<boolean>(false);
   const [isRequestingOtp, setRequestingOtp] = useState<boolean>(false);
+
   const otpForm = useForm<OtpFormProps>({
     initialValues: {
       otp: "",
@@ -177,26 +179,39 @@ const Login: React.FC = () => {
   const ValidateOtpAndLogin = async () => {
     const { hasErrors: formHasErrors } = otpForm.validate();
     if (!formHasErrors) {
-      const { email } = otpForm.values;
-      setRequestingOtp(true);
-      const r = await PerformRequest<NonPaginatedResponse<{ tokenID: string }>>({
-        method: Endpoints.GetStudentLoginWithOtpSend().method,
-        route: Endpoints.GetStudentLoginWithOtpSend().route,
+      const { email, otp } = otpForm.values;
+      setLoggingIn(true);
+      const r = await PerformRequest<NonPaginatedResponse<LoginResponse>>({
+        method: Endpoints.GetStudentLoginWithOtpValidate(otpTokenID ?? "").method,
+        route: Endpoints.GetStudentLoginWithOtpValidate(otpTokenID ?? "").route,
         data: {
           email: email,
+          otp: otp,
+          device: getDevice(),
+          browser: getBrowser(),
+          ip: await getIpAddress(),
         },
         callback: () => {
-          setRequestingOtp(false);
+          setLoggingIn(false);
         },
       });
-      setRequestingOtp(false);
+      setLoggingIn(false);
       if (r) {
-        if (r.status === HttpSuccessCodesObj.Created) {
-          setIsOtpSent(true);
-          setOtpTokenID(r?.data?.data?.tokenID);
-          DefaultSuccessNotification(t("auth.otpSent"));
-        } else {
-          DefaultErrorNotification(r.message);
+        if (r.status === HttpSuccessCodesObj.Success) {
+          localStorage.setItem("t", r.data.data.token);
+          if (redirect) {
+            navigate(redirect);
+          } else {
+            navigate("/d/courses");
+          }
+        } else if (r.status === HttpErrorCodesObj.NotFound) {
+          DefaultErrorNotification(t("auth.userNotFound"));
+        } else if (r.status === HttpErrorCodesObj.Unauthorized) {
+          DefaultErrorNotification(t("auth.invalidPassword"));
+        } else if (r.status === HttpErrorCodesObj.BadRequest) {
+          // Account Suspended
+          setIsAccountSuspended(true);
+          DefaultErrorNotification(t("auth.accountSuspended"));
         }
       }
     }
@@ -353,7 +368,11 @@ const Login: React.FC = () => {
                 <form
                   onSubmit={(e) => {
                     e.preventDefault();
-                    RequestOtp();
+                    if (!isOtpSent) {
+                      RequestOtp();
+                    } else {
+                      ValidateOtpAndLogin();
+                    }
                   }}
                 >
                   <Stack gap="lg">
@@ -378,7 +397,25 @@ const Login: React.FC = () => {
                       }}
                     />
 
-                    {/* Password Input */}
+                    {/* Otp Input */}
+                    {isOtpSent && (
+                      <>
+                        <Text fz="sm" fw={500}>
+                          {t("auth.otpLabel")}
+                        </Text>
+                        <Center mt={-10}>
+                          <PinInput
+                            length={ValidOtpLength}
+                            {...otpForm.getInputProps("otp")}
+                            size="md"
+                            classNames={{
+                              input: "form-input",
+                              // label: "form-label",
+                            }}
+                          />
+                        </Center>
+                      </>
+                    )}
 
                     {/* Remember Me & Forgot Password */}
                     <Group justify="space-between" align="center">
@@ -402,13 +439,17 @@ const Login: React.FC = () => {
                       fullWidth
                       size="md"
                       radius="md"
-                      loading={isRequestingOtp}
+                      loading={isRequestingOtp || isLoggingIn}
                       className="login-button"
                       rightSection={
-                        isRequestingOtp ? <IconCheck size={16} /> : <IconArrowRight size={16} />
+                        isRequestingOtp || isLoggingIn ? (
+                          <IconCheck size={16} />
+                        ) : (
+                          <IconArrowRight size={16} />
+                        )
                       }
                     >
-                      {t("auth.requestOtp")}
+                      {!isOtpSent ? t("auth.requestOtp") : t("auth.login")}
                     </Button>
                   </Stack>
                 </form>
