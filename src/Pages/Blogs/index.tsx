@@ -1,41 +1,35 @@
-import React from "react";
-import { useNavigate } from "react-router-dom";
-import { useTranslation } from "react-i18next";
-import { BlogProps } from "../../Lib/types";
 import {
+  ActionIcon,
+  Badge,
+  Button,
   Card,
   Container,
   Group,
-  Text,
-  Badge,
   Image,
-  Stack,
-  Button,
-  Title,
-  ActionIcon,
   Menu,
+  Stack,
+  Text,
 } from "@mantine/core";
-import {
-  IconArrowRight,
-  IconLanguage,
-  IconChevronDown,
-} from "@tabler/icons-react";
-import "./styles.scss";
-import { LogoSmall, ValidIDLength } from "../../Lib/data";
-import { generateRandomString } from "../../Lib/methods";
-import { usePerformRequest } from "../../Lib/usePerformRequest";
+import { IconArrowRight, IconChevronDown, IconLanguage } from "@tabler/icons-react";
+import React from "react";
+import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
+import MegaLoader from "../../Components/MegaLoader";
+import { LogoSmall } from "../../Lib/data";
 import { Endpoints } from "../../Lib/endpoints";
 import { NonPaginatedResponse } from "../../Lib/responses";
-import MegaLoader from "../../Components/MegaLoader";
+import { BlogProps } from "../../Lib/types";
+import { usePerformRequest } from "../../Lib/usePerformRequest";
+import "./styles.scss";
 
 const Blog: React.FC = () => {
   const { t, i18n } = useTranslation();
-  const { data, response, isLoading, error } = usePerformRequest<
-    NonPaginatedResponse<BlogProps[]>
-  >({
-    route: Endpoints.GetBlogs(1, 10).route,
-    method: Endpoints.GetBlogs(1, 10).method,
-  });
+  const { data, response, isLoading, error } = usePerformRequest<NonPaginatedResponse<BlogProps[]>>(
+    {
+      route: Endpoints.GetBlogs(1, 10).route,
+      method: Endpoints.GetBlogs(1, 10).method,
+    }
+  );
 
   const navigate = useNavigate();
 
@@ -110,16 +104,11 @@ const Blog: React.FC = () => {
                     <Menu.Item
                       key={lang.code}
                       onClick={() => changeLanguage(lang.code)}
-                      className={`language-item ${
-                        i18n.language === lang.code ? "active" : ""
-                      }`}
+                      className={`language-item ${i18n.language === lang.code ? "active" : ""}`}
                     >
                       <Group gap="sm" align="center">
                         <Text>{lang.flag}</Text>
-                        <Text
-                          size="sm"
-                          fw={i18n.language === lang.code ? 700 : 500}
-                        >
+                        <Text size="sm" fw={i18n.language === lang.code ? 700 : 500}>
                           {lang.name}
                         </Text>
                       </Group>
@@ -202,22 +191,12 @@ const Blog: React.FC = () => {
                     <Stack gap="xs" mt="md" style={{ flex: 1 }}>
                       <Group gap="xs">
                         {blog.tags.map((tag) => (
-                          <Badge
-                            key={tag}
-                            color="violet"
-                            variant="light"
-                            radius="sm"
-                          >
+                          <Badge key={tag} color="violet" variant="light" radius="sm">
                             {tag}
                           </Badge>
                         ))}
                       </Group>
-                      <Text
-                        size="xl"
-                        fw={800}
-                        lh={1.2}
-                        className="blog-card-title"
-                      >
+                      <Text size="xl" fw={800} lh={1.2} className="blog-card-title">
                         {blog.title}
                       </Text>
                       <Text size="sm" c="dimmed" mb="xs" lineClamp={2}>

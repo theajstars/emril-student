@@ -213,7 +213,7 @@ const FlutterwaveModal = ({
           >
             <div className="flutterwave-form-container">
               <Paper radius={24} p={32} shadow="xl" className="form">
-                <ScrollArea h={400}>
+                <ScrollArea h={450}>
                   <Center>
                     <img className="flutterwave-logo" src={FlutterwaveLogoSmall} alt="" />
                   </Center>
