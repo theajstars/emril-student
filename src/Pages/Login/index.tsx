@@ -33,6 +33,7 @@ import {
   LogoSmall,
   AppName,
   ContactInformation,
+  ValidOtpLength,
 } from "../../Lib/data";
 import { Endpoints } from "../../Lib/endpoints";
 import {
@@ -55,12 +56,17 @@ const Login: React.FC = () => {
   const location = useLocation();
   const redirect = location.search.split("redirect=")[1];
 
-  interface LoginFormProps {
+  interface EmailAndPasswordFormProps {
     email: string;
     password: string;
   }
 
-  const loginForm = useForm<LoginFormProps>({
+  interface OtpFormProps {
+    otp: string;
+    email: string;
+  }
+
+  const emailAndPasswordForm = useForm<EmailAndPasswordFormProps>({
     initialValues: {
       email: "",
       password: "",
@@ -71,16 +77,29 @@ const Login: React.FC = () => {
     },
   });
 
-  const [isKeepTeacherLoggedIn, setKeepTeacherLoggedIn] = useState<boolean>(false);
+  const [isOtpSent, setIsOtpSent] = useState<boolean>(false);
+  const otpForm = useForm<OtpFormProps>({
+    initialValues: {
+      otp: "",
+      email: "",
+    },
+    validate: {
+      otp: (value) =>
+        isOtpSent ? (value && value.length === ValidOtpLength ? null : t("auth.otp")) : null,
+      email: (value) => (validateEmail(value) ? null : t("auth.email")),
+    },
+  });
+
+  const [isKeepStudentLoggedIn, setKeepStudentLoggedIn] = useState<boolean>(false);
   const [isLoggingIn, setLoggingIn] = useState<boolean>(false);
   const [showPassword, setShowPassword] = useState<boolean>(false);
   const [isAccountSuspended, setIsAccountSuspended] = useState<boolean>(false);
 
   // IF THE USER SPECIFIES KEEP LOGGED IN, GENERATE LONGER LASTING TOKEN
-  const LoginStudent = async () => {
-    const { hasErrors: formHasErrors } = loginForm.validate();
+  const LoginStudentWithEmailAndPassword = async () => {
+    const { hasErrors: formHasErrors } = emailAndPasswordForm.validate();
     if (!formHasErrors) {
-      const { email, password } = loginForm.values;
+      const { email, password } = emailAndPasswordForm.values;
       setLoggingIn(true);
       const browser = getBrowser();
       const device = getDevice();
@@ -119,6 +138,13 @@ const Login: React.FC = () => {
           DefaultErrorNotification(t("auth.accountSuspended"));
         }
       }
+    }
+  };
+
+  const LoginStudentWithOtpSend = async () => {
+    const { hasErrors: formHasErrors } = emailAndPasswordForm.validate();
+    if (!formHasErrors) {
+      const { email } = emailAndPasswordForm.values;
     }
   };
 
@@ -200,7 +226,7 @@ const Login: React.FC = () => {
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
-                  LoginStudent();
+                  LoginStudentWithEmailAndPassword();
                 }}
               >
                 <Stack gap="lg">
@@ -212,10 +238,10 @@ const Login: React.FC = () => {
                     size="md"
                     radius="md"
                     variant="filled"
-                    {...loginForm.getInputProps("email")}
+                    {...emailAndPasswordForm.getInputProps("email")}
                     onKeyDown={(e) => {
                       if (e.key === "Enter") {
-                        LoginStudent();
+                        LoginStudentWithEmailAndPassword();
                       }
                     }}
                     classNames={{
@@ -234,10 +260,10 @@ const Login: React.FC = () => {
                     variant="filled"
                     visible={showPassword}
                     onVisibilityChange={setShowPassword}
-                    {...loginForm.getInputProps("password")}
+                    {...emailAndPasswordForm.getInputProps("password")}
                     onKeyDown={(e) => {
                       if (e.key === "Enter") {
-                        LoginStudent();
+                        LoginStudentWithEmailAndPassword();
                       }
                     }}
                     classNames={{
@@ -250,8 +276,8 @@ const Login: React.FC = () => {
                   {/* Remember Me & Forgot Password */}
                   <Group justify="space-between" align="center">
                     <Checkbox
-                      checked={isKeepTeacherLoggedIn}
-                      onChange={(e) => setKeepTeacherLoggedIn(e.target.checked)}
+                      checked={isKeepStudentLoggedIn}
+                      onChange={(e) => setKeepStudentLoggedIn(e.target.checked)}
                       label={t("auth.rememberMe")}
                     />
                     <Text
