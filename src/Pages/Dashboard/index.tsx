@@ -80,6 +80,25 @@ const Dashboard: React.FC = () => {
     }
   }, [isLoadingProfile, studentProfileResponse]);
 
+  // Tab close warning effect
+  useEffect(() => {
+    const handleBeforeUnload = (event: BeforeUnloadEvent) => {
+      // Custom message for the warning
+      const message = "Are you sure you want to leave? Your progress may be lost.";
+      event.preventDefault();
+      event.returnValue = message;
+      return message;
+    };
+
+    // Add event listener for tab close
+    window.addEventListener("beforeunload", handleBeforeUnload);
+
+    // Cleanup function to remove event listener
+    return () => {
+      window.removeEventListener("beforeunload", handleBeforeUnload);
+    };
+  }, []);
+
   const LogoutAdmin = async () => {
     localStorage.removeItem("t");
     navigate("/login");
