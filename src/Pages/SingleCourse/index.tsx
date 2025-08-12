@@ -34,7 +34,12 @@ import { Colors, HttpErrorCodes } from "../../Lib/data";
 import { Endpoints } from "../../Lib/endpoints";
 import { DefaultErrorNotification } from "../../Lib/methods";
 import { NonPaginatedResponse, PaginatedResponse } from "../../Lib/responses";
-import { CourseProps, LessonProps, TeacherProfileProps } from "../../Lib/types";
+import {
+  CourseProps,
+  HttpErrorCodesProps,
+  LessonProps,
+  TeacherProfileProps,
+} from "../../Lib/types";
 import { usePerformRequest } from "../../Lib/usePerformRequest";
 import { AppContext } from "../Dashboard";
 import "./styles.scss";
@@ -50,9 +55,7 @@ const SingleCourse: React.FC = () => {
     isLoading: isLoadingCourse,
     reloadData: reloadCourse,
     response: courseAxiosResponse,
-  } = usePerformRequest<
-    NonPaginatedResponse<CourseProps & { isAuth: boolean }>
-  >({
+  } = usePerformRequest<NonPaginatedResponse<CourseProps & { isAuth: boolean }>>({
     route: Endpoints.GetSingleCourseDetailsAuth(courseID as string).route,
     method: Endpoints.GetSingleCourseDetailsAuth(courseID as string).method,
   });
@@ -63,10 +66,8 @@ const SingleCourse: React.FC = () => {
     reloadData: reloadTeacher,
     response: teacherAxiosResponse,
   } = usePerformRequest<NonPaginatedResponse<TeacherProfileProps>>({
-    route: Endpoints.GetSingleTeacherProfile(course?.data?.teacherID as string)
-      .route,
-    method: Endpoints.GetSingleTeacherProfile(course?.data?.teacherID as string)
-      .method,
+    route: Endpoints.GetSingleTeacherProfile(course?.data?.teacherID as string).route,
+    method: Endpoints.GetSingleTeacherProfile(course?.data?.teacherID as string).method,
   });
 
   const {
@@ -81,7 +82,7 @@ const SingleCourse: React.FC = () => {
 
   useEffect(() => {
     if (courseAxiosResponse) {
-      if (HttpErrorCodes.includes(courseAxiosResponse.status)) {
+      if (HttpErrorCodes.includes(courseAxiosResponse.status as HttpErrorCodesProps)) {
         DefaultErrorNotification("Could not get course details!");
         navigate("/d/courses");
       }
@@ -135,9 +136,7 @@ const SingleCourse: React.FC = () => {
                       radius="xl"
                       mt={8}
                     >
-                      {course?.data.isActive
-                        ? t("common.active")
-                        : t("common.inactive")}
+                      {course?.data.isActive ? t("common.active") : t("common.inactive")}
                     </Badge>
                   </div>
 
@@ -169,12 +168,7 @@ const SingleCourse: React.FC = () => {
                 </div>
 
                 <div className="course-side-info">
-                  <Paper
-                    withBorder
-                    radius="md"
-                    p="md"
-                    className="course-meta-card"
-                  >
+                  <Paper withBorder radius="md" p="md" className="course-meta-card">
                     <div className="meta-section">
                       <Text fw={600} fz="sm" c="dimmed" mb={8}>
                         {t("common.createdAt")}
@@ -195,9 +189,7 @@ const SingleCourse: React.FC = () => {
                         radius="xl"
                         w="fit-content"
                       >
-                        {course?.data.isActive
-                          ? t("common.active")
-                          : t("common.inactive")}
+                        {course?.data.isActive ? t("common.active") : t("common.inactive")}
                       </Badge>
                     </div>
                   </Paper>
@@ -208,16 +200,14 @@ const SingleCourse: React.FC = () => {
                         <IconUserCircle
                           size={48}
                           color={
-                            course?.data?.teacherID &&
-                            course?.data?.teacherID?.length > 0
+                            course?.data?.teacherID && course?.data?.teacherID?.length > 0
                               ? Colors.BluePrimary
                               : Colors.GraySecondary
                           }
                         />
                       </div>
                       <div className="teacher-details">
-                        {course?.data?.teacherID &&
-                        course?.data?.teacherID?.length > 0 ? (
+                        {course?.data?.teacherID && course?.data?.teacherID?.length > 0 ? (
                           <>
                             <Text fz={18} fw={600} c={Colors.BluePrimary}>
                               {teacher?.data?.name}
@@ -226,14 +216,9 @@ const SingleCourse: React.FC = () => {
                               {t("courses.instructor")}
                             </Text>
                             {course?.data?.isAuth && (
-                              <Link
-                                to={`/d/conversations?c=${teacher?.data?.conversationID}`}
-                              >
+                              <Link to={`/d/conversations?c=${teacher?.data?.conversationID}`}>
                                 <div className="flex-row align-center underline-blue">
-                                  <IconMessageCircle
-                                    color={Colors.BluePrimary}
-                                    size={16}
-                                  />
+                                  <IconMessageCircle color={Colors.BluePrimary} size={16} />
                                   <Text c={Colors.BluePrimary} fz="sm">
                                     {t("common.messages")}
                                   </Text>
@@ -288,10 +273,7 @@ const SingleCourse: React.FC = () => {
                         </div>
                         <div className="lesson-info">
                           <div className="lesson-title">
-                            <IconPlayerPlay
-                              size={16}
-                              style={{ marginRight: 8, opacity: 0.7 }}
-                            />
+                            <IconPlayerPlay size={16} style={{ marginRight: 8, opacity: 0.7 }} />
                             <Text fw={500} size="md">
                               {lesson.title}
                             </Text>
@@ -300,9 +282,7 @@ const SingleCourse: React.FC = () => {
                             <IconClock size={16} style={{ opacity: 0.5 }} />
                             <Text size="sm" ml={6} c="dimmed">
                               {lesson.runTimes?.[0]
-                                ? `${Math.round(lesson.runTimes[0] / 60)} ${t(
-                                    "lessons.minutes"
-                                  )}`
+                                ? `${Math.round(lesson.runTimes[0] / 60)} ${t("lessons.minutes")}`
                                 : t("lessons.durationNA")}
                             </Text>
                           </div>
@@ -327,9 +307,7 @@ const SingleCourse: React.FC = () => {
                           </Anchor>
                           <Anchor
                             component="button"
-                            onClick={() =>
-                              navigate(`/d/assessments/${lesson.id}`)
-                            }
+                            onClick={() => navigate(`/d/assessments/${lesson.id}`)}
                             className="action-button"
                           >
                             <IconFileText size={14} />
@@ -339,9 +317,7 @@ const SingleCourse: React.FC = () => {
                           </Anchor>
                           <Anchor
                             component="button"
-                            onClick={() =>
-                              navigate(`/d/materials/${lesson.id}`)
-                            }
+                            onClick={() => navigate(`/d/materials/${lesson.id}`)}
                             className="action-button"
                           >
                             <IconDownload size={14} />
@@ -359,11 +335,7 @@ const SingleCourse: React.FC = () => {
               {(!lessons?.data || lessons.data.length === 0) && (
                 <Paper p={40} radius="md" withBorder className="empty-state">
                   <div className="empty-state-content">
-                    <IconBook
-                      size={48}
-                      color={Colors.BluePrimary}
-                      style={{ opacity: 0.5 }}
-                    />
+                    <IconBook size={48} color={Colors.BluePrimary} style={{ opacity: 0.5 }} />
                     <Text fw={600} fz={20} mt={16} c={Colors.BluePrimary}>
                       {t("lessons.title")}
                     </Text>
