@@ -1,5 +1,5 @@
 import LogoSmall from "../../Assets/IMG/LogoSmall.png";
-import { ProfileTypeProps } from "../types";
+import { HttpErrorCodesProps, HttpSuccessCodesProps, ProfileTypeProps } from "../types";
 import FlutterwaveLogoFull from "../../Assets/IMG/flutterwave-full.svg";
 import FlutterwaveLogoSmall from "../../Assets/IMG/flutterwave-small.svg";
 import PaystackLogo from "../../Assets/IMG/paystack.png";
@@ -34,8 +34,8 @@ export const Colors = {
 export const ValidIDLength = 32;
 export { LogoSmall, FlutterwaveLogoFull, FlutterwaveLogoSmall, PaystackLogo };
 
-export const HttpSuccessCodes: number[] = [200, 201];
-export const HttpErrorCodes: number[] = [400, 401, 402, 403, 404, 409, 500];
+export const HttpSuccessCodes: HttpSuccessCodesProps[] = [200, 201];
+export const HttpErrorCodes: HttpErrorCodesProps[] = [400, 401, 402, 403, 404, 409, 500];
 
 export const HttpSuccessCodesObj = {
   Success: 200,

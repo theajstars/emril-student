@@ -13,6 +13,9 @@ export type LoginResponse = {
   token: string;
 };
 
+export type HttpSuccessCodesProps = 200 | 201 | 202 | 204;
+export type HttpErrorCodesProps = 400 | 401 | 402 | 403 | 404 | 409 | 500 | 422 | 410;
+
 export type PaginationProps = {
   page: number;
   limit: number;
