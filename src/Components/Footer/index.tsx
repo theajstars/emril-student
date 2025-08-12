@@ -20,7 +20,7 @@ import {
 } from "@tabler/icons-react";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import { Colors } from "../../Lib/data";
+import { AppName, Colors } from "../../Lib/data";
 
 const Footer = () => {
   const { t } = useTranslation();
@@ -75,7 +75,7 @@ const Footer = () => {
               transition={{ duration: 0.5 }}
             >
               <Title order={3} mb="md" c="white">
-                EmrilLearn
+                {AppName}
               </Title>
               <Text size="sm" mb="xl" c="gray.3">
                 {t("footer.tagline")}
@@ -87,15 +87,8 @@ const Footer = () => {
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.9 }}
                   >
-                    <ActionIcon
-                      size="lg"
-                      variant="subtle"
-                      color="gray.0"
-                      radius="xl"
-                    >
-                      <social.icon
-                        style={{ width: rem(18), height: rem(18) }}
-                      />
+                    <ActionIcon size="lg" variant="subtle" color="gray.0" radius="xl">
+                      <social.icon style={{ width: rem(18), height: rem(18) }} />
                     </ActionIcon>
                   </motion.div>
                 ))}

@@ -482,7 +482,7 @@ const Account: React.FC = () => {
     pdf.setTextColor(107, 114, 128);
 
     pdf.text("Thank you for choosing Emril Academy!", margin, yPosition);
-    pdf.text("For support, contact us at support@emrilacademy.com", margin, yPosition + 10);
+    pdf.text("For support, contact us at info@emrilacademy.com", margin, yPosition + 10);
     pdf.text(
       `Receipt generated on ${dayjs().format("MMMM DD, YYYY at HH:mm")}`,
       margin,
