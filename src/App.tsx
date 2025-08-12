@@ -63,6 +63,7 @@ import { getIpAddress } from "./Lib/methods";
 import { HttpSuccessCodesObj } from "./Lib/data";
 import Test from "./Pages/Test";
 import About from "./Pages/About";
+import ServerDownView from "./Pages/ServerDownView";
 // Enhanced AllFatherContext with theme support
 export type EnhancedAllFatherContextProps = AllFatherContextProps & {
   theme: ThemeValueProps;
@@ -341,11 +342,13 @@ export default function App() {
             }}
             position="bottom-right"
           />
-          {locationInformation && (
+          {locationInformation ? (
             <>
               <ScrollToTop />
               <RouterProvider router={router} />
             </>
+          ) : (
+            <ServerDownView />
           )}
           {/* <CountryDetectionExample /> */}
         </AllFatherContext.Provider>
