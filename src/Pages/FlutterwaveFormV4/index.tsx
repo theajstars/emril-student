@@ -124,18 +124,17 @@ const FlutterwaveModal = ({
         setLoading(true);
         const { cardNumber, cardName, expiryMonth, expiryYear, cvv, phoneNumber } = cardForm.values;
         const d = {
-          planID: planDetails?.id,
           card_number: cardNumber.replace(/\s/g, ""),
-          cvv,
           expiry_month: expiryMonth,
           expiry_year: expiryYear,
-          amount: planDetails.price,
+          cvv,
+          card_holder_name: cardName,
           phone_number: phoneNumber,
-          cardholder_name: cardName,
           currency:
             allFatherContext?.locationInformation?.currency ??
             localStorage.getItem("currency") ??
             "USD",
+          planID: planDetails?.id,
         };
         const r = await PerformRequest<NonPaginatedResponse<FlutterwaveInitiatePaymentResponse>>({
           method: Endpoints.GetSubscribeWithFlutterwaveV3().method,
