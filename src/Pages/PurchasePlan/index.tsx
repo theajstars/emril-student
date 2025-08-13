@@ -59,7 +59,8 @@ import { motion } from "framer-motion";
 import { AllFatherContext } from "../../App";
 import MegaLoader from "../../Components/MegaLoader";
 import { AppContext } from "../Dashboard";
-import FlutterwaveModal from "../FlutterwaveFormV3";
+import FlutterwaveFormV4 from "../FlutterwaveFormV4";
+import FlutterwaveFormV3 from "../FlutterwaveFormV3";
 import "./styles.scss";
 // Note: Make sure to set REACT_APP_STRIPE_PUBLISHABLE_KEY in your .env file
 // Example: REACT_APP_STRIPE_PUBLISHABLE_KEY=pk_test_your_stripe_key_here
@@ -688,7 +689,7 @@ const PurchasePlan: React.FC = () => {
             />
 
             {/* Flutterwave Payment Modal */}
-            <FlutterwaveModal
+            <FlutterwaveFormV4
               opened={flutterwaveModalOpened}
               onClose={() => setFlutterwaveModalOpened(false)}
               planDetails={plan.data}

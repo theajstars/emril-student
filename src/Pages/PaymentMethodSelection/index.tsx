@@ -89,7 +89,7 @@ const PaymentMethodSelectionModal: React.FC<PaymentMethodSelectionModalProps> = 
       }}
     >
       <Container size="sm" py="xl">
-        <ScrollArea h={400}>
+        <ScrollArea h={300}>
           {/* Header */}
           <Group justify="space-between" align="center" mb="xl">
             <div>
@@ -111,36 +111,70 @@ const PaymentMethodSelectionModal: React.FC<PaymentMethodSelectionModalProps> = 
 
             {/* Payment Options */}
             <div className="payment-methods-grid">
-              {/* Stripe Option */}
-              <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-                <Card
-                  shadow="sm"
-                  p="lg"
-                  radius="md"
-                  withBorder
-                  className={`payment-method-card ${selectedMethod === "stripe" ? "selected" : ""}`}
-                  onClick={() => handleMethodSelect("stripe")}
-                  style={{ cursor: "pointer" }}
-                >
-                  <Group justify="space-between" align="center">
-                    <Group gap="md">
-                      <IconBrandStripe size={32} color="#6772e5" />
-                      <div>
-                        <Text fw={600} size="lg">
-                          {t("plans.stripe")}
-                        </Text>
-                        <Text size="sm" c="dimmed">
-                          {t("plans.stripeDescription")}
-                        </Text>
-                      </div>
+              <div className="display-none">
+                {/* Stripe Option */}
+                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                  <Card
+                    shadow="sm"
+                    p="lg"
+                    radius="md"
+                    withBorder
+                    className={`payment-method-card ${
+                      selectedMethod === "stripe" ? "selected" : ""
+                    }`}
+                    onClick={() => handleMethodSelect("stripe")}
+                    style={{ cursor: "pointer" }}
+                  >
+                    <Group justify="space-between" align="center">
+                      <Group gap="md">
+                        <IconBrandStripe size={32} color="#6772e5" />
+                        <div>
+                          <Text fw={600} size="lg">
+                            {t("plans.stripe")}
+                          </Text>
+                          <Text size="sm" c="dimmed">
+                            {t("plans.stripeDescription")}
+                          </Text>
+                        </div>
+                      </Group>
+                      {selectedMethod === "stripe" && (
+                        <IconCheck size={20} color={Colors.GreenPrimary} />
+                      )}
                     </Group>
-                    {selectedMethod === "stripe" && (
-                      <IconCheck size={20} color={Colors.GreenPrimary} />
-                    )}
-                  </Group>
-                </Card>
-              </motion.div>
-
+                  </Card>
+                </motion.div>
+                {/* Paystack Option */}
+                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                  <Card
+                    shadow="sm"
+                    p="lg"
+                    radius="md"
+                    withBorder
+                    className={`payment-method-card ${
+                      selectedMethod === "paystack" ? "selected" : ""
+                    }`}
+                    onClick={() => handleMethodSelect("paystack")}
+                    style={{ cursor: "pointer" }}
+                  >
+                    <Group justify="space-between" align="center">
+                      <Group gap="md">
+                        <img src={PaystackLogo} className="payment-logo" alt="" />
+                        <div>
+                          <Text fw={600} size="lg">
+                            Paystack
+                          </Text>
+                          <Text size="sm" c="dimmed">
+                            Pay with Paystack
+                          </Text>
+                        </div>
+                      </Group>
+                      {selectedMethod === "paystack" && (
+                        <IconCheck size={20} color={Colors.GreenPrimary} />
+                      )}
+                    </Group>
+                  </Card>
+                </motion.div>
+              </div>
               {/* Flutterwave Option */}
               <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
                 <Card
@@ -167,38 +201,6 @@ const PaymentMethodSelectionModal: React.FC<PaymentMethodSelectionModalProps> = 
                       </div>
                     </Group>
                     {selectedMethod === "flutterwave" && (
-                      <IconCheck size={20} color={Colors.GreenPrimary} />
-                    )}
-                  </Group>
-                </Card>
-              </motion.div>
-
-              {/* Paystack Option */}
-              <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-                <Card
-                  shadow="sm"
-                  p="lg"
-                  radius="md"
-                  withBorder
-                  className={`payment-method-card ${
-                    selectedMethod === "paystack" ? "selected" : ""
-                  }`}
-                  onClick={() => handleMethodSelect("paystack")}
-                  style={{ cursor: "pointer" }}
-                >
-                  <Group justify="space-between" align="center">
-                    <Group gap="md">
-                      <img src={PaystackLogo} className="payment-logo" alt="" />
-                      <div>
-                        <Text fw={600} size="lg">
-                          Paystack
-                        </Text>
-                        <Text size="sm" c="dimmed">
-                          Pay with Paystack
-                        </Text>
-                      </div>
-                    </Group>
-                    {selectedMethod === "paystack" && (
                       <IconCheck size={20} color={Colors.GreenPrimary} />
                     )}
                   </Group>
