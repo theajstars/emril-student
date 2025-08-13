@@ -1208,8 +1208,11 @@ const Home: React.FC = () => {
                   >
                     Privacy Policy
                   </Text>
-                  <Text size="xs" c="dimmed">
-                    Made with ❤️
+                  <Text size="xs" c="dimmed" display="none">
+                    Made with ❤️ by{" "}
+                    <a href="https://theajstars.tech" target="_blank" rel="noopener noreferrer">
+                      Oluwaferanmi Ajiboye
+                    </a>
                   </Text>
                 </Group>
               </Group>
