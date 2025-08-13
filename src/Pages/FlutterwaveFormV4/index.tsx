@@ -137,8 +137,8 @@ const FlutterwaveModal = ({
           planID: planDetails?.id,
         };
         const r = await PerformRequest<NonPaginatedResponse<FlutterwaveInitiatePaymentResponse>>({
-          method: Endpoints.GetSubscribeWithFlutterwaveV3().method,
-          route: Endpoints.GetSubscribeWithFlutterwaveV3().route,
+          method: Endpoints.GetSubscribeWithFlutterwaveV4().method,
+          route: Endpoints.GetSubscribeWithFlutterwaveV4().route,
           data: d,
           callback: () => {
             setLoading(false);
@@ -266,6 +266,10 @@ const FlutterwaveModal = ({
                           if (value && parseInt(value) < 10 && value.length === 1) {
                             // Add leading zero for single digits
                             cardForm.setFieldValue("expiryMonth", `0${value}`);
+                          }
+                          // Validate month range on blur
+                          if (value && parseInt(value) > 12) {
+                            cardForm.setFieldError("expiryMonth", "Month must be between 1 and 12");
                           }
                         }}
                         inputMode="numeric"
