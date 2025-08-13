@@ -138,8 +138,8 @@ const FlutterwaveModal = ({
             "USD",
         };
         const r = await PerformRequest<NonPaginatedResponse<FlutterwaveInitiatePaymentResponse>>({
-          method: Endpoints.GetSubscribeWithFlutterwave().method,
-          route: Endpoints.GetSubscribeWithFlutterwave().route,
+          method: Endpoints.GetSubscribeWithFlutterwaveV3().method,
+          route: Endpoints.GetSubscribeWithFlutterwaveV3().route,
           data: d,
           callback: () => {
             setLoading(false);
@@ -173,8 +173,8 @@ const FlutterwaveModal = ({
         setValidating(true);
         const { code } = codeForm.values;
         const r = await PerformRequest<NonPaginatedResponse<FlutterwaveInitiatePaymentResponse>>({
-          method: Endpoints.GetValidateCodeWithFlutterwave(transaction?.id as string).method,
-          route: Endpoints.GetValidateCodeWithFlutterwave(transaction?.id as string).route,
+          method: Endpoints.GetValidateCodeWithFlutterwaveV3(transaction?.id as string).method,
+          route: Endpoints.GetValidateCodeWithFlutterwaveV3(transaction?.id as string).route,
           data: { code, reference },
           callback: () => {
             setValidating(false);

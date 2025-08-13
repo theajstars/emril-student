@@ -1,6 +1,6 @@
 import { CurrencyProps, EndpointReponseProps, ProfileTypeProps } from "../types";
-const baseURL = "http://localhost:8080";
-// const baseURL = process.env.REACT_APP_BASE_URL;
+// const baseURL = "http://localhost:8080";
+const baseURL = process.env.REACT_APP_BASE_URL;
 export const Endpoints = {
   GetStudentLocation: (): EndpointReponseProps => {
     return {
@@ -109,18 +109,30 @@ export const Endpoints = {
     };
   },
 
-  GetSubscribeWithFlutterwave: (): EndpointReponseProps => {
+  // BEGIN FLUTTERWAVE VERSION 3 ENDPOINTS
+  GetSubscribeWithFlutterwaveV3: (): EndpointReponseProps => {
     return {
-      route: `${baseURL}/student/flutterwave/subscribe`,
+      route: `${baseURL}/student/flutterwave/v3/subscribe`,
       method: "POST",
     };
   },
-  GetValidateCodeWithFlutterwave: (transactionID: string): EndpointReponseProps => {
+  GetValidateCodeWithFlutterwaveV3: (transactionID: string): EndpointReponseProps => {
     return {
-      route: `${baseURL}/student/flutterwave/validate-card-charge-code/${transactionID}`,
+      route: `${baseURL}/student/flutterwave/v3/validate-card-charge-code/${transactionID}`,
       method: "POST",
     };
   },
+  // END FLUTTERWAVE VERSION 3 ENDPOINTS
+  // - - - - - - - - - - -
+  // START FLUTTERWAVE VERSION 4 ENDPOINTS
+  GetSubscribeWithFlutterwaveV4: (): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/flutterwave/v4/subscribe`,
+      method: "POST",
+    };
+  },
+  // END FLUTTERWAVE VERSION 4 ENDPOINTS
+  // - - - - - - - - - - - - -
 
   GetCreateStripeSubscription: (): EndpointReponseProps => {
     return {
