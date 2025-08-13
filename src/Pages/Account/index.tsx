@@ -50,7 +50,13 @@ import jsPDF from "jspdf";
 import React, { useContext, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import MegaLoader from "../../Components/MegaLoader";
-import { Colors, HttpSuccessCodesObj } from "../../Lib/data";
+import {
+  Colors,
+  FlutterwaveLogoSmall,
+  HttpSuccessCodesObj,
+  PaystackLogo,
+  StripeLogo,
+} from "../../Lib/data";
 import { Endpoints } from "../../Lib/endpoints";
 import { DefaultErrorNotification, DefaultSuccessNotification } from "../../Lib/methods";
 import { NonPaginatedResponse, PaginatedResponse } from "../../Lib/responses";
@@ -61,6 +67,7 @@ import {
   StudentProps,
   PlanProps,
   CurrencyProps,
+  PaymentProviderProps,
 } from "../../Lib/types";
 import { PerformRequest, usePerformRequest } from "../../Lib/usePerformRequest";
 import "./styles.scss";
@@ -254,16 +261,16 @@ const Account: React.FC = () => {
     });
   }, [transactions?.data, searchQuery, filterType, filterProvider]);
 
-  const getProviderIcon = (provider: string) => {
+  const getProviderIcon = (provider: PaymentProviderProps) => {
     switch (provider) {
       case "paystack":
-        return <IconCreditCard size={16} />;
-      case "monnify":
-        return <IconWallet size={16} />;
-      case "offline":
-        return <IconReceipt size={16} />;
+        return PaystackLogo;
+      case "stripe":
+        return StripeLogo;
+      case "flutterwave":
+        return FlutterwaveLogoSmall;
       default:
-        return <IconCreditCard size={16} />;
+        return "";
     }
   };
 
@@ -530,9 +537,8 @@ const Account: React.FC = () => {
                     variant="outline"
                     size="sm"
                     radius="sm"
-                    leftSection={getProviderIcon(transaction.provider)}
                   >
-                    {t(`transactions.${transaction.provider}`)}
+                    {transaction.provider}
                   </Badge>
                 </Group>
 
@@ -638,7 +644,7 @@ const Account: React.FC = () => {
           {/* Transaction Info Grid */}
           <Grid gutter="lg">
             <Grid.Col span={6}>
-              <Paper withBorder p="md" radius="md">
+              <Paper withBorder p="md" radius="md" h={120}>
                 <Group gap="sm" mb="xs">
                   <IconCalendar size={16} color={Colors.PurplePrimary} />
                   <Text size="sm" fw={500} c="dark.6">
@@ -655,19 +661,23 @@ const Account: React.FC = () => {
             </Grid.Col>
 
             <Grid.Col span={6}>
-              <Paper withBorder p="md" radius="md">
+              <Paper h={120} withBorder p="md" radius="md">
                 <Group gap="sm" mb="xs">
                   <IconCreditCard size={16} color={Colors.PurplePrimary} />
                   <Text size="sm" fw={500} c="dark.6">
                     {t("transactions.paymentMethod")}
                   </Text>
                 </Group>
-                <Group gap="xs">
-                  {getProviderIcon(selectedTransaction.provider)}
-                  <Text size="lg" fw={600}>
-                    {t(`transactions.${selectedTransaction.provider}`)}
+                <div className="flex-col">
+                  <img
+                    src={getProviderIcon(selectedTransaction.provider)}
+                    className="transaction-provider-image"
+                    alt="Provider Icon"
+                  />
+                  <Text size="lg" fw={600} tt="capitalize">
+                    {selectedTransaction.provider}
                   </Text>
-                </Group>
+                </div>
               </Paper>
             </Grid.Col>
 

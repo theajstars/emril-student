@@ -134,7 +134,7 @@ export interface TransactionProps {
   reference: string; // PAYSTACK REFERENCE OR STRIPE ID
   type: "renewal" | "new"; // IS IT A SUBSCRIPTION RENEWAL OR FIRST TIME PURCHASE
   amount: number;
-  provider: "paystack" | "stripe" | "flutterwave";
+  provider: PaymentProviderProps;
   status: "pending" | "success" | "failed" | "successful";
   flwReference?: string;
   currency?: CurrencyProps;
@@ -288,7 +288,7 @@ export interface SubscriptionProps {
   studentID: string;
   planID: string;
   status: "active" | "canceled" | "past_due" | "unpaid" | "inactive";
-  provider: "stripe" | "paystack";
+  provider: PaymentProviderProps;
   // Stripe fields
   stripeSubscriptionID?: string;
   stripeCustomerID?: string;
@@ -321,7 +321,7 @@ export interface RecordingProps {
   createdAt: DateTimestampProps;
   lastUpdatedAt: DateTimestampProps;
 }
-export type PaymentProvider = "stripe" | "paystack" | "flutterwave";
+export type PaymentProviderProps = "stripe" | "paystack" | "flutterwave";
 
 export type CurrencyProps = "NGN" | "USD" | "EUR" | "GBP" | "CAD";
 export type PaystackCurrencyProps = "NGN" | "USD";
