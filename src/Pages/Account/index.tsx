@@ -949,14 +949,14 @@ const Account: React.FC = () => {
                   <Title order={3}>{context?.profile?.name}</Title>
                   <Text c="dimmed">{context?.profile?.email}</Text>
 
-                  <Text size="sm">
+                  {/* <Text size="sm">
                     Card:{" "}
                     <b>
                       {context?.paymentMethod?.card.brand} •••• {context?.paymentMethod?.card.last4}
                     </b>{" "}
                     (Exp: {context?.paymentMethod?.card.exp_month}/
                     {context?.paymentMethod?.card.exp_year})
-                  </Text>
+                  </Text> */}
                 </Stack>
               </Group>
             </Paper>
