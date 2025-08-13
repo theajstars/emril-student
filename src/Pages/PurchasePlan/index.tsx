@@ -59,7 +59,7 @@ import { motion } from "framer-motion";
 import { AllFatherContext } from "../../App";
 import MegaLoader from "../../Components/MegaLoader";
 import { AppContext } from "../Dashboard";
-import FlutterwaveModal from "../FlutterwaveForm";
+import FlutterwaveModal from "../FlutterwaveFormV3";
 import "./styles.scss";
 // Note: Make sure to set REACT_APP_STRIPE_PUBLISHABLE_KEY in your .env file
 // Example: REACT_APP_STRIPE_PUBLISHABLE_KEY=pk_test_your_stripe_key_here
