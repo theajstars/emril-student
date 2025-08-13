@@ -261,6 +261,13 @@ const FlutterwaveModal = ({
                           let v = e.target.value.replace(/[^0-9]/g, "").slice(0, 2);
                           cardForm.setFieldValue("expiryMonth", v);
                         }}
+                        onBlur={(e) => {
+                          const value = e.target.value;
+                          if (value && parseInt(value) < 10 && value.length === 1) {
+                            // Add leading zero for single digits
+                            cardForm.setFieldValue("expiryMonth", `0${value}`);
+                          }
+                        }}
                         inputMode="numeric"
                         required
                       />
