@@ -98,6 +98,7 @@ const PaystackPaymentModal: React.FC<PaystackPaymentModalProps> = ({
     if (r) {
       if (r.status === HttpSuccessCodesObj.Success) {
         DefaultSuccessNotification("Your payment was succesful!");
+        // console.log(r);
         onSuccess();
       } else {
         DefaultErrorNotification("Your payment could not be completed!");
