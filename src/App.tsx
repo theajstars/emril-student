@@ -111,7 +111,7 @@ export default function App() {
     getIpAddress()
       .then((ipAddress) => {
         setIpAddress(ipAddress);
-        setLocationInformationLoading(false);
+        // setLocationInformationLoading(false);
       })
       .catch((error) => {
         setLocationInformationLoading(false);
