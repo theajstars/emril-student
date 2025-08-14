@@ -1343,19 +1343,20 @@ const Account: React.FC = () => {
             <Divider />
 
             {/* Action Buttons */}
-            <Group justify="flex-end" gap="md">
-              <Button variant="light" color="gray" onClick={closeCancelModal}>
+            <div className="flex-row align-center justify-between width-100">
+              <Button w="48%" variant="light" color="gray" onClick={closeCancelModal}>
                 Keep Subscription
               </Button>
               <Button
+                w="48%"
                 color="red"
                 loading={isCancelling}
                 onClick={CancelSubscription}
                 leftSection={<IconX size={16} />}
               >
-                Yes, Cancel Subscription
+                Cancel Subscription
               </Button>
-            </Group>
+            </div>
           </Stack>
         )}
       </Modal>
