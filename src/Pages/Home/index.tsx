@@ -71,6 +71,7 @@ const Home: React.FC = () => {
       context.setTheme("dark");
     }
     localStorage.setItem("app-theme", "dark");
+    window.scrollTo(0, 0);
   }, []);
 
   // Auto-rotate testimonials
@@ -245,18 +246,18 @@ const Home: React.FC = () => {
                   <Link to="/plans">
                     <Text className="nav-link">{t("navigation.plans")}</Text>
                   </Link>
-                  <Text component="a" href="#about" className="nav-link">
+                  <Link to="/about" className="nav-link">
                     {t("navigation.about")}
-                  </Text>
-                  <Text component="a" href="/blogs" className="nav-link">
+                  </Link>
+                  <Link to="/blogs" className="nav-link">
                     {t("navigation.blog")}
-                  </Text>
-                  <Text component="a" href="/careers" className="nav-link">
+                  </Link>
+                  <Link to="/careers" className="nav-link">
                     {t("navigation.careers")}
-                  </Text>
-                  <Text component="a" href="/events" className="nav-link">
+                  </Link>
+                  <Link to="/events" className="nav-link">
                     {t("navigation.events")}
-                  </Text>
+                  </Link>
                 </Group>
               )}
 
@@ -336,18 +337,18 @@ const Home: React.FC = () => {
               <Link to="/plans">
                 <Text className="mobile-nav-link">{t("navigation.plans")}</Text>
               </Link>
-              <Text component="a" href="#about" className="mobile-nav-link">
+              <Link to="/about" className="mobile-nav-link">
                 {t("navigation.about")}
-              </Text>
-              <Text component="a" href="/blogs" className="mobile-nav-link">
+              </Link>
+              <Link to="/blogs" className="mobile-nav-link">
                 {t("navigation.blog")}
-              </Text>
-              <Text component="a" href="/careers" className="mobile-nav-link">
+              </Link>
+              <Link to="/careers" className="mobile-nav-link">
                 {t("navigation.careers")}
-              </Text>
-              <Text component="a" href="/events" className="mobile-nav-link">
+              </Link>
+              <Link to="/events" className="mobile-nav-link">
                 {t("navigation.events")}
-              </Text>
+              </Link>
               <Group gap="md" mt="xl">
                 <LanguageSelector />
                 <Button
@@ -1208,7 +1209,7 @@ const Home: React.FC = () => {
                   >
                     Privacy Policy
                   </Text>
-                  <Text size="xs" c="dimmed" display="none">
+                  <Text size="xs" c="dimmed">
                     Made with ❤️ by{" "}
                     <a href="https://theajstars.tech" target="_blank" rel="noopener noreferrer">
                       Oluwaferanmi Ajiboye
