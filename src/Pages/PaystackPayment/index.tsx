@@ -44,7 +44,7 @@ import { AllFatherContext } from "../../App";
 import { PerformRequest } from "../../Lib/usePerformRequest";
 import { NonPaginatedResponse } from "../../Lib/responses";
 import { Endpoints } from "../../Lib/endpoints";
-import { HttpSuccessCodesObj, Colors, PaystackLogo } from "../../Lib/data";
+import { HttpSuccessCodesObj, Colors, PaystackLogo, OperationMode } from "../../Lib/data";
 import {
   DefaultErrorNotification,
   DefaultSuccessNotification,
@@ -74,7 +74,10 @@ const PaystackPaymentModal: React.FC<PaystackPaymentModalProps> = ({
   const allFatherContext = useContext(AllFatherContext);
 
   const paystackConfig: PaystackProps = {
-    publicKey: process.env.REACT_APP_PAYSTACK_PUBLIC_TEST ?? "",
+    publicKey:
+      OperationMode === "test"
+        ? process.env.REACT_APP_PAYSTACK_PUBLIC_TEST ?? ""
+        : process.env.REACT_APP_PAYSTACK_PUBLIC_LIVE ?? "",
     email: context?.profile?.email ?? "",
     amount: transaction?.amount ?? 0,
     currency:

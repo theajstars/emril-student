@@ -4,7 +4,11 @@ import FlutterwaveLogoFull from "../../Assets/IMG/flutterwave-full.svg";
 import FlutterwaveLogoSmall from "../../Assets/IMG/flutterwave-small.svg";
 import StripeLogo from "../../Assets/IMG/stripe.png";
 import PaystackLogo from "../../Assets/IMG/paystack.png";
+
 export const AppName = "Emril Academy";
+
+export const OperationMode: "live" | "test" = "live";
+
 export const ContactInformation = {
   email: "info@emrilacademy.com",
 };
