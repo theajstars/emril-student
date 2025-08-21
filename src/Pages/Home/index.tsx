@@ -577,6 +577,48 @@ const Home: React.FC = () => {
           <br />
         </section>
 
+        {/* Promo Offer Section */}
+        <section className="promo-offer-section">
+          <Container size="xl">
+            <Grid gutter={60} align="center">
+              <Grid.Col span={{ base: 12, md: 7 }}>
+                <Stack gap="lg">
+                  <div>
+                    <Badge size="lg" radius="xl" className="promo-badge">
+                      Special offer
+                    </Badge>
+                  </div>
+                  <Text fw={900} lh={1.1} className="promo-title">
+                    Save £10 every
+                    <br />
+                    single month!
+                  </Text>
+                  <Text size="lg" className="promo-subtitle">
+                    Be among the next 100 Students to enrol!
+                    <br />
+                    from now till August 30th and
+                  </Text>
+                  <Text size="xl" fw={800} className="promo-price">
+                    pay £25/month
+                  </Text>
+                  <Group gap="md" mt="sm">
+                    <Link to="/sign-up">
+                      <Button radius="xl" size="md" className="promo-cta">
+                        Sign-up
+                      </Button>
+                    </Link>
+                  </Group>
+                </Stack>
+              </Grid.Col>
+              <Grid.Col span={{ base: 12, md: 5 }}>
+                <div className="promo-visual">
+                  <Image src={JumboStudents} alt="Teacher assisting student" />
+                </div>
+              </Grid.Col>
+            </Grid>
+          </Container>
+        </section>
+
         {/* About Us Section */}
         <section id="about" className="about-section">
           <Container size="xl">
