@@ -50,24 +50,17 @@ import { NonPaginatedResponse } from "../../Lib/responses";
 import MegaLoader from "../../Components/MegaLoader";
 
 import "./styles.scss";
-import {
-  DefaultErrorNotification,
-  DefaultSuccessNotification,
-} from "../../Lib/methods";
+import { DefaultErrorNotification, DefaultSuccessNotification } from "../../Lib/methods";
 
 const SingleAssessment: React.FC = () => {
   const { assessmentID } = useParams();
   const navigate = useNavigate();
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string[]>>({});
-  const [bookmarkedQuestions, setBookmarkedQuestions] = useState<Set<number>>(
-    new Set()
-  );
+  const [bookmarkedQuestions, setBookmarkedQuestions] = useState<Set<number>>(new Set());
   const [isSubmitting, setSubmitting] = useState(false);
   const [opened, { open, close }] = useDisclosure(false);
-  const [navigationView, setNavigationView] = useState<"all" | "bookmarked">(
-    "all"
-  );
+  const [navigationView, setNavigationView] = useState<"all" | "bookmarked">("all");
   const [showResults, setShowResults] = useState(false);
   const [score, setScore] = useState<number | null>(null);
   const [showExitConfirm, setShowExitConfirm] = useState(false);
@@ -86,8 +79,7 @@ const SingleAssessment: React.FC = () => {
     method: Endpoints.GetSingleAssessmentDetails(assessmentID as string).method,
   });
 
-  const currentQuestion =
-    assessment?.data?.assessment.questions[currentQuestionIndex];
+  const currentQuestion = assessment?.data?.assessment.questions[currentQuestionIndex];
   const totalQuestions = assessment?.data?.assessment.questions.length || 0;
   const progress = ((currentQuestionIndex + 1) / totalQuestions) * 100;
 
@@ -173,13 +165,12 @@ const SingleAssessment: React.FC = () => {
     return answer && answer.length > 0;
   };
 
-  const allQuestionsAnswered = assessment?.data?.assessment.questions.every(
-    (q: QuestionProps) => isQuestionAnswered(q.id)
+  const allQuestionsAnswered = assessment?.data?.assessment.questions.every((q: QuestionProps) =>
+    isQuestionAnswered(q.id)
   );
 
   const filteredQuestions = assessment?.data?.assessment.questions.filter(
-    (_: QuestionProps, index: number) =>
-      navigationView === "all" || bookmarkedQuestions.has(index)
+    (_: QuestionProps, index: number) => navigationView === "all" || bookmarkedQuestions.has(index)
   );
 
   // GRADE CALCULATION FUNCTION
@@ -216,13 +207,7 @@ const SingleAssessment: React.FC = () => {
     <Container size="lg" className="single-assessment-container">
       <Group align="flex-start" gap="xl">
         <Box style={{ flex: 1 }}>
-          <Paper
-            className="assessment-header"
-            p="md"
-            w={500}
-            radius="md"
-            withBorder
-          >
+          <Paper className="assessment-header" p="md" w={500} radius="md" withBorder>
             <Group justify="space-between" mb="md">
               <div>
                 <Group gap="xs">
@@ -259,12 +244,7 @@ const SingleAssessment: React.FC = () => {
                 {assessment?.data?.assessment.isActive ? "Active" : "Inactive"}
               </Badge>
             </Group>
-            <Progress
-              value={progress}
-              size="sm"
-              color={Colors.PurplePrimary}
-              radius="xl"
-            />
+            <Progress value={progress} size="sm" color={Colors.PurplePrimary} radius="xl" />
           </Paper>
 
           <Card className="question-card" mt="md" p="xl" radius="md" withBorder>
@@ -291,11 +271,7 @@ const SingleAssessment: React.FC = () => {
                 >
                   <ActionIcon
                     variant="light"
-                    color={
-                      bookmarkedQuestions.has(currentQuestionIndex)
-                        ? "grape"
-                        : "gray"
-                    }
+                    color={bookmarkedQuestions.has(currentQuestionIndex) ? "grape" : "gray"}
                     onClick={() => toggleBookmark(currentQuestionIndex)}
                   >
                     {bookmarkedQuestions.has(currentQuestionIndex) ? (
@@ -306,9 +282,7 @@ const SingleAssessment: React.FC = () => {
                   </ActionIcon>
                 </Tooltip>
                 <Badge size="md" variant="light" color="blue">
-                  {currentQuestion?.type === "single"
-                    ? "Single Choice"
-                    : "Multiple Choice"}
+                  {currentQuestion?.type === "single" ? "Single Choice" : "Multiple Choice"}
                 </Badge>
               </Group>
             </Group>
@@ -325,9 +299,7 @@ const SingleAssessment: React.FC = () => {
                   radius="md"
                   withBorder
                   className={`option-paper ${
-                    answers[currentQuestion.id]?.includes(option.value)
-                      ? "selected"
-                      : ""
+                    answers[currentQuestion.id]?.includes(option.value) ? "selected" : ""
                   }`}
                   onClick={() => {
                     if (currentQuestion.type === "single") {
@@ -345,18 +317,14 @@ const SingleAssessment: React.FC = () => {
                     <Text fz="sm">{option.label}</Text>
                     {currentQuestion.type === "single" ? (
                       <Radio
-                        checked={answers[currentQuestion.id]?.includes(
-                          option.value
-                        )}
+                        checked={answers[currentQuestion.id]?.includes(option.value)}
                         size="xs"
                         onChange={() => {}}
                         value={option.value}
                       />
                     ) : (
                       <Checkbox
-                        checked={answers[currentQuestion.id]?.includes(
-                          option.value
-                        )}
+                        checked={answers[currentQuestion.id]?.includes(option.value)}
                         onChange={() => {}}
                       />
                     )}
@@ -398,21 +366,13 @@ const SingleAssessment: React.FC = () => {
           </Card>
         </Box>
 
-        <Paper
-          p="md"
-          radius="md"
-          withBorder
-          w={300}
-          style={{ position: "sticky", top: 20 }}
-        >
+        <Paper p="md" radius="md" withBorder w={300} style={{ position: "sticky", top: 20 }}>
           <Stack gap="md">
             <Group justify="space-between" align="center">
               <Text fw={600}>Question Navigation</Text>
               <SegmentedControl
                 value={navigationView}
-                onChange={(value) =>
-                  setNavigationView(value as "all" | "bookmarked")
-                }
+                onChange={(value) => setNavigationView(value as "all" | "bookmarked")}
                 w="100%"
                 data={[
                   { label: "All", value: "all" },
@@ -423,50 +383,45 @@ const SingleAssessment: React.FC = () => {
             </Group>
 
             <Grid container spacing={1}>
-              {filteredQuestions?.map(
-                (question: QuestionProps, index: number) => {
-                  const originalIndex =
-                    assessment?.data?.assessment.questions.findIndex(
-                      (q: QuestionProps) => q.id === question.id
-                    ) ?? 0;
-                  return (
-                    <Grid key={question.id} sx={{ width: "20.33%" }}>
-                      <Paper
-                        w={45}
-                        h={45}
-                        radius="md"
-                        withBorder
-                        className="flex-row align-center justify-center"
-                        style={{
-                          cursor: "pointer",
-                          backgroundColor:
-                            currentQuestionIndex === originalIndex
-                              ? "var(--mantine-color-blue-0)"
-                              : isQuestionAnswered(question.id)
-                              ? "var(--mantine-color-green-0)"
-                              : undefined,
-                          borderColor:
-                            currentQuestionIndex === originalIndex
-                              ? "var(--mantine-color-blue-3)"
-                              : undefined,
-                          textAlign: "center",
-                        }}
-                        onClick={() => setCurrentQuestionIndex(originalIndex)}
-                      >
-                        <Group justify="center" gap={4}>
-                          <Text size="sm">{originalIndex + 1}</Text>
-                          {bookmarkedQuestions.has(originalIndex) && (
-                            <IconBookmarkFilled
-                              size={12}
-                              color={Colors.PurplePrimary}
-                            />
-                          )}
-                        </Group>
-                      </Paper>
-                    </Grid>
-                  );
-                }
-              )}
+              {filteredQuestions?.map((question: QuestionProps, index: number) => {
+                const originalIndex =
+                  assessment?.data?.assessment.questions.findIndex(
+                    (q: QuestionProps) => q.id === question.id
+                  ) ?? 0;
+                return (
+                  <Grid key={question.id} sx={{ width: "20.33%" }}>
+                    <Paper
+                      w={45}
+                      h={45}
+                      radius="md"
+                      withBorder
+                      className="flex-row align-center justify-center"
+                      style={{
+                        cursor: "pointer",
+                        backgroundColor:
+                          currentQuestionIndex === originalIndex
+                            ? "var(--mantine-color-blue-0)"
+                            : isQuestionAnswered(question.id)
+                            ? "var(--mantine-color-green-0)"
+                            : undefined,
+                        borderColor:
+                          currentQuestionIndex === originalIndex
+                            ? "var(--mantine-color-blue-3)"
+                            : undefined,
+                        textAlign: "center",
+                      }}
+                      onClick={() => setCurrentQuestionIndex(originalIndex)}
+                    >
+                      <Group justify="center" gap={4}>
+                        <Text size="sm">{originalIndex + 1}</Text>
+                        {bookmarkedQuestions.has(originalIndex) && (
+                          <IconBookmarkFilled size={12} color={Colors.PurplePrimary} />
+                        )}
+                      </Group>
+                    </Paper>
+                  </Grid>
+                );
+              })}
             </Grid>
 
             <Divider />
@@ -565,9 +520,8 @@ const SingleAssessment: React.FC = () => {
                 radius="md"
               >
                 <Text size="sm">
-                  You have {totalQuestions - Object.keys(answers).length}{" "}
-                  unanswered questions. Please complete all questions before
-                  submitting.
+                  You have {totalQuestions - Object.keys(answers).length} unanswered questions.
+                  Please complete all questions before submitting.
                 </Text>
               </Alert>
             )}
@@ -649,7 +603,23 @@ const SingleAssessment: React.FC = () => {
               />
             </Group>
             <Stack gap={0} align="center">
-              <Text fw={700} size="xl" c="teal.7" mt="sm">
+              <Text
+                fw={700}
+                size="xl"
+                mt="sm"
+                style={{
+                  color: (() => {
+                    const g = getGrade(score);
+                    if (g === "A") return "var(--mantine-color-green-6)";
+                    if (g === "B") return "var(--mantine-color-blue-6)";
+                    if (g === "C") return "var(--mantine-color-yellow-6)";
+                    if (g === "D") return "var(--mantine-color-orange-6)";
+                    if (g === "F") return "var(--mantine-color-red-6)";
+                    return "var(--mantine-color-gray-6)";
+                  })(),
+                  textShadow: "0 2px 8px rgba(0,0,0,0.1)",
+                }}
+              >
                 Grade: {getGrade(score)}
               </Text>
               <Text size="sm" c="dimmed" ta="center">
@@ -669,10 +639,8 @@ const SingleAssessment: React.FC = () => {
                 Your Score
               </Text>
               <Text c="dimmed" size="sm" ta="center">
-                You've completed {assessment?.data?.attempts.length || 0}{" "}
-                attempts so far.
-                {assessment?.data?.attempts.length &&
-                assessment.data.attempts.length > 1
+                You've completed {assessment?.data?.attempts.length || 0} attempts so far.
+                {assessment?.data?.attempts.length && assessment.data.attempts.length > 1
                   ? " Keep practicing to improve your score!"
                   : " Ready to try again?"}
               </Text>
@@ -761,10 +729,7 @@ const SingleAssessment: React.FC = () => {
                     Progress
                   </Text>
                   <Text fw={700} fz={24} c={Colors.PurplePrimary}>
-                    {Math.round(
-                      (Object.keys(answers).length / totalQuestions) * 100
-                    )}
-                    %
+                    {Math.round((Object.keys(answers).length / totalQuestions) * 100)}%
                   </Text>
                 </Stack>
               </Paper>
@@ -778,11 +743,8 @@ const SingleAssessment: React.FC = () => {
               radius="md"
             >
               <Text size="sm">
-                You have answered {Object.keys(answers).length} out of{" "}
-                {totalQuestions} questions.
-                {Object.keys(answers).length > 0
-                  ? " This progress will be lost if you exit."
-                  : ""}
+                You have answered {Object.keys(answers).length} out of {totalQuestions} questions.
+                {Object.keys(answers).length > 0 ? " This progress will be lost if you exit." : ""}
               </Text>
             </Alert>
 
