@@ -28,10 +28,12 @@ import { RouteList } from "../../Lib/routes";
 import { useTranslation } from "react-i18next";
 import LanguageSelector from "../../Lib/i18n/LanguageSelector";
 import { useMantineColorScheme } from "@mantine/core";
+import { AppContext } from "../../Pages/Dashboard";
 
 const TopNav: React.FC = () => {
   const navigate = useNavigate();
-  const context = useContext(AllFatherContext);
+  const allFatherContext = useContext(AllFatherContext);
+  const authContext = useContext(AppContext);
   const [opened, { toggle }] = useDisclosure(false);
   const [active, setActive] = useState(RouteList[0].link);
   const [scroll] = useWindowScroll();
@@ -39,7 +41,10 @@ const TopNav: React.FC = () => {
   const { t } = useTranslation();
   const isMobile = useMediaQuery("(max-width: 1100px)");
 
-  const { theme, toggleTheme } = context || {
+  const isStudentLoggedIn =
+    authContext && authContext.profile && authContext?.profile?.id?.length > 0 ? true : false;
+
+  const { theme, toggleTheme } = allFatherContext || {
     theme: "light",
     toggleTheme: () => {},
   };
