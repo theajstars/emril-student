@@ -1,6 +1,7 @@
 .lesson-materials-container {
   padding: 64px 0 48px 0;
   min-height: 80vh;
+
   .materials-title {
     font-family: "Montserrat", "Inter", Arial, sans-serif;
     font-weight: 900;
@@ -13,91 +14,141 @@
     font-size: 2.5rem;
     margin-bottom: 2.5rem;
   }
-  .materials-grid {
-    margin-top: 0;
-    row-gap: 2.5rem;
-    column-gap: 2.5rem;
-    // Make all grid columns stretch to same height
-    .mantine-Grid-col {
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-    }
-  }
-  .material-card-grid {
+
+  .materials-table-container {
     background: rgba(40, 30, 80, 0.92);
     border: 1.5px solid var(--mantine-color-violet-7);
+    border-radius: 1rem;
     box-shadow: 0 8px 32px 0 rgba(80, 0, 120, 0.13);
-    border-radius: 0.75rem;
-    color: #fff;
-    padding: 2rem 1.3rem 1.5rem 1.3rem;
-    transition: box-shadow 0.2s, transform 0.2s;
-    height: 340px;
-    min-height: 340px;
-    max-height: 340px;
     overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    &:hover {
-      box-shadow: 0 16px 48px 0 rgba(139, 92, 246, 0.18);
-      transform: translateY(-4px) scale(1.02);
-      border-color: var(--mantine-color-violet-5);
-    }
-    .material-title-grid {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: #fff;
-      margin-bottom: 0.2rem;
-      letter-spacing: -0.01em;
-      line-height: 1.2;
-    }
-    .material-description-grid {
-      color: var(--mantine-color-violet-2);
-      font-size: 0.89rem;
-      margin-bottom: 0.7rem;
-      font-family: "Inter", "Montserrat", Arial, sans-serif;
-      min-height: 48px;
-      max-height: 48px;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .material-files-grid {
-      flex-wrap: wrap;
-      gap: 0.7rem;
-      margin-top: 0.2rem;
-    }
-    .file-card-grid {
-      background: rgba(30, 27, 75, 0.92);
-      border: 1.5px solid var(--mantine-color-violet-6);
-      border-radius: 0.5rem;
-      box-shadow: 0 2px 12px rgba(80, 0, 120, 0.08);
-      padding: 0.5rem 0.8rem;
-      display: flex;
-      align-items: center;
-      min-width: 120px;
-      max-width: 200px;
-      transition: box-shadow 0.18s, border 0.18s;
-      .file-name-grid {
-        color: #fff;
-        font-weight: 600;
-        font-size: 0.98rem;
-        margin-right: 0.3rem;
+
+    .materials-table {
+      background: transparent;
+
+      .mantine-Table-thead {
+        background: rgba(139, 92, 246, 0.1);
+
+        .mantine-Table-th {
+          color: #fff;
+          font-weight: 700;
+          font-size: 0.95rem;
+          padding: 1rem 1.5rem;
+          border-bottom: 1px solid var(--mantine-color-violet-6);
+        }
       }
-      .download-btn-grid {
-        margin-left: 0.3rem;
-        background: linear-gradient(90deg, #a78bfa 0%, #6366f1 100%);
-        color: #fff;
-        border-radius: 50%;
-        box-shadow: 0 2px 12px rgba(139, 92, 246, 0.12);
-        transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
+
+      .mantine-Table-tbody {
+        .material-row {
+          cursor: pointer;
+          transition: all 0.2s ease;
+          border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+
+          &:hover {
+            background: rgba(139, 92, 246, 0.08);
+            transform: translateX(4px);
+          }
+
+          .mantine-Table-td {
+            padding: 1rem 1.5rem;
+            border: none;
+            vertical-align: top;
+          }
+
+          .material-title-cell {
+            .material-title {
+              color: #fff;
+              font-weight: 600;
+            }
+          }
+
+          .material-description-cell {
+            max-width: 300px;
+
+            .material-description {
+              color: var(--mantine-color-violet-2);
+              line-height: 1.4;
+            }
+          }
+
+          .files-count-cell {
+            text-align: center;
+          }
+
+          .actions-cell {
+            text-align: center;
+
+            .mantine-ActionIcon-root {
+              background: rgba(139, 92, 246, 0.1);
+              border: 1px solid var(--mantine-color-violet-5);
+
+              &:hover {
+                background: var(--mantine-color-violet-6);
+                transform: scale(1.1);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+/* Files Modal Styles */
+.files-modal {
+  .mantine-Modal-header {
+    background: rgba(139, 92, 246, 0.1);
+    border-bottom: 1px solid var(--mantine-color-violet-6);
+
+    .mantine-Modal-title {
+      color: #fff;
+    }
+  }
+
+  .mantine-Modal-body {
+    background: var(--mantine-color-dark-8);
+    color: #fff;
+  }
+
+  .files-modal-content {
+    .files-list {
+      .file-item {
+        background: rgba(30, 27, 75, 0.92);
+        border: 1px solid var(--mantine-color-violet-6);
+        border-radius: 0.75rem;
+        padding: 1rem;
+        margin-bottom: 0.75rem;
+        transition: all 0.2s ease;
+
         &:hover {
-          background: linear-gradient(90deg, #6366f1 0%, #a78bfa 100%);
-          box-shadow: 0 4px 24px rgba(99, 102, 241, 0.18);
-          transform: translateY(-2px) scale(1.08);
+          background: rgba(139, 92, 246, 0.1);
+          border-color: var(--mantine-color-violet-5);
+          transform: translateY(-2px);
+        }
+
+        .file-info {
+          .file-name {
+            color: #fff;
+            margin-bottom: 0.25rem;
+          }
+
+          .mantine-Badge-root {
+            font-size: 0.7rem;
+            padding: 0.2rem 0.5rem;
+          }
+        }
+
+        .download-btn-modal {
+          background: linear-gradient(90deg, #a78bfa 0%, #6366f1 100%);
+          color: #fff;
+          border-radius: 50%;
+          box-shadow: 0 2px 12px rgba(139, 92, 246, 0.2);
+          transition: all 0.2s ease;
+
+          &:hover {
+            background: linear-gradient(90deg, #6366f1 0%, #a78bfa 100%);
+            box-shadow: 0 4px 20px rgba(139, 92, 246, 0.3);
+            transform: scale(1.1);
+          }
         }
       }
     }
@@ -107,57 +158,121 @@
 @media (max-width: 900px) {
   .lesson-materials-container {
     padding: 32px 0 24px 0;
+
     .materials-title {
       font-size: 1.5rem;
     }
-    .materials-grid {
-      row-gap: 1.2rem;
-      column-gap: 1.2rem;
-      .mantine-Grid-col {
-        min-height: unset;
-        height: unset;
+
+    .materials-table-container {
+      .materials-table {
+        .mantine-Table-thead {
+          .mantine-Table-th {
+            padding: 0.75rem 1rem;
+            font-size: 0.85rem;
+          }
+        }
+
+        .mantine-Table-tbody {
+          .material-row {
+            .mantine-Table-td {
+              padding: 0.75rem 1rem;
+            }
+
+            .material-description-cell {
+              max-width: 200px;
+            }
+          }
+        }
       }
     }
-    .material-card-grid {
-      height: 200px;
-      min-height: 200px;
-      max-height: 200px;
-      padding: 1rem 0.5rem 0.8rem 0.5rem;
+  }
+
+  .files-modal {
+    .mantine-Modal-body {
+      padding: 1rem;
     }
-    .material-description-grid {
-      min-height: 32px;
-      max-height: 32px;
-    }
-    .file-card-grid {
-      min-width: 90px;
-      max-width: 100%;
-      padding: 0.4rem 0.5rem;
+
+    .files-modal-content {
+      .files-list {
+        .file-item {
+          padding: 0.75rem;
+
+          .file-info {
+            .file-name {
+              font-size: 0.9rem;
+            }
+          }
+        }
+      }
     }
   }
 }
 
+/* Light mode support */
 [data-mantine-color-scheme="light"] .lesson-materials-container {
-  .material-card-grid {
+  .materials-table-container {
     background: #fff;
-    color: #1a1a1a;
     border: 1.5px solid var(--mantine-color-violet-3);
-    .material-title-grid {
-      color: #1a1a1a;
+
+    .materials-table {
+      .mantine-Table-thead {
+        background: rgba(139, 92, 246, 0.05);
+
+        .mantine-Table-th {
+          color: var(--mantine-color-dark-8);
+          border-bottom: 1px solid var(--mantine-color-violet-3);
+        }
+      }
+
+      .mantine-Table-tbody {
+        .material-row {
+          border-bottom: 1px solid rgba(139, 92, 246, 0.1);
+
+          &:hover {
+            background: rgba(139, 92, 246, 0.05);
+          }
+
+          .material-title-cell .material-title {
+            color: var(--mantine-color-dark-8);
+          }
+
+          .material-description-cell .material-description {
+            color: var(--mantine-color-violet-7);
+          }
+        }
+      }
     }
-    .material-description-grid {
-      color: var(--mantine-color-violet-7);
-      font-size: 0.89rem;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      text-overflow: ellipsis;
+  }
+}
+
+[data-mantine-color-scheme="light"] .files-modal {
+  .mantine-Modal-header {
+    background: rgba(139, 92, 246, 0.05);
+    border-bottom: 1px solid var(--mantine-color-violet-3);
+
+    .mantine-Modal-title {
+      color: var(--mantine-color-dark-8);
     }
-    .file-card-grid {
-      background: #f8f9fa;
-      border: 1.5px solid var(--mantine-color-violet-2);
-      .file-name-grid {
-        color: #1a1a1a;
+  }
+
+  .mantine-Modal-body {
+    background: #fff;
+    color: var(--mantine-color-dark-8);
+  }
+
+  .files-modal-content {
+    .files-list {
+      .file-item {
+        background: #f8f9fa;
+        border: 1px solid var(--mantine-color-violet-3);
+
+        &:hover {
+          background: rgba(139, 92, 246, 0.05);
+        }
+
+        .file-info .file-name {
+          color: var(--mantine-color-dark-8);
+        }
       }
     }
   }

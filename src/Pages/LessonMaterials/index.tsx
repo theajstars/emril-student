@@ -1,17 +1,19 @@
-import React from "react";
+import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
   Container,
   Title,
   Text,
-  Card,
-  Group,
-  Grid,
+  Table,
   Loader,
   Center,
   Tooltip,
   ActionIcon,
+  Modal,
+  Group,
+  Button,
+  Badge,
 } from "@mantine/core";
 import {
   IconDownload,
@@ -19,6 +21,7 @@ import {
   IconFileText,
   IconFileZip,
   IconFileCode,
+  IconEye,
 } from "@tabler/icons-react";
 
 import "./styles.scss";
@@ -31,8 +34,7 @@ import { Endpoints } from "../../Lib/endpoints";
 function getFileIcon(filename: string) {
   const ext = filename.split(".").pop()?.toLowerCase();
   if (["pdf"].includes(ext!)) return <IconFile color="#e63946" />;
-  if (["zip", "rar", "7z"].includes(ext!))
-    return <IconFileZip color="#f59e42" />;
+  if (["zip", "rar", "7z"].includes(ext!)) return <IconFileZip color="#f59e42" />;
   if (["jpg", "jpeg", "png", "gif", "bmp", "svg", "webp"].includes(ext!))
     return <IconFile color="#38bdf8" />;
   if (
@@ -54,26 +56,68 @@ function getFileIcon(filename: string) {
     ].includes(ext!)
   )
     return <IconFileCode color="#6366f1" />;
-  if (["txt", "md", "rtf"].includes(ext!))
-    return <IconFileText color="#64748b" />;
+  if (["txt", "md", "rtf"].includes(ext!)) return <IconFileText color="#64748b" />;
   return <IconFile color="#a78bfa" />;
 }
 
 const LessonMaterials: React.FC = () => {
   const { lessonID } = useParams();
   const { t } = useTranslation();
-  const { data: materials, isLoading } = usePerformRequest<
-    NonPaginatedResponse<MaterialProps[]>
-  >({
+  const [selectedMaterial, setSelectedMaterial] = useState<MaterialProps | null>(null);
+  const [modalOpened, setModalOpened] = useState(false);
+
+  const { data: materials, isLoading } = usePerformRequest<NonPaginatedResponse<MaterialProps[]>>({
     method: Endpoints.GetLessonMaterials(lessonID as string).method,
     route: Endpoints.GetLessonMaterials(lessonID as string).route,
   });
+
+  const handleMaterialClick = (material: MaterialProps) => {
+    setSelectedMaterial(material);
+    setModalOpened(true);
+  };
+
+  const closeModal = () => {
+    setModalOpened(false);
+    setSelectedMaterial(null);
+  };
+
+  const getFileType = (filename: string) => {
+    const ext = filename.split(".").pop()?.toLowerCase();
+    if (["ppt", "pptx"].includes(ext!)) return "PowerPoint";
+    if (["doc", "docx"].includes(ext!)) return "Word";
+    if (["xls", "xlsx"].includes(ext!)) return "Excel";
+    if (["pdf"].includes(ext!)) return "PDF";
+    if (["zip", "rar", "7z"].includes(ext!)) return "Archive";
+    if (["jpg", "jpeg", "png", "gif", "bmp", "svg", "webp"].includes(ext!)) return "Image";
+    if (
+      [
+        "js",
+        "ts",
+        "tsx",
+        "py",
+        "java",
+        "cpp",
+        "c",
+        "cs",
+        "rb",
+        "go",
+        "php",
+        "html",
+        "css",
+        "json",
+      ].includes(ext!)
+    )
+      return "Code";
+    if (["txt", "md", "rtf"].includes(ext!)) return "Text";
+    return "File";
+  };
 
   return (
     <Container size="lg" className="lesson-materials-container">
       <Title order={2} className="materials-title" mb="xl" ta="center">
         {t("lessonMaterials.title")}
       </Title>
+
       {isLoading ? (
         <Center h={300}>
           <Loader size="xl" color="violet" />
@@ -85,95 +129,138 @@ const LessonMaterials: React.FC = () => {
           </Text>
         </Center>
       ) : (
-        <Grid gutter={32} className="materials-grid">
-          {materials.data.map((material) => (
-            <Grid.Col
-              key={material.id}
-              span={{ base: 12, sm: 6, md: 4, lg: 3 }}
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                height: "100%",
-              }}
-            >
-              <Card
-                shadow="md"
-                radius={12}
-                withBorder
-                className="material-card-grid"
-                style={{
-                  height: "100%",
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-between",
-                }}
-              >
-                <Group align="flex-start" justify="space-between" wrap="nowrap">
-                  <div className="material-info">
-                    <Title order={4} className="material-title-grid">
+        <div className="materials-table-container">
+          <Table className="materials-table" striped highlightOnHover>
+            <Table.Thead>
+              <Table.Tr>
+                <Table.Th>Material Title</Table.Th>
+                <Table.Th>Description</Table.Th>
+                <Table.Th>Files Count</Table.Th>
+                <Table.Th>Actions</Table.Th>
+              </Table.Tr>
+            </Table.Thead>
+            <Table.Tbody>
+              {materials.data.map((material) => (
+                <Table.Tr
+                  key={material.id}
+                  className="material-row"
+                  onClick={() => handleMaterialClick(material)}
+                >
+                  <Table.Td className="material-title-cell">
+                    <Text fw={600} size="md">
                       {material.title}
-                    </Title>
-                    <Text
-                      size="sm"
-                      c="dimmed"
-                      className="material-description-grid"
-                    >
+                    </Text>
+                  </Table.Td>
+                  <Table.Td className="material-description-cell">
+                    <Text size="sm" c="dimmed" lineClamp={2}>
                       {material.description}
                     </Text>
-                  </div>
-                </Group>
-                <Group gap="xs" className="material-files-grid" mt="md">
-                  {material.files && material.files.length > 0 ? (
-                    material.files.map((file, idx) => (
-                      <Card
-                        key={file}
-                        p="sm"
-                        radius={8}
-                        withBorder
-                        className="file-card-grid"
+                  </Table.Td>
+                  <Table.Td className="files-count-cell">
+                    <Badge color="violet" variant="light" size="sm">
+                      {material.files ? material.files.length : 0} files
+                    </Badge>
+                  </Table.Td>
+                  <Table.Td className="actions-cell">
+                    <Tooltip label="View Files" withArrow>
+                      <ActionIcon
+                        color="violet"
+                        size="md"
+                        variant="light"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleMaterialClick(material);
+                        }}
                       >
-                        <Group gap="sm" align="center">
-                          {getFileIcon(file)}
-                          <Text
-                            size="sm"
-                            className="file-name-grid"
-                            lineClamp={1}
-                            style={{ maxWidth: 120 }}
-                          >
+                        <IconEye size={18} />
+                      </ActionIcon>
+                    </Tooltip>
+                  </Table.Td>
+                </Table.Tr>
+              ))}
+            </Table.Tbody>
+          </Table>
+        </div>
+      )}
+
+      {/* Files Modal */}
+      <Modal
+        opened={modalOpened}
+        onClose={closeModal}
+        title={
+          <Group gap="sm">
+            <Text fw={700} size="lg">
+              {selectedMaterial?.title}
+            </Text>
+            <Badge color="violet" variant="light">
+              {selectedMaterial?.files ? selectedMaterial.files.length : 0} files
+            </Badge>
+          </Group>
+        }
+        size="lg"
+        centered
+        className="files-modal"
+      >
+        {selectedMaterial && (
+          <div className="files-modal-content">
+            <Text size="sm" c="dimmed" mb="lg">
+              {selectedMaterial.description}
+            </Text>
+
+            {selectedMaterial.files && selectedMaterial.files.length > 0 ? (
+              <div className="files-list">
+                {selectedMaterial.files.map((file, index) => (
+                  <div key={index} className="file-item">
+                    <Group justify="space-between" align="center" wrap="nowrap">
+                      <Group gap="sm" align="center">
+                        {getFileIcon(file)}
+                        <div className="file-info">
+                          <Text size="sm" fw={600} className="file-name">
                             {file.split("/").pop()}
                           </Text>
-                          <Tooltip
-                            label={t("lessonMaterials.download")}
-                            withArrow
-                          >
-                            <ActionIcon
-                              component="a"
-                              href={file}
-                              download
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              color="violet"
-                              size="md"
-                              variant="light"
-                              className="download-btn-grid"
-                            >
-                              <IconDownload size={18} />
-                            </ActionIcon>
-                          </Tooltip>
-                        </Group>
-                      </Card>
-                    ))
-                  ) : (
-                    <Text size="xs" c="dimmed">
-                      {t("lessonMaterials.noFilesAttached")}
-                    </Text>
-                  )}
-                </Group>
-              </Card>
-            </Grid.Col>
-          ))}
-        </Grid>
-      )}
+                          <Group gap="xs">
+                            <Badge size="xs" variant="outline" color="gray">
+                              {getFileType(file)}
+                            </Badge>
+                          </Group>
+                        </div>
+                      </Group>
+
+                      <Tooltip label={t("lessonMaterials.download")} withArrow>
+                        <ActionIcon
+                          component="a"
+                          href={file}
+                          download
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          color="violet"
+                          size="md"
+                          variant="filled"
+                          className="download-btn-modal"
+                        >
+                          <IconDownload size={18} />
+                        </ActionIcon>
+                      </Tooltip>
+                    </Group>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <Center h={100}>
+                <Text size="md" c="dimmed">
+                  {t("lessonMaterials.noFilesAttached")}
+                </Text>
+              </Center>
+            )}
+
+            <Group justify="flex-end" mt="xl">
+              <Button variant="subtle" onClick={closeModal}>
+                Close
+              </Button>
+            </Group>
+          </div>
+        )}
+      </Modal>
     </Container>
   );
 };
