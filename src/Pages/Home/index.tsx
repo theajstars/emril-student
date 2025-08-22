@@ -47,8 +47,8 @@ import JumboStudents from "../../Assets/IMG/jumbo-students-2.jpg";
 import { AppDomain, AppLocation, LogoSmall } from "../../Lib/data";
 import LanguageSelector from "../../Lib/i18n/LanguageSelector";
 
-import "./styles.scss";
 import MegaLoader from "../../Components/MegaLoader";
+import "./styles.scss";
 
 const Home: React.FC = () => {
   const navigate = useNavigate();
@@ -578,46 +578,48 @@ const Home: React.FC = () => {
         </section>
 
         {/* Promo Offer Section */}
-        <section className="promo-offer-section">
-          <Container size="xl">
-            <Grid gutter={60} align="center">
-              <Grid.Col span={{ base: 12, md: 7 }}>
-                <Stack gap="lg">
-                  <div>
-                    <Badge size="lg" radius="xl" className="promo-badge">
-                      Special offer
-                    </Badge>
+        {context?.isDiscountOngoing && (
+          <section className="promo-offer-section">
+            <Container size="xl">
+              <Grid gutter={60} align="center">
+                <Grid.Col span={{ base: 12, md: 7 }}>
+                  <Stack gap="lg">
+                    <div>
+                      <Badge size="lg" radius="xl" className="promo-badge">
+                        Special offer
+                      </Badge>
+                    </div>
+                    <Text fw={900} lh={1.1} className="promo-title">
+                      Save £10 every
+                      <br />
+                      single month!
+                    </Text>
+                    <Text size="lg" className="promo-subtitle">
+                      Be among the next 100 Students to enrol!
+                      <br />
+                      from now till August 30th and
+                    </Text>
+                    <Text size="xl" fw={800} className="promo-price">
+                      pay £25/month
+                    </Text>
+                    <Group gap="md" mt="sm">
+                      <Link to="/sign-up">
+                        <Button radius="xl" size="lg" className="promo-cta">
+                          {t("home.hero.getStarted")}
+                        </Button>
+                      </Link>
+                    </Group>
+                  </Stack>
+                </Grid.Col>
+                <Grid.Col span={{ base: 12, md: 5 }}>
+                  <div className="promo-visual">
+                    <Image src={JumboStudents} alt="Teacher assisting student" />
                   </div>
-                  <Text fw={900} lh={1.1} className="promo-title">
-                    Save £10 every
-                    <br />
-                    single month!
-                  </Text>
-                  <Text size="lg" className="promo-subtitle">
-                    Be among the next 100 Students to enrol!
-                    <br />
-                    from now till August 30th and
-                  </Text>
-                  <Text size="xl" fw={800} className="promo-price">
-                    pay £25/month
-                  </Text>
-                  <Group gap="md" mt="sm">
-                    <Link to="/sign-up">
-                      <Button radius="xl" size="lg" className="promo-cta">
-                        {t("home.hero.getStarted")}
-                      </Button>
-                    </Link>
-                  </Group>
-                </Stack>
-              </Grid.Col>
-              <Grid.Col span={{ base: 12, md: 5 }}>
-                <div className="promo-visual">
-                  <Image src={JumboStudents} alt="Teacher assisting student" />
-                </div>
-              </Grid.Col>
-            </Grid>
-          </Container>
-        </section>
+                </Grid.Col>
+              </Grid>
+            </Container>
+          </section>
+        )}
 
         {/* About Us Section */}
         <section id="about" className="about-section">

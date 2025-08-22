@@ -118,6 +118,15 @@ export default function App() {
       });
   }, []);
 
+  const { data: isDiscountOngoing, isLoading: isEarlyBirdDiscountLoading } = usePerformRequest<
+    NonPaginatedResponse<{
+      isDiscountOngoing: boolean;
+    }>
+  >({
+    method: Endpoints.GetStudentEarlyBirdDiscount().method,
+    route: Endpoints.GetStudentEarlyBirdDiscount().route,
+  });
+
   const GetLocationInformationUsingIpAddress = async () => {
     setLocationInformationLoading(true);
     const r = await PerformRequest<NonPaginatedResponse<LocationInformationProps>>({
@@ -328,6 +337,8 @@ export default function App() {
             profile: profile?.data || null,
             locationInformation: locationInformation ?? null,
             isLocationInformationLoading,
+            isDiscountOngoing: isDiscountOngoing?.data?.isDiscountOngoing || false,
+
             reloadLocationInformation: GetLocationInformationUsingIpAddress,
             logout,
             theme,
@@ -343,7 +354,7 @@ export default function App() {
             }}
             position="bottom-right"
           />
-          {isLocationInformationLoading ? (
+          {isLocationInformationLoading || isEarlyBirdDiscountLoading ? (
             <MegaLoader />
           ) : (
             <>

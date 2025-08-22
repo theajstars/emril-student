@@ -279,7 +279,9 @@ const TopNav: React.FC = () => {
         padding="xl"
         title={
           <Group justify="space-between" align="center" w="100%">
-            <img src={LogoSmall} alt="logo" style={{ width: 40, height: 40 }} />
+            <Link to="/">
+              <img src={LogoSmall} alt="logo" style={{ width: 40, height: 40 }} />
+            </Link>
             <ActionIcon variant="subtle" size="lg" onClick={toggle}>
               <IconX size={24} />
             </ActionIcon>

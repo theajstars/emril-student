@@ -310,6 +310,7 @@ export interface SubscriptionProps {
   createdAt: DateTimestampProps;
   updatedAt: DateTimestampProps;
   expiresAt?: DateTimestampProps;
+  earlyBirdDiscount?: boolean;
 }
 
 export interface RecordingProps {

@@ -44,6 +44,12 @@ export const Endpoints = {
       method: "POST",
     };
   },
+  GetStudentEarlyBirdDiscount: (): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/p/discount-status`,
+      method: "GET",
+    };
+  },
   GetStudentStripeCustomer: (): EndpointReponseProps => {
     return {
       route: `${baseURL}/student/auth/stripe-profile`,
