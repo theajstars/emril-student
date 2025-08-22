@@ -1,20 +1,8 @@
-import {
-  ActionIcon,
-  Badge,
-  Button,
-  Card,
-  Group,
-  Paper,
-  Text,
-} from "@mantine/core";
-import {
-  Container,
-  Grid2 as Grid,
-  Grid2Props as GridProps,
-} from "@mui/material";
-import { IconEye, IconClock } from "@tabler/icons-react";
+import { ActionIcon, Badge, Button, Card, Group, Paper, Text } from "@mantine/core";
+import { Container, Grid2 as Grid, Grid2Props as GridProps } from "@mui/material";
+import { IconEye, IconClock, IconArrowBack } from "@tabler/icons-react";
 import React, { useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import dayjs from "dayjs";
 import { useTranslation } from "react-i18next";
 
@@ -65,10 +53,8 @@ const CourseAssessments: React.FC = () => {
       attempts: AttemptProps[];
     }>
   >({
-    route: Endpoints.GetAssessmentsUnderLesson(lessonID as string, page, limit)
-      .route,
-    method: Endpoints.GetAssessmentsUnderLesson(lessonID as string, page, limit)
-      .method,
+    route: Endpoints.GetAssessmentsUnderLesson(lessonID as string, page, limit).route,
+    method: Endpoints.GetAssessmentsUnderLesson(lessonID as string, page, limit).method,
   });
 
   const gridProps: GridProps = {
@@ -91,29 +77,31 @@ const CourseAssessments: React.FC = () => {
           <Text fw={700} fz={24} c={Colors.PurplePrimary}>
             {t("courses.courseAssessments")}
           </Text>
+          {assessments?.data?.assessments[0] && (
+            <Link to={`/d/course/${assessments?.data?.assessments[0].courseID}`}>
+              <Button
+                variant="light"
+                color="gray"
+                leftSection={<IconArrowBack size={16} />}
+                onClick={() => navigate(-1)}
+                size="sm"
+              >
+                Back to Course
+              </Button>
+            </Link>
+          )}
         </Group>
 
         <Grid container spacing={3}>
           {assessments?.data?.assessments?.map((assessment) => (
             <Grid {...gridProps} key={assessment.id}>
-              <Card
-                shadow="sm"
-                padding="lg"
-                radius="md"
-                withBorder
-                className="assessment-card"
-              >
+              <Card shadow="sm" padding="lg" radius="md" withBorder className="assessment-card">
                 <Group justify="space-between" mb="xs">
                   <Text fw={500} lineClamp={2}>
                     {assessment.title}
                   </Text>
-                  <Badge
-                    color={assessment.isActive ? "green" : "red"}
-                    variant="light"
-                  >
-                    {assessment.isActive
-                      ? t("common.active")
-                      : t("common.inactive")}
+                  <Badge color={assessment.isActive ? "green" : "red"} variant="light">
+                    {assessment.isActive ? t("common.active") : t("common.inactive")}
                   </Badge>
                 </Group>
 
@@ -129,8 +117,7 @@ const CourseAssessments: React.FC = () => {
                 <Group gap="xs" mb="md" className="created-date">
                   <IconClock size={14} style={{ opacity: 0.5 }} />
                   <Text size="sm" c="dimmed">
-                    {t("common.createdAt")}{" "}
-                    {dayjs(assessment.createdAt).format("MMM DD, YYYY")}
+                    {t("common.createdAt")} {dayjs(assessment.createdAt).format("MMM DD, YYYY")}
                   </Text>
                 </Group>
 
@@ -149,11 +136,7 @@ const CourseAssessments: React.FC = () => {
         </Grid>
 
         {(!assessments?.data || assessments.data.assessments.length === 0) && (
-          <Paper
-            p={30}
-            mt={20}
-            style={{ textAlign: "center", background: "#f8f9fa" }}
-          >
+          <Paper p={30} mt={20} style={{ textAlign: "center", background: "#f8f9fa" }}>
             <Text fw={500}>{t("assessments.noAssessments")}</Text>
             <Text size="sm" c="dimmed">
               {t("assessments.noAssessments")}

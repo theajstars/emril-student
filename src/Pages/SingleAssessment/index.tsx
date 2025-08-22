@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, Link } from "react-router-dom";
 import {
   Container,
   Paper,
@@ -647,16 +647,17 @@ const SingleAssessment: React.FC = () => {
             </Stack>
 
             <div className="flex-row align-center justify-between width-100">
-              <Button
-                w="48%"
-                variant="light"
-                color="gray"
-                onClick={() => navigate(-1)}
-                size="sm"
-                rightSection={<IconArrowBack size={16} />}
-              >
-                Back to Course
-              </Button>
+              <Link to={`/d/courses/${assessment?.data?.assessment.courseID}`}>
+                <Button
+                  w="48%"
+                  variant="light"
+                  color="gray"
+                  size="sm"
+                  rightSection={<IconArrowBack size={16} />}
+                >
+                  Back to Course
+                </Button>
+              </Link>
 
               <Button
                 w="48%"
