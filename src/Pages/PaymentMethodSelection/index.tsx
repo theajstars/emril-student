@@ -89,7 +89,7 @@ const PaymentMethodSelectionModal: React.FC<PaymentMethodSelectionModalProps> = 
       }}
     >
       <Container size="sm" py="xl">
-        <ScrollArea h={300}>
+        <ScrollArea h={370}>
           {/* Header */}
           <Group justify="space-between" align="center" mb="xl">
             <div>

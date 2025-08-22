@@ -603,8 +603,8 @@ const Home: React.FC = () => {
                   </Text>
                   <Group gap="md" mt="sm">
                     <Link to="/sign-up">
-                      <Button radius="xl" size="md" className="promo-cta">
-                        Sign-up
+                      <Button radius="xl" size="lg" className="promo-cta">
+                        {t("home.hero.getStarted")}
                       </Button>
                     </Link>
                   </Group>
