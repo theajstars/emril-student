@@ -14,7 +14,7 @@ import {
   Menu,
 } from "@mantine/core";
 import { useDisclosure, useWindowScroll, useMediaQuery } from "@mantine/hooks";
-import { IconSun, IconMoon } from "@tabler/icons-react";
+import { IconSun, IconMoon, IconLogin } from "@tabler/icons-react";
 import { IconSearch } from "@tabler/icons-react";
 import { IconX } from "@tabler/icons-react";
 import { IconMenu2 } from "@tabler/icons-react";
@@ -150,16 +150,27 @@ const TopNav: React.FC = () => {
                     {t(`navigation.${link.label}`)}
                   </Menu.Item>
                 ))}
-                {/* Add logout option */}
+                {/* Add logout/login option */}
                 <Menu.Divider />
-                <Menu.Item
-                  color="red"
-                  onClick={handleLogout}
-                  leftSection={<IconX size={16} style={{ marginRight: 8 }} />}
-                  style={{ fontWeight: 700 }}
-                >
-                  {t("navigation.logout")}
-                </Menu.Item>
+                {isStudentLoggedIn ? (
+                  <Menu.Item
+                    color="red"
+                    onClick={handleLogout}
+                    leftSection={<IconX size={16} style={{ marginRight: 8 }} />}
+                    style={{ fontWeight: 700 }}
+                  >
+                    {t("navigation.logout")}
+                  </Menu.Item>
+                ) : (
+                  <Menu.Item
+                    color="violet"
+                    onClick={() => navigate("/login")}
+                    leftSection={<IconLogin size={16} style={{ marginRight: 8 }} />}
+                    style={{ fontWeight: 700 }}
+                  >
+                    {t("auth.signIn")}
+                  </Menu.Item>
+                )}
               </Menu.Dropdown>
             </Menu>
           </Group>
@@ -243,26 +254,50 @@ const TopNav: React.FC = () => {
               {/* Language Selector */}
               <LanguageSelector scrollY={scroll.y} theme={theme} />
 
-              <Button
-                className="logout-button"
-                size="xs"
-                fz={14}
-                c={Colors.PurplePrimary}
-                color={Colors.PurplePrimary}
-                variant="subtle"
-                onClick={handleLogout}
-                styles={{
-                  root: {
-                    transition: "all 0.2s ease-in-out",
-                    "&:hover": {
-                      backgroundColor:
-                        theme === "dark" ? "rgba(255, 255, 255, 0.1)" : "rgba(98, 0, 238, 0.1)",
+              {isStudentLoggedIn ? (
+                <Button
+                  className="logout-button"
+                  size="xs"
+                  fz={14}
+                  c={Colors.PurplePrimary}
+                  color={Colors.PurplePrimary}
+                  variant="subtle"
+                  onClick={handleLogout}
+                  styles={{
+                    root: {
+                      transition: "all 0.2s ease-in-out",
+                      "&:hover": {
+                        backgroundColor:
+                          theme === "dark" ? "rgba(255, 255, 255, 0.1)" : "rgba(98, 0, 238, 0.1)",
+                      },
                     },
-                  },
-                }}
-              >
-                {t("navigation.logout")}
-              </Button>
+                  }}
+                >
+                  {t("navigation.logout")}
+                </Button>
+              ) : (
+                <Button
+                  className="login-button"
+                  size="xs"
+                  fz={14}
+                  c={Colors.White}
+                  color={Colors.PurplePrimary}
+                  variant="filled"
+                  leftSection={<IconLogin size={16} style={{ marginRight: 8 }} />}
+                  onClick={() => navigate("/login")}
+                  styles={{
+                    root: {
+                      transition: "all 0.2s ease-in-out",
+                      "&:hover": {
+                        backgroundColor: Colors.PurplePrimary,
+                        transform: "translateY(-1px)",
+                      },
+                    },
+                  }}
+                >
+                  {t("auth.signIn")}
+                </Button>
+              )}
             </Group>
 
             <Burger
@@ -336,25 +371,46 @@ const TopNav: React.FC = () => {
             <LanguageSelector scrollY={scroll.y} theme={theme} />
           </Group>
 
-          {/* Logout Button */}
-          <Button
-            fullWidth
-            variant="subtle"
-            color="red"
-            size="lg"
-            onClick={() => {
-              toggle();
-              handleLogout();
-            }}
-            styles={{
-              root: {
-                border: "1px solid var(--mantine-color-red-3)",
-                borderRadius: "12px",
-              },
-            }}
-          >
-            {t("navigation.logout")}
-          </Button>
+          {/* Logout/Login Button */}
+          {isStudentLoggedIn ? (
+            <Button
+              fullWidth
+              variant="subtle"
+              color="red"
+              size="lg"
+              onClick={() => {
+                toggle();
+                handleLogout();
+              }}
+              styles={{
+                root: {
+                  border: "1px solid var(--mantine-color-red-3)",
+                  borderRadius: "12px",
+                },
+              }}
+            >
+              {t("navigation.logout")}
+            </Button>
+          ) : (
+            <Button
+              fullWidth
+              variant="filled"
+              color="violet"
+              size="lg"
+              leftSection={<IconLogin size={16} style={{ marginRight: 8 }} />}
+              onClick={() => {
+                toggle();
+                navigate("/login");
+              }}
+              styles={{
+                root: {
+                  borderRadius: "12px",
+                },
+              }}
+            >
+              {t("auth.signIn")}
+            </Button>
+          )}
         </Stack>
       </Drawer>
     </motion.div>
