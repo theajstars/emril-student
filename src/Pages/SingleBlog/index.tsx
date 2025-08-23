@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 
 import { useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -45,8 +45,10 @@ import dayjs from "dayjs";
 import { HttpSuccessCodesObj } from "../../Lib/data";
 import { DefaultSuccessNotification } from "../../Lib/methods";
 import "./styles.scss";
+import { AllFatherContext } from "../../App";
 
 const SingleBlog: React.FC = () => {
+  const context = useContext(AllFatherContext);
   const { blogID } = useParams();
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
