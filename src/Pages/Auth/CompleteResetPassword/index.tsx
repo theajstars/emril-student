@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useContext } from "react";
 
 import { useNavigate, useParams } from "react-router-dom";
 
@@ -6,18 +6,10 @@ import { Container } from "@mantine/core";
 
 import { useTranslation } from "react-i18next";
 import { useForm } from "@mantine/form";
-import {
-  Button,
-  TextInput,
-  PasswordInput,
-  Paper,
-  Title,
-  Text,
-  Group,
-  Stack,
-} from "@mantine/core";
+import { Button, TextInput, PasswordInput, Paper, Title, Text, Group, Stack } from "@mantine/core";
 import { IconLock, IconCheck, IconX } from "@tabler/icons-react";
-import { LogoSmall, AppName } from "../../../Lib/data";
+import { AppName } from "../../../Lib/data";
+import { AllFatherContext } from "../../../App";
 import { validatePassword } from "../../../Lib/methods";
 import { PerformRequest } from "../../../Lib/usePerformRequest";
 import "./styles.scss";
@@ -30,14 +22,14 @@ const CompleteResetPassword: React.FC = () => {
   const [isLoading, setLoading] = React.useState(false);
   const [status, setStatus] = React.useState<number | null>(null);
 
+  const context = useContext(AllFatherContext);
   const form = useForm({
     initialValues: {
       password: "",
       confirmPassword: "",
     },
     validate: {
-      password: (value) =>
-        validatePassword(value) ? null : t("auth.password") + " (min 8 chars)",
+      password: (value) => (validatePassword(value) ? null : t("auth.password") + " (min 8 chars)"),
       confirmPassword: (value, values) =>
         value === values.password ? null : t("auth.confirmPassword"),
     },
@@ -73,12 +65,7 @@ const CompleteResetPassword: React.FC = () => {
         <Text ta="center" c="dimmed">
           {t("auth.resetPassword.successMessage")}
         </Text>
-        <Button
-          mt="lg"
-          fullWidth
-          radius="md"
-          onClick={() => navigate("/login")}
-        >
+        <Button mt="lg" fullWidth radius="md" onClick={() => navigate("/login")}>
           {t("auth.resetPassword.backToLogin")}
         </Button>
       </Paper>
@@ -116,7 +103,7 @@ const CompleteResetPassword: React.FC = () => {
       <Container size="sm" className="login-container">
         <div className="login-content">
           <div className="logo-section">
-            <img src={LogoSmall} alt={AppName} className="logo" />
+            <img src={context?.assets?.logos?.legacy} alt={AppName} className="logo" />
             <Title order={1} className="app-title">
               {AppName}
             </Title>
@@ -174,12 +161,7 @@ const CompleteResetPassword: React.FC = () => {
                   >
                     {t("common.submit")}
                   </Button>
-                  <Button
-                    variant="subtle"
-                    fullWidth
-                    mt="xs"
-                    onClick={() => navigate("/login")}
-                  >
+                  <Button variant="subtle" fullWidth mt="xs" onClick={() => navigate("/login")}>
                     {t("auth.resetPassword.backToLogin")}
                   </Button>
                 </Stack>

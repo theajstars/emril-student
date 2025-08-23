@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useContext } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import {
   Container,
@@ -30,15 +30,12 @@ import {
   Colors,
   HttpErrorCodesObj,
   HttpSuccessCodesObj,
-  LogoSmall,
   AppName,
   ContactInformation,
 } from "../../Lib/data";
+import { AllFatherContext } from "../../App";
 import { Endpoints } from "../../Lib/endpoints";
-import {
-  DefaultErrorNotification,
-  DefaultSuccessNotification,
-} from "../../Lib/methods";
+import { DefaultErrorNotification, DefaultSuccessNotification } from "../../Lib/methods";
 import { NonPaginatedResponse } from "../../Lib/responses";
 import { PerformRequest } from "../../Lib/usePerformRequest";
 import "./styles.scss";
@@ -52,10 +49,11 @@ const VerifyEmail: React.FC = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
 
+  const context = useContext(AllFatherContext);
   const [isVerifying, setIsVerifying] = useState(false);
-  const [verificationStatus, setVerificationStatus] = useState<
-    "idle" | "success" | "error"
-  >("idle");
+  const [verificationStatus, setVerificationStatus] = useState<"idle" | "success" | "error">(
+    "idle"
+  );
   const [errorMessage, setErrorMessage] = useState("");
   const [token, setToken] = useState<string | null>(null);
 
@@ -75,9 +73,7 @@ const VerifyEmail: React.FC = () => {
     setVerificationStatus("idle");
 
     try {
-      const r = await PerformRequest<
-        NonPaginatedResponse<VerificationResponse>
-      >({
+      const r = await PerformRequest<NonPaginatedResponse<VerificationResponse>>({
         method: Endpoints.GetVerifyEmail(verificationToken).method,
         route: Endpoints.GetVerifyEmail(verificationToken).route,
         data: {
@@ -156,7 +152,7 @@ const VerifyEmail: React.FC = () => {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="logo-section"
           >
-            <img src={LogoSmall} alt={AppName} className="logo" />
+            <img src={context?.assets?.logos?.legacy} alt={AppName} className="logo" />
             <Title order={1} className="app-title">
               {AppName}
             </Title>
@@ -185,12 +181,7 @@ const VerifyEmail: React.FC = () => {
                         exit={{ scale: 0 }}
                         transition={{ duration: 0.3 }}
                       >
-                        <ThemeIcon
-                          variant="light"
-                          color="blue"
-                          size={80}
-                          radius={40}
-                        >
+                        <ThemeIcon variant="light" color="blue" size={80} radius={40}>
                           <Loader size={40} />
                         </ThemeIcon>
                       </motion.div>
@@ -202,12 +193,7 @@ const VerifyEmail: React.FC = () => {
                         exit={{ scale: 0 }}
                         transition={{ duration: 0.3 }}
                       >
-                        <ThemeIcon
-                          variant="light"
-                          color="green"
-                          size={80}
-                          radius={40}
-                        >
+                        <ThemeIcon variant="light" color="green" size={80} radius={40}>
                           <IconCheck size={40} />
                         </ThemeIcon>
                       </motion.div>
@@ -219,12 +205,7 @@ const VerifyEmail: React.FC = () => {
                         exit={{ scale: 0 }}
                         transition={{ duration: 0.3 }}
                       >
-                        <ThemeIcon
-                          variant="light"
-                          color="red"
-                          size={80}
-                          radius={40}
-                        >
+                        <ThemeIcon variant="light" color="red" size={80} radius={40}>
                           <IconX size={40} />
                         </ThemeIcon>
                       </motion.div>
@@ -236,12 +217,7 @@ const VerifyEmail: React.FC = () => {
                         exit={{ scale: 0 }}
                         transition={{ duration: 0.3 }}
                       >
-                        <ThemeIcon
-                          variant="light"
-                          color="gray"
-                          size={80}
-                          radius={40}
-                        >
+                        <ThemeIcon variant="light" color="gray" size={80} radius={40}>
                           <IconMail size={40} />
                         </ThemeIcon>
                       </motion.div>
@@ -278,17 +254,11 @@ const VerifyEmail: React.FC = () => {
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                       >
-                        <Title
-                          order={2}
-                          mb="xs"
-                          className="status-title"
-                          c="green"
-                        >
+                        <Title order={2} mb="xs" className="status-title" c="green">
                           Email Verified Successfully!
                         </Title>
                         <Text size="lg" c="dimmed">
-                          Your email has been verified. You can now log in to
-                          your account.
+                          Your email has been verified. You can now log in to your account.
                         </Text>
                       </motion.div>
                     ) : verificationStatus === "error" ? (
@@ -298,12 +268,7 @@ const VerifyEmail: React.FC = () => {
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                       >
-                        <Title
-                          order={2}
-                          mb="xs"
-                          className="status-title"
-                          c="red"
-                        >
+                        <Title order={2} mb="xs" className="status-title" c="red">
                           Verification Failed
                         </Title>
                         <Text size="lg" c="dimmed">
@@ -381,12 +346,7 @@ const VerifyEmail: React.FC = () => {
                             Try Again
                           </Button>
                           <Group gap="md">
-                            <Button
-                              variant="light"
-                              size="md"
-                              radius="md"
-                              onClick={handleGoToLogin}
-                            >
+                            <Button variant="light" size="md" radius="md" onClick={handleGoToLogin}>
                               Go to Login
                             </Button>
                             <Button
@@ -419,8 +379,8 @@ const VerifyEmail: React.FC = () => {
                       variant="light"
                     >
                       <Text size="sm" mb="xs">
-                        If you're having trouble verifying your email, please
-                        contact our support team.
+                        If you're having trouble verifying your email, please contact our support
+                        team.
                       </Text>
                       <Group gap="xs">
                         <IconMail size={14} />

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   Button,
@@ -30,10 +30,10 @@ import {
   Colors,
   HttpErrorCodesObj,
   HttpSuccessCodesObj,
-  LogoSmall,
   AppName,
   ValidPasswordLength,
 } from "../../Lib/data";
+import { AllFatherContext } from "../../App";
 import { Endpoints } from "../../Lib/endpoints";
 import {
   DefaultErrorNotification,
@@ -63,8 +63,7 @@ const Signup: React.FC = () => {
       name: (value) => (value.length < 3 ? t("auth.firstName") : null),
       email: (value) => (validateEmail(value) ? null : t("auth.email")),
 
-      password: (value) =>
-        value.length < ValidPasswordLength ? t("auth.password") : null,
+      password: (value) => (value.length < ValidPasswordLength ? t("auth.password") : null),
       confirmPassword: (value, values) =>
         value.length < ValidPasswordLength
           ? t("auth.confirmPassword")
@@ -75,6 +74,7 @@ const Signup: React.FC = () => {
     },
   });
 
+  const context = useContext(AllFatherContext);
   const [isLoading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -138,7 +138,7 @@ const Signup: React.FC = () => {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="logo-section"
           >
-            <img src={LogoSmall} alt={AppName} className="logo" />
+            <img src={context?.assets?.logos?.legacy} alt={AppName} className="logo" />
             <Title order={1} className="app-title">
               {AppName}
             </Title>
@@ -232,9 +232,7 @@ const Signup: React.FC = () => {
                   {/* Terms and Conditions */}
                   <Checkbox
                     checked={signupForm.values.agreeToTerms}
-                    onChange={(e) =>
-                      signupForm.setFieldValue("agreeToTerms", e.target.checked)
-                    }
+                    onChange={(e) => signupForm.setFieldValue("agreeToTerms", e.target.checked)}
                     error={signupForm.errors.agreeToTerms}
                     label={
                       <Text size="sm" c="dimmed">
@@ -261,16 +259,10 @@ const Signup: React.FC = () => {
                     loading={isLoading}
                     className="signup-button"
                     rightSection={
-                      isLoading ? (
-                        <IconCheck size={16} />
-                      ) : (
-                        <IconArrowRight size={16} />
-                      )
+                      isLoading ? <IconCheck size={16} /> : <IconArrowRight size={16} />
                     }
                   >
-                    {isLoading
-                      ? t("auth.createAccount")
-                      : t("auth.createAccount")}
+                    {isLoading ? t("auth.createAccount") : t("auth.createAccount")}
                   </Button>
 
                   {/* Login Link */}

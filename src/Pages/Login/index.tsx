@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
 import { Link, redirect, useLocation, useNavigate } from "react-router-dom";
 import {
   Button,
@@ -32,11 +32,11 @@ import {
   Colors,
   HttpErrorCodesObj,
   HttpSuccessCodesObj,
-  LogoSmall,
   AppName,
   ContactInformation,
   ValidOtpLength,
 } from "../../Lib/data";
+import { AllFatherContext } from "../../App";
 import { Endpoints } from "../../Lib/endpoints";
 import {
   DefaultErrorNotification,
@@ -80,6 +80,7 @@ const Login: React.FC = () => {
     },
   });
 
+  const context = useContext(AllFatherContext);
   const [isOtpSent, setIsOtpSent] = useState<boolean>(false);
   const [isRequestingOtp, setRequestingOtp] = useState<boolean>(false);
 
@@ -244,7 +245,7 @@ const Login: React.FC = () => {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="logo-section"
           >
-            <img src={LogoSmall} alt={AppName} className="logo" />
+            <img src={context?.assets?.logos?.legacy} alt={AppName} className="logo" />
             <Title order={1} className="app-title">
               {AppName}
             </Title>

@@ -11,11 +11,11 @@ import {
   Text,
 } from "@mantine/core";
 import { IconArrowRight, IconChevronDown, IconLanguage } from "@tabler/icons-react";
-import React from "react";
+import React, { useContext } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import MegaLoader from "../../Components/MegaLoader";
-import { LogoSmall } from "../../Lib/data";
+import { AllFatherContext } from "../../App";
 import { Endpoints } from "../../Lib/endpoints";
 import { NonPaginatedResponse } from "../../Lib/responses";
 import { BlogProps } from "../../Lib/types";
@@ -23,6 +23,7 @@ import { usePerformRequest } from "../../Lib/usePerformRequest";
 import "./styles.scss";
 
 const Blog: React.FC = () => {
+  const context = useContext(AllFatherContext);
   const { t, i18n } = useTranslation();
   const { data, response, isLoading, error } = usePerformRequest<NonPaginatedResponse<BlogProps[]>>(
     {
@@ -74,7 +75,7 @@ const Blog: React.FC = () => {
               aria-label="Home"
             >
               <img
-                src={LogoSmall}
+                src={context?.assets?.logos?.legacy}
                 alt="Logo"
                 style={{ height: 44, width: 44, objectFit: "contain" }}
               />

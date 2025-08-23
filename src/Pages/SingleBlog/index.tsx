@@ -42,7 +42,7 @@ import { Endpoints } from "../../Lib/endpoints";
 
 import { useForm } from "@mantine/form";
 import dayjs from "dayjs";
-import { HttpSuccessCodesObj, LogoSmall } from "../../Lib/data";
+import { HttpSuccessCodesObj } from "../../Lib/data";
 import { DefaultSuccessNotification } from "../../Lib/methods";
 import "./styles.scss";
 
@@ -73,9 +73,7 @@ const SingleBlog: React.FC = () => {
     }
   };
 
-  const { data, response, isLoading, error } = usePerformRequest<
-    NonPaginatedResponse<BlogProps>
-  >({
+  const { data, response, isLoading, error } = usePerformRequest<NonPaginatedResponse<BlogProps>>({
     route: Endpoints.GetSingleBlog(blogID as string).route,
     method: Endpoints.GetSingleBlog(blogID as string).method,
   });
@@ -129,31 +127,17 @@ const SingleBlog: React.FC = () => {
 
     // Article specific tags
     updateMetaTag("article:author", blog.createdBy, "property");
-    updateMetaTag(
-      "article:published_time",
-      new Date(blog.createdAt).toISOString(),
-      "property"
-    );
+    updateMetaTag("article:published_time", new Date(blog.createdAt).toISOString(), "property");
     if (blog.updatedAt) {
-      updateMetaTag(
-        "article:modified_time",
-        new Date(blog.updatedAt).toISOString(),
-        "property"
-      );
+      updateMetaTag("article:modified_time", new Date(blog.updatedAt).toISOString(), "property");
     }
     blog.tags.forEach((tag) => {
       addMetaTag("article:tag", tag, "property");
     });
   };
 
-  const updateMetaTag = (
-    name: string,
-    content: string,
-    attribute: string = "name"
-  ) => {
-    let element = document.querySelector(
-      `meta[${attribute}="${name}"]`
-    ) as HTMLMetaElement;
+  const updateMetaTag = (name: string, content: string, attribute: string = "name") => {
+    let element = document.querySelector(`meta[${attribute}="${name}"]`) as HTMLMetaElement;
 
     if (element) {
       element.content = content;
@@ -165,11 +149,7 @@ const SingleBlog: React.FC = () => {
     }
   };
 
-  const addMetaTag = (
-    name: string,
-    content: string,
-    attribute: string = "name"
-  ) => {
+  const addMetaTag = (name: string, content: string, attribute: string = "name") => {
     const element = document.createElement("meta");
     element.setAttribute(attribute, name);
     element.content = content;
@@ -203,18 +183,14 @@ const SingleBlog: React.FC = () => {
       ];
 
       metaTagsToRemove.forEach((name) => {
-        const element = document.querySelector(
-          `meta[name="${name}"], meta[property="${name}"]`
-        );
+        const element = document.querySelector(`meta[name="${name}"], meta[property="${name}"]`);
         if (element) {
           document.head.removeChild(element);
         }
       });
 
       // Remove article tags
-      const articleTags = document.querySelectorAll(
-        'meta[property="article:tag"]'
-      );
+      const articleTags = document.querySelectorAll('meta[property="article:tag"]');
       articleTags.forEach((tag) => document.head.removeChild(tag));
     };
   }, []);
@@ -282,10 +258,8 @@ const SingleBlog: React.FC = () => {
   const DeleteComment = async (commentID: string) => {
     setDeletingComment(true);
     const r = await PerformRequest<NonPaginatedResponse<BlogCommentProps>>({
-      route: Endpoints.GetDeleteCommentFromBlog(blogID as string, commentID)
-        .route,
-      method: Endpoints.GetDeleteCommentFromBlog(blogID as string, commentID)
-        .method,
+      route: Endpoints.GetDeleteCommentFromBlog(blogID as string, commentID).route,
+      method: Endpoints.GetDeleteCommentFromBlog(blogID as string, commentID).method,
       callback: () => {
         setDeletingComment(false);
       },
@@ -398,7 +372,7 @@ const SingleBlog: React.FC = () => {
               aria-label="Home"
             >
               <img
-                src={LogoSmall}
+                src={context?.assets?.logos?.legacy}
                 alt="Logo"
                 className="single-blog-logo-img"
               />
@@ -439,16 +413,11 @@ const SingleBlog: React.FC = () => {
                         <Menu.Item
                           key={lang.code}
                           onClick={() => changeLanguage(lang.code)}
-                          className={`language-item ${
-                            i18n.language === lang.code ? "active" : ""
-                          }`}
+                          className={`language-item ${i18n.language === lang.code ? "active" : ""}`}
                         >
                           <Group gap="sm" align="center">
                             <Text>{lang.flag}</Text>
-                            <Text
-                              size="sm"
-                              fw={i18n.language === lang.code ? 700 : 500}
-                            >
+                            <Text size="sm" fw={i18n.language === lang.code ? 700 : 500}>
                               {lang.name}
                             </Text>
                           </Group>
@@ -535,16 +504,11 @@ const SingleBlog: React.FC = () => {
                         <Menu.Item
                           key={lang.code}
                           onClick={() => changeLanguage(lang.code)}
-                          className={`language-item ${
-                            i18n.language === lang.code ? "active" : ""
-                          }`}
+                          className={`language-item ${i18n.language === lang.code ? "active" : ""}`}
                         >
                           <Group gap="sm" align="center">
                             <Text>{lang.flag}</Text>
-                            <Text
-                              size="sm"
-                              fw={i18n.language === lang.code ? 700 : 500}
-                            >
+                            <Text size="sm" fw={i18n.language === lang.code ? 700 : 500}>
                               {lang.name}
                             </Text>
                           </Group>
@@ -607,9 +571,7 @@ const SingleBlog: React.FC = () => {
                     {/* Author and Date */}
                     <Text size="sm" className="blog-meta" mb="lg">
                       {t("blog.by")} {data.data.createdBy} •{" "}
-                      {dayjs(data.data.updatedAt).format(
-                        "MMMM D, YYYY • h:mm A"
-                      )}
+                      {dayjs(data.data.updatedAt).format("MMMM D, YYYY • h:mm A")}
                     </Text>
                   </div>
                 </Group>
@@ -641,28 +603,15 @@ const SingleBlog: React.FC = () => {
                             loading={isTogglingLike}
                             className="like-button"
                           >
-                            {isLiked ? (
-                              <IconHeartFilled size={20} />
-                            ) : (
-                              <IconHeart size={20} />
-                            )}
+                            {isLiked ? <IconHeartFilled size={20} /> : <IconHeart size={20} />}
                           </ActionIcon>
                         </Popover.Target>
                         <Popover.Dropdown className="login-popover">
                           <Stack gap="md" align="center" p="sm">
-                            <Text
-                              size="sm"
-                              fw={600}
-                              className="login-popover-title"
-                              ta="center"
-                            >
+                            <Text size="sm" fw={600} className="login-popover-title" ta="center">
                               {t("blog.loginToLike")}
                             </Text>
-                            <Text
-                              size="xs"
-                              className="login-popover-subtitle"
-                              ta="center"
-                            >
+                            <Text size="xs" className="login-popover-subtitle" ta="center">
                               {t("blog.loginSubtitle")}
                             </Text>
                             <Group gap="xs" mt="xs">
@@ -700,8 +649,7 @@ const SingleBlog: React.FC = () => {
                         </Popover.Dropdown>
                       </Popover>
                       <Text size="sm" fw={600} className="engagement-text">
-                        {likesCount}{" "}
-                        {likesCount === 1 ? t("blog.like") : t("blog.likes")}
+                        {likesCount} {likesCount === 1 ? t("blog.like") : t("blog.likes")}
                       </Text>
                     </Group>
 
@@ -724,9 +672,7 @@ const SingleBlog: React.FC = () => {
                         onClick={scrollToComments}
                       >
                         {comments.length}{" "}
-                        {comments.length === 1
-                          ? t("blog.comment")
-                          : t("blog.comments")}
+                        {comments.length === 1 ? t("blog.comment") : t("blog.comments")}
                       </Text>
                     </Group>
                   </Group>
@@ -753,25 +699,14 @@ const SingleBlog: React.FC = () => {
               />
 
               {/* Comments Section */}
-              <Card
-                ref={commentsRef}
-                className="comments-section"
-                radius="xl"
-                p="xl"
-                mt="xl"
-              >
+              <Card ref={commentsRef} className="comments-section" radius="xl" p="xl" mt="xl">
                 <Text size="xl" fw={700} className="comments-title" mb="lg">
                   {t("blog.commentsCount", { count: comments.length })}
                 </Text>
 
                 {/* Add Comment Form */}
                 {studentProfile?.data ? (
-                  <Paper
-                    className="add-comment-form"
-                    p="lg"
-                    radius="lg"
-                    mb="xl"
-                  >
+                  <Paper className="add-comment-form" p="lg" radius="lg" mb="xl">
                     <Group align="flex-start" gap="md">
                       <Avatar size="md" color="violet">
                         <IconUser size={20} />
@@ -811,9 +746,7 @@ const SingleBlog: React.FC = () => {
                 ) : (
                   <Paper className="login-prompt" p="lg" radius="lg" mb="xl">
                     <Group justify="center" align="center" gap="md">
-                      <Text className="login-prompt-text">
-                        {t("blog.loginToComment")}
-                      </Text>
+                      <Text className="login-prompt-text">{t("blog.loginToComment")}</Text>
                       <Button
                         variant="outline"
                         color="violet"
@@ -831,12 +764,7 @@ const SingleBlog: React.FC = () => {
                 <Stack gap="lg">
                   {comments.length > 0 ? (
                     comments.map((comment, index) => (
-                      <Paper
-                        key={comment.id || index}
-                        className="comment-item"
-                        p="lg"
-                        radius="lg"
-                      >
+                      <Paper key={comment.id || index} className="comment-item" p="lg" radius="lg">
                         <Group align="flex-start" gap="md">
                           <Avatar size="md" color="violet">
                             <IconUser size={20} />
@@ -848,22 +776,17 @@ const SingleBlog: React.FC = () => {
                               </Text>
                               <Group gap="xs" align="center">
                                 <Text size="sm" className="comment-date">
-                                  {dayjs(comment.createdAt).format(
-                                    "MMMM D, YYYY • h:mm A"
-                                  )}
+                                  {dayjs(comment.createdAt).format("MMMM D, YYYY • h:mm A")}
                                 </Text>
                                 {/* Only show delete button if user owns the comment */}
-                                {studentProfile?.data?.id ===
-                                  comment.studentID && (
+                                {studentProfile?.data?.id === comment.studentID && (
                                   <ActionIcon
                                     variant="subtle"
                                     color="red"
                                     size="sm"
                                     radius="xl"
                                     className="delete-comment-btn"
-                                    onClick={() =>
-                                      handleDeleteClick(comment.id)
-                                    }
+                                    onClick={() => handleDeleteClick(comment.id)}
                                     disabled={isDeletingComment}
                                   >
                                     <IconTrash size={14} />
@@ -871,9 +794,7 @@ const SingleBlog: React.FC = () => {
                                 )}
                               </Group>
                             </Group>
-                            <Text className="comment-content">
-                              {comment.content}
-                            </Text>
+                            <Text className="comment-content">{comment.content}</Text>
                           </Stack>
                         </Group>
                       </Paper>
@@ -885,9 +806,7 @@ const SingleBlog: React.FC = () => {
                         <Text size="lg" fw={600} className="no-comments-title">
                           {t("blog.noComments")}
                         </Text>
-                        <Text className="no-comments-subtitle">
-                          {t("blog.firstComment")}
-                        </Text>
+                        <Text className="no-comments-subtitle">{t("blog.firstComment")}</Text>
                       </Stack>
                     </Paper>
                   )}
@@ -916,11 +835,7 @@ const SingleBlog: React.FC = () => {
                     <Text size="xl" fw={700} className="delete-modal-title">
                       {t("blog.deleteComment")}
                     </Text>
-                    <Text
-                      size="md"
-                      className="delete-modal-subtitle"
-                      ta="center"
-                    >
+                    <Text size="md" className="delete-modal-subtitle" ta="center">
                       {t("blog.deleteConfirmation")}
                     </Text>
                   </Stack>

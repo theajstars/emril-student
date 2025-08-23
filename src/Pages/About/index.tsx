@@ -17,7 +17,7 @@ import React, { useContext, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { AllFatherContext } from "../../App";
-import { LogoSmall } from "../../Lib/data";
+
 import LanguageSelector from "../../Lib/i18n/LanguageSelector";
 
 import "./styles.scss";
@@ -123,7 +123,7 @@ const About: React.FC = () => {
         <Container size="xl">
           <Group justify="space-between" align="center" h={80}>
             <Link to="/">
-              <img className="logo" src={LogoSmall} alt="EmRil Academy Logo" />
+              <img className="logo" src={context?.assets?.logos?.legacy} alt="EmRil Academy Logo" />
             </Link>
             <Group gap="md">
               <LanguageSelector />

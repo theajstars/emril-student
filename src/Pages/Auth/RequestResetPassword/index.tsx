@@ -1,16 +1,12 @@
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
 
 import { useNavigate } from "react-router-dom";
 
 import { Container, Paper, Title, Text, Group, Stack } from "@mantine/core";
 import { Button, TextInput } from "@mantine/core";
-import {
-  IconMail,
-  IconCheck,
-  IconX,
-  IconAlertTriangle,
-} from "@tabler/icons-react";
-import { LogoSmall, AppName } from "../../../Lib/data";
+import { IconMail, IconCheck, IconX, IconAlertTriangle } from "@tabler/icons-react";
+import { AppName } from "../../../Lib/data";
+import { AllFatherContext } from "../../../App";
 
 import { useTranslation } from "react-i18next";
 
@@ -31,11 +27,11 @@ const RequestResetPassword: React.FC = () => {
       email: "",
     },
     validate: {
-      email: (value) =>
-        validateEmail(value) ? null : t("auth.resetPassword.emailLabelError"),
+      email: (value) => (validateEmail(value) ? null : t("auth.resetPassword.emailLabelError")),
     },
   });
 
+  const context = useContext(AllFatherContext);
   const [isLoading, setLoading] = useState(false);
   const [status, setStatus] = useState<number | null>(null);
 
@@ -71,12 +67,7 @@ const RequestResetPassword: React.FC = () => {
         <Text ta="center" c="dimmed">
           {t("auth.resetPassword.successMessage")}
         </Text>
-        <Button
-          mt="lg"
-          fullWidth
-          radius="md"
-          onClick={() => navigate("/login")}
-        >
+        <Button mt="lg" fullWidth radius="md" onClick={() => navigate("/login")}>
           {t("auth.resetPassword.backToLogin")}
         </Button>
       </Paper>
@@ -131,7 +122,7 @@ const RequestResetPassword: React.FC = () => {
       <Container size="sm" className="login-container">
         <div className="login-content">
           <div className="logo-section">
-            <img src={LogoSmall} alt={AppName} className="logo" />
+            <img src={context?.assets?.logos?.legacy} alt={AppName} className="logo" />
             <Title order={1} className="app-title">
               {AppName}
             </Title>
@@ -177,12 +168,7 @@ const RequestResetPassword: React.FC = () => {
                   >
                     {t("auth.resetPassword.submit")}
                   </Button>
-                  <Button
-                    variant="subtle"
-                    fullWidth
-                    mt="xs"
-                    onClick={() => navigate("/login")}
-                  >
+                  <Button variant="subtle" fullWidth mt="xs" onClick={() => navigate("/login")}>
                     {t("auth.resetPassword.backToLogin")}
                   </Button>
                 </Stack>

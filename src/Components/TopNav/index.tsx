@@ -21,7 +21,7 @@ import { IconMenu2 } from "@tabler/icons-react";
 
 import { motion } from "framer-motion";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Colors, LogoSmall } from "../../Lib/data";
+import { Colors } from "../../Lib/data";
 import { AllFatherContext } from "../../App";
 import "./styles.scss";
 import { RouteList } from "../../Lib/routes";
@@ -92,7 +92,7 @@ const TopNav: React.FC = () => {
           style={{ minHeight: 48, height: 48 }}
         >
           {/* Logo */}
-          <Avatar src={LogoSmall} size={32} radius={8} alt="Logo" />
+          <Avatar src={allFatherContext?.assets?.logos?.legacy} size={32} radius={8} alt="Logo" />
           <Group gap={2}>
             {/* Theme toggler */}
             <ActionIcon
@@ -196,7 +196,7 @@ const TopNav: React.FC = () => {
         <header className={"header flex-row align-center justify-between"}>
           <div style={{ display: "flex", alignItems: "center" }}>
             <Link to="/">
-              <img src={LogoSmall} alt="logo" className="logo" />
+              <img src={allFatherContext?.assets?.logos?.legacy} alt="logo" className="logo" />
             </Link>
             <ActionIcon
               variant="subtle"
@@ -320,7 +320,11 @@ const TopNav: React.FC = () => {
         title={
           <Group justify="space-between" align="center" w="100%">
             <Link to="/">
-              <img src={LogoSmall} alt="logo" style={{ width: 40, height: 40 }} />
+              <img
+                src={allFatherContext?.assets?.logos?.legacy}
+                alt="logo"
+                style={{ width: 40, height: 40 }}
+              />
             </Link>
             <ActionIcon variant="subtle" size="lg" onClick={toggle}>
               <IconX size={24} />

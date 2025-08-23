@@ -44,7 +44,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { AllFatherContext } from "../../App";
 import JumboStudents from "../../Assets/IMG/jumbo-students-2.jpg";
 // import JumboStudents from "../../Assets/IMG/jumbo-students.jpg";
-import { AppDomain, AppLocation, LogoSmall } from "../../Lib/data";
+import { AppDomain, AppLocation } from "../../Lib/data";
 import LanguageSelector from "../../Lib/i18n/LanguageSelector";
 
 import MegaLoader from "../../Components/MegaLoader";
@@ -237,7 +237,11 @@ const Home: React.FC = () => {
             <Group justify="space-between" align="center" h={80}>
               {/* Logo */}
               <Group gap="md">
-                <img className="logo" src={LogoSmall} alt={t("common.logoAlt")} />
+                <img
+                  className="logo"
+                  src={context?.assets?.logos?.legacy}
+                  alt={t("common.logoAlt")}
+                />
               </Group>
 
               {/* Desktop Navigation */}
@@ -320,7 +324,7 @@ const Home: React.FC = () => {
           <Container size="xl" h="100%">
             <Group justify="space-between" align="center" h={80}>
               <img
-                src={LogoSmall}
+                src={context?.assets?.logos?.legacy}
                 alt="Emril Academy Logo"
                 style={{
                   width: 50,
@@ -1038,7 +1042,11 @@ const Home: React.FC = () => {
                 {/* Company Info */}
                 <Grid.Col span={{ base: 12, md: 4 }}>
                   <Group gap="md" align="center" mb="lg">
-                    <img src={LogoSmall} alt="Emril Academy Logo" className="footer-logo" />
+                    <img
+                      src={context?.assets?.logos?.legacy}
+                      alt="Emril Academy Logo"
+                      className="footer-logo"
+                    />
                     <Text fw={700} size="xl" className="footer-title">
                       Emril Academy
                     </Text>

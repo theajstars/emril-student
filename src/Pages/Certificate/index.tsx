@@ -1,10 +1,12 @@
-import { useRef } from "react";
+import { useRef, useContext } from "react";
 import { Button, Group } from "@mantine/core";
 import { IconDownload } from "@tabler/icons-react";
-import { AppName, LogoSmall } from "../../Lib/data";
+import { AppName } from "../../Lib/data";
+import { AllFatherContext } from "../../App";
 import "./styles.scss";
 
 export default function Certificate() {
+  const context = useContext(AllFatherContext);
   const data = {
     name: "John Doe",
     course: "React Course",
@@ -95,28 +97,14 @@ export default function Certificate() {
             </defs>
             <ellipse cx="900" cy="-80" rx="320" ry="180" fill="url(#wave1)" />
             <ellipse cx="200" cy="780" rx="320" ry="180" fill="url(#wave2)" />
-            <ellipse
-              cx="1050"
-              cy="650"
-              rx="90"
-              ry="60"
-              fill="#a084ee"
-              fillOpacity="0.08"
-            />
-            <ellipse
-              cx="50"
-              cy="50"
-              rx="90"
-              ry="60"
-              fill="#845ef7"
-              fillOpacity="0.07"
-            />
+            <ellipse cx="1050" cy="650" rx="90" ry="60" fill="#a084ee" fillOpacity="0.08" />
+            <ellipse cx="50" cy="50" rx="90" ry="60" fill="#845ef7" fillOpacity="0.07" />
           </svg>
         </div>
         <div className="certificate-content">
           {/* Logo */}
           <div className="certificate-header">
-            <img src={LogoSmall} alt="logo" className="cert-logo" />
+            <img src={context?.assets?.logos?.legacy} alt="logo" className="cert-logo" />
           </div>
           <div
             className="cert-title"
@@ -178,9 +166,8 @@ export default function Certificate() {
               textAlign: "center",
             }}
           >
-            The bearer of this professional certificate has demonstrated a
-            fundamental level of mastery and passed the core competencies for
-            this course.
+            The bearer of this professional certificate has demonstrated a fundamental level of
+            mastery and passed the core competencies for this course.
           </div>
           <div
             className="cert-footer-row"
@@ -200,24 +187,15 @@ export default function Certificate() {
                 gap: 8,
               }}
             >
-              <div
-                className="cert-signature"
-                style={{ margin: 0, marginBottom: 8 }}
-              >
+              <div className="cert-signature" style={{ margin: 0, marginBottom: 8 }}>
                 <img
                   src="https://svgshare.com/i/12uA.svg"
                   alt="signature"
                   style={{ height: 36, marginRight: 8 }}
                 />
-                <span
-                  style={{ color: "#18181b", fontWeight: 600, fontSize: 15 }}
-                >
-                  Director
-                </span>
+                <span style={{ color: "#18181b", fontWeight: 600, fontSize: 15 }}>Director</span>
               </div>
-              <span style={{ color: "#888", fontSize: 14, fontWeight: 500 }}>
-                {AppName}
-              </span>
+              <span style={{ color: "#888", fontSize: 14, fontWeight: 500 }}>{AppName}</span>
             </div>
             <div
               style={{
@@ -227,9 +205,7 @@ export default function Certificate() {
                 gap: 6,
               }}
             >
-              <span style={{ color: "#888", fontSize: 14 }}>
-                Issued: {data.date}
-              </span>
+              <span style={{ color: "#888", fontSize: 14 }}>Issued: {data.date}</span>
               <span style={{ color: "#888", fontSize: 14 }}>ID: {data.id}</span>
             </div>
           </div>
