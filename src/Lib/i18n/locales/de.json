@@ -281,6 +281,7 @@
   "auth": {
     "login": "Anmelden",
     "signup": "Registrieren",
+    "usePassword": "Passwort verwenden",
     "email": "E-Mail",
     "password": "Passwort",
     "confirmPassword": "Passwort bestätigen",

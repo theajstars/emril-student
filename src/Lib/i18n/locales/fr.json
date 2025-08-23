@@ -283,6 +283,7 @@
     "signup": "S'inscrire",
     "email": "E-mail",
     "password": "Mot de passe",
+    "usePassword": "Utiliser le mot de passe",
     "confirmPassword": "Confirmer le mot de passe",
     "firstName": "Prénom",
     "lastName": "Nom",

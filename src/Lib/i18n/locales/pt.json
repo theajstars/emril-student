@@ -144,10 +144,12 @@
   "auth": {
     "login": "Entrar",
     "signup": "Cadastrar",
+    "usePassword": "Usar Senha",
     "email": "Email",
     "password": "Senha",
     "confirmPassword": "Confirmar Senha",
     "firstName": "Nome",
+
     "lastName": "Sobrenome",
     "forgotPassword": "Esqueceu a Senha?",
     "userNotFound": "Usuário não encontrado!",
