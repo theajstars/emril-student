@@ -44,7 +44,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { AllFatherContext } from "../../App";
 import JumboStudents from "../../Assets/IMG/jumbo-students-2.jpg";
 // import JumboStudents from "../../Assets/IMG/jumbo-students.jpg";
-import { AppDomain, AppLocation } from "../../Lib/data";
+import { AppDomain, AppLocation, SocialMediaLinks } from "../../Lib/data";
 import LanguageSelector from "../../Lib/i18n/LanguageSelector";
 
 import MegaLoader from "../../Components/MegaLoader";
@@ -1153,7 +1153,7 @@ const Home: React.FC = () => {
                       size="lg"
                       radius="md"
                       component="a"
-                      href="https://facebook.com/emrilacademy"
+                      href={SocialMediaLinks.facebook}
                       target="_blank"
                       className="social-icon"
                     >
@@ -1165,7 +1165,7 @@ const Home: React.FC = () => {
                       size="lg"
                       radius="md"
                       component="a"
-                      href="https://twitter.com/emrilacademy"
+                      href={SocialMediaLinks.twitter}
                       target="_blank"
                       className="social-icon"
                     >
@@ -1177,7 +1177,7 @@ const Home: React.FC = () => {
                       size="lg"
                       radius="md"
                       component="a"
-                      href="https://instagram.com/emrilacademy"
+                      href={SocialMediaLinks.instagram}
                       target="_blank"
                       className="social-icon"
                     >
@@ -1189,7 +1189,7 @@ const Home: React.FC = () => {
                       size="lg"
                       radius="md"
                       component="a"
-                      href="https://linkedin.com/company/emrilacademy"
+                      href={SocialMediaLinks.linkedin}
                       target="_blank"
                       className="social-icon"
                     >
@@ -1201,36 +1201,13 @@ const Home: React.FC = () => {
                       size="lg"
                       radius="md"
                       component="a"
-                      href="https://youtube.com/@emrilacademy"
+                      href={SocialMediaLinks.youtube}
                       target="_blank"
                       className="social-icon"
                     >
                       <IconBrandYoutube size={18} />
                     </ActionIcon>
                   </Group>
-
-                  {/* Newsletter Signup */}
-                  <div className="newsletter-signup" style={{ marginTop: "1.5rem" }}>
-                    <Text size="sm" fw={500} mb="xs">
-                      Stay Updated
-                    </Text>
-                    <Group gap="xs">
-                      <TextInput
-                        placeholder="Enter email"
-                        size="xs"
-                        style={{ flex: 1 }}
-                        radius="md"
-                      />
-                      <ActionIcon
-                        variant="gradient"
-                        gradient={{ from: "violet", to: "blue" }}
-                        size="lg"
-                        radius="md"
-                      >
-                        <IconMail size={16} />
-                      </ActionIcon>
-                    </Group>
-                  </div>
                 </Grid.Col>
               </Grid>
             </div>

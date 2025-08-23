@@ -76,3 +76,11 @@ export const YesOrNoList = [
 
 export const AppDomain = "emrilacademy.com";
 export const AppLocation = "10 Adeyemi Odukomaya, Magodo, Lagos, Nigeria";
+
+export const SocialMediaLinks = {
+  instagram: "https://www.instagram.com/emrilacademy",
+  linkedin: "https://www.linkedin.com/company/emrilacademy",
+  youtube: "https://www.youtube.com/@emrilacademy",
+  facebook: "https://www.facebook.com/emrilacademy",
+  twitter: "https://www.twitter.com/emrilacademy",
+};

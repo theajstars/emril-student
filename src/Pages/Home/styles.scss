@@ -392,23 +392,7 @@ body,
     }
   }
 
-  .newsletter-signup {
-    .mantine-TextInput-root {
-      .mantine-TextInput-input {
-        background: var(--mantine-color-dark-6);
-        border: 1px solid var(--mantine-color-dark-4);
-        color: #fff;
 
-        &::placeholder {
-          color: var(--mantine-color-gray-5);
-        }
-
-        &:focus {
-          border-color: var(--mantine-color-violet-6);
-        }
-      }
-    }
-  }
 
   .footer-bottom {
     padding-top: 1.5rem;
