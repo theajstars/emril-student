@@ -120,7 +120,10 @@ export default function App() {
 
   const { data: isDiscountOngoing, isLoading: isEarlyBirdDiscountLoading } = usePerformRequest<
     NonPaginatedResponse<{
-      isDiscountOngoing: boolean;
+      isDiscountOngoing: {
+        isDiscountOngoing: boolean;
+        discount: number;
+      };
     }>
   >({
     method: Endpoints.GetStudentEarlyBirdDiscount().method,
@@ -337,7 +340,10 @@ export default function App() {
             profile: profile?.data || null,
             locationInformation: locationInformation ?? null,
             isLocationInformationLoading,
-            isDiscountOngoing: isDiscountOngoing?.data?.isDiscountOngoing || false,
+            isDiscountOngoing: isDiscountOngoing?.data?.isDiscountOngoing || {
+              isDiscountOngoing: false,
+              discount: 0,
+            },
 
             reloadLocationInformation: GetLocationInformationUsingIpAddress,
             logout,

@@ -8,6 +8,9 @@ export type AllFatherContextProps =
       locationInformation: LocationInformationProps | null;
       isLocationInformationLoading: boolean;
       reloadLocationInformation: () => void;
-      isDiscountOngoing: boolean;
+      isDiscountOngoing: {
+        isDiscountOngoing: boolean;
+        discount: number;
+      };
     }
   | undefined;
