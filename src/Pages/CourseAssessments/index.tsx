@@ -86,7 +86,7 @@ const CourseAssessments: React.FC = () => {
                 onClick={() => navigate(-1)}
                 size="sm"
               >
-                Back to Course
+                {t("navigation.backToCourse")}
               </Button>
             </Link>
           )}

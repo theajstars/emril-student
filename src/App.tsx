@@ -33,7 +33,7 @@ import SingleCourse from "./Pages/SingleCourse";
 
 import { useCountryDetection } from "./Hooks";
 import { Endpoints } from "./Lib/endpoints";
-import { NonPaginatedResponse } from "./Lib/responses";
+import { AssetsResponse, NonPaginatedResponse } from "./Lib/responses";
 import { PerformRequest, usePerformRequest } from "./Lib/usePerformRequest";
 import Account from "./Pages/Account";
 import CompleteResetPassword from "./Pages/Auth/CompleteResetPassword";
@@ -59,7 +59,7 @@ import SingleRecording from "./Pages/SingleRecording";
 import TermsAndConditions from "./Pages/TermsAndConditions";
 import VerifyEmail from "./Pages/VerifyEmail";
 import "./styles/index.scss";
-import { getIpAddress } from "./Lib/methods";
+import { GetAssets, getIpAddress } from "./Lib/methods";
 import { HttpSuccessCodesObj } from "./Lib/data";
 import Test from "./Pages/Test";
 import About from "./Pages/About";
@@ -332,6 +332,15 @@ export default function App() {
     document.documentElement.setAttribute("data-theme", theme);
   }, []);
 
+  const [assets, setAssets] = useState<AssetsResponse | null>(null);
+  useEffect(() => {
+    GetAssets().then((a) => {
+      if (a) {
+        setAssets(a);
+      }
+    });
+  }, []);
+
   return (
     <MantineProvider theme={mantineTheme} defaultColorScheme={theme}>
       <LanguageProvider>
@@ -350,6 +359,7 @@ export default function App() {
             theme,
             setTheme,
             toggleTheme,
+            assets: assets ?? null,
           }}
         >
           <Notifications

@@ -83,12 +83,13 @@ const LessonMaterials: React.FC = () => {
 
   const getFileType = (filename: string) => {
     const ext = filename.split(".").pop()?.toLowerCase();
-    if (["ppt", "pptx"].includes(ext!)) return "PowerPoint";
-    if (["doc", "docx"].includes(ext!)) return "Word";
-    if (["xls", "xlsx"].includes(ext!)) return "Excel";
-    if (["pdf"].includes(ext!)) return "PDF";
-    if (["zip", "rar", "7z"].includes(ext!)) return "Archive";
-    if (["jpg", "jpeg", "png", "gif", "bmp", "svg", "webp"].includes(ext!)) return "Image";
+    if (["ppt", "pptx"].includes(ext!)) return t("ui.fileTypes.powerpoint");
+    if (["doc", "docx"].includes(ext!)) return t("ui.fileTypes.word");
+    if (["xls", "xlsx"].includes(ext!)) return t("ui.fileTypes.excel");
+    if (["pdf"].includes(ext!)) return t("ui.fileTypes.pdf");
+    if (["zip", "rar", "7z"].includes(ext!)) return t("ui.fileTypes.archive");
+    if (["jpg", "jpeg", "png", "gif", "bmp", "svg", "webp"].includes(ext!))
+      return t("ui.fileTypes.image");
     if (
       [
         "js",
@@ -107,9 +108,9 @@ const LessonMaterials: React.FC = () => {
         "json",
       ].includes(ext!)
     )
-      return "Code";
-    if (["txt", "md", "rtf"].includes(ext!)) return "Text";
-    return "File";
+      return t("ui.fileTypes.code");
+    if (["txt", "md", "rtf"].includes(ext!)) return t("ui.fileTypes.text");
+    return t("ui.fileTypes.file");
   };
 
   return (
@@ -133,10 +134,10 @@ const LessonMaterials: React.FC = () => {
           <Table className="materials-table" striped highlightOnHover>
             <Table.Thead>
               <Table.Tr>
-                <Table.Th>Material Title</Table.Th>
-                <Table.Th>Description</Table.Th>
-                <Table.Th>Files Count</Table.Th>
-                <Table.Th>Actions</Table.Th>
+                <Table.Th>{t("lessonMaterials.materialTitle")}</Table.Th>
+                <Table.Th>{t("lessonMaterials.description")}</Table.Th>
+                <Table.Th>{t("lessonMaterials.filesCount")}</Table.Th>
+                <Table.Th>{t("lessonMaterials.actions")}</Table.Th>
               </Table.Tr>
             </Table.Thead>
             <Table.Tbody>
@@ -158,11 +159,11 @@ const LessonMaterials: React.FC = () => {
                   </Table.Td>
                   <Table.Td className="files-count-cell">
                     <Badge color="violet" variant="light" size="sm">
-                      {material.files ? material.files.length : 0} files
+                      {material.files ? material.files.length : 0} {t("lessonMaterials.files")}
                     </Badge>
                   </Table.Td>
                   <Table.Td className="actions-cell">
-                    <Tooltip label="View Files" withArrow>
+                    <Tooltip label={t("lessonMaterials.viewFiles")} withArrow>
                       <ActionIcon
                         color="violet"
                         size="md"
@@ -193,7 +194,8 @@ const LessonMaterials: React.FC = () => {
               {selectedMaterial?.title}
             </Text>
             <Badge color="violet" variant="light">
-              {selectedMaterial?.files ? selectedMaterial.files.length : 0} files
+              {selectedMaterial?.files ? selectedMaterial.files.length : 0}{" "}
+              {t("lessonMaterials.files")}
             </Badge>
           </Group>
         }
@@ -255,7 +257,7 @@ const LessonMaterials: React.FC = () => {
 
             <Group justify="flex-end" mt="xl">
               <Button variant="subtle" onClick={closeModal}>
-                Close
+                {t("lessonMaterials.close")}
               </Button>
             </Group>
           </div>

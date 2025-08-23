@@ -90,3 +90,9 @@ export type FlutterwaveInitiatePaymentResponse = {
   };
   transaction: TransactionProps;
 };
+
+export type AssetsResponse = {
+  logos: {
+    legacy: string;
+  };
+};

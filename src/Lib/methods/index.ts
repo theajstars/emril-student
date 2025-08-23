@@ -1,7 +1,10 @@
 import { notifications } from "@mantine/notifications";
 
-import { AppDomain, Colors } from "../data";
+import { AppDomain, Colors, HttpSuccessCodesObj } from "../data";
 import { CurrencyProps } from "../types";
+import { PerformRequest } from "../usePerformRequest";
+import { AssetsResponse, NonPaginatedResponse } from "../responses";
+import { Endpoints } from "../endpoints";
 
 export const validateEmail = (email: string, isCustomDomain?: boolean) => {
   const re = isCustomDomain
@@ -234,5 +237,21 @@ export const getCurrencySymbol = (currency?: CurrencyProps) => {
       return "CA$";
     default:
       return "$";
+  }
+};
+
+export const GetAssets = async () => {
+  try {
+    const r = await PerformRequest<NonPaginatedResponse<AssetsResponse>>({
+      method: Endpoints.GetAssets().method,
+      route: Endpoints.GetAssets().route,
+    });
+    if (r && r.status === HttpSuccessCodesObj.Success) {
+      return r?.data?.data;
+    } else {
+      return null;
+    }
+  } catch (e) {
+    return null;
   }
 };

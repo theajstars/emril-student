@@ -1,4 +1,3 @@
-import LogoSmall from "../../Assets/IMG/LogoSmall.png";
 import { HttpErrorCodesProps, HttpSuccessCodesProps, ProfileTypeProps } from "../types";
 import FlutterwaveLogoFull from "../../Assets/IMG/flutterwave-full.svg";
 import FlutterwaveLogoSmall from "../../Assets/IMG/flutterwave-small.svg";
@@ -37,7 +36,7 @@ export const Colors = {
   Transparent: "var(--transparent)",
 };
 export const ValidIDLength = 32;
-export { StripeLogo, LogoSmall, FlutterwaveLogoFull, FlutterwaveLogoSmall, PaystackLogo };
+export { StripeLogo, FlutterwaveLogoFull, FlutterwaveLogoSmall, PaystackLogo };
 
 export const HttpSuccessCodes: HttpSuccessCodesProps[] = [200, 201];
 export const HttpErrorCodes: HttpErrorCodesProps[] = [400, 401, 402, 403, 404, 409, 500];

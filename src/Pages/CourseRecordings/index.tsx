@@ -62,10 +62,8 @@ const CourseRecordings: React.FC = () => {
   const { data: teacher, isLoading: isLoadingTeacher } = usePerformRequest<
     NonPaginatedResponse<TeacherProfileProps>
   >({
-    method: Endpoints.GetSingleTeacherProfile(course?.data?.teacherID as string)
-      .method,
-    route: Endpoints.GetSingleTeacherProfile(course?.data?.teacherID as string)
-      .route,
+    method: Endpoints.GetSingleTeacherProfile(course?.data?.teacherID as string).method,
+    route: Endpoints.GetSingleTeacherProfile(course?.data?.teacherID as string).route,
   });
 
   const [pagination, setPagination] = useState<PaginationProps>({
@@ -157,12 +155,7 @@ const CourseRecordings: React.FC = () => {
   if (!course?.data) {
     return (
       <Container size="lg" py="xl">
-        <Alert
-          icon={<IconBook size={20} />}
-          title="Course Not Found"
-          color="red"
-          variant="light"
-        >
+        <Alert icon={<IconBook size={20} />} title="Course Not Found" color="red" variant="light">
           <Text>The course you're looking for doesn't exist.</Text>
         </Alert>
       </Container>
@@ -186,7 +179,7 @@ const CourseRecordings: React.FC = () => {
                 onClick={() => navigate(`/d/course/${courseID}`)}
                 mb="md"
               >
-                Back to Course
+                {t("navigation.backToCourse")}
               </Button>
               <Title order={1} className="page-title">
                 {t("courses.courseRecordings")}
@@ -195,12 +188,7 @@ const CourseRecordings: React.FC = () => {
                 {course.data.name}
               </Text>
             </div>
-            <Badge
-              size="lg"
-              variant="light"
-              color="blue"
-              leftSection={<IconVideo size={16} />}
-            >
+            <Badge size="lg" variant="light" color="blue" leftSection={<IconVideo size={16} />}>
               {filteredLessons.length} {t("courses.lessonRecordings")}
             </Badge>
           </Group>
@@ -246,21 +234,15 @@ const CourseRecordings: React.FC = () => {
                 <Stack gap="md">
                   <div>
                     <Text size="sm" fw={500} mb="xs">
-                      Course Status
+                      {t("courses.courseStatus")}
                     </Text>
-                    <Badge
-                      color={course.data.isActive ? "green" : "red"}
-                      variant="light"
-                      size="lg"
-                    >
-                      {course.data.isActive
-                        ? t("common.active")
-                        : t("common.inactive")}
+                    <Badge color={course.data.isActive ? "green" : "red"} variant="light" size="lg">
+                      {course.data.isActive ? t("common.active") : t("common.inactive")}
                     </Badge>
                   </div>
                   <div>
                     <Text size="sm" fw={500} mb="xs">
-                      Total Lessons
+                      {t("courses.totalLessons")}
                     </Text>
                     <Text size="lg" fw={600} c={Colors.PurplePrimary}>
                       {lessons?.data?.length || 0}
@@ -293,12 +275,7 @@ const CourseRecordings: React.FC = () => {
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ duration: 0.6, delay: 0.1 * index }}
                     >
-                      <Card
-                        withBorder
-                        p="lg"
-                        radius="md"
-                        className="recording-card"
-                      >
+                      <Card withBorder p="lg" radius="md" className="recording-card">
                         <Grid gutter="lg">
                           {/* Lesson Info */}
                           <Grid.Col span={{ base: 12, md: 8 }}>
@@ -314,21 +291,14 @@ const CourseRecordings: React.FC = () => {
                                 <Title order={4} mb="xs">
                                   {
                                     lessons?.data?.find(
-                                      (lesson) =>
-                                        lesson.id === recording.lessonID
+                                      (lesson) => lesson.id === recording.lessonID
                                     )?.title
                                   }
                                 </Title>
-                                <Text
-                                  c="dimmed"
-                                  size="sm"
-                                  mb="md"
-                                  lineClamp={2}
-                                >
+                                <Text c="dimmed" size="sm" mb="md" lineClamp={2}>
                                   {
                                     lessons?.data?.find(
-                                      (lesson) =>
-                                        lesson.id === recording.lessonID
+                                      (lesson) => lesson.id === recording.lessonID
                                     )?.description
                                   }
                                 </Text>
@@ -336,13 +306,8 @@ const CourseRecordings: React.FC = () => {
                                 <div className="flex-row align-center">
                                   <IconCalendar />
                                   <Text ml={5} fz="sm">
-                                    {dayjs(recording.createdAt).format(
-                                      "ddd, DD MMM YYYY"
-                                    )}{" "}
-                                    at{" "}
-                                    {dayjs(recording.createdAt).format(
-                                      "hh:mm A"
-                                    )}
+                                    {dayjs(recording.createdAt).format("ddd, DD MMM YYYY")} at{" "}
+                                    {dayjs(recording.createdAt).format("hh:mm A")}
                                   </Text>
                                 </div>
                                 <br />
@@ -350,9 +315,7 @@ const CourseRecordings: React.FC = () => {
                                   <Button
                                     variant="outline"
                                     color={Colors.PurplePrimary}
-                                    onClick={() =>
-                                      navigate(`/d/recording/${recording.id}`)
-                                    }
+                                    onClick={() => navigate(`/d/recording/${recording.id}`)}
                                   >
                                     {t("common.view")}
                                   </Button>
@@ -380,8 +343,7 @@ const CourseRecordings: React.FC = () => {
                   className="no-recordings-alert"
                 >
                   <Text>
-                    No recordings found for this course. Check back later for
-                    new content!
+                    No recordings found for this course. Check back later for new content!
                   </Text>
                 </Alert>
               </motion.div>

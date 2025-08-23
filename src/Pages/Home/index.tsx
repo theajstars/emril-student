@@ -586,21 +586,21 @@ const Home: React.FC = () => {
                   <Stack gap="lg">
                     <div>
                       <Badge size="lg" radius="xl" className="promo-badge">
-                        Special offer
+                        {t("home.promo.specialOffer")}
                       </Badge>
                     </div>
                     <Text fw={900} lh={1.1} className="promo-title">
-                      Save £10 every
+                      {t("home.promo.saveAmount")}
                       <br />
-                      single month!
+                      {t("home.promo.saveFrequency")}
                     </Text>
                     <Text size="lg" className="promo-subtitle">
-                      Be among the next 100 Students to enrol!
+                      {t("home.promo.enrollmentMessage")}
                       <br />
-                      from now till August 30th and
+                      {t("home.promo.enrollmentPeriod")}
                     </Text>
                     <Text size="xl" fw={800} className="promo-price">
-                      pay £25/month
+                      {t("home.promo.monthlyPrice")}
                     </Text>
                     <Group gap="md" mt="sm">
                       <Link to="/sign-up">
@@ -613,7 +613,7 @@ const Home: React.FC = () => {
                 </Grid.Col>
                 <Grid.Col span={{ base: 12, md: 5 }}>
                   <div className="promo-visual">
-                    <Image src={JumboStudents} alt="Teacher assisting student" />
+                    <Image src={JumboStudents} alt={t("home.promo.teacherAssistingStudent")} />
                   </div>
                 </Grid.Col>
               </Grid>

@@ -1,5 +1,6 @@
 import { Dispatch, SetStateAction } from "react";
 import { LocationInformationProps, StudentProps, TeacherProfileProps } from "../Lib/types";
+import { AssetsResponse } from "../Lib/responses";
 
 export type AllFatherContextProps =
   | {
@@ -12,5 +13,6 @@ export type AllFatherContextProps =
         isDiscountOngoing: boolean;
         discount: number;
       };
+      assets: AssetsResponse | null;
     }
   | undefined;
