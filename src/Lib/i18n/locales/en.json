@@ -430,7 +430,7 @@
     "title": "Assessments",
     "noAssessments": "No assessments available",
     "startAssessment": "Start Assessment",
-    "continueAssessment": "Continue Assessment",
+
     "submitAssessment": "Submit Assessment",
     "assessmentComplete": "Assessment Complete",
     "score": "Score",
@@ -923,7 +923,7 @@
     "of": "of",
     "questionNavigationTitle": "Question Navigation",
     "all": "All",
-    "bookmarked": "Bookmarked",
+
     "questionNavigationHeader": "Question Navigation",
     "allLabel": "All",
     "bookmarkedLabel": "Bookmarked",
