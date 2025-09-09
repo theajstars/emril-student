@@ -802,7 +802,7 @@ const Home: React.FC = () => {
                         withBorder
                       >
                         <Stack gap="md" align="center" ta="center">
-                          <Avatar src={testimonial.avatar} size={70} radius="xl" />
+                          <Avatar src={""} size={70} radius="xl" />
                           <Text size="lg" fw={700} mt="sm" c="white">
                             {testimonial.name}
                           </Text>
