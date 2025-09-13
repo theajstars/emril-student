@@ -92,213 +92,212 @@ const Careers: React.FC = () => {
   const [filter, setFilter] = useState<string>("all");
   const [likedJobs, setLikedJobs] = useState<Set<string>>(new Set());
 
-  const jobs: Job[] = [
-    {
-      id: "1",
-      title: "Senior Full-Stack Developer",
-      description:
-        "Join our engineering team to build scalable web applications using cutting-edge technologies. You'll work on both frontend and backend systems, collaborating with designers and product managers.",
-      department: "Engineering",
-      location: "San Francisco, CA",
-      type: "full-time",
-      level: "senior",
-      salary: { min: 140000, max: 180000, currency: "USD" },
-      postedDate: "2024-01-15",
-      deadline: "2024-02-28",
-      featured: true,
-      requirements: [
-        "5+ years of full-stack development experience",
-        "Proficiency in React, Node.js, and TypeScript",
-        "Experience with cloud platforms (AWS, GCP, or Azure)",
-        "Strong understanding of database design and optimization",
-        "Experience with CI/CD and DevOps practices",
-      ],
-      benefits: [
-        "Competitive salary and equity package",
-        "Comprehensive health, dental, and vision insurance",
-        "Flexible PTO and work-from-home options",
-        "Annual learning and development budget",
-        "Top-tier equipment and workspace",
-      ],
-      skills: ["React", "Node.js", "TypeScript", "AWS", "PostgreSQL"],
-      remote: true,
-    },
-    {
-      id: "2",
-      title: "UX/UI Designer",
-      description:
-        "Create exceptional user experiences for our educational platform. You'll design intuitive interfaces, conduct user research, and collaborate closely with our product and engineering teams.",
-      department: "Design",
-      location: "New York, NY",
-      type: "full-time",
-      level: "mid",
-      salary: { min: 90000, max: 120000, currency: "USD" },
-      postedDate: "2024-01-20",
-      deadline: "2024-03-15",
-      featured: true,
-      requirements: [
-        "3+ years of UX/UI design experience",
-        "Proficiency in Figma, Sketch, or Adobe Creative Suite",
-        "Strong portfolio demonstrating design thinking",
-        "Experience with user research and testing",
-        "Understanding of frontend development principles",
-      ],
-      benefits: [
-        "Creative freedom and autonomy",
-        "Design tools and software budget",
-        "Conference and workshop attendance",
-        "Collaborative and inspiring work environment",
-        "Flexible working hours",
-      ],
-      skills: [
-        "Figma",
-        "Sketch",
-        "Prototyping",
-        "User Research",
-        "Design Systems",
-      ],
-      remote: true,
-    },
-    {
-      id: "3",
-      title: "Product Marketing Manager",
-      description:
-        "Drive product adoption and growth through strategic marketing initiatives. You'll develop go-to-market strategies, create compelling content, and analyze market trends.",
-      department: "Marketing",
-      location: "Austin, TX",
-      type: "full-time",
-      level: "mid",
-      salary: { min: 85000, max: 115000, currency: "USD" },
-      postedDate: "2024-01-25",
-      deadline: "2024-03-01",
-      featured: false,
-      requirements: [
-        "3+ years of product marketing experience",
-        "Strong analytical and data-driven mindset",
-        "Excellent written and verbal communication",
-        "Experience with marketing automation tools",
-        "B2B SaaS experience preferred",
-      ],
-      benefits: [
-        "Performance-based bonuses",
-        "Professional development opportunities",
-        "Marketing conference attendance",
-        "Collaborative team environment",
-        "Stock option program",
-      ],
-      skills: [
-        "Product Marketing",
-        "Analytics",
-        "Content Strategy",
-        "HubSpot",
-        "SEO",
-      ],
-      remote: false,
-    },
-    {
-      id: "4",
-      title: "DevOps Engineer",
-      description:
-        "Build and maintain our cloud infrastructure, implement CI/CD pipelines, and ensure system reliability and scalability. You'll work with cutting-edge cloud technologies.",
-      department: "Engineering",
-      location: "Seattle, WA",
-      type: "full-time",
-      level: "senior",
-      salary: { min: 130000, max: 170000, currency: "USD" },
-      postedDate: "2024-02-01",
-      deadline: "2024-03-20",
-      featured: false,
-      requirements: [
-        "4+ years of DevOps/SRE experience",
-        "Expertise in AWS, Docker, and Kubernetes",
-        "Experience with Infrastructure as Code (Terraform, CloudFormation)",
-        "Strong scripting skills (Python, Bash)",
-        "Experience with monitoring and alerting systems",
-      ],
-      benefits: [
-        "Cutting-edge technology stack",
-        "On-call compensation",
-        "Technical conference budget",
-        "Home office setup allowance",
-        "Professional certification support",
-      ],
-      skills: ["AWS", "Kubernetes", "Docker", "Terraform", "Python"],
-      remote: true,
-    },
-    {
-      id: "5",
-      title: "Data Scientist",
-      description:
-        "Extract insights from educational data to improve learning outcomes. You'll build predictive models, create data visualizations, and work with large datasets.",
-      department: "Data",
-      location: "Boston, MA",
-      type: "full-time",
-      level: "mid",
-      salary: { min: 110000, max: 140000, currency: "USD" },
-      postedDate: "2024-02-05",
-      deadline: "2024-03-10",
-      featured: true,
-      requirements: [
-        "3+ years of data science experience",
-        "Proficiency in Python, R, and SQL",
-        "Experience with machine learning frameworks",
-        "Strong statistical analysis skills",
-        "Experience with data visualization tools",
-      ],
-      benefits: [
-        "Access to premium datasets",
-        "Research publication opportunities",
-        "ML/AI conference attendance",
-        "Flexible research time",
-        "Collaboration with academic institutions",
-      ],
-      skills: ["Python", "R", "SQL", "TensorFlow", "Tableau"],
-      remote: true,
-    },
-    {
-      id: "6",
-      title: "Frontend Developer Intern",
-      description:
-        "Join our development team as an intern to gain hands-on experience building modern web applications. Perfect opportunity for students or recent graduates.",
-      department: "Engineering",
-      location: "Remote",
-      type: "internship",
-      level: "entry",
-      salary: { min: 25, max: 35, currency: "USD" },
-      postedDate: "2024-02-10",
-      deadline: "2024-04-01",
-      featured: false,
-      requirements: [
-        "Currently pursuing Computer Science or related degree",
-        "Basic knowledge of HTML, CSS, and JavaScript",
-        "Familiarity with React or similar frameworks",
-        "Eagerness to learn and grow",
-        "Strong problem-solving skills",
-      ],
-      benefits: [
-        "Mentorship from senior developers",
-        "Real-world project experience",
-        "Flexible schedule around studies",
-        "Potential for full-time offer",
-        "Tech industry networking",
-      ],
-      skills: ["JavaScript", "React", "HTML", "CSS", "Git"],
-      remote: true,
-    },
-  ];
+  // const jobs: Job[] = [
+  //   {
+  //     id: "1",
+  //     title: "Senior Full-Stack Developer",
+  //     description:
+  //       "Join our engineering team to build scalable web applications using cutting-edge technologies. You'll work on both frontend and backend systems, collaborating with designers and product managers.",
+  //     department: "Engineering",
+  //     location: "San Francisco, CA",
+  //     type: "full-time",
+  //     level: "senior",
+  //     salary: { min: 140000, max: 180000, currency: "USD" },
+  //     postedDate: "2024-01-15",
+  //     deadline: "2024-02-28",
+  //     featured: true,
+  //     requirements: [
+  //       "5+ years of full-stack development experience",
+  //       "Proficiency in React, Node.js, and TypeScript",
+  //       "Experience with cloud platforms (AWS, GCP, or Azure)",
+  //       "Strong understanding of database design and optimization",
+  //       "Experience with CI/CD and DevOps practices",
+  //     ],
+  //     benefits: [
+  //       "Competitive salary and equity package",
+  //       "Comprehensive health, dental, and vision insurance",
+  //       "Flexible PTO and work-from-home options",
+  //       "Annual learning and development budget",
+  //       "Top-tier equipment and workspace",
+  //     ],
+  //     skills: ["React", "Node.js", "TypeScript", "AWS", "PostgreSQL"],
+  //     remote: true,
+  //   },
+  //   {
+  //     id: "2",
+  //     title: "UX/UI Designer",
+  //     description:
+  //       "Create exceptional user experiences for our educational platform. You'll design intuitive interfaces, conduct user research, and collaborate closely with our product and engineering teams.",
+  //     department: "Design",
+  //     location: "New York, NY",
+  //     type: "full-time",
+  //     level: "mid",
+  //     salary: { min: 90000, max: 120000, currency: "USD" },
+  //     postedDate: "2024-01-20",
+  //     deadline: "2024-03-15",
+  //     featured: true,
+  //     requirements: [
+  //       "3+ years of UX/UI design experience",
+  //       "Proficiency in Figma, Sketch, or Adobe Creative Suite",
+  //       "Strong portfolio demonstrating design thinking",
+  //       "Experience with user research and testing",
+  //       "Understanding of frontend development principles",
+  //     ],
+  //     benefits: [
+  //       "Creative freedom and autonomy",
+  //       "Design tools and software budget",
+  //       "Conference and workshop attendance",
+  //       "Collaborative and inspiring work environment",
+  //       "Flexible working hours",
+  //     ],
+  //     skills: [
+  //       "Figma",
+  //       "Sketch",
+  //       "Prototyping",
+  //       "User Research",
+  //       "Design Systems",
+  //     ],
+  //     remote: true,
+  //   },
+  //   {
+  //     id: "3",
+  //     title: "Product Marketing Manager",
+  //     description:
+  //       "Drive product adoption and growth through strategic marketing initiatives. You'll develop go-to-market strategies, create compelling content, and analyze market trends.",
+  //     department: "Marketing",
+  //     location: "Austin, TX",
+  //     type: "full-time",
+  //     level: "mid",
+  //     salary: { min: 85000, max: 115000, currency: "USD" },
+  //     postedDate: "2024-01-25",
+  //     deadline: "2024-03-01",
+  //     featured: false,
+  //     requirements: [
+  //       "3+ years of product marketing experience",
+  //       "Strong analytical and data-driven mindset",
+  //       "Excellent written and verbal communication",
+  //       "Experience with marketing automation tools",
+  //       "B2B SaaS experience preferred",
+  //     ],
+  //     benefits: [
+  //       "Performance-based bonuses",
+  //       "Professional development opportunities",
+  //       "Marketing conference attendance",
+  //       "Collaborative team environment",
+  //       "Stock option program",
+  //     ],
+  //     skills: [
+  //       "Product Marketing",
+  //       "Analytics",
+  //       "Content Strategy",
+  //       "HubSpot",
+  //       "SEO",
+  //     ],
+  //     remote: false,
+  //   },
+  //   {
+  //     id: "4",
+  //     title: "DevOps Engineer",
+  //     description:
+  //       "Build and maintain our cloud infrastructure, implement CI/CD pipelines, and ensure system reliability and scalability. You'll work with cutting-edge cloud technologies.",
+  //     department: "Engineering",
+  //     location: "Seattle, WA",
+  //     type: "full-time",
+  //     level: "senior",
+  //     salary: { min: 130000, max: 170000, currency: "USD" },
+  //     postedDate: "2024-02-01",
+  //     deadline: "2024-03-20",
+  //     featured: false,
+  //     requirements: [
+  //       "4+ years of DevOps/SRE experience",
+  //       "Expertise in AWS, Docker, and Kubernetes",
+  //       "Experience with Infrastructure as Code (Terraform, CloudFormation)",
+  //       "Strong scripting skills (Python, Bash)",
+  //       "Experience with monitoring and alerting systems",
+  //     ],
+  //     benefits: [
+  //       "Cutting-edge technology stack",
+  //       "On-call compensation",
+  //       "Technical conference budget",
+  //       "Home office setup allowance",
+  //       "Professional certification support",
+  //     ],
+  //     skills: ["AWS", "Kubernetes", "Docker", "Terraform", "Python"],
+  //     remote: true,
+  //   },
+  //   {
+  //     id: "5",
+  //     title: "Data Scientist",
+  //     description:
+  //       "Extract insights from educational data to improve learning outcomes. You'll build predictive models, create data visualizations, and work with large datasets.",
+  //     department: "Data",
+  //     location: "Boston, MA",
+  //     type: "full-time",
+  //     level: "mid",
+  //     salary: { min: 110000, max: 140000, currency: "USD" },
+  //     postedDate: "2024-02-05",
+  //     deadline: "2024-03-10",
+  //     featured: true,
+  //     requirements: [
+  //       "3+ years of data science experience",
+  //       "Proficiency in Python, R, and SQL",
+  //       "Experience with machine learning frameworks",
+  //       "Strong statistical analysis skills",
+  //       "Experience with data visualization tools",
+  //     ],
+  //     benefits: [
+  //       "Access to premium datasets",
+  //       "Research publication opportunities",
+  //       "ML/AI conference attendance",
+  //       "Flexible research time",
+  //       "Collaboration with academic institutions",
+  //     ],
+  //     skills: ["Python", "R", "SQL", "TensorFlow", "Tableau"],
+  //     remote: true,
+  //   },
+  //   {
+  //     id: "6",
+  //     title: "Frontend Developer Intern",
+  //     description:
+  //       "Join our development team as an intern to gain hands-on experience building modern web applications. Perfect opportunity for students or recent graduates.",
+  //     department: "Engineering",
+  //     location: "Remote",
+  //     type: "internship",
+  //     level: "entry",
+  //     salary: { min: 25, max: 35, currency: "USD" },
+  //     postedDate: "2024-02-10",
+  //     deadline: "2024-04-01",
+  //     featured: false,
+  //     requirements: [
+  //       "Currently pursuing Computer Science or related degree",
+  //       "Basic knowledge of HTML, CSS, and JavaScript",
+  //       "Familiarity with React or similar frameworks",
+  //       "Eagerness to learn and grow",
+  //       "Strong problem-solving skills",
+  //     ],
+  //     benefits: [
+  //       "Mentorship from senior developers",
+  //       "Real-world project experience",
+  //       "Flexible schedule around studies",
+  //       "Potential for full-time offer",
+  //       "Tech industry networking",
+  //     ],
+  //     skills: ["JavaScript", "React", "HTML", "CSS", "Git"],
+  //     remote: true,
+  //   },
+  // ];
 
+  const jobs: Job[] = [];
   const benefits: Benefit[] = [
     {
       icon: <IconHeart size={24} />,
       title: "Comprehensive Health Coverage",
-      description:
-        "Full medical, dental, and vision insurance for you and your family",
+      description: "Full medical, dental, and vision insurance for you and your family",
     },
     {
       icon: <IconTrendingUp size={24} />,
       title: "Career Growth",
-      description:
-        "Continuous learning opportunities and clear advancement paths",
+      description: "Continuous learning opportunities and clear advancement paths",
     },
     {
       icon: <IconBulb size={24} />,
@@ -344,8 +343,7 @@ const Careers: React.FC = () => {
       role: "VP of Product",
       avatar:
         "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face",
-      quote:
-        "We're not just building features; we're empowering learners to achieve their dreams.",
+      quote: "We're not just building features; we're empowering learners to achieve their dreams.",
     },
   ];
 
@@ -494,7 +492,7 @@ const Careers: React.FC = () => {
               </div>
               <div className="stat-item">
                 <Text size="xl" fw={700} c="violet">
-                  15+
+                  0
                 </Text>
                 <Text size="sm" c="dimmed">
                   Open Positions
@@ -559,7 +557,8 @@ const Careers: React.FC = () => {
       </Container>
 
       {/* Team Section */}
-      <Container size="xl" mb="xl">
+      {/* HIDDEN  */}
+      {/* <Container size="xl" mb="xl">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -581,12 +580,7 @@ const Careers: React.FC = () => {
                 >
                   <Card className="team-card" radius="xl" p="xl">
                     <Stack align="center" gap="md">
-                      <Avatar
-                        src={member.avatar}
-                        size={80}
-                        radius="xl"
-                        className="team-avatar"
-                      />
+                      <Avatar src={member.avatar} size={80} radius="xl" className="team-avatar" />
                       <div style={{ textAlign: "center" }}>
                         <Text size="lg" fw={700} className="team-name">
                           {member.name}
@@ -610,7 +604,7 @@ const Careers: React.FC = () => {
             ))}
           </Grid>
         </motion.div>
-      </Container>
+      </Container> */}
 
       {/* Jobs Section */}
       <Container size="xl" mb="xl">
@@ -630,24 +624,13 @@ const Careers: React.FC = () => {
           {/* Filter Buttons */}
           <Group justify="center" mb="xl">
             <Button.Group>
-              {[
-                "all",
-                "engineering",
-                "design",
-                "marketing",
-                "data",
-                "remote",
-              ].map((filterType) => (
+              {["all", "engineering", "design", "marketing", "data", "remote"].map((filterType) => (
                 <Button
                   key={filterType}
                   variant={filter === filterType ? "filled" : "outline"}
                   color="violet"
                   onClick={() => setFilter(filterType)}
-                  leftSection={
-                    filterType === "remote" ? (
-                      <IconBuilding size={16} />
-                    ) : undefined
-                  }
+                  leftSection={filterType === "remote" ? <IconBuilding size={16} /> : undefined}
                   className="filter-button"
                 >
                   {filterType.charAt(0).toUpperCase() + filterType.slice(1)}
@@ -703,20 +686,10 @@ const Careers: React.FC = () => {
                                 </Badge>
                               )}
                             </Group>
-                            <Text
-                              size="xl"
-                              fw={700}
-                              className="job-title"
-                              mb="xs"
-                            >
+                            <Text size="xl" fw={700} className="job-title" mb="xs">
                               {job.title}
                             </Text>
-                            <Text
-                              size="sm"
-                              c="dimmed"
-                              lineClamp={2}
-                              className="job-description"
-                            >
+                            <Text size="sm" c="dimmed" lineClamp={2} className="job-description">
                               {job.description}
                             </Text>
                           </div>
@@ -729,49 +702,32 @@ const Careers: React.FC = () => {
                           >
                             <IconHeart
                               size={18}
-                              fill={
-                                likedJobs.has(job.id) ? "currentColor" : "none"
-                              }
+                              fill={likedJobs.has(job.id) ? "currentColor" : "none"}
                             />
                           </ActionIcon>
                         </Group>
 
                         <Group gap="md" wrap="wrap">
                           <Group gap="xs">
-                            <IconMapPin
-                              size={16}
-                              color="var(--mantine-color-violet-6)"
-                            />
+                            <IconMapPin size={16} color="var(--mantine-color-violet-6)" />
                             <Text size="sm" fw={500}>
                               {job.location}
                             </Text>
                           </Group>
                           <Group gap="xs">
-                            <IconClock
-                              size={16}
-                              color="var(--mantine-color-violet-6)"
-                            />
+                            <IconClock size={16} color="var(--mantine-color-violet-6)" />
                             <Text size="sm" fw={500}>
                               {job.type}
                             </Text>
                           </Group>
-                          <Badge
-                            color={getLevelColor(job.level)}
-                            variant="light"
-                            size="sm"
-                          >
+                          <Badge color={getLevelColor(job.level)} variant="light" size="sm">
                             {job.level}
                           </Badge>
                         </Group>
 
                         <Group gap="xs" wrap="wrap">
                           {job.skills.slice(0, 4).map((skill) => (
-                            <Badge
-                              key={skill}
-                              variant="outline"
-                              color="violet"
-                              size="xs"
-                            >
+                            <Badge key={skill} variant="outline" color="violet" size="xs">
                               {skill}
                             </Badge>
                           ))}
@@ -789,11 +745,9 @@ const Careers: React.FC = () => {
                             <Text size="lg" fw={700} c="violet">
                               {job.type === "internship"
                                 ? `$${job.salary.min}-${job.salary.max}/hr`
-                                : `$${(job.salary.min / 1000).toFixed(
-                                    0
-                                  )}K - $${(job.salary.max / 1000).toFixed(
-                                    0
-                                  )}K`}
+                                : `$${(job.salary.min / 1000).toFixed(0)}K - $${(
+                                    job.salary.max / 1000
+                                  ).toFixed(0)}K`}
                             </Text>
                             <Text size="xs" c="dimmed">
                               Posted {dayjs(job.postedDate).fromNow()}
@@ -848,10 +802,7 @@ const Careers: React.FC = () => {
                         Remote
                       </Badge>
                     )}
-                    <Badge
-                      color={getLevelColor(selectedJob.level)}
-                      variant="light"
-                    >
+                    <Badge color={getLevelColor(selectedJob.level)} variant="light">
                       {selectedJob.level}
                     </Badge>
                   </Group>
@@ -884,19 +835,14 @@ const Careers: React.FC = () => {
                   </div>
                 </Group>
                 <Group gap="xs">
-                  <IconBriefcase
-                    size={20}
-                    color="var(--mantine-color-violet-6)"
-                  />
+                  <IconBriefcase size={20} color="var(--mantine-color-violet-6)" />
                   <div>
                     <Text fw={600}>
                       {selectedJob.type === "internship"
                         ? `$${selectedJob.salary.min}-${selectedJob.salary.max}/hr`
-                        : `$${(selectedJob.salary.min / 1000).toFixed(
-                            0
-                          )}K - $${(selectedJob.salary.max / 1000).toFixed(
-                            0
-                          )}K`}
+                        : `$${(selectedJob.salary.min / 1000).toFixed(0)}K - $${(
+                            selectedJob.salary.max / 1000
+                          ).toFixed(0)}K`}
                     </Text>
                     <Text size="sm" c="dimmed">
                       Salary

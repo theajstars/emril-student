@@ -762,6 +762,16 @@
       "beginner": "Beginner",
       "intermediate": "Intermediate",
       "advanced": "Advanced"
+    },
+    "noEvents": {
+      "title": "No Events Yet",
+      "subtitle": "We're working hard to bring you amazing learning events and experiences. Check back soon for exciting workshops, webinars, and conferences!",
+      "notifyMe": "Get Notified",
+      "newEvents": "New Events",
+      "qualityContent": "Quality Content",
+      "notifyButton": "Notify When Available",
+      "backHome": "Back to Home",
+      "checkBack": "We'll be adding new events regularly. Stay tuned for announcements!"
     }
   },
   "careers": {

@@ -433,3 +433,28 @@ export interface ValidatePaystackTransactionResponseProps {
   plan_object: {};
   subaccount: {};
 }
+
+export interface EventProps {
+  id: string;
+  title: string;
+  description: string;
+  date: string;
+  time: string;
+  location: string;
+  type: "workshop" | "seminar" | "conference" | "webinar" | "masterclass" | "bootcamp";
+  capacity: number;
+  registered: number;
+  price: number;
+  featured: boolean;
+  image: string;
+  organizer: {
+    name: string;
+    avatar: string;
+    title: string;
+  };
+  tags: string[];
+  difficulty: "beginner" | "intermediate" | "advanced";
+  duration: string;
+  language: string;
+  certificationOffered: boolean;
+}

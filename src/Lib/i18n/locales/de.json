@@ -837,6 +837,16 @@
       "beginner": "Anfänger",
       "intermediate": "Fortgeschritten",
       "advanced": "Experte"
+    },
+    "noEvents": {
+      "title": "Noch Keine Events",
+      "subtitle": "Wir arbeiten hart daran, Ihnen großartige Lernevents zu bieten. Schauen Sie bald wieder vorbei für spannende Workshops, Webinare und Konferenzen!",
+      "notifyMe": "Benachrichtigt Werden",
+      "newEvents": "Neue Events",
+      "qualityContent": "Qualitätsinhalt",
+      "notifyButton": "Benachrichtigen Wenn Verfügbar",
+      "backHome": "Zurück zur Startseite",
+      "checkBack": "Wir fügen regelmäßig neue Events hinzu. Bleiben Sie dran!"
     }
   },
   "careers": {
