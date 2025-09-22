@@ -128,7 +128,12 @@ const About: React.FC = () => {
             <Group gap="md">
               <LanguageSelector />
               <Link to="/">
-                <Button variant="outline" radius="xl" size="sm">
+                <Button
+                  variant="outline"
+                  radius="xl"
+                  size="sm"
+                  className="nav-btn nav-btn--green-outline"
+                >
                   Back to Home
                 </Button>
               </Link>

@@ -183,10 +183,10 @@ const Events: React.FC = () => {
           >
             <Group justify="space-between" align="center" mb="xl">
               <Button
-                variant="subtle"
+                variant="outline"
                 leftSection={<IconArrowLeft size={16} />}
                 onClick={() => navigate("/")}
-                className="back-button"
+                className="nav-btn nav-btn--green-outline"
               >
                 {t("events.backToHome")}
               </Button>
