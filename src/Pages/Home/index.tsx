@@ -64,13 +64,13 @@ const Home: React.FC = () => {
   const context = useContext(AllFatherContext);
   const [isMobile, setIsMobile] = useState(window.innerWidth < 1200);
 
-  // Enforce dark mode for homepage
+  // Enforce light mode for homepage
   useEffect(() => {
-    document.documentElement.setAttribute("data-theme", "dark");
+    document.documentElement.setAttribute("data-theme", "light");
     if (context && context.setTheme) {
-      context.setTheme("dark");
+      context.setTheme("light");
     }
-    localStorage.setItem("app-theme", "dark");
+    localStorage.setItem("app-theme", "light");
     window.scrollTo(0, 0);
   }, []);
 
@@ -218,7 +218,7 @@ const Home: React.FC = () => {
           left: 0,
           width: "100vw",
           height: "100vh",
-          background: "linear-gradient(120deg, #18122B 60%, #a78bfa 100%)",
+          background: "linear-gradient(120deg, #ffffff 50%, #f0f7ff 100%)",
           zIndex: 9999,
           display: "flex",
           alignItems: "center",
