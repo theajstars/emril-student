@@ -280,13 +280,23 @@ const Home: React.FC = () => {
                 ) : (
                   <>
                     <Link to="/login">
-                      <Button variant="outline" radius="xl" size="sm">
+                      <Button
+                        variant="outline"
+                        radius="xl"
+                        size="sm"
+                        className="nav-btn nav-btn--green-outline"
+                      >
                         {t("auth.signIn")}
                       </Button>
                     </Link>
 
                     <Link to="/sign-up">
-                      <Button radius="xl" size="sm" onClick={() => navigate("/sign-up")}>
+                      <Button
+                        radius="xl"
+                        size="sm"
+                        className="nav-btn nav-btn--green"
+                        onClick={() => navigate("/sign-up")}
+                      >
                         {t("home.hero.getStarted")}
                       </Button>
                     </Link>
@@ -360,6 +370,7 @@ const Home: React.FC = () => {
                   radius="xl"
                   size="sm"
                   fullWidth
+                  className="nav-btn nav-btn--green-outline"
                   onClick={() => {
                     setMobileMenuOpened(false);
                     navigate("/login");
@@ -371,7 +382,7 @@ const Home: React.FC = () => {
                   radius="xl"
                   size="sm"
                   fullWidth
-                  className="cta-button"
+                  className="nav-btn nav-btn--green"
                   onClick={() => {
                     setMobileMenuOpened(false);
                     navigate("/sign-up");

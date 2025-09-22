@@ -492,6 +492,32 @@ body,
   }
 }
 
+// Nav buttons (Sign In / Get Started)
+.nav-btn {
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.nav-btn--green {
+  background: linear-gradient(90deg, #16a34a, #22c55e 80%) !important;
+  color: #fff !important;
+  border: none !important;
+  box-shadow: 0 2px 12px rgba(22, 163, 74, 0.18);
+}
+.nav-btn--green:hover {
+  background: linear-gradient(90deg, #22c55e, #16a34a 80%) !important;
+  box-shadow: 0 4px 20px rgba(22, 163, 74, 0.22);
+}
+.nav-btn--green-outline {
+  background: #ffffff !important;
+  color: #16a34a !important;
+  border: 1.5px solid rgba(22, 163, 74, 0.65) !important;
+}
+.nav-btn--green-outline:hover {
+  background: rgba(22, 163, 74, 0.08) !important;
+  color: #15803d !important;
+  border-color: #16a34a !important;
+}
+
 .only-mobile {
   display: none !important;
   @media (max-width: 1100px) {
