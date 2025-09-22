@@ -655,7 +655,7 @@ const Home: React.FC = () => {
                       <Text size="xl" fw={800} className="about-card-title">
                         {t("home.about.visionTitle")}
                       </Text>
-                      <Text size="md" c="white" lh={1.7}>
+                      <Text size="md" c="dark" lh={1.7}>
                         {t("home.about.vision")}
                       </Text>
                     </Stack>
@@ -665,7 +665,7 @@ const Home: React.FC = () => {
                       <Text size="xl" fw={800} className="about-card-title">
                         {t("home.about.missionTitle")}
                       </Text>
-                      <Text size="md" c="white" lh={1.7}>
+                      <Text size="md" c="dark" lh={1.7}>
                         {t("home.about.mission")}
                       </Text>
                     </Stack>
@@ -684,7 +684,7 @@ const Home: React.FC = () => {
                       <Text size="xl" fw={800} className="about-card-title">
                         {t("home.about.historyTitle")}
                       </Text>
-                      <Text size="md" c="white" lh={1.7}>
+                      <Text size="md" c="dark" lh={1.7}>
                         {t("home.about.history")}
                       </Text>
                     </Stack>
@@ -694,7 +694,7 @@ const Home: React.FC = () => {
                       <Text size="xl" fw={800} className="about-card-title">
                         {t("home.about.valuesTitle")}
                       </Text>
-                      <Text size="md" c="white" lh={1.7}>
+                      <Text size="md" c="dark" lh={1.7}>
                         {t("home.about.values")}
                       </Text>
                     </Stack>
@@ -751,10 +751,10 @@ const Home: React.FC = () => {
                       <div className="how-it-works-step">{idx + 1}</div>
                       <Stack gap="md" align="center" ta="center">
                         <div className="how-it-works-icon">{step.icon}</div>
-                        <Text size="lg" fw={700} c="white">
+                        <Text size="lg" fw={700} c="green.8">
                           {step.title}
                         </Text>
-                        <Text size="sm" c="gray.2">
+                        <Text size="sm" c="green.8">
                           {step.description}
                         </Text>
                       </Stack>
@@ -767,7 +767,7 @@ const Home: React.FC = () => {
         </section>
 
         {/* Testimonials Section */}
-        <section id="testimonials" className="testimonials-section">
+        <section id="testimonials" className="display-none testimonials-section">
           <Container size="xl">
             <motion.div
               initial={{ opacity: 0, y: 40 }}
@@ -1238,12 +1238,12 @@ const Home: React.FC = () => {
                   >
                     Privacy Policy
                   </Text>
-                  <Text size="xs" c="dimmed">
+                  {/* <Text size="xs" c="dimmed">
                     Made with ❤️ by{" "}
                     <a href="https://theajstars.tech" target="_blank" rel="noopener noreferrer">
                       Oluwaferanmi Ajiboye
                     </a>
-                  </Text>
+                  </Text> */}
                 </Group>
               </Group>
             </div>
