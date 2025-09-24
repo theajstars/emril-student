@@ -113,7 +113,7 @@ const PaymentMethodSelectionModal: React.FC<PaymentMethodSelectionModalProps> = 
             <div className="payment-methods-grid">
               {/* <div className="display-none"> */}
               {/* Stripe Option */}
-              <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+              {/* <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
                 <Card
                   shadow="sm"
                   p="lg"
@@ -140,7 +140,7 @@ const PaymentMethodSelectionModal: React.FC<PaymentMethodSelectionModalProps> = 
                     )}
                   </Group>
                 </Card>
-              </motion.div>
+              </motion.div> */}
               {/* Paystack Option */}
               <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
                 <Card
@@ -174,7 +174,7 @@ const PaymentMethodSelectionModal: React.FC<PaymentMethodSelectionModalProps> = 
               </motion.div>
               {/* </div> */}
               {/* Flutterwave Option */}
-              <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+              {/* <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
                 <Card
                   shadow="sm"
                   p="lg"
@@ -203,7 +203,7 @@ const PaymentMethodSelectionModal: React.FC<PaymentMethodSelectionModalProps> = 
                     )}
                   </Group>
                 </Card>
-              </motion.div>
+              </motion.div> */}
             </div>
           </Stack>
         </ScrollArea>
