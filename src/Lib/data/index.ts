@@ -6,7 +6,7 @@ import PaystackLogo from "../../Assets/IMG/paystack.png";
 
 export const AppName = "Emril Academy";
 
-export const OperationMode: "live" | "test" = "live";
+export const OperationMode: "live" | "test" = "test";
 
 export const ContactInformation = {
   email: "info@emrilacademy.com",
