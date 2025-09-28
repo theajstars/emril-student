@@ -173,7 +173,7 @@ const Blog: React.FC = () => {
                     minWidth: 320,
                     flexGrow: 1,
                     cursor: "pointer",
-                    background: "rgba(255,255,255,0.98)",
+                    background: "rgba(15,23,42,0.98)",
                     transition: "box-shadow 0.2s",
                     display: "flex",
                     flexDirection: "column",

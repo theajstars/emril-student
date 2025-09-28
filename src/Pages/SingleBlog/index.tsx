@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useState, useEffect } from "react";
 
 import { useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -53,6 +53,15 @@ const SingleBlog: React.FC = () => {
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
   const [isLiked, setIsLiked] = useState(false);
+
+  // Enforce light mode for single blog page
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", "light");
+    if (context && context.setTheme) {
+      context.setTheme("light");
+    }
+    localStorage.setItem("app-theme", "light");
+  }, []);
   const [likesCount, setLikesCount] = useState(0);
   const [comments, setComments] = useState<BlogCommentProps[]>([]);
 

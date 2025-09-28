@@ -136,7 +136,7 @@
 }
 
 .card .mantine-Text-root.blog-card-title {
-  color: #fff;
+  color: #0f172a;
 }
 
 @media (max-width: 900px) {
@@ -262,11 +262,11 @@
   transition: background 0.18s, color 0.18s, border 0.18s;
 }
 .blogs-navbar-cta {
-  background: linear-gradient(90deg, #a78bfa, #6366f1 80%);
+  background: linear-gradient(90deg, #16a34a, #22c55e 80%);
   color: #fff;
   border: none;
   &:hover {
-    background: linear-gradient(90deg, #6366f1, #a78bfa 80%);
+    background: linear-gradient(90deg, #22c55e, #16a34a 80%);
     color: #fff;
   }
 }
