@@ -62,6 +62,12 @@ const Events: React.FC = () => {
   const [filter, setFilter] = useState<string>("all");
   const [likedEvents, setLikedEvents] = useState<Set<string>>(new Set());
 
+  // Enforce light mode for events page
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", "light");
+    localStorage.setItem("app-theme", "light");
+  }, []);
+
   const languages = [
     { value: "en", label: "English", flag: "🇬🇧" },
     { value: "fr", label: "Français", flag: "🇫🇷" },

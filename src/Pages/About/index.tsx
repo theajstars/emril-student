@@ -26,13 +26,13 @@ const About: React.FC = () => {
   const { t } = useTranslation();
   const context = useContext(AllFatherContext);
 
-  // Enforce dark mode for about page
+  // Enforce light mode for about page
   useEffect(() => {
-    document.documentElement.setAttribute("data-theme", "dark");
+    document.documentElement.setAttribute("data-theme", "light");
     if (context && context.setTheme) {
-      context.setTheme("dark");
+      context.setTheme("light");
     }
-    localStorage.setItem("app-theme", "dark");
+    localStorage.setItem("app-theme", "light");
   }, []);
 
   const regions = [

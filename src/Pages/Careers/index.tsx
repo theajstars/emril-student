@@ -92,6 +92,12 @@ const Careers: React.FC = () => {
   const [filter, setFilter] = useState<string>("all");
   const [likedJobs, setLikedJobs] = useState<Set<string>>(new Set());
 
+  // Enforce light mode for careers page
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", "light");
+    localStorage.setItem("app-theme", "light");
+  }, []);
+
   // const jobs: Job[] = [
   //   {
   //     id: "1",

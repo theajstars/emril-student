@@ -11,7 +11,7 @@ import {
   Text,
 } from "@mantine/core";
 import { IconArrowRight, IconChevronDown, IconLanguage } from "@tabler/icons-react";
-import React, { useContext } from "react";
+import React, { useContext, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import MegaLoader from "../../Components/MegaLoader";
@@ -33,6 +33,12 @@ const Blog: React.FC = () => {
   );
 
   const navigate = useNavigate();
+
+  // Enforce light mode for blogs page
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", "light");
+    localStorage.setItem("app-theme", "light");
+  }, []);
 
   const changeLanguage = (language: string) => {
     i18n.changeLanguage(language);

@@ -1,6 +1,6 @@
 .blogs-bg {
   min-height: 100vh;
-  background: linear-gradient(120deg, #18122b 0%, #312e81 100%);
+  background: linear-gradient(120deg, #ffffff 0%, #f8fafc 100%);
   padding: 64px 0 80px 0;
   display: flex;
   align-items: flex-start;
@@ -30,7 +30,7 @@
 .blogs-bg-dot1 {
   width: 120px;
   height: 120px;
-  background: #a78bfa;
+  background: #16a34a;
   top: 8%;
   left: 6%;
   animation-delay: 0s;
@@ -38,7 +38,7 @@
 .blogs-bg-dot2 {
   width: 80px;
   height: 80px;
-  background: #6366f1;
+  background: #ef4444;
   top: 60%;
   left: 12%;
   animation-delay: 1.5s;
@@ -46,7 +46,7 @@
 .blogs-bg-dot3 {
   width: 100px;
   height: 100px;
-  background: #f472b6;
+  background: #7c3aed;
   top: 30%;
   right: 8%;
   animation-delay: 2.5s;
@@ -54,7 +54,7 @@
 .blogs-bg-dot4 {
   width: 60px;
   height: 60px;
-  background: #fbbf24;
+  background: #f97316;
   bottom: 10%;
   right: 18%;
   animation-delay: 3.5s;
@@ -62,7 +62,7 @@
 .blogs-bg-dot5 {
   width: 160px;
   height: 160px;
-  background: #818cf8;
+  background: #22c55e;
   bottom: 0;
   left: 40%;
   opacity: 0.12;
@@ -88,7 +88,7 @@
   font-family: "Montserrat", "Inter", Arial, sans-serif;
   font-weight: 900;
   font-size: 2.8rem;
-  background: linear-gradient(90deg, #a78bfa 0%, #6366f1 100%);
+  background: linear-gradient(90deg, #16a34a 0%, #ef4444 50%, #7c3aed 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -96,10 +96,10 @@
 }
 
 .blog-card {
-  background: rgba(36, 20, 60, 0.92);
+  background: #ffffff;
   border-radius: 2rem;
-  box-shadow: 0 8px 32px 0 rgba(80, 0, 120, 0.23);
-  border: 1.5px solid #312e81;
+  box-shadow: 0 8px 32px 0 rgba(15, 23, 42, 0.06);
+  border: 1px solid #e9ecef;
   transition: box-shadow 0.2s, transform 0.18s, border-color 0.18s;
   cursor: pointer;
   overflow: hidden;
@@ -108,9 +108,9 @@
   flex-direction: column;
   justify-content: flex-start;
   &:hover {
-    box-shadow: 0 12px 40px 0 rgba(139, 92, 246, 0.28);
+    box-shadow: 0 12px 40px 0 rgba(22, 163, 74, 0.15);
     transform: translateY(-6px) scale(1.03);
-    border-color: #a78bfa;
+    border-color: #16a34a;
   }
 }
 
