@@ -535,7 +535,7 @@ body,
 }
 
 .nav-link {
-  color: #334155;
+  color: #0f172a;
   font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: 0.01em;
@@ -544,14 +544,14 @@ body,
   border-radius: 8px;
   transition: color 0.18s, background 0.18s;
   &:hover {
-    color: #7c3aed;
-    background: rgba(139, 92, 246, 0.08);
+    color: #16a34a;
+    background: rgba(22, 163, 74, 0.08);
     text-decoration: none;
   }
 }
 
 .mobile-nav-link {
-  color: var(--mantine-color-gray-2);
+  color: #0f172a;
   font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: 0.01em;
