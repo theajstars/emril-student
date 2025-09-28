@@ -10,6 +10,7 @@ export const OperationMode: "live" | "test" = "test";
 
 export const ContactInformation = {
   email: "info@emrilacademy.com",
+  whatsapp: "https://api.whatsapp.com/send?phone=447723864092&text=Hi%20Emril%20Academy%2C",
 };
 export const Colors = {
   BlackPrimary: "var(--black-primary)",

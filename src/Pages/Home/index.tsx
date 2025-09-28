@@ -24,6 +24,7 @@ import {
   IconBrandInstagram,
   IconBrandLinkedin,
   IconBrandTwitter,
+  IconBrandWhatsapp,
   IconBrandYoutube,
   IconClock,
   IconMail,
@@ -44,7 +45,13 @@ import { Link, useNavigate } from "react-router-dom";
 import { AllFatherContext } from "../../App";
 import JumboStudents from "../../Assets/IMG/jumbo-students-2.jpg";
 // import JumboStudents from "../../Assets/IMG/jumbo-students.jpg";
-import { AppDomain, AppLocation, SocialMediaLinks } from "../../Lib/data";
+import {
+  AppDomain,
+  AppLocation,
+  Colors,
+  ContactInformation,
+  SocialMediaLinks,
+} from "../../Lib/data";
 import LanguageSelector from "../../Lib/i18n/LanguageSelector";
 
 import MegaLoader from "../../Components/MegaLoader";
@@ -1095,7 +1102,7 @@ const Home: React.FC = () => {
                     {t("footer.company")}
                   </Text>
                   <Stack gap="xs">
-                    <Text component="a" href="#about" className="footer-link">
+                    <Text component="a" href="/about" className="footer-link">
                       {t("footer.aboutUs")}
                     </Text>
                     <Text component="a" href="/careers" className="footer-link">
@@ -1116,17 +1123,14 @@ const Home: React.FC = () => {
                     Learning
                   </Text>
                   <Stack gap="xs">
-                    <Text component="a" href="#courses" className="footer-link">
-                      {t("navigation.courses")}
+                    <Text component="a" href="/sign-up" className="footer-link">
+                      {t("auth.signUp")}
                     </Text>
                     <Text component="a" href="/plans" className="footer-link">
                       {t("navigation.plans")}
                     </Text>
                     <Text component="a" href="/login" className="footer-link">
                       Student Portal
-                    </Text>
-                    <Text component="a" href="#testimonials" className="footer-link">
-                      {t("navigation.testimonials")}
                     </Text>
                   </Stack>
                 </Grid.Col>
@@ -1137,7 +1141,11 @@ const Home: React.FC = () => {
                     Support
                   </Text>
                   <Stack gap="xs">
-                    <Text component="a" href="#contact" className="footer-link">
+                    <Text
+                      component="a"
+                      href={`mailto:${ContactInformation.email}`}
+                      className="footer-link"
+                    >
                       {t("navigation.contact")}
                     </Text>
                     <Text component="a" href="/terms" className="footer-link">
@@ -1145,9 +1153,6 @@ const Home: React.FC = () => {
                     </Text>
                     <Text component="a" href="/privacy" className="footer-link">
                       {t("footer.privacyPolicy")}
-                    </Text>
-                    <Text component="a" href="#help" className="footer-link">
-                      Help Center
                     </Text>
                   </Stack>
                 </Grid.Col>
@@ -1219,6 +1224,17 @@ const Home: React.FC = () => {
                       <IconBrandYoutube size={18} />
                     </ActionIcon>
                   </Group>
+                  <Button
+                    mt={20}
+                    leftSection={<IconBrandWhatsapp color={Colors.White} size={16} />}
+                    color={Colors.GreenPrimary}
+                    style={{
+                      borderRadius: "40px",
+                    }}
+                    onClick={() => window.open(`${ContactInformation.whatsapp}`, "_blank")}
+                  >
+                    <Text c={Colors.White}>Whatsapp</Text>
+                  </Button>
                 </Grid.Col>
               </Grid>
             </div>
