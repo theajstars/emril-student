@@ -393,24 +393,28 @@
         "description": "BSc in Computer Science, Emril Academy. Dean's List 2022-2024. Led the student coding club and organized multiple hackathons. Passionate about peer mentoring and community building. Skills: Python, JavaScript, Public Speaking, Event Organization, Peer Tutoring."
       }
     },
-    "careerPaths": {
-      "title": "Career Paths You Can Achieve",
-      "subtitle": "Unlock your future with our courses—see where your learning can take you.",
-      "doctor": {
-        "title": "Doctor",
-        "description": "Pursue a rewarding career in medicine, healthcare, and research with expert-led medical courses."
+    "coursesOffered": {
+      "title": "Courses Offered",
+      "subtitle": "Master essential subjects with expert-led courses designed for academic excellence.",
+      "maths": {
+        "title": "Mathematics",
+        "description": "Master mathematical concepts from basic arithmetic to advanced calculus and statistics."
       },
-      "engineer": {
-        "title": "Engineer",
-        "description": "Build the world of tomorrow—master engineering fundamentals and cutting-edge technology."
+      "physics": {
+        "title": "Physics",
+        "description": "Explore the fundamental laws of nature through interactive physics courses and experiments."
       },
-      "lawyer": {
-        "title": "Lawyer",
-        "description": "Shape justice and society with a strong foundation in law and legal practice."
+      "english": {
+        "title": "English",
+        "description": "Develop strong communication skills, literature appreciation, and writing excellence."
       },
-      "software": {
-        "title": "Software Developer",
-        "description": "Create the future—learn to code, design, and innovate in the digital world."
+      "chemistry": {
+        "title": "Chemistry",
+        "description": "Discover the world of atoms, molecules, and chemical reactions through hands-on learning."
+      },
+      "biology": {
+        "title": "Biology",
+        "description": "Study life sciences, from cellular biology to ecology and human anatomy."
       }
     },
     "about": {

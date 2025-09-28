@@ -481,24 +481,28 @@
         "description": "Licence en informatique, Emril Academy. Dean's List 2022-2024. A dirigé le club de codage étudiant et organisé plusieurs hackathons. Passionnée par le mentorat entre pairs et la construction de communauté. Compétences : Python, JavaScript, Prise de parole en public, Organisation d'événements, Tutorat entre pairs."
       }
     },
-    "careerPaths": {
-      "title": "Parcours professionnels accessibles",
-      "subtitle": "Ouvrez votre avenir avec nos cours – voyez où votre apprentissage peut vous mener.",
-      "doctor": {
-        "title": "Médecin",
-        "description": "Poursuivez une carrière enrichissante en médecine, santé et recherche avec des cours dirigés par des experts."
+    "coursesOffered": {
+      "title": "Cours proposés",
+      "subtitle": "Maîtrisez les matières essentielles avec des cours dirigés par des experts conçus pour l'excellence académique.",
+      "maths": {
+        "title": "Mathématiques",
+        "description": "Maîtrisez les concepts mathématiques de l'arithmétique de base au calcul avancé et aux statistiques."
       },
-      "engineer": {
-        "title": "Ingénieur",
-        "description": "Construisez le monde de demain – maîtrisez les fondamentaux de l'ingénierie et les technologies de pointe."
+      "physics": {
+        "title": "Physique",
+        "description": "Explorez les lois fondamentales de la nature grâce à des cours de physique interactifs et des expériences."
       },
-      "lawyer": {
-        "title": "Avocat",
-        "description": "Façonnez la justice et la société avec une solide base en droit et en pratique juridique."
+      "english": {
+        "title": "Anglais",
+        "description": "Développez de solides compétences en communication, l'appréciation de la littérature et l'excellence en écriture."
       },
-      "software": {
-        "title": "Développeur logiciel",
-        "description": "Créez l'avenir – apprenez à coder, concevoir et innover dans le monde numérique."
+      "chemistry": {
+        "title": "Chimie",
+        "description": "Découvrez le monde des atomes, molécules et réactions chimiques grâce à un apprentissage pratique."
+      },
+      "biology": {
+        "title": "Biologie",
+        "description": "Étudiez les sciences de la vie, de la biologie cellulaire à l'écologie et l'anatomie humaine."
       }
     },
     "about": {

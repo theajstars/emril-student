@@ -481,24 +481,28 @@
         "description": "BSc in Informatik, Emril Academy. Dean's List 2022-2024. Leitung des studentischen Coding-Clubs und Organisation mehrerer Hackathons. Leidenschaft für Peer-Mentoring und Community-Building. Fähigkeiten: Python, JavaScript, Öffentliches Reden, Veranstaltungsorganisation, Peer-Tutoring."
       }
     },
-    "careerPaths": {
-      "title": "Karrierewege, die Sie erreichen können",
-      "subtitle": "Entdecken Sie Ihre Zukunft mit unseren Kursen – sehen Sie, wohin Ihr Lernen Sie führen kann.",
-      "doctor": {
-        "title": "Arzt/Ärztin",
-        "description": "Verfolgen Sie eine lohnende Karriere in Medizin, Gesundheitswesen und Forschung mit Expertenkursen."
+    "coursesOffered": {
+      "title": "Angebotene Kurse",
+      "subtitle": "Meistern Sie wesentliche Fächer mit Expertenkursen, die für akademische Exzellenz konzipiert sind.",
+      "maths": {
+        "title": "Mathematik",
+        "description": "Meistern Sie mathematische Konzepte von Grundrechenarten bis hin zu fortgeschrittener Analysis und Statistik."
       },
-      "engineer": {
-        "title": "Ingenieur/in",
-        "description": "Gestalten Sie die Welt von morgen – meistern Sie die Grundlagen des Ingenieurwesens und modernste Technologien."
+      "physics": {
+        "title": "Physik",
+        "description": "Erkunden Sie die grundlegenden Naturgesetze durch interaktive Physikkurse und Experimente."
       },
-      "lawyer": {
-        "title": "Jurist/in",
-        "description": "Gestalten Sie Gerechtigkeit und Gesellschaft mit einer soliden Grundlage in Recht und Praxis."
+      "english": {
+        "title": "Englisch",
+        "description": "Entwickeln Sie starke Kommunikationsfähigkeiten, Literaturverständnis und Schreibexzellenz."
       },
-      "software": {
-        "title": "Softwareentwickler/in",
-        "description": "Gestalten Sie die Zukunft – lernen Sie zu programmieren, zu entwerfen und in der digitalen Welt zu innovieren."
+      "chemistry": {
+        "title": "Chemie",
+        "description": "Entdecken Sie die Welt der Atome, Moleküle und chemischen Reaktionen durch praktisches Lernen."
+      },
+      "biology": {
+        "title": "Biologie",
+        "description": "Studieren Sie Lebenswissenschaften, von Zellbiologie bis hin zu Ökologie und menschlicher Anatomie."
       }
     },
     "about": {

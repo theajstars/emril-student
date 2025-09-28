@@ -37,6 +37,11 @@ import {
   IconUsers,
   IconVideo,
   IconX,
+  IconMath,
+  IconAtom,
+  IconLanguage,
+  IconFlask,
+  IconMicroscope,
 } from "@tabler/icons-react";
 import { motion } from "framer-motion";
 import React, { useContext, useEffect, useState } from "react";
@@ -976,40 +981,46 @@ const Home: React.FC = () => {
               className="section-header"
             >
               <Text ta="center" size="2.5rem" fw={700} className="section-title">
-                {t("home.careerPaths.title")}
+                {t("home.coursesOffered.title")}
               </Text>
               <Text ta="center" size="lg" c="dimmed" mt="md" className="section-subtitle">
-                {t("home.careerPaths.subtitle")}
+                {t("home.coursesOffered.subtitle")}
               </Text>
             </motion.div>
             <Grid gutter={32} mt={60}>
               {[
                 {
-                  icon: <IconUser size={38} color="#7c3aed" />, // Replace with relevant icons
-                  title: t("home.careerPaths.doctor.title"),
-                  description: t("home.careerPaths.doctor.description"),
-                  gradient: "linear-gradient(135deg, #a78bfa 0%, #f472b6 100%)",
+                  icon: <IconMath size={38} color="#16a34a" />,
+                  title: t("home.coursesOffered.maths.title"),
+                  description: t("home.coursesOffered.maths.description"),
+                  gradient: "linear-gradient(135deg, #16a34a 0%, #22c55e 100%)",
                 },
                 {
-                  icon: <IconBook size={38} color="#0ea5e9" />,
-                  title: t("home.careerPaths.engineer.title"),
-                  description: t("home.careerPaths.engineer.description"),
-                  gradient: "linear-gradient(135deg, #38bdf8 0%, #818cf8 100%)",
+                  icon: <IconAtom size={38} color="#ef4444" />,
+                  title: t("home.coursesOffered.physics.title"),
+                  description: t("home.coursesOffered.physics.description"),
+                  gradient: "linear-gradient(135deg, #ef4444 0%, #f97316 100%)",
                 },
                 {
-                  icon: <IconSchool size={38} color="#f59e42" />,
-                  title: t("home.careerPaths.lawyer.title"),
-                  description: t("home.careerPaths.lawyer.description"),
-                  gradient: "linear-gradient(135deg, #fbbf24 0%, #f472b6 100%)",
+                  icon: <IconLanguage size={38} color="#7c3aed" />,
+                  title: t("home.coursesOffered.english.title"),
+                  description: t("home.coursesOffered.english.description"),
+                  gradient: "linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%)",
                 },
                 {
-                  icon: <IconBook size={38} color="#10b981" />,
-                  title: t("home.careerPaths.software.title"),
-                  description: t("home.careerPaths.software.description"),
-                  gradient: "linear-gradient(135deg, #34d399 0%, #818cf8 100%)",
+                  icon: <IconFlask size={38} color="#0ea5e9" />,
+                  title: t("home.coursesOffered.chemistry.title"),
+                  description: t("home.coursesOffered.chemistry.description"),
+                  gradient: "linear-gradient(135deg, #0ea5e9 0%, #38bdf8 100%)",
                 },
-              ].map((path, idx) => (
-                <Grid.Col key={path.title} span={{ base: 12, sm: 6, md: 3 }}>
+                {
+                  icon: <IconMicroscope size={38} color="#10b981" />,
+                  title: t("home.coursesOffered.biology.title"),
+                  description: t("home.coursesOffered.biology.description"),
+                  gradient: "linear-gradient(135deg, #10b981 0%, #34d399 100%)",
+                },
+              ].map((course, idx) => (
+                <Grid.Col key={course.title} span={{ base: 12, sm: 6, md: 3 }}>
                   <motion.div
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -1017,12 +1028,12 @@ const Home: React.FC = () => {
                     viewport={{ once: true }}
                   >
                     <Card
-                      className="career-path-card"
+                      className="course-card"
                       radius="xl"
                       shadow="xl"
                       withBorder
                       style={{
-                        background: path.gradient,
+                        background: course.gradient,
                         boxShadow: "0 8px 40px 0 rgba(80,0,120,0.18)",
                         border: "none",
                         color: "#fff",
@@ -1036,12 +1047,12 @@ const Home: React.FC = () => {
                         backdropFilter: "blur(12px)",
                       }}
                     >
-                      <div style={{ marginBottom: 24 }}>{path.icon}</div>
+                      <div style={{ marginBottom: 24 }}>{course.icon}</div>
                       <Text size="xl" fw={800} mb="xs" style={{ letterSpacing: "-0.01em" }}>
-                        {path.title}
+                        {course.title}
                       </Text>
                       <Text size="sm" c="white" lh={1.6} ta="center">
-                        {path.description}
+                        {course.description}
                       </Text>
                     </Card>
                   </motion.div>
