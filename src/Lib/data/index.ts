@@ -79,11 +79,11 @@ export const AppDomain = "emrilacademy.com";
 export const AppLocation = "10 Adeyemi Odukomaya, Magodo, Lagos, Nigeria";
 
 export const SocialMediaLinks = {
-  instagram: "https://www.instagram.com/emrilacademy",
+  instagram: "https://www.instagram.com/emrilacademy?igsh=MXNqeGRocWUxemRmOQ==",
   linkedin: "https://www.linkedin.com/company/emrilacademy",
-  youtube: "https://www.youtube.com/@emrilacademy",
-  facebook: "https://www.facebook.com/emrilacademy",
-  twitter: "https://www.twitter.com/emrilacademy",
+  youtube: "https://www.youtube.com/channel/UC3pxcZhT5f8jvr4DXHrJWLQ",
+  facebook: "https://www.facebook.com/share/16mwyHNRNh/",
+  twitter: "https://x.com/emrilacadamy?t=R1TF2L6gzD3oUcSa8rzg7w&s=09",
 };
 // export const mockEvents: EventProps[] = [
 //   {
