@@ -125,15 +125,6 @@ const Blog: React.FC = () => {
               </Menu>
 
               <Button
-                variant="outline"
-                radius="xl"
-                size="md"
-                onClick={() => navigate("/login")}
-                className="blogs-navbar-btn"
-              >
-                {t("auth.login")}
-              </Button>
-              <Button
                 radius="xl"
                 size="md"
                 className="blogs-navbar-btn blogs-navbar-cta"
