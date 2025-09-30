@@ -123,6 +123,7 @@ const Login: React.FC = () => {
           browser: browser,
           device: device,
           ip: ipAddress,
+          isKeepUserLoggedIn: isKeepStudentLoggedIn,
         },
         callback: () => {
           setLoggingIn(false);
@@ -191,6 +192,7 @@ const Login: React.FC = () => {
           device: getDevice(),
           browser: getBrowser(),
           ip: await getIpAddress(),
+          isKeepUserLoggedIn: isKeepStudentLoggedIn,
         },
         callback: () => {
           setLoggingIn(false);

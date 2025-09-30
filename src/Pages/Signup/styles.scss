@@ -12,14 +12,13 @@
   --signup-input-bg: #f8fafc;
   --signup-input-border: #e2e8f0;
   --signup-input-focus: var(--signup-primary);
-  --signup-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
-    0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --signup-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
   --signup-shadow-hover: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
 }
 
 .signup-page {
   min-height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  background: var(--signup-bg);
   position: relative;
   overflow: hidden;
   display: flex;
@@ -34,8 +33,8 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="%23ffffff" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
-    opacity: 0.3;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="%23000000" opacity="0.04"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+    opacity: 1;
     z-index: 1;
   }
 }
@@ -53,12 +52,8 @@
   .shape {
     position: absolute;
     border-radius: 50%;
-    background: linear-gradient(
-      45deg,
-      rgba(255, 255, 255, 0.1),
-      rgba(255, 255, 255, 0.05)
-    );
-    backdrop-filter: blur(10px);
+    background: rgba(0, 0, 0, 0.03);
+    backdrop-filter: none;
     animation: float 20s ease-in-out infinite;
 
     &.shape-1 {
@@ -141,7 +136,7 @@
   }
 
   .app-title {
-    color: white;
+    color: var(--signup-text);
     font-size: 2.2rem;
     font-weight: 800;
     margin-bottom: 0.5rem;
@@ -149,7 +144,7 @@
   }
 
   .welcome-text {
-    color: rgba(255, 255, 255, 0.9);
+    color: var(--signup-text-muted);
     font-size: 1.1rem;
     font-weight: 400;
   }
@@ -157,8 +152,8 @@
 
 // Signup Form
 .signup-form {
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: none;
+  border: 1px solid var(--signup-border);
   box-shadow: var(--signup-shadow);
   transition: all 0.3s ease;
 
@@ -195,7 +190,7 @@
 
   .form-label {
     font-weight: 600 !important;
-    color: var(--signup-bg) !important;
+    color: var(--signup-text) !important;
     margin-bottom: 8px !important;
     font-size: 14px !important;
     letter-spacing: 0.025em !important;
