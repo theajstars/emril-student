@@ -11,6 +11,9 @@
   background-repeat: no-repeat;
   padding-top: 65px;
   overflow-x: clip;
+  .purchase-plan-button {
+    color: var(--white-primary) !important;
+  }
 }
 
 // Courses Section Styles
@@ -23,11 +26,7 @@
       font-size: 2.5rem;
       font-weight: 700;
       margin-bottom: 16px;
-      background: linear-gradient(
-        135deg,
-        var(--purple-primary) 0%,
-        var(--blue-primary) 100%
-      );
+      background: linear-gradient(135deg, var(--purple-primary) 0%, var(--blue-primary) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -68,11 +67,7 @@
         left: 0;
         right: 0;
         height: 4px;
-        background: linear-gradient(
-          90deg,
-          var(--purple-primary),
-          var(--blue-primary)
-        );
+        background: linear-gradient(90deg, var(--purple-primary), var(--blue-primary));
         opacity: 0;
         transition: opacity 0.3s ease;
       }
@@ -269,11 +264,7 @@
 
 // Email Verification Alert Styles
 .email-verification-alert {
-  background: linear-gradient(
-    135deg,
-    rgba(255, 165, 0, 0.1) 0%,
-    rgba(255, 140, 0, 0.1) 100%
-  );
+  background: linear-gradient(135deg, rgba(255, 165, 0, 0.1) 0%, rgba(255, 140, 0, 0.1) 100%);
   border: 1px solid rgba(255, 165, 0, 0.3);
   position: relative;
   overflow: hidden;
@@ -369,11 +360,7 @@
 
 // Dark mode styles for email verification
 [data-mantine-color-scheme="dark"] .email-verification-alert {
-  background: linear-gradient(
-    135deg,
-    rgba(255, 165, 0, 0.15) 0%,
-    rgba(255, 140, 0, 0.15) 100%
-  );
+  background: linear-gradient(135deg, rgba(255, 165, 0, 0.15) 0%, rgba(255, 140, 0, 0.15) 100%);
   border-color: rgba(255, 165, 0, 0.4);
 
   .verification-title {
@@ -542,11 +529,7 @@
 
 // Enrollment Status Alert Styles
 .enrollment-status-alert {
-  background: linear-gradient(
-    135deg,
-    rgba(34, 197, 94, 0.05) 0%,
-    rgba(34, 197, 94, 0.1) 100%
-  );
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.05) 0%, rgba(34, 197, 94, 0.1) 100%);
   border: 1px solid rgba(34, 197, 94, 0.2);
 
   .enrollment-icon {
@@ -608,11 +591,7 @@
 // Dark mode adjustments for enrollment alert
 [data-mantine-color-scheme="dark"] {
   .enrollment-status-alert {
-    background: linear-gradient(
-      135deg,
-      rgba(34, 197, 94, 0.1) 0%,
-      rgba(34, 197, 94, 0.15) 100%
-    );
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(34, 197, 94, 0.15) 100%);
     border: 1px solid rgba(34, 197, 94, 0.3);
 
     .mantine-Alert-root {

@@ -215,6 +215,7 @@ const PaymentMethodSelectionModal: React.FC<PaymentMethodSelectionModalProps> = 
           disabled={!selectedMethod}
           onClick={handleContinue}
           className="continue-button"
+          c={Colors.White}
         >
           {selectedMethod === "stripe"
             ? t("plans.continueWithStripe")

@@ -484,6 +484,8 @@ const PurchasePlan: React.FC = () => {
                         size="md"
                         color={isAlreadyEnrolled ? "gray" : Colors.PurplePrimary}
                         onClick={handlePurchaseClick}
+                        c={Colors.White}
+                        className="purchase-plan-button"
                         loading={isPaymentLoading}
                         disabled={
                           isPaymentLoading ||
