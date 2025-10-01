@@ -16,7 +16,7 @@ import "@mantine/notifications/styles.css";
 import { createContext, useEffect, useState } from "react";
 import { AllFatherContextProps } from "./Context/AllFatherContext";
 import { ThemeValueProps } from "./Context/AppContext";
-import { CurrencyProps, StudentProps, LocationInformationProps } from "./Lib/types";
+import { LocationInformationProps, StudentProps } from "./Lib/types";
 
 // i18n imports
 import "./Lib/i18n";
@@ -31,17 +31,19 @@ import PlansNoAuth from "./Pages/PlansNoAuth";
 import Signup from "./Pages/Signup";
 import SingleCourse from "./Pages/SingleCourse";
 
-import { useCountryDetection } from "./Hooks";
+import MegaLoader from "./Components/MegaLoader";
+import { HttpSuccessCodesObj } from "./Lib/data";
 import { Endpoints } from "./Lib/endpoints";
+import { GetAssets, getIpAddress } from "./Lib/methods";
 import { AssetsResponse, NonPaginatedResponse } from "./Lib/responses";
 import { PerformRequest, usePerformRequest } from "./Lib/usePerformRequest";
+import About from "./Pages/About";
 import Account from "./Pages/Account";
 import CompleteResetPassword from "./Pages/Auth/CompleteResetPassword";
 import RequestResetPassword from "./Pages/Auth/RequestResetPassword";
 import Blog from "./Pages/Blogs";
 import Careers from "./Pages/Careers";
 import Certificate from "./Pages/Certificate";
-import Conversations from "./Pages/Conversations";
 import CourseAssessments from "./Pages/CourseAssessments";
 import CoursePerformance from "./Pages/CoursePerformance";
 import CourseRecordings from "./Pages/CourseRecordings";
@@ -52,19 +54,15 @@ import LessonMaterials from "./Pages/LessonMaterials";
 import PrivacyPolicy from "./Pages/PrivacyPolicy";
 import PurchasePlan from "./Pages/PurchasePlan";
 import SearchPage from "./Pages/Search";
+import ServerDownView from "./Pages/ServerDownView";
 import SingleAssessment from "./Pages/SingleAssessment";
 import SingleBlog from "./Pages/SingleBlog";
 import SingleLessonLiveKit from "./Pages/SingleLessonLiveKit";
 import SingleRecording from "./Pages/SingleRecording";
 import TermsAndConditions from "./Pages/TermsAndConditions";
+import Test from "./Pages/Test";
 import VerifyEmail from "./Pages/VerifyEmail";
 import "./styles/index.scss";
-import { GetAssets, getIpAddress } from "./Lib/methods";
-import { HttpSuccessCodesObj } from "./Lib/data";
-import Test from "./Pages/Test";
-import About from "./Pages/About";
-import ServerDownView from "./Pages/ServerDownView";
-import MegaLoader from "./Components/MegaLoader";
 // Enhanced AllFatherContext with theme support
 export type EnhancedAllFatherContextProps = AllFatherContextProps & {
   theme: ThemeValueProps;
@@ -273,10 +271,7 @@ export default function App() {
           path: "/d/purchase-plan/:planID",
           element: <PurchasePlan />,
         },
-        {
-          path: "/d/conversations",
-          element: <Conversations />,
-        },
+
         {
           path: "/d/account",
           element: <Account />,

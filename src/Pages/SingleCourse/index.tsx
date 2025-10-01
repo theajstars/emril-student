@@ -215,16 +215,6 @@ const SingleCourse: React.FC = () => {
                             <Text fz="sm" c="dimmed" mt={2}>
                               {t("courses.instructor")}
                             </Text>
-                            {course?.data?.isAuth && (
-                              <Link to={`/d/conversations?c=${teacher?.data?.conversationID}`}>
-                                <div className="flex-row align-center underline-blue">
-                                  <IconMessageCircle color={Colors.BluePrimary} size={16} />
-                                  <Text c={Colors.BluePrimary} fz="sm">
-                                    {t("common.messages")}
-                                  </Text>
-                                </div>
-                              </Link>
-                            )}
                           </>
                         ) : (
                           <>

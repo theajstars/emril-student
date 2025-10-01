@@ -1,15 +1,7 @@
 import { useContext, useEffect, useState } from "react";
-import {
-  MantineTheme,
-  useMantineTheme,
-  useMantineColorScheme,
-} from "@mantine/core";
+import { MantineTheme, useMantineTheme, useMantineColorScheme } from "@mantine/core";
 
-import {
-  Container,
-  Grid2 as Grid,
-  Grid2Props as GridProps,
-} from "@mui/material";
+import { Container, Grid2 as Grid, Grid2Props as GridProps } from "@mui/material";
 
 import {
   ActionIcon,
@@ -31,13 +23,7 @@ import {
 
 import { useForm } from "@mantine/form";
 import { useDisclosure } from "@mantine/hooks";
-import {
-  IconEye,
-  IconReload,
-  IconX,
-  IconClock,
-  IconBook,
-} from "@tabler/icons-react";
+import { IconEye, IconReload, IconX, IconClock, IconBook } from "@tabler/icons-react";
 
 import { GridRenderCellParams } from "@mui/x-data-grid";
 import dayjs from "dayjs";
@@ -85,8 +71,7 @@ const Courses: React.FC = () => {
       isActive: "unspecified",
     },
     validate: {
-      isActive: (value) =>
-        value && value.length > 0 ? null : "Please select a role",
+      isActive: (value) => (value && value.length > 0 ? null : "Please select a role"),
     },
   });
 
@@ -121,20 +106,16 @@ const Courses: React.FC = () => {
 
   const [viewingCourse, setViewingCourse] = useState<CourseProps>();
 
-  const [
-    isCourseModalOpened,
-    { open: OpenCourseModal, close: CloseCourseModal },
-  ] = useDisclosure(false);
+  const [isCourseModalOpened, { open: OpenCourseModal, close: CloseCourseModal }] =
+    useDisclosure(false);
 
-  const [isCreatingOrUpdatingCourse, setCreatingOrUpdatingCourse] =
-    useState<boolean>(false);
+  const [isCreatingOrUpdatingCourse, setCreatingOrUpdatingCourse] = useState<boolean>(false);
 
   const textProps: TextProps = {
     fz: 13,
     className: "table-value",
   };
-  const showImageCarousel =
-    courseImageFiles.length > 0 || courseForm.values.images.length > 0;
+  const showImageCarousel = courseImageFiles.length > 0 || courseForm.values.images.length > 0;
   const navigate = useNavigate();
   return (
     <Container maxWidth="lg">
@@ -188,11 +169,7 @@ const Courses: React.FC = () => {
               {!courses?.data || courses?.data.length === 0 ? (
                 <Paper p={40} radius="md" withBorder className="empty-state">
                   <div className="empty-state-content">
-                    <IconBook
-                      size={48}
-                      color={Colors.BluePrimary}
-                      style={{ opacity: 0.5 }}
-                    />
+                    <IconBook size={48} color={Colors.BluePrimary} style={{ opacity: 0.5 }} />
                     <Text fw={600} fz={20} mt={16} c={Colors.BluePrimary}>
                       {t("courses.noCourses")}
                     </Text>
@@ -356,11 +333,9 @@ const Courses: React.FC = () => {
                     className="course-thumbnail"
                     style={{
                       backgroundImage:
-                        viewingCourse.thumbnail &&
-                        viewingCourse.thumbnail !== ""
+                        viewingCourse.thumbnail && viewingCourse.thumbnail !== ""
                           ? `url(${viewingCourse.thumbnail})`
-                          : viewingCourse.images &&
-                            viewingCourse.images.length > 0
+                          : viewingCourse.images && viewingCourse.images.length > 0
                           ? `url(${viewingCourse.images[0]})`
                           : "none",
                       backgroundSize: "cover",
@@ -385,9 +360,7 @@ const Courses: React.FC = () => {
                           w={130}
                           radius="xl"
                         >
-                          {viewingCourse.isActive
-                            ? t("common.active")
-                            : t("common.inactive")}
+                          {viewingCourse.isActive ? t("common.active") : t("common.inactive")}
                         </Badge>
                       </div>
                       <Text c="dimmed" fz="sm" mt={4}>
@@ -396,13 +369,7 @@ const Courses: React.FC = () => {
                       </Text>
                     </div>
 
-                    <Paper
-                      withBorder
-                      p="xl"
-                      radius="md"
-                      mt={24}
-                      className="description-card"
-                    >
+                    <Paper withBorder p="xl" radius="md" mt={24} className="description-card">
                       <Text fw={600} mb={12} c={Colors.BluePrimary}>
                         {t("common.description")}
                       </Text>
@@ -413,6 +380,8 @@ const Courses: React.FC = () => {
                       <Link to={`/d/course/${viewingCourse.id}`}>
                         <Button
                           color={Colors.PurplePrimary}
+                          c={Colors.White}
+                          style={{ color: `${Colors.White} !important` }}
                           size="md"
                           radius="xl"
                           styles={(theme) => ({
@@ -425,7 +394,7 @@ const Courses: React.FC = () => {
                             },
                           })}
                         >
-                          {t("courses.viewCourse")}
+                          <Text c={Colors.White}>{t("courses.viewCourse")}</Text>
                         </Button>
                       </Link>
                     </div>

@@ -9,7 +9,7 @@ import SingleCourse from "../SingleCourse";
 import { AllFatherContext } from "../../App";
 import { AppContextProps } from "../../Context/AppContext";
 import { Endpoints } from "../../Lib/endpoints";
-import { NonPaginatedResponse, PaginatedResponse } from "../../Lib/responses";
+import { NonPaginatedResponse } from "../../Lib/responses";
 import {
   PlanProps,
   RequiredStripeCustomerProps,
@@ -22,7 +22,6 @@ import TopNav from "../../Components/TopNav";
 import { HttpSuccessCodesObj } from "../../Lib/data";
 import Account from "../Account";
 import Certificate from "../Certificate";
-import Conversations from "../Conversations";
 import CourseAssessments from "../CourseAssessments";
 import CoursePerformance from "../CoursePerformance";
 import CourseRecordings from "../CourseRecordings";
@@ -144,7 +143,7 @@ const Dashboard: React.FC = () => {
           <Route path="/assessments/:lessonID" element={<CourseAssessments />} />
           <Route path="/assessment/:assessmentID" element={<SingleAssessment />} />
           <Route path="/purchase-plan/:planID" element={<PurchasePlan />} />
-          <Route path="/conversations" element={<Conversations />} />
+
           <Route path="/account" element={<Account />} />
           <Route path="/recordings/:courseID" element={<CourseRecordings />} />
           <Route path="/recording/:recordingID" element={<SingleRecording />} />
