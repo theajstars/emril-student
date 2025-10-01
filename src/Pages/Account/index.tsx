@@ -74,11 +74,13 @@ import "./styles.scss";
 import { AppContext } from "../Dashboard";
 import { useForm } from "@mantine/form";
 import StripeSupportedCountries from "../../Lib/countries";
+import { useNavigate } from "react-router-dom";
 
 dayjs.extend(relativeTime);
 
 const Account: React.FC = () => {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const context = useContext(AppContext);
   const [pagination, setPagination] = useState<PaginationProps>({
     limit: 200,
@@ -339,12 +341,6 @@ const Account: React.FC = () => {
       }
     }
   };
-
-  // When a subscription has been cancelled and the period has NOT YET ended.
-  const ReactivateSubscription = async () => {};
-
-  // When a subscription IS NOT active and the period has ended.
-  const RestartSubscription = async () => {};
 
   const downloadReceipt = (transaction: TransactionProps) => {
     const pdf = new jsPDF();
@@ -955,7 +951,6 @@ const Account: React.FC = () => {
               Your Subscriptions
             </Title>
             <Stack gap="md">
-              {/* Dummy subscription plans */}
               {subscriptions?.data?.map((sub) => (
                 <Card key={sub.id} withBorder p="lg" radius="md" className="subscription-card">
                   <Group justify="space-between" align="center">
@@ -964,7 +959,7 @@ const Account: React.FC = () => {
                         {sub.planName}
                       </Text>
                       <Text c="dimmed" size="sm">
-                        {formatCurrency(sub.price * 100 || 0, sub.currency)} / month
+                        {formatCurrency(parseInt(sub.amount) || 0, sub.currency)} / month
                       </Text>
                       <Text size="sm">
                         {sub.cancelAtPeriodEnd ? "Ends at:" : "Next billing:"}
@@ -978,7 +973,7 @@ const Account: React.FC = () => {
                       </Group>
                     </div>
                     <Group gap="sm">
-                      {sub.status === "active" ? (
+                      {sub.status === "active" && (
                         <Button
                           color="red"
                           variant="light"
@@ -987,26 +982,6 @@ const Account: React.FC = () => {
                           onClick={() => handleCancelSubscription(sub)}
                         >
                           Cancel
-                        </Button>
-                      ) : sub.currentPeriodEnd < Date.now() ? (
-                        <Button
-                          color={Colors.GreenPrimary}
-                          variant="outline"
-                          size="sm"
-                          radius="md"
-                          onClick={RestartSubscription}
-                        >
-                          Restart
-                        </Button>
-                      ) : (
-                        <Button
-                          color={Colors.GreenPrimary}
-                          variant="outline"
-                          size="sm"
-                          radius="md"
-                          onClick={ReactivateSubscription}
-                        >
-                          Reactivate
                         </Button>
                       )}
                     </Group>

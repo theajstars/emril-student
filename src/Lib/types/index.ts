@@ -286,6 +286,7 @@ export interface RequiredStripePaymentMethodProps {
 export interface SubscriptionProps {
   id: string;
   studentID: string;
+  amount: string;
   planID: string;
   status: "active" | "canceled" | "past_due" | "unpaid" | "inactive";
   provider: PaymentProviderProps;
