@@ -1087,7 +1087,7 @@ const Account: React.FC = () => {
 
               {/* Profile Info */}
               <Grid gutter="lg">
-                <Grid.Col span={{ base: 12, md: 6 }}>
+                <Grid.Col span={{ base: 12, md: 12 }}>
                   <Paper withBorder p="md" radius="md" h={180} className="profile-info-card">
                     <Stack gap="md">
                       <Group gap="sm">
@@ -1145,7 +1145,7 @@ const Account: React.FC = () => {
                 </Grid.Col>
 
                 <Grid.Col span={{ base: 12, md: 6 }}>
-                  <Paper withBorder p="md" radius="md" h={180} className="address-info-card">
+                  {/* <Paper withBorder p="md" radius="md" h={180} className="address-info-card">
                     <Stack gap="md">
                       <Group gap="sm" justify="space-between">
                         <Group gap="sm">
@@ -1179,7 +1179,7 @@ const Account: React.FC = () => {
                         )}
                       </Stack>
                     </Stack>
-                  </Paper>
+                  </Paper> */}
                 </Grid.Col>
               </Grid>
             </Paper>
