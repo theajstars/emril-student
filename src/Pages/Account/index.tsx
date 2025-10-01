@@ -323,8 +323,8 @@ const Account: React.FC = () => {
   const CancelSubscription = async () => {
     setCancelling(true);
     const r = await PerformRequest({
-      method: Endpoints.GetCancelStripeSubscription(subscriptionToCancel?.planID as string).method,
-      route: Endpoints.GetCancelStripeSubscription(subscriptionToCancel?.planID as string).route,
+      method: Endpoints.GetCancelSubscription(subscriptionToCancel?.id as string).method,
+      route: Endpoints.GetCancelSubscription(subscriptionToCancel?.id as string).route,
       callback: () => {
         setCancelling(false);
       },

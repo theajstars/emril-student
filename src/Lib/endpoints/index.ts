@@ -173,6 +173,12 @@ export const Endpoints = {
     };
   },
 
+  GetCancelSubscription: (subscriptionID: string): EndpointReponseProps => {
+    return {
+      route: `${baseURL}/student/p/subscription/${subscriptionID}`,
+      method: "DELETE",
+    };
+  },
   GetTransactions: (page: number, limit: number): EndpointReponseProps => {
     return {
       route: `${baseURL}/student/p/transactions?page=${page}&limit=${limit}`,
