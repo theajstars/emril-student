@@ -295,7 +295,7 @@ const Account: React.FC = () => {
     return new Intl.NumberFormat("en-US", {
       style: "currency",
       currency: currency ?? "USD",
-    }).format(amount);
+    }).format(amount / 100);
   };
 
   const copyToClipboard = (text: string, label: string) => {
@@ -842,7 +842,7 @@ const Account: React.FC = () => {
                         </Text>
                         <Text size="xl" fw={700}>
                           {formatCurrency(
-                            filteredTransactions.reduce((sum, t) => sum + t.amount, 0) / 100,
+                            filteredTransactions.reduce((sum, t) => sum + t.amount, 0),
                             filteredTransactions[0]?.currency
                           )}
                         </Text>
