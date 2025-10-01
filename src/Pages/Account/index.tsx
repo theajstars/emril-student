@@ -974,7 +974,7 @@ const Account: React.FC = () => {
                         {sub.planName}
                       </Text>
                       <Text c="dimmed" size="sm">
-                        {formatCurrency(sub.price || 0, sub.currency)} / month
+                        {formatCurrency(sub.price * 100 || 0, sub.currency)} / month
                       </Text>
                       <Text size="sm">
                         Next billing: <b>{dayjs(sub.currentPeriodEnd).format("DD/MM/YYYY")}</b>
@@ -1335,7 +1335,7 @@ const Account: React.FC = () => {
               <Group justify="space-between">
                 <Text size="sm">Monthly Cost:</Text>
                 <Text size="sm" fw={600}>
-                  {formatCurrency(subscriptionToCancel.price, subscriptionToCancel.currency)}
+                  {formatCurrency(subscriptionToCancel.price * 100, subscriptionToCancel.currency)}
                 </Text>
               </Group>
             </Paper>
