@@ -1,5 +1,5 @@
 import { CurrencyProps, EndpointReponseProps, ProfileTypeProps } from "../types";
-// const baseURL = "http://localhost:8080";
+// const baseURL = "http://localhost:8080/api";
 const baseURL = `${process.env.REACT_APP_BASE_URL_DEV}/api`;
 const overseerBaseURL = `${process.env.REACT_APP_OVERSEER_BASE_URL}/api`;
 export const Endpoints = {
