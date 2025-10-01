@@ -271,9 +271,10 @@ const SingleCourse: React.FC = () => {
                           <div className="lesson-duration">
                             <IconClock size={16} style={{ opacity: 0.5 }} />
                             <Text size="sm" ml={6} c="dimmed">
-                              {lesson.runTimes?.[0]
+                              {/* {lesson.runTimes?.[0]
                                 ? `${Math.round(lesson.runTimes[0] / 60)} ${t("lessons.minutes")}`
-                                : t("lessons.durationNA")}
+                                : t("lessons.durationNA")} */}
+                              {dayjs(lesson.initialRunTime).format("ddd, DD MMM YYYY HH:mmA")}
                             </Text>
                           </div>
                         </div>
@@ -338,6 +339,18 @@ const SingleCourse: React.FC = () => {
             </Box>
           </>
         )}
+      </div>
+      <div className="flex-col">
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
       </div>
 
       {/* Floating Action Bar */}
