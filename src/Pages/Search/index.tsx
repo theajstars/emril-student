@@ -53,8 +53,7 @@ const SearchPage: React.FC = () => {
       search: "",
     },
     validate: {
-      search: (value) =>
-        value && value.length > 0 ? null : t("error.required"),
+      search: (value) => (value && value.length > 0 ? null : t("error.required")),
     },
   });
   const [isLoading, setLoading] = useState(false);
@@ -77,7 +76,7 @@ const SearchPage: React.FC = () => {
     setLoading(false);
 
     if (r) {
-      if (r?.data?.data.length > 0) {
+      if (r?.data?.data?.length > 0) {
         setSearchResults(r.data.data);
       } else {
         setSearchResults([]);
@@ -133,12 +132,7 @@ const SearchPage: React.FC = () => {
               transition={{ delay: 0.4, duration: 0.5 }}
               className="search-form-container"
             >
-              <Paper
-                shadow="lg"
-                radius="xl"
-                p="xl"
-                className="search-form-paper"
-              >
+              <Paper shadow="lg" radius="xl" p="xl" className="search-form-paper">
                 <form onSubmit={searchForm.onSubmit(handleSearch)}>
                   <Group gap="md" align="flex-end">
                     <TextInput
@@ -148,12 +142,7 @@ const SearchPage: React.FC = () => {
                       leftSection={<IconSearch size={20} />}
                       rightSection={
                         searchForm.values.search && (
-                          <ActionIcon
-                            variant="subtle"
-                            size="sm"
-                            onClick={clearSearch}
-                            color="gray"
-                          >
+                          <ActionIcon variant="subtle" size="sm" onClick={clearSearch} color="gray">
                             <IconX size={16} />
                           </ActionIcon>
                         )
@@ -267,10 +256,7 @@ const SearchPage: React.FC = () => {
                                     lineClamp={2}
                                     className="course-description"
                                   >
-                                    {getEllipsisFromString(
-                                      course.description,
-                                      120
-                                    )}
+                                    {getEllipsisFromString(course.description, 120)}
                                   </Text>
                                 </div>
 
@@ -330,8 +316,7 @@ const SearchPage: React.FC = () => {
                         No courses found
                       </Title>
                       <Text size="lg" c="dimmed" className="no-results-text">
-                        Try adjusting your search terms or browse our course
-                        catalog
+                        Try adjusting your search terms or browse our course catalog
                       </Text>
                       <Button
                         size="lg"
