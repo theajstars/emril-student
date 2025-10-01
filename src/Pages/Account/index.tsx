@@ -554,16 +554,6 @@ const Account: React.FC = () => {
                   {dayjs(transaction.createdAt).format("MMM DD, YYYY • HH:mm")}
                 </Text>
               </div>
-
-              <ActionIcon
-                variant="subtle"
-                color="violet"
-                size="lg"
-                onClick={() => handleViewTransaction(transaction)}
-                className="view-button"
-              >
-                <IconEye size={18} />
-              </ActionIcon>
             </Group>
           </div>
 
@@ -977,7 +967,9 @@ const Account: React.FC = () => {
                         {formatCurrency(sub.price * 100 || 0, sub.currency)} / month
                       </Text>
                       <Text size="sm">
-                        Next billing: <b>{dayjs(sub.currentPeriodEnd).format("DD/MM/YYYY")}</b>
+                        {sub.cancelAtPeriodEnd ? "Ends at:" : "Next billing:"}
+                        &nbsp;
+                        <b>{dayjs(sub.currentPeriodEnd).format("DD/MM/YYYY")}</b>
                       </Text>
                       <Group gap="xs" mt={4}>
                         <Badge color={sub.status === "active" ? "green" : "gray"} variant="light">

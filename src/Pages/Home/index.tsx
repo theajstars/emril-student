@@ -990,31 +990,31 @@ const Home: React.FC = () => {
             <Grid gutter={32} mt={60}>
               {[
                 {
-                  icon: <IconMath size={38} color="#16a34a" />,
+                  icon: <IconMath size={38} color="#ffffff" />,
                   title: t("home.coursesOffered.maths.title"),
                   description: t("home.coursesOffered.maths.description"),
                   gradient: "linear-gradient(135deg, #16a34a 0%, #22c55e 100%)",
                 },
                 {
-                  icon: <IconAtom size={38} color="#ef4444" />,
+                  icon: <IconAtom size={38} color="#ffffff" />,
                   title: t("home.coursesOffered.physics.title"),
                   description: t("home.coursesOffered.physics.description"),
                   gradient: "linear-gradient(135deg, #ef4444 0%, #f97316 100%)",
                 },
                 {
-                  icon: <IconLanguage size={38} color="#7c3aed" />,
+                  icon: <IconLanguage size={38} color="#ffffff" />,
                   title: t("home.coursesOffered.english.title"),
                   description: t("home.coursesOffered.english.description"),
                   gradient: "linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%)",
                 },
                 {
-                  icon: <IconFlask size={38} color="#0ea5e9" />,
+                  icon: <IconFlask size={38} color="#ffffff" />,
                   title: t("home.coursesOffered.chemistry.title"),
                   description: t("home.coursesOffered.chemistry.description"),
                   gradient: "linear-gradient(135deg, #0ea5e9 0%, #38bdf8 100%)",
                 },
                 {
-                  icon: <IconMicroscope size={38} color="#10b981" />,
+                  icon: <IconMicroscope size={38} color="#ffffff" />,
                   title: t("home.coursesOffered.biology.title"),
                   description: t("home.coursesOffered.biology.description"),
                   gradient: "linear-gradient(135deg, #10b981 0%, #34d399 100%)",
@@ -1210,18 +1210,7 @@ const Home: React.FC = () => {
                     >
                       <IconBrandInstagram size={18} />
                     </ActionIcon>
-                    <ActionIcon
-                      variant="gradient"
-                      gradient={{ from: "blue", to: "indigo" }}
-                      size="lg"
-                      radius="md"
-                      component="a"
-                      href={SocialMediaLinks.linkedin}
-                      target="_blank"
-                      className="social-icon"
-                    >
-                      <IconBrandLinkedin size={18} />
-                    </ActionIcon>
+
                     <ActionIcon
                       variant="gradient"
                       gradient={{ from: "red", to: "orange" }}
