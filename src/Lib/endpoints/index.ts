@@ -293,7 +293,7 @@ export const Endpoints = {
   },
   GetBlogs: (page: number, limit: number): EndpointReponseProps => {
     return {
-      route: `${baseURL}/student/blogs/get?page=${page}&limit=${limit}`,
+      route: `${baseURL}/student/s/get?page=${page}&limit=${limit}`,
       method: "GET",
     };
   },
