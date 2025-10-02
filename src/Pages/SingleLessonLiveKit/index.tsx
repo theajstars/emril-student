@@ -46,10 +46,7 @@ import { useTranslation } from "react-i18next";
 import { useNavigate, useParams } from "react-router-dom";
 import MegaLoader from "../../Components/MegaLoader";
 import { Endpoints } from "../../Lib/endpoints";
-import {
-  sendLiveChatMessage,
-  subscribeToLiveChatMessages,
-} from "../../Lib/firebase";
+import { sendLiveChatMessage, subscribeToLiveChatMessages } from "../../Lib/firebase";
 import { generateRandomString } from "../../Lib/methods";
 import { NonPaginatedResponse } from "../../Lib/responses";
 import { MessageProps, RoomProps, TeacherProfileProps } from "../../Lib/types";
@@ -178,10 +175,7 @@ export default function SingleLessonLiveKit() {
         <>
           {isLessonLive && lessonRoom && lessonRoom?.data && (
             <RoomContext.Provider value={room}>
-              <div
-                data-lk-theme="default"
-                style={{ height: "100vh", position: "relative" }}
-              >
+              <div data-lk-theme="default" style={{ height: "100vh", position: "relative" }}>
                 {/* Your custom component with basic video conferencing functionality. */}
                 <MyVideoConference {...lessonRoom?.data} />
                 {/* The RoomAudioRenderer takes care of room-wide audio for you. */}
@@ -223,8 +217,7 @@ export default function SingleLessonLiveKit() {
                       zIndex: 999,
                       display: "flex",
                       flexDirection: "column",
-                      background:
-                        "linear-gradient(135deg, #0f0f23 0%, #1e1b4b 50%, #312e81 100%)",
+                      background: "linear-gradient(135deg, #0f0f23 0%, #1e1b4b 50%, #312e81 100%)",
                       backdropFilter: "blur(20px)",
                       border: "none",
                       borderRadius: 0,
@@ -243,8 +236,7 @@ export default function SingleLessonLiveKit() {
                     >
                       <div
                         style={{
-                          background:
-                            "linear-gradient(135deg, #a78bfa 0%, #6366f1 100%)",
+                          background: "linear-gradient(135deg, #a78bfa 0%, #6366f1 100%)",
                           borderRadius: "8px",
                           width: "48px",
                           height: "48px",
@@ -262,8 +254,7 @@ export default function SingleLessonLiveKit() {
                           size="xl"
                           c="white"
                           style={{
-                            background:
-                              "linear-gradient(135deg, #a78bfa 0%, #6366f1 100%)",
+                            background: "linear-gradient(135deg, #a78bfa 0%, #6366f1 100%)",
                             WebkitBackgroundClip: "text",
                             WebkitTextFillColor: "transparent",
                             backgroundClip: "text",
@@ -334,17 +325,13 @@ export default function SingleLessonLiveKit() {
                               key={msg.id}
                               align="flex-end"
                               justify={
-                                msg.senderID === context?.profile?.id
-                                  ? "flex-end"
-                                  : "flex-start"
+                                msg.senderID === context?.profile?.id ? "flex-end" : "flex-start"
                               }
                             >
                               <Stack
                                 gap={6}
                                 align={
-                                  msg.senderID === context?.profile?.id
-                                    ? "flex-end"
-                                    : "flex-start"
+                                  msg.senderID === context?.profile?.id ? "flex-end" : "flex-start"
                                 }
                               >
                                 {/* Sender Name */}
@@ -369,8 +356,7 @@ export default function SingleLessonLiveKit() {
                                       letterSpacing: "0.5px",
                                     }}
                                   >
-                                    {msg.name ||
-                                      (msg.isTeacher ? "Teacher" : "Student")}
+                                    {msg.name || (msg.isTeacher ? "Teacher" : "Student")}
                                   </Text>
                                 </Group>
 
@@ -390,11 +376,7 @@ export default function SingleLessonLiveKit() {
                                 >
                                   <Text
                                     size="sm"
-                                    c={
-                                      msg.senderID === context?.profile?.id
-                                        ? "white"
-                                        : "gray.2"
-                                    }
+                                    c={msg.senderID === context?.profile?.id ? "white" : "gray.2"}
                                     lh={1.4}
                                   >
                                     {msg.message}
@@ -489,8 +471,7 @@ export default function SingleLessonLiveKit() {
             <div
               style={{
                 minHeight: "100vh",
-                background:
-                  "linear-gradient(135deg, #0f0f23 0%, #1e1b4b 50%, #312e81 100%)",
+                background: "linear-gradient(135deg, #0f0f23 0%, #1e1b4b 50%, #312e81 100%)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -584,8 +565,7 @@ export default function SingleLessonLiveKit() {
                         style={{
                           width: "120px",
                           height: "120px",
-                          background:
-                            "linear-gradient(135deg, #a78bfa 0%, #6366f1 100%)",
+                          background: "linear-gradient(135deg, #a78bfa 0%, #6366f1 100%)",
                           borderRadius: "50%",
                           display: "flex",
                           alignItems: "center",
@@ -602,8 +582,7 @@ export default function SingleLessonLiveKit() {
                         size="2.5rem"
                         ta="center"
                         style={{
-                          background:
-                            "linear-gradient(135deg, #a78bfa 0%, #6366f1 100%)",
+                          background: "linear-gradient(135deg, #a78bfa 0%, #6366f1 100%)",
                           WebkitBackgroundClip: "text",
                           WebkitTextFillColor: "transparent",
                           backgroundClip: "text",
@@ -657,8 +636,7 @@ export default function SingleLessonLiveKit() {
                             <Text size="lg" fw={700} c="white">
                               {
                                 //@ts-ignore
-                                lessonRoomError?.response?.data?.data?.teacher
-                                  ?.name ?? "--"
+                                lessonRoomError?.response?.data?.data?.teacher?.name ?? "--"
                               }
                             </Text>
                           </Stack>
@@ -749,16 +727,10 @@ const StudentControlBar: React.FC = () => {
             background: isAudioEnabled
               ? "linear-gradient(135deg, #10b981 0%, #059669 100%)"
               : "rgba(239, 68, 68, 0.2)",
-            border: isAudioEnabled
-              ? "none"
-              : "1px solid rgba(239, 68, 68, 0.3)",
+            border: isAudioEnabled ? "none" : "1px solid rgba(239, 68, 68, 0.3)",
           }}
         >
-          {isAudioEnabled ? (
-            <IconMicrophone size={20} />
-          ) : (
-            <IconMicrophoneOff size={20} />
-          )}
+          {isAudioEnabled ? <IconMicrophone size={20} /> : <IconMicrophoneOff size={20} />}
         </ActionIcon>
       </Tooltip>
 
@@ -947,20 +919,13 @@ const MyVideoConference: React.FC<{
           <div className="normal-layout">
             {/* Screen Sharing Status Indicator */}
             <div className="no-screen-share-indicator">
-              <Badge
-                color="gray"
-                variant="light"
-                size="lg"
-                leftSection={<IconVideo size={14} />}
-              >
+              <Badge color="gray" variant="light" size="lg" leftSection={<IconVideo size={14} />}>
                 No screen sharing active
               </Badge>
             </div>
 
             <GridLayout
-              tracks={tracks.filter(
-                (t) => t.publication?.source !== Track.Source.ScreenShare
-              )}
+              tracks={tracks.filter((t) => t.publication?.source !== Track.Source.ScreenShare)}
             >
               {/* @ts-ignore */}
               <ParticipantTile style={{ width: "300px", height: "300px" }} />
