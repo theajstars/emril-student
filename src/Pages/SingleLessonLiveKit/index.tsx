@@ -54,7 +54,8 @@ import { usePerformRequest } from "../../Lib/usePerformRequest";
 import { AppContext } from "../Dashboard";
 
 import "./styles.scss";
-import { HttpErrorCodesObj } from "../../Lib/data";
+import { Colors, HttpErrorCodesObj } from "../../Lib/data";
+import { AllFatherContext } from "../../App";
 
 const serverUrl = process.env.REACT_APP_LIVEKIT_SERVER_URL as string;
 
@@ -63,7 +64,11 @@ export default function SingleLessonLiveKit() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const context = useContext(AppContext);
-
+  const allFatherContext = useContext(AllFatherContext);
+  const { theme, toggleTheme } = allFatherContext || {
+    theme: "light",
+    toggleTheme: () => {},
+  };
   const {
     isLoading: isLoadingLessonRoom,
     data: lessonRoom,
@@ -195,7 +200,7 @@ export default function SingleLessonLiveKit() {
                     style={{
                       position: "fixed",
                       bottom: 30,
-                      right: 30,
+                      left: 30,
                       zIndex: 1000,
                       boxShadow: "0 8px 25px rgba(139, 92, 246, 0.3)",
                     }}
@@ -211,7 +216,7 @@ export default function SingleLessonLiveKit() {
                     style={{
                       position: "fixed",
                       top: 0,
-                      right: 0,
+                      left: 0,
                       width: "500px",
                       height: "100vh",
                       zIndex: 999,
@@ -274,7 +279,7 @@ export default function SingleLessonLiveKit() {
                         onClick={() => setIsChatOpen(false)}
                         style={{ marginLeft: "auto" }}
                       >
-                        <IconArrowRight size={20} />
+                        <IconArrowLeft size={20} />
                       </ActionIcon>
                     </Group>
 
@@ -376,18 +381,14 @@ export default function SingleLessonLiveKit() {
                                 >
                                   <Text
                                     size="sm"
-                                    c={msg.senderID === context?.profile?.id ? "white" : "gray.2"}
+                                    c={theme === "light" ? "black" : "white"}
                                     lh={1.4}
                                   >
                                     {msg.message}
                                   </Text>
                                   <Text
                                     size="xs"
-                                    c={
-                                      msg.senderID === context?.profile?.id
-                                        ? "rgba(255,255,255,0.6)"
-                                        : "gray.5"
-                                    }
+                                    c={theme === "light" ? Colors.GrayPrimary : "white"}
                                     mt={4}
                                     ta="right"
                                   >
