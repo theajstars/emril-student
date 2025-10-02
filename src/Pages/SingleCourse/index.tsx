@@ -180,7 +180,7 @@ const SingleCourse: React.FC = () => {
                     <Divider my="md" />
                     <div className="meta-section">
                       <Text fw={600} fz="sm" c="dimmed" mb={8}>
-                        {t("common.status")}
+                        {/* {t("common.status")} */}
                       </Text>
                       <Badge
                         color={course?.data.isActive ? "green" : "red"}
