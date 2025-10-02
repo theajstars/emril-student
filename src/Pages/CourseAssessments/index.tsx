@@ -47,15 +47,12 @@ const CourseAssessments: React.FC = () => {
     data: assessments,
     isLoading: isLoadingAssessments,
     reloadData: reloadAssessments,
-  } = usePerformRequest<
-    PaginatedResponse<{
-      assessments: AssessmentProps[];
-      attempts: AttemptProps[];
-    }>
-  >({
+  } = usePerformRequest<PaginatedResponse<AssessmentProps[]>>({
     route: Endpoints.GetAssessmentsUnderLesson(lessonID as string, page, limit).route,
     method: Endpoints.GetAssessmentsUnderLesson(lessonID as string, page, limit).method,
   });
+
+  console.log("These are the assessments", assessments);
 
   const gridProps: GridProps = {
     size: {
@@ -77,23 +74,10 @@ const CourseAssessments: React.FC = () => {
           <Text fw={700} fz={24} c={Colors.PurplePrimary}>
             {t("courses.courseAssessments")}
           </Text>
-          {assessments?.data?.assessments[0] && (
-            <Link to={`/d/course/${assessments?.data?.assessments[0].courseID}`}>
-              <Button
-                variant="light"
-                color="gray"
-                leftSection={<IconArrowBack size={16} />}
-                onClick={() => navigate(-1)}
-                size="sm"
-              >
-                {t("navigation.backToCourse")}
-              </Button>
-            </Link>
-          )}
         </Group>
 
         <Grid container spacing={3}>
-          {assessments?.data?.assessments?.map((assessment) => (
+          {assessments?.data?.map((assessment) => (
             <Grid {...gridProps} key={assessment.id}>
               <Card shadow="sm" padding="lg" radius="md" withBorder className="assessment-card">
                 <Group justify="space-between" mb="xs">
@@ -107,7 +91,7 @@ const CourseAssessments: React.FC = () => {
 
                 <Group gap="xs" mb="md">
                   <Badge variant="light" color="blue">
-                    {assessment.questions?.length || 0} {t("courses.questions")}
+                    {assessment?.questions?.length || 0} {t("courses.questions")}
                   </Badge>
                   {/* <Badge variant="light" color="grape">
                     {assessment.attempts?.length || 0} Attempts
@@ -135,7 +119,7 @@ const CourseAssessments: React.FC = () => {
           ))}
         </Grid>
 
-        {(!assessments?.data || assessments.data.assessments.length === 0) && (
+        {(!assessments?.data || assessments?.data?.length === 0) && (
           <Paper p={30} mt={20} style={{ textAlign: "center", background: "#f8f9fa" }}>
             <Text fw={500}>{t("assessments.noAssessments")}</Text>
             <Text size="sm" c="dimmed">
