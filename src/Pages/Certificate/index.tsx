@@ -1,5 +1,6 @@
 import { useRef, useContext } from "react";
 import { Button, Group } from "@mantine/core";
+import { useTranslation } from "react-i18next";
 import { IconDownload } from "@tabler/icons-react";
 import { AppName } from "../../Lib/data";
 import { AllFatherContext } from "../../App";
@@ -7,6 +8,7 @@ import "./styles.scss";
 
 export default function Certificate() {
   const context = useContext(AllFatherContext);
+  const { t } = useTranslation();
   const data = {
     name: "John Doe",
     course: "React Course",
@@ -58,7 +60,7 @@ export default function Certificate() {
           size="md"
           onClick={handlePrint}
         >
-          Download PDF
+          {t("certificate.downloadPdf")}
         </Button>
       </Group>
       <div className="certificate-container" ref={certRef}>
@@ -116,7 +118,7 @@ export default function Certificate() {
               marginBottom: 8,
             }}
           >
-            PROFESSIONAL CERTIFICATION
+            {t("certificate.professionalCertification")}
           </div>
           <div
             className="cert-course"
@@ -141,7 +143,7 @@ export default function Certificate() {
               letterSpacing: 1,
             }}
           >
-            ISSUED TO
+            {t("certificate.issuedTo")}
           </div>
           <div
             className="cert-name"
@@ -193,7 +195,9 @@ export default function Certificate() {
                   alt="signature"
                   style={{ height: 36, marginRight: 8 }}
                 />
-                <span style={{ color: "#18181b", fontWeight: 600, fontSize: 15 }}>Director</span>
+                <span style={{ color: "#18181b", fontWeight: 600, fontSize: 15 }}>
+                  {t("certificate.director")}
+                </span>
               </div>
               <span style={{ color: "#888", fontSize: 14, fontWeight: 500 }}>{AppName}</span>
             </div>
@@ -205,8 +209,12 @@ export default function Certificate() {
                 gap: 6,
               }}
             >
-              <span style={{ color: "#888", fontSize: 14 }}>Issued: {data.date}</span>
-              <span style={{ color: "#888", fontSize: 14 }}>ID: {data.id}</span>
+              <span style={{ color: "#888", fontSize: 14 }}>
+                {t("certificate.issued")}: {data.date}
+              </span>
+              <span style={{ color: "#888", fontSize: 14 }}>
+                {t("certificate.id")}: {data.id}
+              </span>
             </div>
           </div>
         </div>

@@ -265,10 +265,10 @@ export default function SingleLessonLiveKit() {
                             backgroundClip: "text",
                           }}
                         >
-                          Live Chat
+                          {t("lessons.liveChat.title")}
                         </Text>
                         <Text size="sm" c="gray.3">
-                          Real-time conversation with your class
+                          {t("lessons.liveChat.subtitle")}
                         </Text>
                       </div>
                       <ActionIcon
@@ -318,10 +318,10 @@ export default function SingleLessonLiveKit() {
                               <IconMessageCircle size={48} color="#a78bfa" />
                             </div>
                             <Text size="lg" c="gray.3" fw={600}>
-                              No messages yet
+                              {t("lessons.liveChat.emptyTitle")}
                             </Text>
                             <Text size="sm" c="gray.5" mt={8}>
-                              Start the conversation with your classmates!
+                              {t("lessons.liveChat.emptySubtitle")}
                             </Text>
                           </div>
                         ) : (
@@ -361,7 +361,10 @@ export default function SingleLessonLiveKit() {
                                       letterSpacing: "0.5px",
                                     }}
                                   >
-                                    {msg.name || (msg.isTeacher ? "Teacher" : "Student")}
+                                    {msg.name ||
+                                      (msg.isTeacher
+                                        ? t("lessons.labels.teacher")
+                                        : t("lessons.labels.student"))}
                                   </Text>
                                 </Group>
 
@@ -415,7 +418,7 @@ export default function SingleLessonLiveKit() {
                       }}
                     >
                       <Textarea
-                        placeholder="Type your message here..."
+                        placeholder={t("lessons.liveChat.placeholder")}
                         value={newMessage}
                         onChange={(e) => setNewMessage(e.target.value)}
                         onKeyDown={(e) => {
@@ -680,6 +683,7 @@ const StudentControlBar: React.FC = () => {
   const room = useRoomContext();
   const [isAudioEnabled, setIsAudioEnabled] = useState(true);
   const [isMuted, setIsMuted] = useState(false);
+  const { t } = useTranslation();
 
   const toggleAudio = async () => {
     if (localParticipant.isMicrophoneEnabled) {
@@ -717,7 +721,9 @@ const StudentControlBar: React.FC = () => {
       }}
     >
       {/* Audio Control */}
-      <Tooltip label={isAudioEnabled ? "Mute Microphone" : "Unmute Microphone"}>
+      <Tooltip
+        label={isAudioEnabled ? t("lessons.controls.muteMic") : t("lessons.controls.unmuteMic")}
+      >
         <ActionIcon
           size="lg"
           radius="xl"
@@ -736,7 +742,9 @@ const StudentControlBar: React.FC = () => {
       </Tooltip>
 
       {/* Volume Control */}
-      <Tooltip label={isMuted ? "Unmute Speakers" : "Mute Speakers"}>
+      <Tooltip
+        label={isMuted ? t("lessons.controls.unmuteSpeakers") : t("lessons.controls.muteSpeakers")}
+      >
         <ActionIcon
           size="lg"
           radius="xl"
@@ -755,7 +763,7 @@ const StudentControlBar: React.FC = () => {
       </Tooltip>
 
       {/* Disabled Video Indicator */}
-      <Tooltip label="Video is disabled for students">
+      <Tooltip label={t("lessons.controls.videoDisabled")}>
         <ActionIcon
           size="lg"
           radius="xl"
@@ -774,7 +782,7 @@ const StudentControlBar: React.FC = () => {
       </Tooltip>
 
       {/* Disabled Screen Share Indicator */}
-      <Tooltip label="Screen sharing is disabled for students">
+      <Tooltip label={t("lessons.controls.screenShareDisabled")}>
         <ActionIcon
           size="lg"
           radius="xl"
@@ -804,7 +812,7 @@ const StudentControlBar: React.FC = () => {
           fontWeight: 600,
         }}
       >
-        Student Mode
+        {t("lessons.controls.studentMode")}
       </div>
     </div>
   );
@@ -816,6 +824,7 @@ const MyVideoConference: React.FC<{
   teacher: TeacherProfileProps;
 }> = (data) => {
   const context = useContext(AppContext);
+  const { t } = useTranslation();
   // `useTracks` returns all camera and screen share tracks. If a user
   // joins without a published camera track, a placeholder track is returned.
   const tracks = useTracks(
@@ -846,7 +855,7 @@ const MyVideoConference: React.FC<{
 
   // Use any screen share if teacher's specific one isn't found
   const activeScreenShare = teacherScreenShare || anyScreenShare;
-  const screenShareOwner = activeScreenShare?.participant.identity || "Unknown";
+  const screenShareOwner = activeScreenShare?.participant.identity || t("lessons.labels.unknown");
 
   const teacherCamera = tracks.find(
     (t) =>
@@ -870,7 +879,7 @@ const MyVideoConference: React.FC<{
                   size="lg"
                   leftSection={<IconVideo size={14} />}
                 >
-                  {screenShareOwner} is sharing screen
+                  {t("lessons.status.sharing", { name: screenShareOwner })}
                 </Badge>
               </div>
               <div className="screen-share-content">
@@ -921,7 +930,7 @@ const MyVideoConference: React.FC<{
             {/* Screen Sharing Status Indicator */}
             <div className="no-screen-share-indicator">
               <Badge color="gray" variant="light" size="lg" leftSection={<IconVideo size={14} />}>
-                No screen sharing active
+                {t("lessons.status.noShare")}
               </Badge>
             </div>
 

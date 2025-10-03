@@ -315,10 +315,10 @@ const PurchasePlan: React.FC = () => {
                         </div>
                         <div>
                           <Title order={3} className="verification-title">
-                            Email Verification Required
+                            {t("purchase.emailVerificationRequired.title")}
                           </Title>
                           <Text size="sm" c="dimmed">
-                            Please verify your email address to continue with your purchase
+                            {t("purchase.emailVerificationRequired.prompt")}
                           </Text>
                         </div>
                       </Group>
@@ -327,7 +327,7 @@ const PurchasePlan: React.FC = () => {
                         icon={<IconAlertCircle size={16} />}
                         color="orange"
                         variant="light"
-                        title="Verification Required"
+                        title={t("purchase.emailVerificationRequired.verificationRequired")}
                       >
                         <Text size="sm" mb="md">
                           Your email address <strong>{context.profile.email}</strong> needs to be
@@ -344,17 +344,17 @@ const PurchasePlan: React.FC = () => {
                             onClick={ResendVerificationEmail}
                             leftSection={<IconRefresh size={14} />}
                           >
-                            Resend Verification Email
+                            {t("purchase.emailVerificationRequired.resend")}
                           </Button>
                           <Text size="xs" c="dimmed">
-                            Check your spam folder if you don't receive the email
+                            {t("purchase.emailVerificationRequired.spamHint")}
                           </Text>
                         </Group>
                       </Alert>
 
                       <Group gap="sm" justify="center">
                         <Text size="sm" c="dimmed">
-                          Already verified?
+                          {t("purchase.emailVerificationRequired.alreadyVerified")}
                         </Text>
                         <Button
                           variant="subtle"
@@ -363,7 +363,7 @@ const PurchasePlan: React.FC = () => {
                           onClick={() => context?.reloadProfile()}
                           leftSection={<IconRefresh size={14} />}
                         >
-                          Refresh Page
+                          {t("purchase.emailVerificationRequired.refreshPage")}
                         </Button>
                       </Group>
                     </Stack>
@@ -393,10 +393,10 @@ const PurchasePlan: React.FC = () => {
                         </div>
                         <div>
                           <Title order={3} className="enrollment-title">
-                            Already Enrolled
+                            {t("purchase.alreadyEnrolled.title")}
                           </Title>
                           <Text size="sm" c="dimmed">
-                            You are already enrolled in this plan and have access to all its courses
+                            {t("purchase.alreadyEnrolled.desc")}
                           </Text>
                         </div>
                       </Group>
@@ -405,7 +405,7 @@ const PurchasePlan: React.FC = () => {
                         icon={<IconCheck size={16} />}
                         color="green"
                         variant="light"
-                        title="Active Subscription"
+                        title={t("purchase.alreadyEnrolled.activeSubscription")}
                       >
                         <Text size="sm" mb="md">
                           You have an active subscription to <strong>{plan.data.name}</strong>. You
@@ -420,10 +420,10 @@ const PurchasePlan: React.FC = () => {
                             onClick={() => navigate("/d/courses")}
                             leftSection={<IconBook size={14} />}
                           >
-                            View My Courses
+                            {t("purchase.alreadyEnrolled.viewMyCourses")}
                           </Button>
                           <Text size="xs" c="dimmed">
-                            Access your enrolled courses and continue learning
+                            {t("purchase.alreadyEnrolled.accessHint")}
                           </Text>
                         </Group>
                       </Alert>
@@ -514,9 +514,7 @@ const PurchasePlan: React.FC = () => {
                     <Title order={2} className="section-title">
                       {t("courses.coursesInPlan")}
                     </Title>
-                    <Text className="section-subtitle">
-                      Explore the courses included in this plan
-                    </Text>
+                    <Text className="section-subtitle">{t("purchase.coursesInPlanSubtitle")}</Text>
                   </div>
 
                   {isLoadingCourses ? (
@@ -563,7 +561,7 @@ const PurchasePlan: React.FC = () => {
                                 variant="light"
                                 size="sm"
                               >
-                                8 weeks
+                                {t("purchase.weeksCount", { count: 8 })}
                               </Badge>
                               <Badge
                                 leftSection={<IconUsers size={12} />}
@@ -571,7 +569,7 @@ const PurchasePlan: React.FC = () => {
                                 variant="light"
                                 size="sm"
                               >
-                                1.2k
+                                {t("purchase.studentsCountText", { value: "1.2k" })}
                               </Badge>
                             </Group>
                           </div>
@@ -613,13 +611,13 @@ const PurchasePlan: React.FC = () => {
                       </Title>
                       <Group gap="md" className="course-modal-badges">
                         <Badge leftSection={<IconClock size={14} />} color="blue" variant="light">
-                          8 weeks
+                          {t("purchase.weeksCount", { count: 8 })}
                         </Badge>
                         <Badge leftSection={<IconUsers size={14} />} color="green" variant="light">
-                          1.2k students
+                          {t("purchase.studentsCountText", { value: "1.2k" })}
                         </Badge>
                         <Badge leftSection={<IconStar size={14} />} color="yellow" variant="light">
-                          4.8 rating
+                          {t("purchase.ratingShort", { value: "4.8" })}
                         </Badge>
                       </Group>
                     </div>
@@ -628,7 +626,7 @@ const PurchasePlan: React.FC = () => {
                   <div className="course-modal-content-wrapper">
                     <div className="course-modal-description">
                       <Title order={3} mb="md">
-                        About This Course
+                        {t("purchase.course.about")}
                       </Title>
                       <Text size="lg" lineClamp={0}>
                         {selectedCourse.description}
@@ -639,20 +637,20 @@ const PurchasePlan: React.FC = () => {
 
                     <div className="course-modal-features">
                       <Title order={3} mb="md">
-                        What You'll Learn
+                        {t("purchase.course.whatYouWillLearn")}
                       </Title>
                       <Stack gap="md">
                         <Group gap="sm">
                           <IconCheck size={20} color={Colors.PurplePrimary} />
-                          <Text>Master the fundamentals of the subject</Text>
+                          <Text>{t("purchase.course.learnBullet1")}</Text>
                         </Group>
                         <Group gap="sm">
                           <IconCheck size={20} color={Colors.PurplePrimary} />
-                          <Text>Build real-world projects</Text>
+                          <Text>{t("purchase.course.learnBullet2")}</Text>
                         </Group>
                         <Group gap="sm">
                           <IconCheck size={20} color={Colors.PurplePrimary} />
-                          <Text>Access to expert support</Text>
+                          <Text>{t("purchase.course.learnBullet3")}</Text>
                         </Group>
                       </Stack>
                     </div>
@@ -661,18 +659,15 @@ const PurchasePlan: React.FC = () => {
 
                     <div className="course-modal-subscription">
                       <Title order={3} mb="md">
-                        Subscription Access
+                        {t("purchase.course.subscriptionAccess")}
                       </Title>
                       <Alert
                         icon={<IconCheck size={16} />}
                         color="blue"
                         variant="light"
-                        title="Included in your subscription"
+                        title={t("purchase.course.includedTitle")}
                       >
-                        <Text size="sm">
-                          This course is included in your selected plan. Subscribe to get unlimited
-                          access to all courses in this plan.
-                        </Text>
+                        <Text size="sm">{t("purchase.course.includedText")}</Text>
                       </Alert>
                     </div>
                   </div>

@@ -1131,7 +1131,7 @@ const Home: React.FC = () => {
                 {/* Learning */}
                 <Grid.Col span={{ base: 12, sm: 6, md: 2 }}>
                   <Text fw={600} mb="md" className="footer-section-title">
-                    Learning
+                    {t("footerExtras.learning")}
                   </Text>
                   <Stack gap="xs">
                     <Text component="a" href="/sign-up" className="footer-link">
@@ -1141,7 +1141,7 @@ const Home: React.FC = () => {
                       {t("navigation.plans")}
                     </Text>
                     <Text component="a" href="/login" className="footer-link">
-                      Student Portal
+                      {t("footerExtras.studentPortal")}
                     </Text>
                   </Stack>
                 </Grid.Col>
@@ -1149,7 +1149,7 @@ const Home: React.FC = () => {
                 {/* Support */}
                 <Grid.Col span={{ base: 12, sm: 6, md: 2 }}>
                   <Text fw={600} mb="md" className="footer-section-title">
-                    Support
+                    {t("footerExtras.support")}
                   </Text>
                   <Stack gap="xs">
                     <Text
@@ -1171,7 +1171,7 @@ const Home: React.FC = () => {
                 {/* Social Media */}
                 <Grid.Col span={{ base: 12, md: 2 }}>
                   <Text fw={600} mb="md" className="footer-section-title">
-                    Follow Us
+                    {t("footerExtras.followUs")}
                   </Text>
                   <Group gap="sm">
                     <ActionIcon
@@ -1254,7 +1254,7 @@ const Home: React.FC = () => {
                     c="dimmed"
                     className="footer-bottom-link"
                   >
-                    Terms & Conditions
+                    {t("footerExtras.termsAndConditions")}
                   </Text>
                   <Text
                     component="a"
@@ -1263,7 +1263,7 @@ const Home: React.FC = () => {
                     c="dimmed"
                     className="footer-bottom-link"
                   >
-                    Privacy Policy
+                    {t("footerExtras.privacyPolicy")}
                   </Text>
                   {/* <Text size="xs" c="dimmed">
                     Made with ❤️ by{" "}

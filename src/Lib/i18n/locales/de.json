@@ -251,6 +251,31 @@
     "notStarted": {
       "title": "Lektion noch nicht gestartet",
       "description": "Die Lehrkraft hat diese Lektion noch nicht gestartet. Bitte warten Sie, bis der Unterricht beginnt. Sie werden automatisch verbunden, sobald die Lektion live ist."
+    },
+    "liveChat": {
+      "title": "Live-Chat",
+      "subtitle": "Echtzeit-Unterhaltung mit Ihrer Klasse",
+      "emptyTitle": "Noch keine Nachrichten",
+      "emptySubtitle": "Starten Sie das Gespräch mit Ihren Mitschülern!",
+      "placeholder": "Geben Sie hier Ihre Nachricht ein..."
+    },
+    "controls": {
+      "muteMic": "Mikrofon stummschalten",
+      "unmuteMic": "Mikrofon aktivieren",
+      "muteSpeakers": "Lautsprecher stummschalten",
+      "unmuteSpeakers": "Lautsprecher aktivieren",
+      "videoDisabled": "Video ist für Studierende deaktiviert",
+      "screenShareDisabled": "Bildschirmfreigabe ist für Studierende deaktiviert",
+      "studentMode": "Studierendenmodus"
+    },
+    "status": {
+      "sharing": "{{name}} teilt den Bildschirm",
+      "noShare": "Keine Bildschirmfreigabe aktiv"
+    },
+    "labels": {
+      "teacher": "Lehrkraft",
+      "student": "Studierende/r",
+      "unknown": "Unbekannt"
     }
   },
   "plans": {
@@ -276,7 +301,19 @@
     "doNotClose": "Bitte schließen Sie dieses Fenster NICHT!",
     "paymentError": "Zahlung konnte nicht abgeschlossen werden!",
     "checkoutError": "Kauf konnte nicht erstellt werden!",
-    "transactionCancelled": "Transaktion abgebrochen!"
+    "transactionCancelled": "Transaktion abgebrochen!",
+    "choosePaymentMethod": "Zahlungsmethode wählen",
+    "selectPaymentProvider": "Bevorzugten Zahlungsanbieter auswählen",
+    "stripe": "Stripe",
+    "flutterwave": "Flutterwave",
+    "paystack": "Paystack",
+    "stripeDescription": "Mit Stripe bezahlen",
+    "flutterwaveDescription": "Mit Flutterwave bezahlen",
+    "paystackDescription": "Mit Paystack bezahlen",
+    "continueWithPayment": "Mit Zahlung fortfahren",
+    "continueWithStripe": "Mit Stripe fortfahren",
+    "continueWithFlutterwave": "Mit Flutterwave fortfahren",
+    "continueWithPaystack": "Mit Paystack fortfahren"
   },
   "auth": {
     "login": "Anmelden",
@@ -916,5 +953,67 @@
     "viewOnProvider": "Beim Anbieter anzeigen",
     "referenceCopied": "Referenz in die Zwischenablage kopiert!",
     "receiptDownloaded": "Beleg erfolgreich heruntergeladen!"
+  },
+  "account": {
+    "manageInfo": "Verwalten Sie Ihre Kontoinformationen",
+    "personalInformation": "Persönliche Informationen",
+    "joined": "Beigetreten",
+    "emailNotVerified": {
+      "title": "E-Mail nicht verifiziert",
+      "message": "Ihre E-Mail-Adresse <strong>{{email}}</strong> wurde noch nicht verifiziert. Bitte überprüfen Sie Ihren Posteingang und klicken Sie auf den Bestätigungslink oder senden Sie die E-Mail erneut.",
+      "resend": "Bestätigungs-E-Mail erneut senden",
+      "resendShort": "Erneut senden",
+      "spamHint": "Überprüfen Sie Ihren Spam-Ordner, falls Sie die E-Mail nicht erhalten"
+    }
+  },
+  "purchase": {
+    "emailVerificationRequired": {
+      "title": "E-Mail-Verifizierung erforderlich",
+      "prompt": "Bitte verifizieren Sie Ihre E-Mail-Adresse, um mit dem Kauf fortzufahren",
+      "verificationRequired": "Verifizierung erforderlich",
+      "resend": "Bestätigungs-E-Mail erneut senden",
+      "spamHint": "Überprüfen Sie Ihren Spam-Ordner, falls Sie die E-Mail nicht erhalten",
+      "alreadyVerified": "Bereits verifiziert?",
+      "refreshPage": "Seite aktualisieren"
+    },
+    "alreadyEnrolled": {
+      "title": "Bereits eingeschrieben",
+      "desc": "Sie sind bereits in diesem Plan eingeschrieben und haben Zugriff auf alle Kurse",
+      "activeSubscription": "Aktives Abonnement",
+      "viewMyCourses": "Meine Kurse anzeigen",
+      "accessHint": "Greifen Sie auf Ihre eingeschriebenen Kurse zu und lernen Sie weiter"
+    },
+    "coursesInPlanSubtitle": "Entdecken Sie die in diesem Plan enthaltenen Kurse",
+    "weeksCount": "{{count}} Wochen",
+    "studentsCount": "{{count}} Studierende",
+    "studentsCountText": "{{value}} Studierende",
+    "ratingShort": "Bewertung {{value}}",
+    "course": {
+      "about": "Über diesen Kurs",
+      "whatYouWillLearn": "Was Sie lernen werden",
+      "learnBullet1": "Beherrschen Sie die Grundlagen des Fachs",
+      "learnBullet2": "Erstellen Sie reale Projekte",
+      "learnBullet3": "Zugang zu Expertenunterstützung",
+      "subscriptionAccess": "Abonnementzugang",
+      "includedTitle": "In Ihrem Abonnement enthalten",
+      "includedText": "Dieser Kurs ist in Ihrem ausgewählten Plan enthalten. Abonnieren Sie, um unbegrenzten Zugriff auf alle Kurse in diesem Plan zu erhalten."
+    }
+  },
+  "footerExtras": {
+    "learning": "Lernen",
+    "support": "Support",
+    "followUs": "Folgen Sie uns",
+    "studentPortal": "Studierendenportal",
+    "termsAndConditions": "Allgemeine Geschäftsbedingungen",
+    "privacyPolicy": "Datenschutzrichtlinie"
+  },
+  "certificate": {
+    "downloadPdf": "PDF herunterladen",
+    "professionalCertification": "PROFESSIONELLE ZERTIFIZIERUNG",
+    "issuedTo": "AUSGESTELLT FÜR",
+    "director": "Direktor",
+    "issued": "Ausgestellt",
+    "id": "ID",
+    "masteryStatement": "Der Inhaber dieses professionellen Zertifikats hat ein grundlegendes Niveau der Beherrschung nachgewiesen und die Kernkompetenzen für diesen Kurs bestanden."
   }
 }

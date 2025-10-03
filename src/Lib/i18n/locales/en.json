@@ -119,6 +119,47 @@
     "totalLessons": "Total Lessons",
     "backToCourse": "Back to Course"
   },
+  "purchase": {
+    "emailVerificationRequired": {
+      "title": "Email Verification Required",
+      "prompt": "Please verify your email address to continue with your purchase",
+      "verificationRequired": "Verification Required",
+      "resend": "Resend Verification Email",
+      "spamHint": "Check your spam folder if you don't receive the email",
+      "alreadyVerified": "Already verified?",
+      "refreshPage": "Refresh Page"
+    },
+    "alreadyEnrolled": {
+      "title": "Already Enrolled",
+      "desc": "You are already enrolled in this plan and have access to all its courses",
+      "activeSubscription": "Active Subscription",
+      "viewMyCourses": "View My Courses",
+      "accessHint": "Access your enrolled courses and continue learning"
+    },
+    "coursesInPlanSubtitle": "Explore the courses included in this plan",
+    "weeksCount": "{{count}} weeks",
+    "studentsCount": "{{count}} students",
+    "studentsCountText": "{{value}} students",
+    "ratingShort": "{{value}} rating",
+    "course": {
+      "about": "About This Course",
+      "whatYouWillLearn": "What You'll Learn",
+      "learnBullet1": "Master the fundamentals of the subject",
+      "learnBullet2": "Build real-world projects",
+      "learnBullet3": "Access to expert support",
+      "subscriptionAccess": "Subscription Access",
+      "includedTitle": "Included in your subscription",
+      "includedText": "This course is included in your selected plan. Subscribe to get unlimited access to all courses in this plan."
+    }
+  },
+  "footerExtras": {
+    "learning": "Learning",
+    "support": "Support",
+    "followUs": "Follow Us",
+    "studentPortal": "Student Portal",
+    "termsAndConditions": "Terms & Conditions",
+    "privacyPolicy": "Privacy Policy"
+  },
   "lessons": {
     "title": "Lesson",
     "duration": "Duration",
@@ -133,6 +174,31 @@
     "notStarted": {
       "title": "Lesson Not Started Yet",
       "description": "The instructor hasn't started this lesson yet. Please wait for the teacher to begin the session. You'll be automatically connected once the lesson goes live."
+    },
+    "liveChat": {
+      "title": "Live Chat",
+      "subtitle": "Real-time conversation with your class",
+      "emptyTitle": "No messages yet",
+      "emptySubtitle": "Start the conversation with your classmates!",
+      "placeholder": "Type your message here..."
+    },
+    "controls": {
+      "muteMic": "Mute Microphone",
+      "unmuteMic": "Unmute Microphone",
+      "muteSpeakers": "Mute Speakers",
+      "unmuteSpeakers": "Unmute Speakers",
+      "videoDisabled": "Video is disabled for students",
+      "screenShareDisabled": "Screen sharing is disabled for students",
+      "studentMode": "Student Mode"
+    },
+    "status": {
+      "sharing": "{{name}} is sharing screen",
+      "noShare": "No screen sharing active"
+    },
+    "labels": {
+      "teacher": "Teacher",
+      "student": "Student",
+      "unknown": "Unknown"
     }
   },
   "plans": {
@@ -175,11 +241,14 @@
     "selectPaymentProvider": "Select your preferred payment provider",
     "stripe": "Stripe",
     "flutterwave": "Flutterwave",
+    "paystack": "Paystack",
     "stripeDescription": "Pay with Stripe",
     "flutterwaveDescription": "Pay with Flutterwave",
+    "paystackDescription": "Pay with Paystack",
     "continueWithPayment": "Continue with Payment",
     "continueWithStripe": "Continue with Stripe",
-    "continueWithFlutterwave": "Continue with Flutterwave"
+    "continueWithFlutterwave": "Continue with Flutterwave",
+    "continueWithPaystack": "Continue with Paystack"
   },
   "auth": {
     "login": "Login",
@@ -720,6 +789,15 @@
     "close": "Close",
     "files": "files"
   },
+  "certificate": {
+    "downloadPdf": "Download PDF",
+    "professionalCertification": "PROFESSIONAL CERTIFICATION",
+    "issuedTo": "ISSUED TO",
+    "director": "Director",
+    "issued": "Issued",
+    "id": "ID",
+    "masteryStatement": "The bearer of this professional certificate has demonstrated a fundamental level of mastery and passed the core competencies for this course."
+  },
   "events": {
     "title": "Discover Amazing Events",
     "subtitle": "Join thousands of learners and professionals at our premium tech events, workshops, and conferences designed to accelerate your career growth.",
@@ -841,6 +919,18 @@
     "viewOnProvider": "View on Provider",
     "referenceCopied": "Reference copied to clipboard!",
     "receiptDownloaded": "Receipt downloaded successfully!"
+  },
+  "account": {
+    "manageInfo": "Manage your account information",
+    "personalInformation": "Personal Information",
+    "joined": "Joined",
+    "emailNotVerified": {
+      "title": "Email Not Verified",
+      "message": "Your email address <strong>{{email}}</strong> has not been verified yet. Please check your inbox and click the verification link, or resend the verification email.",
+      "resend": "Resend Verification Email",
+      "resendShort": "Resend",
+      "spamHint": "Check your spam folder if you don't receive the email"
+    }
   },
   "grades": {
     "grade": "Grade",

@@ -106,7 +106,7 @@ const PaymentMethodSelectionModal: React.FC<PaymentMethodSelectionModalProps> = 
           {/* Payment Methods */}
           <Stack gap="md" mb="xl">
             <Title order={4} mb="md">
-              Select Payment Method
+              {t("plans.choosePaymentMethod")}
             </Title>
 
             {/* Payment Options */}
@@ -156,13 +156,13 @@ const PaymentMethodSelectionModal: React.FC<PaymentMethodSelectionModalProps> = 
                 >
                   <Group justify="space-between" align="center">
                     <Group gap="md">
-                      <img src={PaystackLogo} className="payment-logo" alt="" />
+                      <img src={PaystackLogo} className="payment-logo" alt={t("plans.paystack")} />
                       <div>
                         <Text fw={600} size="lg">
-                          Paystack
+                          {t("plans.paystack")}
                         </Text>
                         <Text size="sm" c="dimmed">
-                          Pay with Paystack
+                          {t("plans.paystackDescription")}
                         </Text>
                       </div>
                     </Group>
@@ -222,7 +222,7 @@ const PaymentMethodSelectionModal: React.FC<PaymentMethodSelectionModalProps> = 
             : selectedMethod === "flutterwave"
             ? t("plans.continueWithFlutterwave")
             : selectedMethod === "paystack"
-            ? "Continue with Paystack"
+            ? t("plans.continueWithPaystack")
             : t("plans.continueWithPayment")}
         </Button>
       </Container>

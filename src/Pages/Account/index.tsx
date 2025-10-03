@@ -764,7 +764,7 @@ const Account: React.FC = () => {
             {t("navigation.billing")}
           </Tabs.Tab>
           <Tabs.Tab value="profile" leftSection={<IconUser size={16} />}>
-            Profile
+            {t("common.profile")}
           </Tabs.Tab>
         </Tabs.List>
 
@@ -1003,10 +1003,10 @@ const Account: React.FC = () => {
               <Group justify="space-between" align="center" mb="lg">
                 <div>
                   <Title order={1} fw={700} mb="xs">
-                    Profile
+                    {t("common.profile")}
                   </Title>
                   <Text size="lg" c="dimmed">
-                    Manage your account information
+                    {t("account.manageInfo")}
                   </Text>
                 </div>
                 <Button
@@ -1029,16 +1029,14 @@ const Account: React.FC = () => {
                 >
                   <Alert
                     icon={<IconAlertCircle size="1rem" />}
-                    title="Email Not Verified"
+                    title={t("account.emailNotVerified.title")}
                     color="orange"
                     variant="light"
                     withCloseButton={false}
                   >
                     <Stack gap="sm">
                       <Text size="sm">
-                        Your email address <strong>{profile?.email}</strong> has not been verified
-                        yet. Please check your inbox and click the verification link, or resend the
-                        verification email.
+                        {t("account.emailNotVerified.message", { email: profile?.email })}
                       </Text>
                       <Group gap="sm">
                         <Button
@@ -1049,10 +1047,10 @@ const Account: React.FC = () => {
                           onClick={ResendVerificationEmail}
                           leftSection={<IconMail size={14} />}
                         >
-                          Resend Verification Email
+                          {t("account.emailNotVerified.resend")}
                         </Button>
                         <Text size="xs" c="dimmed">
-                          Check your spam folder if you don't receive the email
+                          {t("account.emailNotVerified.spamHint")}
                         </Text>
                       </Group>
                     </Stack>
@@ -1068,13 +1066,13 @@ const Account: React.FC = () => {
                       <Group gap="sm">
                         <IconUser size={20} color={Colors.PurplePrimary} />
                         <Text size="lg" fw={600}>
-                          Personal Information
+                          {t("account.personalInformation")}
                         </Text>
                       </Group>
                       <Stack gap="xs">
                         <Group justify="space-between">
                           <Text size="sm" c="dimmed">
-                            Name:
+                            {t("common.name")}:
                           </Text>
                           <Text size="sm" fw={600}>
                             {profile?.name}
@@ -1082,7 +1080,7 @@ const Account: React.FC = () => {
                         </Group>
                         <Group justify="space-between">
                           <Text size="sm" c="dimmed">
-                            Email:
+                            {t("common.email")}:
                           </Text>
                           <Group gap="xs">
                             <Text size="sm" fw={600}>
@@ -1101,14 +1099,14 @@ const Account: React.FC = () => {
                                 onClick={ResendVerificationEmail}
                                 leftSection={<IconMail size={12} />}
                               >
-                                Resend
+                                {t("account.emailNotVerified.resendShort")}
                               </Button>
                             )}
                           </Group>
                         </Group>
                         <Group justify="space-between">
                           <Text size="sm" c="dimmed">
-                            Joined:
+                            {t("account.joined")}
                           </Text>
                           <Text size="sm" fw={600}>
                             {dayjs(profile?.createdAt).format("MMMM DD, YYYY")}

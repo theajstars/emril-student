@@ -21,6 +21,18 @@
     "all": "Todas",
     "bookmarked": "Marcadas"
   },
+  "account": {
+    "manageInfo": "Gerencie as informações da sua conta",
+    "personalInformation": "Informações Pessoais",
+    "joined": "Ingressou",
+    "emailNotVerified": {
+      "title": "Email não verificado",
+      "message": "Seu endereço de email <strong>{{email}}</strong> ainda não foi verificado. Verifique sua caixa de entrada e clique no link de verificação ou reenvie o email de verificação.",
+      "resend": "Reenviar Email de Verificação",
+      "resendShort": "Reenviar",
+      "spamHint": "Verifique sua pasta de spam se você não receber o email"
+    }
+  },
   "overview": {
     "title": "Visão Geral do Meu Aprendizado",
     "learningCalendar": "Calendário de Aprendizado",
@@ -100,6 +112,47 @@
     "courseAssessments": "Avaliações do Curso",
     "courseRecordings": "Gravações do Curso"
   },
+  "purchase": {
+    "emailVerificationRequired": {
+      "title": "Verificação de Email Necessária",
+      "prompt": "Verifique seu email para continuar com sua compra",
+      "verificationRequired": "Verificação Necessária",
+      "resend": "Reenviar Email de Verificação",
+      "spamHint": "Verifique sua pasta de spam se você não receber o email",
+      "alreadyVerified": "Já verificado?",
+      "refreshPage": "Atualizar Página"
+    },
+    "alreadyEnrolled": {
+      "title": "Já Inscrito",
+      "desc": "Você já está inscrito neste plano e tem acesso a todos os cursos",
+      "activeSubscription": "Assinatura Ativa",
+      "viewMyCourses": "Ver Meus Cursos",
+      "accessHint": "Acesse seus cursos inscritos e continue aprendendo"
+    },
+    "coursesInPlanSubtitle": "Explore os cursos incluídos neste plano",
+    "weeksCount": "{{count}} semanas",
+    "studentsCount": "{{count}} estudantes",
+    "studentsCountText": "{{value}} estudantes",
+    "ratingShort": "Avaliação {{value}}",
+    "course": {
+      "about": "Sobre Este Curso",
+      "whatYouWillLearn": "O que Você Vai Aprender",
+      "learnBullet1": "Domine os fundamentos da disciplina",
+      "learnBullet2": "Construa projetos do mundo real",
+      "learnBullet3": "Acesso a suporte de especialistas",
+      "subscriptionAccess": "Acesso por Assinatura",
+      "includedTitle": "Incluído na sua assinatura",
+      "includedText": "Este curso está incluído no seu plano selecionado. Assine para obter acesso ilimitado a todos os cursos deste plano."
+    }
+  },
+  "footerExtras": {
+    "learning": "Aprendizado",
+    "support": "Suporte",
+    "followUs": "Siga-nos",
+    "studentPortal": "Portal do Estudante",
+    "termsAndConditions": "Termos e Condições",
+    "privacyPolicy": "Política de Privacidade"
+  },
   "lessons": {
     "title": "Aula",
     "duration": "Duração",
@@ -114,6 +167,31 @@
     "notStarted": {
       "title": "Aula Ainda Não Iniciada",
       "description": "O instrutor ainda não iniciou esta aula. Por favor, aguarde o professor começar a sessão. Você será conectado automaticamente assim que a aula ficar ao vivo."
+    },
+    "liveChat": {
+      "title": "Chat ao Vivo",
+      "subtitle": "Conversa em tempo real com sua turma",
+      "emptyTitle": "Nenhuma mensagem ainda",
+      "emptySubtitle": "Comece a conversa com seus colegas!",
+      "placeholder": "Digite sua mensagem aqui..."
+    },
+    "controls": {
+      "muteMic": "Silenciar Microfone",
+      "unmuteMic": "Ativar Microfone",
+      "muteSpeakers": "Silenciar Alto-falantes",
+      "unmuteSpeakers": "Ativar Alto-falantes",
+      "videoDisabled": "Vídeo está desativado para estudantes",
+      "screenShareDisabled": "Compartilhamento de tela está desativado para estudantes",
+      "studentMode": "Modo Estudante"
+    },
+    "status": {
+      "sharing": "{{name}} está compartilhando a tela",
+      "noShare": "Nenhum compartilhamento de tela ativo"
+    },
+    "labels": {
+      "teacher": "Professor",
+      "student": "Estudante",
+      "unknown": "Desconhecido"
     }
   },
   "plans": {
@@ -139,7 +217,19 @@
     "doNotClose": "Por favor NÃO feche esta janela!",
     "paymentError": "Não foi possível completar o pagamento!",
     "checkoutError": "Não foi possível criar o checkout!",
-    "transactionCancelled": "Transação Cancelada!"
+    "transactionCancelled": "Transação Cancelada!",
+    "choosePaymentMethod": "Escolher Método de Pagamento",
+    "selectPaymentProvider": "Selecione seu provedor de pagamento preferido",
+    "stripe": "Stripe",
+    "flutterwave": "Flutterwave",
+    "paystack": "Paystack",
+    "stripeDescription": "Pagar com Stripe",
+    "flutterwaveDescription": "Pagar com Flutterwave",
+    "paystackDescription": "Pagar com Paystack",
+    "continueWithPayment": "Continuar com o Pagamento",
+    "continueWithStripe": "Continuar com Stripe",
+    "continueWithFlutterwave": "Continuar com Flutterwave",
+    "continueWithPaystack": "Continuar com Paystack"
   },
   "auth": {
     "login": "Entrar",
@@ -682,6 +772,15 @@
     "description": "Descrição",
     "filesCount": "Contagem de Arquivos",
     "actions": "Ações"
+  },
+  "certificate": {
+    "downloadPdf": "Baixar PDF",
+    "professionalCertification": "CERTIFICAÇÃO PROFISSIONAL",
+    "issuedTo": "EMITIDO PARA",
+    "director": "Diretor",
+    "issued": "Emitido",
+    "id": "ID",
+    "masteryStatement": "O portador deste certificado profissional demonstrou um nível fundamental de domínio e concluiu as competências essenciais para este curso."
   },
   "blog": {
     "ourBlog": "Nosso Blog",
