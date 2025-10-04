@@ -69,7 +69,13 @@
     "upcoming": "Upcoming",
     "completed": "Completed",
 
-    "conversations": "Conversations"
+    "conversations": "Conversations",
+    "notEnrolled": {
+      "title": "Start Your Learning Journey",
+      "description": "You're not enrolled in any learning plans yet. Choose from our comprehensive courses and start your educational adventure today!",
+      "browsePlans": "Browse Learning Plans",
+      "footer": "Join thousands of students who are already advancing their careers with our expert-led courses."
+    }
   },
   "courses": {
     "title": "My Courses",

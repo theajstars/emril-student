@@ -41,7 +41,13 @@
     "courseId": "ID du cours",
     "upcoming": "À venir",
     "completed": "Terminé",
-    "conversations": "Conversations"
+    "conversations": "Conversations",
+    "notEnrolled": {
+      "title": "Commencez Votre Parcours d'Apprentissage",
+      "description": "Vous n'êtes pas encore inscrit à un plan d'apprentissage. Choisissez parmi nos cours complets et commencez votre aventure éducative dès aujourd'hui !",
+      "browsePlans": "Explorer les Plans d'Apprentissage",
+      "footer": "Rejoignez des milliers d'étudiants qui font déjà progresser leur carrière avec nos cours dirigés par des experts."
+    }
   },
   "courses": {
     "title": "Mes cours",

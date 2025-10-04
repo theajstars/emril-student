@@ -54,7 +54,13 @@
     "courseId": "ID do Curso",
     "upcoming": "Próximas",
     "completed": "Concluídas",
-    "conversations": "Conversas"
+    "conversations": "Conversas",
+    "notEnrolled": {
+      "title": "Inicie Sua Jornada de Aprendizado",
+      "description": "Você ainda não está inscrito em nenhum plano de aprendizado. Escolha entre nossos cursos abrangentes e inicie sua aventura educacional hoje!",
+      "browsePlans": "Explorar Planos de Aprendizado",
+      "footer": "Junte-se a milhares de estudantes que já estão avançando em suas carreiras com nossos cursos liderados por especialistas."
+    }
   },
   "courses": {
     "title": "Meus Cursos",

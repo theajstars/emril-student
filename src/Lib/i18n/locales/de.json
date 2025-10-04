@@ -41,7 +41,13 @@
     "courseId": "Kurs-ID",
     "upcoming": "Bevorstehend",
     "completed": "Abgeschlossen",
-    "conversations": "Gespräche"
+    "conversations": "Gespräche",
+    "notEnrolled": {
+      "title": "Beginnen Sie Ihre Lernreise",
+      "description": "Sie sind noch in keinen Lernplan eingeschrieben. Wählen Sie aus unseren umfassenden Kursen und beginnen Sie noch heute Ihr Bildungsabenteuer!",
+      "browsePlans": "Lernpläne Durchsuchen",
+      "footer": "Schließen Sie sich Tausenden von Studenten an, die bereits mit unseren Expertenkursen ihre Karriere vorantreiben."
+    }
   },
   "courses": {
     "title": "Meine Kurse",
