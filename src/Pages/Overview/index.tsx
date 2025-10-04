@@ -34,18 +34,21 @@ import {
   IconMessageCircle,
 } from "@tabler/icons-react";
 import { Link } from "react-router-dom";
-import { useMemo, useState } from "react";
+import { useContext, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import "./styles.scss";
 import { Colors } from "../../Lib/data";
 import MegaLoader from "../../Components/MegaLoader";
 import { motion } from "framer-motion";
+import { AppContext } from "../Dashboard";
 
 interface LessonPropsWithCourseTitle extends LessonProps {
   courseTitle: string;
 }
 
 const Overview: React.FC = () => {
+  const appContext = useContext(AppContext);
+  const isEnrolled = appContext?.profile && appContext?.profile?.enrolledPlans?.length > 0;
   const [showAllUpcoming, setShowAllUpcoming] = useState(false);
   const [showAllPast, setShowAllPast] = useState(false);
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
@@ -426,104 +429,169 @@ const Overview: React.FC = () => {
                     )}
                   </Paper>
                 )}
+                {appContext?.isLoadingProfile ? (
+                  <>
+                    <MegaLoader />
+                  </>
+                ) : (
+                  <>
+                    {/* Upcoming Lessons */}
+                    {!isEnrolled ? (
+                      <Paper shadow="sm" p="xl" radius="lg" withBorder>
+                        <Stack align="center" gap="lg">
+                          <div
+                            style={{
+                              width: "100px",
+                              height: "100px",
+                              borderRadius: "50%",
+                              background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              marginBottom: "16px",
+                            }}
+                          >
+                            <IconBook size={50} color="#ffffff" />
+                          </div>
 
-                {/* Upcoming Lessons */}
-                <Paper shadow="sm" p="lg" radius="md" withBorder>
-                  <Flex justify="space-between" align="center" mb="md">
-                    <Title order={3}>
-                      <Group>
-                        <IconClock size={24} />
-                        {t("overview.upcomingLessons")}
-                      </Group>
-                    </Title>
-                    <Badge color="blue" variant="filled">
-                      {upcomingLessons.length}
-                    </Badge>
-                  </Flex>
+                          <div style={{ textAlign: "center" }}>
+                            <Title order={2} mb="md" c="dimmed">
+                              {t("overview.notEnrolled.title")}
+                            </Title>
+                            <Text size="lg" c="dimmed" mb="lg" style={{ maxWidth: "500px" }}>
+                              {t("overview.notEnrolled.description")}
+                            </Text>
+                          </div>
 
-                  {upcomingLessons.length > 0 ? (
-                    <Stack gap="md">
-                      {showAllUpcoming
-                        ? upcomingLessons.map((lesson) => renderLessonCard(lesson, true))
-                        : upcomingLessons
-                            .slice(0, 3)
-                            .map((lesson) => renderLessonCard(lesson, true))}
-                      {upcomingLessons.length > 3 && (
-                        <Button
-                          variant="subtle"
-                          fullWidth
-                          onClick={() => setShowAllUpcoming(!showAllUpcoming)}
-                          leftSection={
-                            showAllUpcoming ? (
-                              <IconChevronUp size={16} />
-                            ) : (
-                              <IconChevronDown size={16} />
-                            )
-                          }
-                        >
-                          {showAllUpcoming
-                            ? t("overview.showLess")
-                            : t("overview.viewMoreUpcoming", {
-                                count: upcomingLessons.length - 3,
-                              })}
-                        </Button>
-                      )}
-                    </Stack>
-                  ) : (
-                    <Stack gap="md">
-                      <Text c="dimmed" ta="center" py="xl">
-                        {t("overview.noUpcomingLessons")}
-                      </Text>
-                    </Stack>
-                  )}
-                </Paper>
+                          <Group gap="md">
+                            <Button
+                              variant="filled"
+                              size="lg"
+                              component={Link}
+                              to="/plans"
+                              leftSection={<IconArrowRight size={20} />}
+                              style={{
+                                background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+                                border: "none",
+                                borderRadius: "12px",
+                                padding: "12px 32px",
+                                fontWeight: 600,
+                                boxShadow: "0 8px 20px rgba(102, 126, 234, 0.3)",
+                              }}
+                            >
+                              {t("overview.notEnrolled.browsePlans")}
+                            </Button>
+                          </Group>
 
-                {/* Recent/Past Lessons */}
-                <Paper shadow="sm" p="lg" radius="md" withBorder>
-                  <Flex justify="space-between" align="center" mb="md">
-                    <Title order={3}>
-                      <Group>
-                        <IconBook size={24} />
-                        {t("overview.recentLessons")}
-                      </Group>
-                    </Title>
-                    <Badge color="gray" variant="filled">
-                      {pastLessons.length}
-                    </Badge>
-                  </Flex>
+                          <Text size="sm" c="dimmed" ta="center" style={{ maxWidth: "400px" }}>
+                            {t("overview.notEnrolled.footer")}
+                          </Text>
+                        </Stack>
+                      </Paper>
+                    ) : (
+                      <>
+                        <Paper shadow="sm" p="lg" radius="md" withBorder>
+                          <Flex justify="space-between" align="center" mb="md">
+                            <Title order={3}>
+                              <Group>
+                                <IconClock size={24} />
+                                {t("overview.upcomingLessons")}
+                              </Group>
+                            </Title>
+                            <Badge color="blue" variant="filled">
+                              {upcomingLessons.length}
+                            </Badge>
+                          </Flex>
 
-                  {pastLessons.length > 0 ? (
-                    <Stack gap="md">
-                      {showAllPast
-                        ? pastLessons.map((lesson) => renderLessonCard(lesson, false))
-                        : pastLessons.slice(0, 3).map((lesson) => renderLessonCard(lesson, false))}
-                      {pastLessons.length > 3 && (
-                        <Button
-                          variant="subtle"
-                          fullWidth
-                          onClick={() => setShowAllPast(!showAllPast)}
-                          leftSection={
-                            showAllPast ? (
-                              <IconChevronUp size={16} />
-                            ) : (
-                              <IconChevronDown size={16} />
-                            )
-                          }
-                        >
-                          {showAllPast
-                            ? t("overview.showLess")
-                            : t("overview.viewMoreCompleted", {
-                                count: pastLessons.length - 3,
-                              })}
-                        </Button>
-                      )}
-                    </Stack>
-                  ) : (
-                    <Text c="dimmed" ta="center" py="xl">
-                      {t("overview.noCompletedLessons")}
-                    </Text>
-                  )}
-                </Paper>
+                          {upcomingLessons.length > 0 ? (
+                            <Stack gap="md">
+                              {showAllUpcoming
+                                ? upcomingLessons.map((lesson) => renderLessonCard(lesson, true))
+                                : upcomingLessons
+                                    .slice(0, 3)
+                                    .map((lesson) => renderLessonCard(lesson, true))}
+                              {upcomingLessons.length > 3 && (
+                                <Button
+                                  variant="subtle"
+                                  fullWidth
+                                  onClick={() => setShowAllUpcoming(!showAllUpcoming)}
+                                  leftSection={
+                                    showAllUpcoming ? (
+                                      <IconChevronUp size={16} />
+                                    ) : (
+                                      <IconChevronDown size={16} />
+                                    )
+                                  }
+                                >
+                                  {showAllUpcoming
+                                    ? t("overview.showLess")
+                                    : t("overview.viewMoreUpcoming", {
+                                        count: upcomingLessons.length - 3,
+                                      })}
+                                </Button>
+                              )}
+                            </Stack>
+                          ) : (
+                            <Stack gap="md">
+                              <Text c="dimmed" ta="center" py="xl">
+                                {t("overview.noUpcomingLessons")}
+                              </Text>
+                            </Stack>
+                          )}
+                        </Paper>
+
+                        {/* Recent/Past Lessons */}
+                        <Paper shadow="sm" p="lg" radius="md" withBorder>
+                          <Flex justify="space-between" align="center" mb="md">
+                            <Title order={3}>
+                              <Group>
+                                <IconBook size={24} />
+                                {t("overview.recentLessons")}
+                              </Group>
+                            </Title>
+                            <Badge color="gray" variant="filled">
+                              {pastLessons.length}
+                            </Badge>
+                          </Flex>
+
+                          {pastLessons.length > 0 ? (
+                            <Stack gap="md">
+                              {showAllPast
+                                ? pastLessons.map((lesson) => renderLessonCard(lesson, false))
+                                : pastLessons
+                                    .slice(0, 3)
+                                    .map((lesson) => renderLessonCard(lesson, false))}
+                              {pastLessons.length > 3 && (
+                                <Button
+                                  variant="subtle"
+                                  fullWidth
+                                  onClick={() => setShowAllPast(!showAllPast)}
+                                  leftSection={
+                                    showAllPast ? (
+                                      <IconChevronUp size={16} />
+                                    ) : (
+                                      <IconChevronDown size={16} />
+                                    )
+                                  }
+                                >
+                                  {showAllPast
+                                    ? t("overview.showLess")
+                                    : t("overview.viewMoreCompleted", {
+                                        count: pastLessons.length - 3,
+                                      })}
+                                </Button>
+                              )}
+                            </Stack>
+                          ) : (
+                            <Text c="dimmed" ta="center" py="xl">
+                              {t("overview.noCompletedLessons")}
+                            </Text>
+                          )}
+                        </Paper>
+                      </>
+                    )}
+                  </>
+                )}
               </Stack>
             </Grid.Col>
           </Grid>
