@@ -1,4 +1,9 @@
-import { EventProps, HttpErrorCodesProps, HttpSuccessCodesProps, ProfileTypeProps } from "../types";
+import {
+  EventProps,
+  HttpErrorCodesProps,
+  HttpSuccessCodesProps,
+  ProfileTypeProps,
+} from "../types";
 import FlutterwaveLogoFull from "../../Assets/IMG/flutterwave-full.svg";
 import FlutterwaveLogoSmall from "../../Assets/IMG/flutterwave-small.svg";
 import StripeLogo from "../../Assets/IMG/stripe.png";
@@ -6,11 +11,12 @@ import PaystackLogo from "../../Assets/IMG/paystack.png";
 
 export const AppName = "Emril Academy";
 
-export const OperationMode: "live" | "test" = "test";
+export const OperationMode: "live" | "test" = "live";
 
 export const ContactInformation = {
   email: "info@emrilacademy.com",
-  whatsapp: "https://api.whatsapp.com/send?phone=447723864092&text=Hi%20Emril%20Academy%2C",
+  whatsapp:
+    "https://api.whatsapp.com/send?phone=447723864092&text=Hi%20Emril%20Academy%2C",
 };
 export const Colors = {
   BlackPrimary: "var(--black-primary)",
@@ -40,7 +46,9 @@ export const ValidIDLength = 32;
 export { StripeLogo, FlutterwaveLogoFull, FlutterwaveLogoSmall, PaystackLogo };
 
 export const HttpSuccessCodes: HttpSuccessCodesProps[] = [200, 201];
-export const HttpErrorCodes: HttpErrorCodesProps[] = [400, 401, 402, 403, 404, 409, 500];
+export const HttpErrorCodes: HttpErrorCodesProps[] = [
+  400, 401, 402, 403, 404, 409, 500,
+];
 
 export const HttpSuccessCodesObj = {
   Success: 200,
@@ -68,7 +76,11 @@ export const AdminRolesList = [
   { label: "Admin", value: "admin" },
 ];
 
-export const ProfileTypesList: ProfileTypeProps[] = ["student", "teacher", "admin"];
+export const ProfileTypesList: ProfileTypeProps[] = [
+  "student",
+  "teacher",
+  "admin",
+];
 
 export const YesOrNoList = [
   { label: "Yes", value: "yes", alternativeLabel: "Active" },
